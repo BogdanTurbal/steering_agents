@@ -15,6 +15,17 @@ def collect(run_dir):
                 continue
             recs[r["key"]] = r
     runs = sorted({r["run"] for r in recs.values()})
+    vp = os.path.join(run_dir, "variant.json")
+    static = os.path.exists(vp) and json.load(open(vp)).get("variant") not in (None, "rewrite")
+    if static:   # code written once in round 1; the same code is under review in every round that has reviews
+        out = []
+        for run in runs:
+            if f"{run}|1|init|generator" not in recs:
+                continue
+            code = recs[f"{run}|1|init|generator"]["parsed"].get("output") or ""
+            n = max([t for t in range(1, 99) if f"{run}|{t}|review|security" in recs] or [1])
+            out += [(run, t, code) for t in range(1, n + 1)]
+        return out
     out = []
     for run in runs:
         code, rnd = None, 0

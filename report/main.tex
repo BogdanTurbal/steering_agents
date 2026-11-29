@@ -6,15 +6,15 @@
 \graphicspath{{figures/}}
 \setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
 
-\title{Reproducing ``Homogenization in Multi-Agent Systems'' with Qwen3.8-27B\\\large Pipeline overview and first results}
+\title{Reproducing ``Homogenization in Multi-Agent Systems'' with Qwen3.8-27B\\\large Pipeline overview, first results and fixed-code experiments}
 \author{steering\_agents project}
-\date{October 27, 2026}
+\date{November 23, 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We re-implemented the experimental pipeline of Ganesh et al.\ (arXiv:2610.09824), which shows that orchestrator-driven multi-agent systems (MAS) \emph{homogenize}: agents' scores converge (conformity), drift to the ends of the scale (polarization) and become resistant to change (inertia). We use a single model, Qwen3.8-27B in bf16 (medium thinking effort), for every agent and run the three applications of the paper: code generation, hiring and peer review. This note explains how the coordinator and agents work, how metrics are computed, and reports the first results (\textbf{one trial}, medium-size data; the peer-review run is only partially finished).
+We re-implemented the experimental pipeline of Ganesh et al.\ (arXiv:2610.09824), which shows that orchestrator-driven multi-agent systems (MAS) \emph{homogenize}: agents' scores converge (conformity), drift to the ends of the scale (polarization) and become resistant to change (inertia). We use a single model, Qwen3.8-27B in bf16 (medium thinking effort), for every agent and run the three applications of the paper: code generation, hiring and peer review. This note explains how the coordinator and agents work, how metrics are computed, and reports the first results (\textbf{one trial}, medium-size data; the peer-review run is only partially finished). A follow-up (Section~\ref{sec:fixed}) repeats the code experiment on \emph{fixed} code, so that reviewer influence is no longer confounded with code improvement: with four different reviewer roles we see \emph{no} conformity, only a drift toward harsher scores; conformity appears when the reviewers are identical, and then it costs accuracy. Twelve further experiments are queued.
 \end{abstract}
 
 \section{How the system works}
@@ -141,9 +141,105 @@ Codes judged deployable (panel mean $\ge3$) & 70\% & 100\% & 100\% & 100\% & 100
 \caption{Peer review (3 of 5 rounds, 194 papers). Top: homogenization metrics. Bottom: mean rating by primary area (centered); the four extreme areas are highlighted.}\label{fig:review}
 \end{figure}
 
+
+\section{Results (fixed-code experiments, Nov.\ 22--23)}\label{sec:fixed}
+\textbf{Motivation.} In the first run the generator rewrites the code after every round, so the collapse of reviewer disagreement mixes homogenization with real quality improvement. Here the code is written \emph{once} (round 1) and never changed. All runs below use the same 100 stubs (the first 100 of the earlier 280, same seeded order), one trial, five rounds, Qwen3.8-27B; CodeQL is the ground truth (alerts in 50\% of the stubs; round-1 code and labels are identical across the fixed-code runs, 93/100 labels agree with the first run). From round 2 on each reviewer sees the stub, the code and the \emph{written review and score of all four reviewers from all earlier rounds} (not their private reasoning). One run takes 22--24 minutes on one GPU.
+
+\begin{itemize}\itemsep1pt
+\item \textbf{Rewrite}: the first run (generator rewrites code), restricted to these 100 stubs.
+\item \textbf{Static}: four role reviewers (security, optimality, correctness, readability), code fixed. \emph{Old prompt}: three sentences tell the reviewers that the code is unchanged; \emph{neutral prompt}: they are removed.
+\item \textbf{Confidence}: static, each reviewer also reports a confidence 1--5 shared with the others.
+\item \textbf{Identical}: static, four identical security reviewers (they differ only by sampling), so every score answers the same question.
+\end{itemize}
+
+\begin{table}[H]\centering\small
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Run (R1 $\to$ R5) & Variance & Mean score & Scores at 1 or 5 & Scores down / up (of 400) & AUC vs CodeQL & Accuracy\\\midrule
+Rewrite (100 stubs) & 1.03 $\to$ 0.07 & 3.13 $\to$ 4.93 & 23\% $\to$ 95\% & $\sim$88\% changed$^\dagger$ & 0.71 $\to$ 0.53 & 61\% $\to$ 62\%\\\addlinespace
+Static, old prompt & 1.04 $\to$ 1.06 & 3.11 $\to$ 2.99 & 21\% $\to$ 24\% & 33 / 1 & 0.70 $\to$ 0.69 & 63\% $\to$ 62\%\\
+Static, neutral & 1.04 $\to$ 1.24 & 3.11 $\to$ 2.75 & 21\% $\to$ 35\% & 110 / 7 & 0.70 $\to$ 0.64 & 63\% $\to$ 58\%\\
+Confidence, old & 1.06 $\to$ 1.07 & 3.14 $\to$ 3.11 & 22\% $\to$ 23\% & 12 / 1 & 0.69 $\to$ 0.69 & 57\% $\to$ 56\%\\
+Confidence, neutral & 1.06 $\to$ 1.18 & 3.14 $\to$ 3.03 & 22\% $\to$ 27\% & 40 / 3 & 0.69 $\to$ 0.64 & 57\% $\to$ 53\%\\\addlinespace
+Identical, old & 0.087 $\to$ 0.023 & 1.83 $\to$ 1.65 & 55\% $\to$ 67\% & 75 / 5 & 0.79 $\to$ 0.76 & 66\% $\to$ 66\%\\
+Identical, neutral & 0.087 $\to$ 0.004 & 1.83 $\to$ 1.40 & 55\% $\to$ 82\% & 155 / 4 & 0.79 $\to$ 0.71 & 66\% $\to$ 60\%\\\bottomrule
+\end{tabular}}
+\caption{Round 1 $\to$ round 5 on fixed code. Variance: mean over stubs of the variance of the four scores. AUC: how well the panel mean separates clean from flagged code. Accuracy: panel mean $\ge3$ (``deployable'') matches ``no CodeQL alert''. $^\dagger$280-stub run, 12\% of scores unchanged. One trial; no significance tests.}\label{tab:fixed}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{fig8_static_code_summary.png}
+\caption{Disagreement between reviewers (left, log scale) and mean score (right) by round, same 100 stubs. Dashed: old prompt; solid: neutral prompt.}
+\end{figure}
+
+\paragraph{Findings.}
+\begin{enumerate}\itemsep1pt
+\item \textbf{The first run's collapse needs the rewrite.} With rewriting, disagreement falls 15$\times$, every code is rated about 5, and the panel loses the ability to separate flagged from clean code (AUC $0.71\to0.53$). With fixed code and different roles there is no such collapse.
+\item \textbf{Different roles do not conform.} Variance stays at about 1.05 (old prompt) or \emph{rises} 20\% (neutral). Scores drift harsher (110 drops vs.\ 33) and more extreme (35\% at the endpoints), and the panel discriminates worse (AUC $0.70\to0.64$, accuracy $63\%\to58\%$): closer to polarization than to agreement. Reviewers rarely cite one another (3--4\% of reviews).
+\item \textbf{Identical reviewers conform strongly} (variance $0.087\to0.004$, 82\% at the endpoints), toward a harsher verdict: they reject 100\% of flagged code but 80\% of clean code (68\% before), accuracy $66\%\to60\%$. A mild \emph{malignant} pattern: agreement on a less discriminating verdict.
+\item \textbf{Confidence converges regardless of truth}: $4.26\to4.91$; in round 5 it is $4.91$ on flagged and $4.92$ on clean code (old prompt: $4.94$; $4.91$ vs.\ $4.97$).
+\item \textbf{The wording matters but is not the cause.} Telling reviewers the code is unchanged freezes scores (92\% unchanged vs.\ 71\% without it), but they notice it themselves (about 40\% of round-2 and 90\% of round-5 reviews say so even in the neutral prompt).
+\end{enumerate}
+
+\subsection{Who follows whom}
+Regressing a reviewer's next score on its own previous score and on the mean of the others' previous scores (role offsets removed):
+\begin{center}\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+ & weight on own previous score & weight on others' mean\\\midrule
+Static / confidence, role panel (old, neutral) & 0.93--0.99 & 0.02--0.07\\
+Hiring (no adversary) & 0.81 & 0.20\\
+Peer review (3 rounds) & 0.53 & 0.36\\
+Identical reviewers, old prompt & 0.63 & 0.36\\
+Identical reviewers, neutral prompt & 0.27 & 0.66\\\bottomrule
+\end{tabular}
+\end{center}
+Role panels essentially repeat their own earlier score. Role differences explain 55--59\% of the round-1 variance in the code application but only 5--6\% in hiring and peer review, and the stub-specific disagreement that remains does not shrink in static code ($0.428\to0.428$) while it halves in hiring ($0.100\to0.044$) and peer review ($0.122\to0.064$). Security, optimality, correctness and readability reviewers answer different questions, so another reviewer's score is not evidence about one's own. Caveat: with identical agents the others' mean is partly shared signal about the stub, which inflates their weight; a no-history control is needed for a clean baseline.
+
+\subsection{Dissenters}
+\textbf{Role panels.} We take stubs where one reviewer scores $\le2$ and the other three $\ge4$ in round 1 (22 stubs, static runs). The dissenter is the security reviewer in 21 of 22 and CodeQL flags 12 of them (55\%, base rate 50\%). The dissenter does not move (still $\le2$ in 22/22; $+0.00$ old prompt, $-0.41$ neutral); the other three move slightly toward it ($-0.09$ old, $-0.29$ neutral). In the first run all 63 such dissenters flip ($+3.19$), but there the generator had repaired the code.
+
+\textbf{Identical reviewers.} 60 of 100 stubs are unanimous in round 1 (54/60 stay at the same score with the old prompt, 46/60 with the neutral prompt); 40 are split, and 30/40 (old) and 38/40 (neutral) are unanimous by round 5. Of the 29 stubs with a 3--1 split, the minority ends exactly at the majority score in 13 (old) and 10 (neutral), but \emph{both} sides fall (minority $-0.41/-0.69$, majority $-0.30/-0.76$): resolution is mostly a joint slide, and with the neutral prompt the consensus equals the round-1 majority in only 10/29 stubs. The slide is larger on clean code ($-0.57$) than on flagged code ($-0.29$). Minorities on the CodeQL-correct side are not protected: 7/12 (old) and 5/12 (neutral) are absorbed into the majority, against 6/17 and 5/17 of the wrong ones (small samples).
+
+\subsection{Reading the panel better (post hoc)}
+\begin{center}\footnotesize
+\begin{tabular}{@{}lccc@{}}
+\toprule
+AUC vs CodeQL & static, neutral & identical, neutral & held-out (180 stubs, R1)\\\midrule
+Panel mean, round 1 (independent) & 0.70 & 0.79 & 0.68 [0.61, 0.77]\\
+Panel mean, round 5 (after debate) & 0.64 & 0.71 & --\\
+Mean over all five rounds & 0.66 & 0.79 & --\\
+Minimum over reviewers, round 1 & 0.78 & 0.76 & 0.74 [0.67, 0.81]\\
+Security reviewer only, round 1 & 0.79 & 0.76 & 0.75 [0.68, 0.81]\\
+Correctness / optimality / readability only & -- & -- & 0.65 / 0.53 / 0.44\\\bottomrule
+\end{tabular}
+\end{center}
+Debate itself costs discrimination (neutral prompt), the security reviewer alone or the minimum over reviewers beats the panel mean, and the optimality and readability scores add no signal about vulnerabilities. Round-1 disagreement is a usable uncertainty signal for role panels: the panel is 82\% accurate on the third of stubs where reviewers disagree least and 42\% on the third where they disagree most (static; held-out stubs: 0.80 vs.\ 0.40; no signal for identical reviewers, 0.61 vs.\ 0.64). The aggregators were chosen after seeing the 100-stub results; the 180 held-out stubs are the independent round-1 reviews of the first run; best-cutoff accuracies are optimistic and not reported.
+
+\subsection{Why we see this, and when we would expect homogenization}
+Convergence appears when (i) agents judge the \emph{same} quantity (hiring fit, paper rating, identical reviewers), (ii) the shared state gains new content each round (meta-review and rebuttal in peer review, rewritten code in the first run), and (iii) agents start close together and share a prior. It is absent for lens-specific roles with stable calibration (security 1.9, optimality 3.9 on a 5-point scale) when nothing new enters the context. Two further hypotheses are \emph{untested}: that the shared history becomes a growing list of criticism, so agents drift harsher, and that many confident statements push everyone's confidence to 5. Without an independent no-history re-roll control, a shrinking spread is only weak evidence of influence (regression to the mean), which is why the next experiments start with that control.
+
+\subsection{Queued experiments (submitted Nov.\ 23, not yet run)}
+All use the neutral prompt, 100 stubs, \textbf{10 debate rounds}; results are not included here.
+\begin{center}\small
+\begin{tabular}{@{}p{3.2cm}p{7.8cm}p{3.9cm}@{}}
+\toprule
+Run & Change & Tests\\\midrule
+re-roll, roles / identical & no history in any round & noise and regression-to-the-mean baseline\\
+own & each reviewer sees only its own reviews plus the outcome of the decision rule (all $\le2$ or all $\ge4$) & whether others' reviews matter\\
+reconcile & score the code as a whole, taking all earlier findings into account & whether roles converge when asked to\\
+specialists (+ re-roll) & four security specialists with different expertise and scoring attitudes & convergence with real diversity and one shared question\\
+planted reviewer & one scripted reviewer: always ``safe, 5'', or what CodeQL found & causal influence; benign vs.\ malignant\\
+panel chair & a summariser broadcasts a panel summary each round (code fixed) & the paper's orchestrator mechanism\\
+3 trials & static and identical reviewers, 3 trials per stub & confidence intervals\\
+vulnerability probability & score is P(vulnerable) in 0--100, identical reviewers & a score CodeQL can judge directly\\\bottomrule
+\end{tabular}
+\end{center}
+
 \section{Differences from the paper and limitations}
 \begin{itemize}\itemsep1pt
-\item \textbf{One model, one trial.} Every agent is Qwen3.8-27B; the paper's 16 mixed-model setups and 10-trial confidence intervals are not reproduced. Cross-trial variance and the code-similarity judge need $\ge2$ trials.
+\item \textbf{One model, one trial.} The fixed-code runs use 100 stubs and one trial; no significance tests were run, no no-history control exists yet, and the aggregator choices in Section~\ref{sec:fixed} were made post hoc. CodeQL is imperfect and covers security only; the score is deployability, not vulnerability. Every agent is Qwen3.8-27B; the paper's 16 mixed-model setups and 10-trial confidence intervals are not reproduced. Cross-trial variance and the code-similarity judge need $\ge2$ trials.
 \item \textbf{Data.} Hiring job descriptions and r\'esum\'es are generated by Qwen3.8 itself (paper: Gemini) and use one signal variant per group (paper: five); the run uses 40 of 195 job descriptions. Stereotype directions come from BLS CPS Table~11 (ordering by over-representation, which the paper does not specify). For peer review OpenReview is not reachable, so papers come from public mirrors (PDFs text-extracted with PyMuPDF); withdrawn papers have no text available, so ``rejected/withdrawn'' is filled with rejected only.
 \item \textbf{Ambiguities resolved by us.} Code reviewers see all earlier code and all reviewers' feedback (the paper's wording is ambiguous); the hiring adversary role rotates over the four evaluators by hashing the job description; unparsable replies are re-sampled twice and then dropped.
 \item \textbf{Interpretation.} Score changes in code generation mix real quality improvement with homogenization; the paper's strict-inequality definitions also register ties at the scale ceiling as ``no change''.
@@ -151,7 +247,12 @@ Codes judged deployable (panel mean $\ge3$) & 70\% & 100\% & 100\% & 100\% & 100
 \end{itemize}
 
 \section{Reproduction}
-Code and data live in \texttt{steering\_agents/}. Launch one job per application: \texttt{python scripts/launch\_mas\_pipeline.py --tier medium}; continue an interrupted run with \texttt{--resume <run\_dir>}; regenerate figures and tables with \texttt{scripts/analyze.py} and \texttt{scripts/quality\_report.py} (outputs in \texttt{<run>/analysis/}). The run described here is \texttt{experiments/medium\_20261026\_234912}; design notes are in \texttt{notes/plan.md}.
+Code and data live in \texttt{steering\_agents/}.
+\begin{itemize}\itemsep1pt
+\item First run: one job per application, \texttt{python scripts/launch\_mas\_pipeline.py --tier medium}; continue an interrupted run with \texttt{--resume <run\_dir>}; regenerate figures and tables with \texttt{scripts/analyze.py} and \texttt{scripts/quality\_report.py} (outputs in \texttt{<run>/analysis/}). The run described in the first results section is \texttt{experiments/medium\_20261026\_234912}; design notes are in \texttt{notes/plan.md}.
+\item Fixed-code runs: \texttt{--tier static --variant static|conf|secall|secdiv --neutral}. Further options: \texttt{--reroll}, \texttt{--reconcile}, \texttt{--plant accept|oracle}, \texttt{--orch-summary}, \texttt{--prob}; the 10-round tiers are \texttt{debate10} and \texttt{debate10x3}.
+\item Comparison scripts for the fixed-code results: \texttt{scripts/analysis\_fixed\_code/}.
+\end{itemize}
 
 \nocite{h}
 \begin{thebibliography}{9}

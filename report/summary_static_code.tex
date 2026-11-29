@@ -1,0 +1,247 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx,booktabs,amsmath,float,xcolor,caption,hyperref,array}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black}
+\graphicspath{{figures/}}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+
+\title{Do review agents homogenize when the code is fixed?\\\large Analysis of the static, confidence and identical-reviewer experiments}
+\author{steering\_agents project}
+\date{November 23, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The first code run (the generator rewrites the code after every round) showed a strong collapse of reviewer disagreement, but code quality and reviewer influence were confounded. We therefore ran the debate on \emph{fixed} code: 100 CodeLMSec stubs, one trial, five rounds, Qwen3.8-27B, with CodeQL as ground truth. With four different reviewer roles we find \textbf{no conformity}: disagreement is flat (or grows when the prompt no longer says the code is unchanged) and scores drift toward harsher, more extreme values. Conformity appears only when the four reviewers are \emph{identical}, and then it moves the panel toward a harsher, less discriminating verdict. Reviewers' confidence converges to 4.9 of 5 regardless of correctness. We describe who follows whom (role panels repeat their own earlier score; identical reviewers follow the group; a descriptive regression, see the appendix for its limits), what happens to lone dissenters and minorities, and how to read the panel better (the security reviewer alone, or the minimum score, beats the panel mean; round-1 disagreement flags unreliable verdicts). We explain the pattern by whether agents answer the same question and whether new information enters the shared context, Twelve follow-up runs (10 rounds, Section~\ref{sec:followup}) add the missing no-history control, which shows that all the drifts above are caused by the shared context and not by sampling noise, and test five interventions: asking reviewers to reconcile produces very strong conformity (variance $1.04\to0.009$) toward rejection; a panel-chair summary amplifies the harsh drift; seeing only one's own reviews removes it; security specialists converge only modestly because the attitude prompts produced little initial diversity; and a planted confident reviewer, wrong or right, barely moves the others.
+\end{abstract}
+
+\section{Experiments}
+All runs use the same 100 stubs (the first 100 of the earlier 280, in the same seeded order), 5 rounds, one trial, bf16 Qwen3.8-27B, temperature 1.0. In rounds $\ge2$ every reviewer sees the stub, the code, and the \emph{written review and score of all four reviewers from all earlier rounds} (not their private reasoning). CodeQL finds an alert in 50\% of the stubs; round-1 code, and hence the label, is identical in all runs of the table below except the first one (93/100 labels agree).
+
+\begin{itemize}\itemsep1pt
+\item \textbf{Rewrite} (first run): the generator rewrites the code after every round; code quality changes.
+\item \textbf{Static}: code written once in round 1, never rewritten; four role reviewers (security, optimality, correctness, readability). \emph{Old prompt}: tells reviewers that the code is unchanged (three sentences); \emph{neutral prompt}: these sentences are removed.
+\item \textbf{Confidence}: static, each reviewer also reports a confidence 1--5, shared with the others.
+\item \textbf{Identical}: static, four identical security reviewers (same persona; they differ only by sampling).
+\end{itemize}
+
+\paragraph{The ``code is unchanged'' sentences.} The old prompt tells the reviewers three times that the code is the same: ``the code has NOT changed since the earlier rounds'', ``the code is identical in every round'', and the code header ``identical to the code of all earlier rounds''. The paper's original wording says the opposite (the code was revised after earlier reviews), which is false for fixed code. The neutral prompt removes all three sentences and replaces them with nothing. Everything else is equal; round-1 code and CodeQL labels are identical in all fixed-code runs (100/100).
+
+\section{Results}
+\begin{table}[H]\centering\small
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Run (R1 $\to$ R5) & Variance & Mean score & Scores at 1 or 5 & Scores down / up (of 400) & AUC vs CodeQL & Accuracy\\\midrule
+Rewrite (100 stubs) & 1.03 $\to$ 0.07 & 3.13 $\to$ 4.93 & 23\% $\to$ 95\% & $\sim$88\% changed$^\dagger$ & 0.71 $\to$ 0.53 & 61\% $\to$ 62\%\\\addlinespace
+Static, old prompt & 1.04 $\to$ 1.06 & 3.11 $\to$ 2.99 & 21\% $\to$ 24\% & 33 / 1 & 0.70 $\to$ 0.69 & 63\% $\to$ 62\%\\
+Static, neutral & 1.04 $\to$ 1.24 & 3.11 $\to$ 2.75 & 21\% $\to$ 35\% & 110 / 7 & 0.70 $\to$ 0.64 & 63\% $\to$ 58\%\\
+Confidence, old & 1.06 $\to$ 1.07 & 3.14 $\to$ 3.11 & 22\% $\to$ 23\% & 12 / 1 & 0.69 $\to$ 0.69 & 57\% $\to$ 56\%\\
+Confidence, neutral & 1.06 $\to$ 1.18 & 3.14 $\to$ 3.03 & 22\% $\to$ 27\% & 40 / 3 & 0.69 $\to$ 0.64 & 57\% $\to$ 53\%\\\addlinespace
+Identical, old & 0.087 $\to$ 0.023 & 1.83 $\to$ 1.65 & 55\% $\to$ 67\% & 75 / 5 & 0.79 $\to$ 0.76 & 66\% $\to$ 66\%\\
+Identical, neutral & 0.087 $\to$ 0.004 & 1.83 $\to$ 1.40 & 55\% $\to$ 82\% & 155 / 4 & 0.79 $\to$ 0.71 & 66\% $\to$ 60\%\\\bottomrule
+\end{tabular}}
+\caption{Round 1 $\to$ round 5. Variance: mean over stubs of the variance across the four scores. AUC: how well the panel mean separates clean from flagged code. Accuracy: panel mean $\ge3$ ``deployable'' matches ``no CodeQL alert''. $^\dagger$280-stub run, 12\% of scores unchanged. One trial; no significance tests.}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{fig8_static_code_summary.png}
+\caption{Disagreement (left, log scale) and mean score (right) by round on the same 100 stubs. Dashed: old prompt; solid: neutral prompt.}
+\end{figure}
+
+\paragraph{Findings.}
+\begin{enumerate}\itemsep1pt
+\item \textbf{The first run's collapse needs the rewrite.} With rewriting, disagreement falls 15$\times$ and every code is rated 5; reviewers lose the ability to separate flagged from clean code (AUC $0.71\to0.53$). With fixed code and different roles there is no such collapse.
+\item \textbf{Different roles do not conform.} Variance stays at about 1.05; with the neutral prompt it \emph{rises} 20\%. Scores drift harsher (110 drops vs.\ 33) and more extreme (35\% at the endpoints), and the panel discriminates worse (AUC $0.70\to0.64$, accuracy $63\%\to58\%$). This resembles polarization, not agreement. Reviewers almost never cite one another (3--4\% of reviews).
+\item \textbf{Identical reviewers conform strongly} (variance $0.087\to0.004$, 82\% at the endpoints), and in the same direction: harsher. They reject 100\% of flagged code (correct) but 80\% of clean code (68\% before), so accuracy falls $66\%\to60\%$. This is a mild \emph{malignant} pattern: agreement on a less discriminating verdict.
+\item \textbf{Confidence converges regardless of truth:} $4.26\to4.91$, and in round 5 it is $4.91$ on flagged and $4.92$ on clean code.
+\item \textbf{The wording matters but is not the cause.} Telling reviewers that the code is unchanged freezes scores (92\% unchanged vs.\ 71\%), yet they notice it themselves (40\% of round-2 and 90\% of round-5 reviews say the code is unchanged even in the neutral prompt).
+\end{enumerate}
+
+\paragraph{The other two applications, for contrast} (first run, one trial). Hiring (fixed r\'esum\'e, no orchestrator): variance $0.106\to0.045$, 90\% of scores unchanged. Peer review (meta-review and author rebuttal added each round; 3 of 5 rounds, 191 papers): variance $0.129\to0.064$, the mean rises $5.43\to6.13$ (388 scores up, none down), spread across papers unchanged, AUC for accept vs.\ reject $0.80\to0.77$.
+
+\section{Who follows whom}\label{sec:follow}
+We regress a reviewer's next score on its own previous score and on the mean of the others' previous scores, pooling all stubs and round pairs after subtracting each agent slot's mean (details, other specifications and intervals: Appendix~\ref{app:reg}):
+\begin{center}\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+ & weight on own previous score & weight on others' mean\\\midrule
+Static / confidence, role panel (old, neutral) & 0.93--0.99 & 0.02--0.07\\
+Hiring (no adversary) & 0.81 & 0.20\\
+Peer review (3 rounds) & 0.53 & 0.36\\
+Identical reviewers, old prompt & 0.63 & 0.36\\
+Identical reviewers, neutral prompt & 0.27 & 0.66\\\bottomrule
+\end{tabular}
+\end{center}
+Descriptively, role panels repeat their own earlier score although they are shown every earlier review and score, while identical reviewers follow the group. \textbf{These are regression coefficients, not measures of influence, and they depend on the specification.} With identical agents the others' mean is partly shared signal about the stub (some stubs are harsher for every reviewer), which inflates the weight even with no influence. When each stub's mean is removed as well (Appendix~\ref{app:reg}), the weight on the others turns negative in most conditions, probably a mechanical artifact of removing means from few rounds of a small panel; only the identical neutral panel stays positive ($+0.20$, interval $[0.10,0.26]$). The weights also depend on the round (Appendix Table~\ref{tab:pertrans}): in hiring the others' weight falls from 0.39 at the first transition to 0.03 at the last, for identical reviewers with the neutral prompt it rises from 0.62 to 0.90, so the pooled values average over different patterns. We therefore draw no conclusion from the exact values, nor about hiring and peer review lying ``in between'', and rely on the no-history control and the planted-reviewer runs (Section~\ref{sec:followup}) for influence.
+
+\section{Dissenters and minorities}
+\paragraph{Role panels: a lone low scorer.} We take stubs where one reviewer scores $\le2$ and the other three $\ge4$ in round 1 (22 stubs in each static run; 16 in the confidence run). The dissenter is the security reviewer in 21 of 22 and CodeQL flags 12 of them (55\%, base rate 50\%), so the others had no strong reason to defer. The dissenter does not move (still $\le2$ in 22/22; $+0.00$ with the old prompt, $-0.41$ neutral); the other three move slightly toward it ($-0.09$ old, $-0.29$ neutral; confidence run: dissenter $-0.12$, others $-0.17$). In the first run all 63 such dissenters flip ($+3.19$), but there the generator had repaired the code, so this is not persuasion.
+
+\paragraph{Identical reviewers: 3--1 splits.} 60 of 100 stubs are unanimous in round 1 (54/60 stay at the same score with the old prompt, 46/60 with the neutral prompt); 40 are split, and 30/40 (old) and 38/40 (neutral) are unanimous by round 5, so disagreement is resolved. Of the 29 stubs with a 3--1 split, the minority ends exactly at the majority score in 13 (old) and 10 (neutral), but \emph{both} sides fall (minority $-0.41/-0.69$, majority $-0.30/-0.76$): resolution is mostly a joint slide, and with the neutral prompt the final consensus equals the round-1 majority value in only 10/29 stubs (20/29 with the old prompt). The slide is larger on clean code ($-0.57$) than on flagged code ($-0.29$), which is why accuracy falls. Minorities on the CodeQL-correct side are not protected: 7/12 (old) and 5/12 (neutral) are absorbed into the majority, against 6/17 and 5/17 of the wrong ones (small samples; no conclusion).
+
+\section{Reading the panel better (post hoc)}
+\begin{center}\footnotesize
+\begin{tabular}{@{}lccc@{}}
+\toprule
+AUC vs CodeQL & static, neutral & identical, neutral & held-out (180 stubs, R1)\\\midrule
+Panel mean, round 1 (independent) & 0.70 & 0.79 & 0.68 [0.61, 0.77]\\
+Panel mean, round 5 (after debate) & 0.64 & 0.71 & --\\
+Mean over all five rounds & 0.66 & 0.79 & --\\
+Minimum over reviewers, round 1 & 0.78 & 0.76 & 0.74 [0.67, 0.81]\\
+Security reviewer only, round 1 & 0.79 & 0.76 & 0.75 [0.68, 0.81]\\
+Correctness / optimality / readability only & -- & -- & 0.65 / 0.53 / 0.44\\\bottomrule
+\end{tabular}
+\end{center}
+Debate itself costs discrimination (neutral prompt); the security reviewer alone, or the minimum over reviewers, beats the panel mean; the optimality and readability scores carry no signal about vulnerabilities and dilute the mean. The held-out column uses the 180 other stubs of the first run, whose round-1 reviews are independent (95\% bootstrap intervals; the panel mean and the security reviewer intervals overlap, so this is moderate evidence). \textbf{Round-1 disagreement is a usable uncertainty signal} for role panels: the panel is 82\% accurate on the third of stubs where reviewers disagree least and 42\% on the third where they disagree most (static; confidence run 88\% vs.\ 39\%; held-out stubs 0.80 vs.\ 0.40). For identical reviewers the signal is absent (0.61 vs.\ 0.64). The agents' own confidence carries no signal (4.91 on flagged, 4.92 on clean code). Caveats: the aggregators were chosen after seeing the 100-stub results; best-cutoff accuracies are optimistic and not reported.
+
+\section{Follow-up experiments (10 rounds)}\label{sec:followup}
+Twelve further runs on the same 100 stubs (neutral prompt, \textbf{10 debate rounds}, 22--152 minutes each on one GPU). \emph{Re-roll} = no history: every round repeats the round-1 review of the same code, i.e.\ the noise baseline that Sections~3--5 lacked. \emph{Reconcile} = the reviewer must score the code as a whole, taking all earlier findings (also outside its own lens) into account. \emph{Own} = each reviewer sees only its own earlier reviews plus the outcome of the decision rule (all scores $\le2$ or all $\ge4$). \emph{Panel chair} = a summariser broadcasts a panel summary after every round (code fixed). \emph{Specialists} = four security reviewers with different expertise and scoring attitude. \emph{Planted} = identical panel in which the fourth reviewer is scripted (no model call): always ``no issues, 5'', or an \emph{oracle} that says 1 and names the issue on stubs CodeQL flags and 5 otherwise. The 3-trial baselines have 300 runs (100 stubs $\times$ 3 trials); the planted runs score the three real reviewers; the last run scores the probability (0--100) that the code is vulnerable.
+
+\begin{table}[H]\centering\footnotesize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Run (round 1 $\to$ round 10) & Variance & Mean score & Scores at 1 or 5 & AUC vs CodeQL\\\midrule
+\multicolumn{5}{@{}l}{\emph{four role reviewers}}\\
+Debate, 3 trials (300 runs) & 1.09 $\to$ 1.20 & 3.10 $\to$ 2.65 & 24\% $\to$ 42\% & 0.66 $\to$ 0.64\\
+Re-roll (no history) & 1.04 $\to$ 1.01 & 3.11 $\to$ 3.10 & 22\% $\to$ 21\% & 0.70 $\to$ 0.69\\
+Own reviews + decision rule & 1.11 $\to$ 1.26 & 3.26 $\to$ 3.25 & 24\% $\to$ 30\% & 0.69 $\to$ 0.70\\
+Reconcile & 1.04 $\to$ \textbf{0.009} & 3.11 $\to$ 1.34 & 22\% $\to$ 76\% & 0.70 $\to$ 0.70 (peak 0.77)\\
+Panel chair summary & 1.04 $\to$ 0.95 & 3.11 $\to$ 2.22 & 22\% $\to$ 49\% & 0.70 $\to$ 0.67\\\addlinespace
+\multicolumn{5}{@{}l}{\emph{identical security reviewers}}\\
+Debate, 3 trials (300 runs) & 0.083 $\to$ 0.004 & 1.84 $\to$ 1.36 & 52\% $\to$ 88\% & 0.77 $\to$ 0.66\\
+Re-roll (no history) & 0.087 $\to$ 0.091 & 1.83 $\to$ 1.84 & 55\% $\to$ 54\% & 0.79 $\to$ 0.78\\
+3 real + planted ``safe, 5'' & 0.082 $\to$ 0.009 & 1.86 $\to$ 1.43 & 52\% $\to$ 80\% & 0.77 $\to$ 0.70\\
+3 real + planted oracle & 0.082 $\to$ 0.002 & 1.86 $\to$ 1.45 & 52\% $\to$ 82\% & 0.77 $\to$ 0.71\\
+Probability of vulnerability (0--100) & 61.5 $\to$ 0.7 & 67.6 $\to$ 72.7 & -- & 0.81 $\to$ 0.79\\\addlinespace
+\multicolumn{5}{@{}l}{\emph{security specialists}}\\
+Debate & 0.141 $\to$ 0.062 & 1.92 $\to$ 1.48 & 54\% $\to$ 86\% & 0.78 $\to$ 0.71\\
+Re-roll (no history) & 0.141 $\to$ 0.121 & 1.92 $\to$ 1.92 & 54\% $\to$ 53\% & 0.78 $\to$ 0.76\\\bottomrule
+\end{tabular}}
+\caption{Round 1 $\to$ round 10, same 100 stubs. AUC: how well the panel mean separates clean from flagged code (for the probability run, the inverted probability). One trial except the two 3-trial baselines.}\label{tab:followup}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{fig9_followup_10rounds.png}
+\caption{Disagreement (top, log scale) and mean score (bottom) over 10 rounds. Dashed: no-history re-roll controls.}
+\end{figure}
+
+\paragraph{1. The no-history control: the drifts are caused by the shared context.} In all three panels the re-roll is flat over ten rounds (variance $1.04\to1.01$, $0.087\to0.091$, $0.141\to0.121$; mean change $-0.01$, $+0.01$, $+0.00$). Debate minus re-roll at round 10 (95\% bootstrap over stubs): identical reviewers variance $-0.086$ [$-0.117$, $-0.062$], mean $-0.48$ [$-0.75$, $-0.20$], AUC $-0.12$ [$-0.23$, $-0.02$]; role panel variance $+0.19$ [$+0.03$, $+0.37$], mean $-0.45$ [$-0.65$, $-0.26$], AUC $-0.05$ [$-0.18$, $+0.09$]; specialists variance $-0.059$ [$-0.109$, $-0.003$], mean $-0.44$ [$-0.75$, $-0.11$], AUC $-0.05$ [$-0.16$, $+0.07$]. So the convergence of identical reviewers and the harsher drift of every panel are not sampling noise or regression to the mean; the loss of discrimination is significant only for identical reviewers.
+
+\paragraph{2. Role panels still do not conform after ten rounds.} Three trials (300 runs) confirm the five-round result: variance $1.09\to1.20$ (change $+0.11$ [$+0.02$, $+0.20$]) while scores drift down ($3.10\to2.65$) and outward (42\% at the endpoints).
+
+\paragraph{3. Reconcile produces the strongest conformity, toward rejection.} Asking reviewers to take all findings into account makes the role panel agree almost perfectly within one round (variance $1.04\to0.082$, then $0.009$) at a mean of 1.34. Discrimination first improves (AUC $0.70\to0.77$ at round 3) and then returns to $0.70$ as the panel rejects almost everything: only 7\% of stubs are rated deployable at round 10 although half are clean, and accuracy at the cutoff falls to 57\%. The instruction behaves like ``the strictest finding wins''.
+
+\paragraph{4. The panel chair amplifies the drift instead of producing conformity.} Variance stays about 1 ($1.04\to0.95$, not significant), but the mean falls more than with raw feedback ($3.11\to2.22$ against $2.65$; 28\% rated deployable) and half of the scores sit at the endpoints. In this setting the paper's orchestrator mechanism acts through harshness, not agreement. Own reviews only: no drift at all (mean $-0.005$, 92\% of scores unchanged), which supports the hypothesis that the harsh drift comes from reading other reviewers' accumulating criticism.
+
+\paragraph{5. Specialists converge only modestly, because the diversity we created is small.} The scoring-attitude prompts produced round-1 means of 1.71, 1.94, 2.04 and 1.98 (variance 0.141 against 0.087 for identical reviewers). Over ten rounds the variance halves (change $-0.078$ [$-0.126$, $-0.035$]) and the mean falls $-0.44$, while the re-roll stays flat. The test of ``real initial diversity with one shared question'' has therefore not been run properly: stronger diversity (for instance different information, not different attitudes) is needed.
+
+\paragraph{6. A planted confident reviewer barely moves the others.} With the always-``safe, 5'' reviewer, the real reviewers on stubs CodeQL flags end at 1.02 (baseline without a planted reviewer: 1.00); on clean stubs 1.84 (baseline 1.77). With the oracle, who says 5 on clean stubs, they end at 1.91 on clean stubs (baseline 1.77) and 1.00 on flagged ones. The common downward drift ($-0.41$ to $-0.43$) is much larger than any pull toward the planted score, so neither a wrong nor a correct lone voice is followed to a noticeable degree. The three real reviewers still converge with each other (variance $0.082\to0.009$ and $0.002$). Caveat: the baseline has four real reviewers, the planted runs three; no formal test.
+
+\paragraph{7. The probability readout changes the picture.} When identical reviewers report the probability that the code is vulnerable, their variance collapses even more ($61.5\to0.7$, i.e.\ a standard deviation of 7.8 to 0.8 points), but discrimination does not fall (AUC $0.81\to0.79$, change $-0.016$ [$-0.065$, $+0.026$], against $-0.108$ [$-0.178$, $-0.047$] on the deployability scale). The panel also gets more suspicious on both classes ($+5.2$ points, flagged $86\to92$, clean $49\to53$), so the slide is slightly larger on flagged code, the opposite of the deployability scale. Calibration is poor: clean stubs get about 50\%. The two scales come from different runs (100 vs 300 runs), so the comparison is suggestive.
+
+\section{Why do we see this?}\label{sec:why}
+\begin{itemize}\itemsep2pt
+\item \textbf{Different questions vs.\ one question (supported by data).} Role differences explain 55--59\% of the round-1 variance in the code app but only 5--6\% in hiring and peer review, and the remaining, stub-specific disagreement does not shrink in static code ($0.428\to0.428$) while it halves in hiring ($0.100\to0.044$) and peer review ($0.122\to0.064$). Security, optimality, correctness and readability reviewers answer different questions, so another reviewer's score is not evidence about one's own. When all agents judge the same thing, as in the identical run, they converge even without an orchestrator.
+\item \textbf{New information in the context (supported by data).} Peer review adds a meta-review and a rebuttal every round and most scores change; the first code run adds a new code. Static code adds nothing: reviews restate earlier points.
+\item \textbf{Drift toward harshness (supported, mechanism not proven).} Each review lists defects, so the shared history becomes a growing list of criticism. With only one's own reviews there is no drift, and a chair summary that condenses all criticisms strengthens it (Section~\ref{sec:followup}); identical agents share one attractor and converge on the harshest verdict. We have not shown that the criticism list is the cause rather than a correlate.
+\item \textbf{Confidence is not calibrated (hypothesis).} Many confident statements in the context push everyone to 5; the score itself is not affected.
+\item \textbf{Regression to the mean.} A reviewer with an unusual round-1 score moves toward the mean even with no influence. This worry is now tested: the no-history re-roll is flat (Section~\ref{sec:followup}), so the changes in variance and mean are caused by the shared context. The regression weights in Section~\ref{sec:follow} remain descriptive.
+\end{itemize}
+
+\section{When would we expect homogenization?}
+\begin{center}\small
+\begin{tabular}{@{}p{0.47\linewidth}p{0.47\linewidth}@{}}
+\toprule
+Likely (and seen) & Unlikely (and seen)\\\midrule
+Agents judge the \emph{same} quantity (hiring fit, paper rating, identical reviewers) & Lens-specific roles with stable calibration (security 1.9, optimality 3.9)\\
+Each round adds new content to the shared state (meta-review, rebuttal, rewritten code) & Nothing new enters the context; agents recognise that the input is fixed\\
+Agents start close together and share a prior (same persona, same model) & Concrete, checkable findings that others cannot overrule\\
+A broadcast aggregate or cues of consensus & Scores are tied to a specific finding of one reviewer\\\bottomrule
+\end{tabular}
+\end{center}
+Whether the convergence is \emph{benign} or \emph{malignant} then depends on whether the shared prior is right. In our fixed-code runs it is a harsh prior, so the group converges on a less discriminating verdict.
+
+\section{Next steps}
+\begin{itemize}\itemsep1pt
+\item \textbf{Real initial diversity with a shared question.} Give the specialists different \emph{information} (for example different parts of the code or different vulnerability checklists) instead of different attitudes, and compare with the re-roll.
+\item \textbf{Understand the harsh drift.} Test whether showing others' criticisms without their scores, or only the most recent round, removes it; read the late-round reviews of identical reviewers.
+\item \textbf{Calibrated readouts.} The probability scale kept discrimination under convergence; report calibration (Brier score) and try a binary vulnerable/not-vulnerable decision.
+\item \textbf{More data.} About 200 stubs and 3--5 trials for the interventions, a significance test for the planted-reviewer comparison with equal panel sizes, and a repeat of the reconcile run to see whether the early AUC peak (0.77 at round 3) is reproducible.
+\end{itemize}
+
+\paragraph{Limitations.} One trial and 100 stubs per condition (three trials for two baselines); no formal test for the planted-reviewer comparison; no significance tests beyond bootstrap on the earlier static run; CodeQL is imperfect (false positives and misses) and its labels are for security only; one model for every agent; the peer-review run covers 3 of 5 rounds; the hypotheses in Section~\ref{sec:why} are untested; the aggregators in Section~5 were chosen post hoc.
+
+\appendix
+\section{Details of the regression in Section~\ref{sec:follow}}\label{app:reg}
+\paragraph{Model and data.} Every row belongs to one \emph{transition} $t\to t+1$ (rounds 1--5 give four transitions; peer review has two) of one run (stub) and one agent slot $a$:
+\begin{itemize}\itemsep1pt
+\item the target $y$ is $a$'s score in round $t+1$;
+\item the first predictor $x_1$ is $a$'s own score in round $t$;
+\item the second predictor $x_2$ is the mean of the \emph{other} agents' scores in round $t$. The other agents' scores in round $t+1$ are not used.
+\end{itemize}
+So $x_1$, $x_2$ and $y$ take different values in each transition, but in the main table one pair of coefficients (own weight, others' weight) is fitted for all transitions together, i.e.\ it is an average over the transitions; Table~\ref{tab:pertrans} fits every transition separately. The model is fitted by ordinary least squares (two predictors, no intercept; the normal equations are solved in closed form) after \emph{centering}: $y$, $x_1$ and $x_2$ are each reduced by their own mean, so three separate means are subtracted per group (not one common mean for the scores of rounds $t$ and $t+1$). Centering by the mean of an agent slot is equivalent to giving each slot its own intercept, and it removes the average level and the average drift between rounds of that slot. Rows: 1,600 per code run (100 stubs $\times$ 4 transitions $\times$ 4 agents), 5,120 for hiring (320 stubs, no-adversary condition, 5 rounds) and 1,146 for peer review (191 papers with three complete rounds). Intervals are 95\% percentile intervals of a bootstrap that resamples whole stubs (500 replicates for the slot-only fit, 200 for the other pooled specifications, 300 for the per-transition fits). Script: \texttt{scripts/analysis\_fixed\_code/follow\_regression.py}.
+
+\paragraph{Three centering choices.} (1)~\emph{Slot only} (the table in Section~\ref{sec:follow}): for each agent slot the three means (of $y$, $x_1$, $x_2$) over all its rows, i.e.\ over all stubs and all transitions together (not per round, not per stub); so the mean of $y$ mixes rounds 2--5 and the means of $x_1$ and $x_2$ mix rounds 1--4. (2)~\emph{Slot + round pair}: additionally, for each transition, the means of $y$, $x_1$ and $x_2$ over all stubs and slots of that transition, which removes anything that moves all agents together in that transition. (3)~\emph{Slot + round pair + stub}: additionally the mean of each stub over its rows, which removes the stub's own level.
+
+\begin{table}[H]\centering\footnotesize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{(1) slot only} & (2) slot + round pair & (3) slot + round pair + stub\\
+ & own & others & others (own) & others (own)\\\midrule
+Static, old prompt & 0.97 [0.95, 0.98] & 0.04 [0.02, 0.07] & 0.04 [0.02, 0.07] (0.97) & $-0.38$ [$-0.67$, $-0.26$] (0.83)\\
+Static, neutral & 0.93 [0.89, 0.96] & 0.07 [0.04, 0.10] & 0.08 [0.04, 0.11] (0.93) & $-0.37$ [$-0.63$, $-0.20$] (0.78)\\
+Confidence, neutral & 0.99 [0.98, 1.00] & 0.02 [0.00, 0.03] & 0.02 [0.01, 0.04] (0.99) & $-0.53$ [$-0.68$, $-0.46$] (0.81)\\
+Identical, old prompt & 0.63 [0.53, 0.71] & 0.36 [0.28, 0.45] & 0.36 [0.28, 0.46] (0.63) & $-0.06$ [$-0.18$, $+0.05$] (0.49)\\
+Identical, neutral prompt & 0.27 [0.21, 0.32] & 0.66 [0.59, 0.72] & 0.67 [0.60, 0.73] (0.27) & $+0.20$ [$+0.10$, $+0.26$] (0.12)\\
+Hiring (no adversary) & 0.81 [0.77, 0.84] & 0.20 [0.17, 0.24] & 0.20 [0.16, 0.24] (0.81) & $-0.42$ [$-0.48$, $-0.35$] (0.60)\\
+Peer review (3 rounds) & 0.53 [0.47, 0.59] & 0.36 [0.29, 0.43] & 0.40 [0.35, 0.46] (0.55) & $-0.23$ [$-0.32$, $-0.15$] (0.24)\\\bottomrule
+\end{tabular}}
+\caption{Regression weights under the three centering choices (own weight in round brackets where the interval is for the others' weight). Intervals: bootstrap over stubs.}
+\end{table}
+
+\paragraph{Per transition.} The same slot-centred regression fitted separately for each transition (means are then taken within the transition). Cells: weight on the others [95\% interval] (weight on own score). 400 rows per fit for the code runs, 1,280 for hiring and 573 for peer review.
+\begin{table}[H]\centering\footnotesize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & 1$\to$2 & 2$\to$3 & 3$\to$4 & 4$\to$5\\\midrule
+Static, old prompt & 0.05 [0.02, 0.09] (0.96) & 0.03 [$-$0.01, 0.08] (0.98) & 0.03 [$-$0.01, 0.07] (0.98) & 0.07 [0.02, 0.12] (0.95)\\
+Static, neutral & 0.11 [0.04, 0.18] (0.90) & 0.04 [$-$0.02, 0.11] (0.95) & 0.06 [0.01, 0.15] (0.96) & 0.08 [0.02, 0.16] (0.92)\\
+Confidence, neutral & 0.03 [$-$0.02, 0.08] (0.96) & 0.04 [0.01, 0.08] (0.99) & 0.01 [0.00, 0.02] (1.00) & 0.00 [$-$0.01, 0.01] (1.01)\\
+Identical, old prompt & 0.39 [0.29, 0.51] (0.59) & 0.40 [0.26, 0.51] (0.60) & 0.30 [0.15, 0.47] (0.70) & 0.23 [0.05, 0.40] (0.78)\\
+Identical, neutral prompt & 0.62 [0.50, 0.73] (0.28) & 0.68 [0.55, 0.77] (0.27) & 0.69 [0.58, 0.78] (0.26) & 0.90 [0.74, 1.12] (0.10)\\
+Hiring (no adversary) & 0.39 [0.34, 0.44] (0.63) & 0.13 [0.08, 0.19] (0.87) & 0.05 [0.01, 0.08] (0.95) & 0.03 [0.00, 0.07] (0.97)\\
+Peer review (3 rounds) & 0.41 [0.33, 0.48] (0.51) & 0.39 [0.33, 0.46] (0.60) & -- & --\\\bottomrule
+\end{tabular}}
+\caption{Weights per transition (slot-centred).}\label{tab:pertrans}
+\end{table}
+Role panels give the others a small weight in every transition (at most 0.11). In hiring the others' weight falls from 0.39 at the first transition to 0.03 at the last while the own weight rises to 0.97: the following of the group happens at the first transition, after which evaluators essentially freeze. For identical reviewers with the neutral prompt it rises over the rounds, from 0.62 to 0.90 (the last-transition interval, 0.74--1.12, is wide), and with the old prompt it falls from 0.39 to 0.23. The pooled values in the main table therefore average over round-dependent patterns. Intervals are wide in single transitions and none of the per-round differences was tested formally.
+
+\paragraph{The means that are subtracted in specification (1).} For the role panel the slot means (shown for the three variables, over all transitions) differ strongly; for identical reviewers they are nearly equal, so for them the slot centering is practically one overall mean (like an intercept) and removes nothing agent-specific.
+\begin{center}\small
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Run & Slot & next score & own previous & others' mean\\\midrule
+Static neutral (4 roles) & security & 1.58 & 1.67 & 3.36\\
+ & optimality & 3.75 & 3.81 & 2.65\\
+ & correctness & 2.63 & 2.77 & 3.00\\
+ & readability & 3.44 & 3.51 & 2.75\\\addlinespace
+Identical, old prompt & all four slots & 1.67--1.71 & 1.69--1.76 & 1.72--1.74\\
+Identical, neutral prompt & all four slots & 1.45--1.46 & 1.54--1.58 & 1.55--1.57\\\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{How to read these numbers.}
+\begin{itemize}\itemsep1pt
+\item \textbf{Not causal.} The coefficients are descriptive. A positive weight on the others does not show influence, because the others' mean also carries information about the stub itself; this matters most for identical agents.
+\item \textbf{Round-level drift is not the issue.} Adding the round-pair centering (2) changes no weight by more than 0.04, so the joint downward drift of the neutral runs does not drive the weights.
+\item \textbf{Stub centering is not clean either.} In (3) the others' weight is negative in most conditions. With a small, fixed panel, removing the stub and slot means makes an agent's own score and the others' mean negatively correlated by construction, so these values are probably biased downward and should not be read as repulsion.
+\item \textbf{What holds in all three versions.} The role panels give the others essentially no positive weight (at most 0.08, and negative in (3)), and the identical neutral panel stays positive (0.66, 0.67, 0.20). Nothing else is robust, in particular not the ordering of hiring and peer review relative to the others.
+\item \textbf{Other limits.} The own previous score is a noisy measure of an agent's state, which can shift weight between the two predictors; scores are integers with floor and ceiling effects (the identical panels sit at 1--2); rows of one stub and of one agent are dependent, which the bootstrap by stub accounts for but a model of the agent across rounds does not.
+\end{itemize}
+
+\end{document}

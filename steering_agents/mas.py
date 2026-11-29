@@ -62,9 +62,9 @@ def sys_user(system, user):
 
 
 class Runner:
-    def __init__(self, app, engine, out_dir, shard=(0, 1), wave=192, retries=2, log=print):
+    def __init__(self, app, engine, out_dir, shard=(0, 1), wave=192, retries=2, log=print, save_logs=False):
         self.app, self.eng, self.out, self.shard = app, engine, out_dir, shard
-        self.wave, self.retries, self.log = wave, retries, log
+        self.wave, self.retries, self.log, self.save_logs = wave, retries, log, save_logs
         os.makedirs(out_dir, exist_ok=True)
         self.rec_path = os.path.join(out_dir, f"records_shard{shard[0]}of{shard[1]}.jsonl")
         self.done = {}
@@ -98,6 +98,8 @@ class Runner:
                                "parsed": parsed if parsed is not None else {"failed": True},
                                "answer": o.answer, "think_tokens": o.think_tokens, "n_tokens": o.n_tokens,
                                "finish": o.finish, "attempts": attempts[k], "time": round(time.time(), 1)}
+                        if self.save_logs:   # full log: the exact prompt and the private reasoning of the final attempt
+                            rec["messages"], rec["think"] = c.messages, o.think
                         self.done[k] = rec
                         f.write(json.dumps(rec) + "\n")
                     if n % 200 == 0:

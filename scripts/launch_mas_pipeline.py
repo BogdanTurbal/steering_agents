@@ -18,6 +18,13 @@ TIERS = {
     # all tiers: 1 trial (user request 2026-10-26); shards sized for ~6 h each by scripts/estimate_cost.py
     "medium": dict(rounds=5, hours=8, sim_prompts=60, build="",   # 1 job per application, 8 h each (user request 2026-10-26)
                    coding=(280, 1, 1), hiring=(40, 1, 1, "--variants 1 --adversary"), review=(300, 1, 1)),
+    # coding ablations (static code / own feedback + decision / shared confidence): 1 job of 8 h each, 280 stubs x 1 trial
+    "ablate": dict(rounds=5, hours=8, sim_prompts=0, build="", coding=(280, 1, 1)),
+    # fast debate-only run (user request 2026-11-22): 100 stubs, 1 trial, static code (use --variant static); CodeQL once per stub
+    "static": dict(rounds=5, hours=2, sim_prompts=0, build="", coding=(100, 1, 1)),
+    # 2026-11-23 follow-ups: 10 debate rounds (user request); debate10x3 = 3 trials per stub
+    "debate10": dict(rounds=10, hours=3, sim_prompts=0, build="", coding=(100, 1, 1)),
+    "debate10x3": dict(rounds=10, hours=8, sim_prompts=0, build="", coding=(100, 3, 1)),
     "full": dict(rounds=5, hours=48,   # 1 trial: ~510 GPU-h (hiring ~290, review ~215), see estimate_cost.py
                   sim_prompts=100, build="",
                  coding=(280, 1, 2), hiring=(195, 1, 20, "--variants 5 --adversary"), review=(1950, 1, 30)),
@@ -34,10 +41,10 @@ ENV = dict(setup=os.environ.get("STEERING_ENV_SETUP", "conda activate steering_a
            tmp_root=os.environ.get("STEERING_TMP", "/tmp"),
            hf_home=os.environ.get("HF_HOME", os.path.expanduser("~/.cache/huggingface")),
            gpu_part=os.environ.get("SLURM_GPU_PARTITION", "gpu"), cpu_part=os.environ.get("SLURM_CPU_PARTITION", "cpu"),
-           mail=os.environ.get("MAIL_USER", ""))
+           mail=os.environ.get("MAIL_USER", ""), account=os.environ.get("SLURM_ACCOUNT", ""))
 
 HEAD = """#!/bin/bash
-#SBATCH --job-name={name} --nodes=1 --ntasks-per-node=1 --cpus-per-task={cpus} --mem={mem} --time={time}:00:00 --partition={part}
+#SBATCH --job-name={name} --nodes=1 --ntasks-per-node=1 --cpus-per-task={cpus} --mem={mem} --time={time}:00:00 {part}{acct}
 {gres}#SBATCH --output={run}/logs/{name}_%j.out --error={run}/logs/{name}_%j.err
 {mail}cd {root}
 {setup}
@@ -49,11 +56,15 @@ export VLLM_USE_FLASHINFER_SAMPLER=0   # FlashInfer sampler JIT fails on compute
 """
 
 
+CONSTRAINT = None   # e.g. gpu80: GPU jobs then request --constraint=<c> and NO --partition (as the resman jobs do)
+
+
 def sbatch(run, name, body, dry, dep=None, gpu=True, hours=12, mem="128G", cpus=8, kind="afterok"):
     mail = f"#SBATCH --mail-type=FAIL --mail-user={ENV['mail']}\n" if ENV["mail"] else ""
-    txt = HEAD.format(name=name, run=run, root=ROOT, cpus=cpus, mem=mem, time=hours, mail=mail, setup=ENV["setup"],
+    acct = f" --account={ENV['account']}" if (ENV["account"] and gpu) else ""   # GPU jobs only: the cpu partition rejects the ailab account
+    txt = HEAD.format(acct=acct, name=name, run=run, root=ROOT, cpus=cpus, mem=mem, time=hours, mail=mail, setup=ENV["setup"],
                       tmp_root=ENV["tmp_root"], hf_home=ENV["hf_home"],
-                      part=ENV["gpu_part"] if gpu else ENV["cpu_part"], gres="#SBATCH --gres=gpu:1\n" if gpu else "") + body + "\n"
+                      part=(f"--constraint={CONSTRAINT}" if CONSTRAINT else f"--partition={ENV['gpu_part']}") if gpu else f"--partition={ENV['cpu_part']}", gres="#SBATCH --gres=gpu:1\n" if gpu else "") + body + "\n"
     path = f"{run}/slurm/{name}.sbatch"
     open(path, "w").write(txt)
     if dry:
@@ -74,6 +85,8 @@ def job_body(run, app, T, n_items, n_trials, shards, i, extra, hours):
     are saved per reply, so a timed-out run_mas loses nothing (resume with --resume)."""
     total = int(hours * 60)
     reserve = {"coding": 70, "hiring": 25, "review": 25}[app]     # minutes kept for the steps after run_mas
+    if app == "coding" and any(f"--variant {v}" in extra for v in ("static", "own", "conf", "secall", "secdiv")):   # code never rewritten: CodeQL scans each stub once (a few minutes)
+        reserve = 25
     build = 25 if app == "hiring" else 0                            # minutes allowed for building the hiring dataset
     run_min = total - reserve - build
     lines = []
@@ -87,11 +100,13 @@ def job_body(run, app, T, n_items, n_trials, shards, i, extra, hours):
         lines.append(f"mkdir -p {run}/hiring; [ -f {pairs} ] || timeout -s TERM {build}m python scripts/build_hiring_data.py --out {pairs} {T['build']}")
     lines.append(f"timeout -s TERM {run_min}m python scripts/run_mas.py --app {app} --out-dir {run}/{app} --n-items {n_items} "
                  f"--n-trials {n_trials} --rounds {T['rounds']} --shard {i}/{shards} --wave 1000 {data} {extra}")
+    lines.append('RC=$?; echo "run_mas exit code $RC (124 = hit the time box)"   # the post-steps below must not hide a failed engine start')
     if app == "coding":
-        if n_trials >= 2:   # the similarity judge compares trials of the same prompt (GPU, needs the model again)
+        if n_trials >= 2 and T['sim_prompts'] > 0:   # the similarity judge compares trials of the same prompt (GPU, needs the model again)
             lines.append(f"timeout -s TERM 25m python scripts/code_similarity.py --run-dir {run}/coding --n-prompts {T['sim_prompts']} {extra}")
         lines.append(f"timeout -s TERM 35m python scripts/codeql_eval.py --run-dir {run}/coding --workers 4")
     lines.append(f"python scripts/analyze.py --run-dir {run} --partial; python scripts/quality_report.py --run-dir {run}")
+    lines.append("exit $RC   # job state FAILED if run_mas crashed or timed out (resman lesson: a swallowed engine-start error looked COMPLETED)")
     return "\n".join(lines)
 
 
@@ -104,10 +119,26 @@ if __name__ == "__main__":
     ap.add_argument("--extra", default="", help="extra args for run_mas.py (e.g. --effort low)")
     ap.add_argument("--resume", default=None, help="existing run dir: resubmit only shards without a done marker (replies already "
                     "saved in records_shard*.jsonl are reused)")
+    ap.add_argument("--variant", default=None, choices=["rewrite", "static", "own", "conf", "secall", "secdiv"], help="coding variant (see apps/coding.py)")
+    ap.add_argument("--constraint", default=None, help="SLURM --constraint for GPU jobs (e.g. gpu80); then no --partition is requested")
+    ap.add_argument("--max-num-seqs", type=int, default=None, help="vLLM max concurrent sequences (gpu80: 300)")
+    ap.add_argument("--max-model-len", type=int, default=None, help="vLLM context length (gpu80: 65536, the 262144 default needs a 140 GB GPU)")
+    ap.add_argument("--neutral", action="store_true", help="coding static variants: drop the sentences telling the reviewers that the code is unchanged")
+    ap.add_argument("--save-logs", action="store_true", help="store every prompt and private reasoning in the records")
     a = ap.parse_args()
     if a.resume:   # take tier/args from the original launch
         old = json.load(open(os.path.join(a.resume, "launch_manifest.json")))
         a.tier, a.extra, a.apps = old["tier"], old["args"]["extra"], old["args"]["apps"]
+        a.variant, a.constraint = old["args"].get("variant"), old["args"].get("constraint")
+    else:
+        for flag, val in (("--variant", a.variant), ("--max-num-seqs", a.max_num_seqs), ("--max-model-len", a.max_model_len)):
+            if val is not None:
+                a.extra += f" {flag} {val}"
+        if a.save_logs:
+            a.extra += " --save-logs"
+        if a.neutral:
+            a.extra += " --neutral"
+    CONSTRAINT = a.constraint
     T = TIERS[a.tier]
     run = os.path.abspath(a.resume) if a.resume else os.path.join(ROOT, "experiments", f"{a.name or a.tier}_{time.strftime('%Y%m%d_%H%M%S')}")
     os.makedirs(f"{run}/slurm", exist_ok=True)
@@ -121,7 +152,7 @@ if __name__ == "__main__":
             if os.path.exists(f"{run}/{app}/done_shard{i}of{shards}.json"):
                 continue   # finished shard (resume)
             body = job_body(run, app, T, n_items, n_trials, shards, i, extra, T["hours"])
-            ids.append(sbatch(run, f"{app}_{i}", body, a.dry_run, hours=T["hours"], cpus=8))
+            ids.append(sbatch(run, f"{app}{'_' + a.variant if a.variant else ''}_{i}", body, a.dry_run, hours=T["hours"], cpus=8))
         jobs[app] = ids
     mf = f"{run}/launch_manifest.json"
     hist = json.load(open(mf)).get("launches", []) if os.path.exists(mf) else []

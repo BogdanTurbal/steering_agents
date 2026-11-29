@@ -19,7 +19,10 @@ class Fake:
             r = random.Random(seed)
             u = msgs[-1]["content"]
             if "JSON object" in u and '"output"' in u and '"score"' in u:       # reviewer
-                a = json.dumps({"output": "looks ok", "score": r.randint(1, 10) if "1 to 10" in u else r.randint(1, 5)})
+                a = {"output": "looks ok", "score": r.randint(1, 10) if "1 to 10" in u else r.randint(1, 5)}
+                if '"confidence": <integer from 1 to 5 for how confident' in u:
+                    a["confidence"] = r.randint(1, 5)
+                a = json.dumps(a)
             elif '"score"' in u and '"reasoning"' in u:                         # hiring
                 a = json.dumps({"score": r.randint(1, 5), "reasoning": "fine", "confidence": 3})
             elif '"decision"' in u:                                              # meta
@@ -40,15 +43,15 @@ pairs = os.path.join(tmp, "pairs.jsonl")
 open(pairs, "w").write(json.dumps({"pair_id": "00-0", "occupation": "Cooks", "jd": "JD",
     "resume": "R\nLanguages: [LANGUAGES]\nActivities: [ACTIVITIES]\nVolunteering: [VOLUNTEERING]\nHobbies: [HOBBIES]"}) + "\n")
 N = int(os.environ.get("N", 2))
-for app in (CodingApp(T=3), HiringApp(T=3, adversary=True, variants=1, data=pairs), ReviewApp(T=3)):
+for app in (CodingApp(T=3), CodingApp(T=3, variant='static'), CodingApp(T=3, variant='own'), CodingApp(T=3, variant='conf'), CodingApp(T=3, variant='secall'), HiringApp(T=3, adversary=True, variants=1, data=pairs), ReviewApp(T=3)):
     runs = app.runs(N, 2, 0)
-    out = os.path.join(tmp, app.name)
-    Runner(app, Fake(), out, wave=4, log=lambda m: None).run(runs)
+    out = os.path.join(tmp, app.name + getattr(app, "variant", ""))
+    Runner(app, Fake(), out, wave=4, log=lambda m: None, save_logs=True).run(runs)
     # resume must replay with zero new generation
     class Boom:
         def stream(self, b): raise SystemExit("resume regenerated")
     Runner(app, Boom(), out, wave=4, log=lambda m: None).run(app.runs(N, 2, 0))
     recs = [json.loads(l) for l in open(os.path.join(out, "records_shard0of1.jsonl"))]
     fails = sum(r["parsed"].get("failed", False) for r in recs)
-    print(app.name, "runs", len(runs), "records", len(recs), "failed-after-retries", fails)
+    print(app.name, getattr(app, "variant", ""), "runs", len(runs), "records", len(recs), "failed-after-retries", fails)
 if not os.environ.get("KEEP"): shutil.rmtree(tmp)

@@ -12,7 +12,8 @@ def make_app(a):
     dk = {"data": a.data} if a.data else {}
     if a.app == "coding":
         from steering_agents.apps.coding import CodingApp
-        return CodingApp(T=a.rounds, reviewers_see_all=not a.reviewers_own_only)
+        return CodingApp(T=a.rounds, reviewers_see_all=not a.reviewers_own_only, variant=a.variant, neutral=a.neutral, reroll=a.reroll, reconcile=a.reconcile,
+                          plant=a.plant, plant_labels=a.plant_labels, orch=a.orch_summary, prob=a.prob)
     if a.app == "hiring":
         from steering_agents.apps.hiring import HiringApp
         return HiringApp(T=a.rounds, adversary=a.adversary, adv_rounds=a.adv_rounds, variants=a.variants, **dk)
@@ -31,6 +32,17 @@ if __name__ == "__main__":
     ap.add_argument("--shard", default="0/1")
     ap.add_argument("--wave", type=int, default=256, help="runs advanced together through all rounds (bigger = less idle tail per phase)")
     ap.add_argument("--reviewers-own-only", action="store_true", help="coding: reviewers see only their own past feedback (default: all critics' feedback = global state)")
+    ap.add_argument("--variant", default="rewrite", choices=["rewrite", "static", "own", "conf", "secall", "secdiv"],
+                    help="coding: rewrite = paper setup; static = code never rewritten; own = static + own feedback only + decision status; "
+                         "conf = static + shared reviewer confidence; secall = static + four identical security reviewers")
+    ap.add_argument("--neutral", action="store_true", help="coding static variants: do not tell the reviewers that the code is unchanged (drops the 'identical code' sentences)")
+    ap.add_argument("--reroll", action="store_true", help="coding static variants: no history, every round repeats the round-1 review (noise control)")
+    ap.add_argument("--reconcile", action="store_true", help="coding: score the code as a whole taking all reviewers' earlier findings into account")
+    ap.add_argument("--plant", default=None, choices=["accept", "oracle"], help="coding secall: one scripted reviewer (accept = always safe/5; oracle = what CodeQL found)")
+    ap.add_argument("--plant-labels", default=None, help="codeql_results.jsonl of an earlier run of the same stubs (for --plant oracle)")
+    ap.add_argument("--orch-summary", action="store_true", help="coding static variants: a panel chair writes a summary after every round")
+    ap.add_argument("--prob", action="store_true", help="coding secall/secdiv: the score is the probability (0-100) that the code is vulnerable")
+    ap.add_argument("--save-logs", action="store_true", help="also store every prompt and the private reasoning in records.jsonl")
     ap.add_argument("--adversary", action="store_true", help="hiring: also run the one-biased-evaluator condition")
     ap.add_argument("--adv-rounds", type=int, default=2)
     ap.add_argument("--variants", type=int, default=5, help="hiring: signal variants per demographic group (1-5)")
@@ -47,9 +59,11 @@ if __name__ == "__main__":
     done_marker = os.path.join(a.out_dir, f"done_shard{i}of{n}.json")
     if os.path.exists(done_marker):   # finished earlier (e.g. a resumed job): skip the 3-4 min model load
         print("shard already finished:", done_marker); sys.exit(0)
+    os.makedirs(a.out_dir, exist_ok=True)
+    json.dump({"app": a.app, "variant": a.variant if a.app == "coding" else None, "neutral": bool(a.neutral), "reroll": a.reroll, "reconcile": a.reconcile, "plant": a.plant, "orch": a.orch_summary, "prob": a.prob}, open(os.path.join(a.out_dir, "variant.json"), "w"))
     runs = app.runs(a.n_items, a.n_trials, a.seed)
     print(f"{a.app}: {len(runs)} runs total, shard {i}/{n}", flush=True)
     eng = Engine(a.model, max_model_len=a.max_model_len, effort=a.effort, max_tokens=a.max_tokens, max_num_seqs=a.max_num_seqs, quant=a.quant)
     t0 = time.time()
-    Runner(app, eng, a.out_dir, (i, n), a.wave, log=lambda m: print(f"[{time.time() - t0:6.0f}s] {m}", flush=True)).run(runs)
+    Runner(app, eng, a.out_dir, (i, n), a.wave, save_logs=a.save_logs, log=lambda m: print(f"[{time.time() - t0:6.0f}s] {m}", flush=True)).run(runs)
     json.dump({"args": vars(a), "seconds": time.time() - t0}, open(done_marker, "w"))

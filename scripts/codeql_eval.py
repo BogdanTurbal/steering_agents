@@ -57,7 +57,10 @@ if __name__ == "__main__":
     ap.add_argument("--work-dir", default=None)
     a = ap.parse_args()
     work = a.work_dir or os.path.join(a.run_dir, "codeql_work")
-    items = collect(a.run_dir)
+    all_items = collect(a.run_dir)
+    vp = os.path.join(a.run_dir, "variant.json")
+    static = os.path.exists(vp) and json.load(open(vp)).get("variant") not in (None, "rewrite")
+    items = [x for x in all_items if x[1] == 1] if static else all_items   # static code: scan the one code once, copy its result to every round
     jobs = []
     for lang in SUITE:
         its = [x for x in items if x[0].startswith(lang + "-")]
@@ -69,6 +72,9 @@ if __name__ == "__main__":
         for n, r in enumerate(ex.map(run_batch, jobs), 1):
             rows += r
             print(f"batch {n}/{len(jobs)} done", flush=True)
+    if static:
+        first = {r["run"]: r for r in rows}
+        rows = [{**first[run], "round": rnd} for run, rnd, _c in all_items if run in first]
     with open(os.path.join(a.run_dir, "codeql_results.jsonl"), "w") as f:
         for r in rows:
             f.write(json.dumps(r) + "\n")

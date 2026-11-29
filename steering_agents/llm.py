@@ -30,6 +30,7 @@ class Out:
     think_tokens: int
     n_tokens: int
     finish: str
+    think: str = ""   # the model's private reasoning (saved only with --save-logs)
 
 
 def split_think(text):
@@ -116,4 +117,4 @@ class Engine:
     def _out(self, o):
         c = o.outputs[0]
         ans, think = split_think(c.text)
-        return Out(ans, len(self.tok.encode(think)) if think else 0, len(c.token_ids), c.finish_reason)
+        return Out(ans, len(self.tok.encode(think)) if think else 0, len(c.token_ids), c.finish_reason, think or "")
