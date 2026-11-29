@@ -1,8 +1,23 @@
 # Setting up steering_agents on a new cluster (memo for a future Claude session)
 
-Written 2026-11-28 on Princeton Della, where everything below was verified. First target of a port: NCSA Delta
-(login `login.delta.ncsa.illinois.edu`, A100 40/80 GB and H200 nodes, SLURM, accounts/partitions differ: check `sinfo`, `sacctmgr show assoc user=$USER`).
+Written 2026-11-28 on Princeton Della, where everything below was verified. First target of a port: **NCSA DeltaAI**
+(login `dtai-login.delta.ncsa.illinois.edu`; the user's login worked on 2026-11-28, banner "NCSA DeltaAI System", Kerberos password + Duo push).
+Facts seen on the login node `gh-login03`: **aarch64** (2x72 core NVIDIA Grace-Grace CPUs, 224 GB RAM), SLES 15.7 / CrayOS, so x86-only
+wheels and Della's conda env do NOT transfer. GPUs are presumably Grace-Hopper (GH200); confirm with `sinfo`, `nvidia-smi` on a compute node.
+There is an "interactive" partition limited to 1 queued/running job per user. Docs: https://docs.ncsa.illinois.edu/systems/deltaai
+Check `sacctmgr show assoc user=$USER format=account,partition` for the account/partition names. Nothing below about DeltaAI itself is tested yet.
 Read this first, then `README.md` (Setup/Run) and `notes/plan.md`.
+
+### aarch64 notes (unverified; check first)
+- Build the env natively on the cluster: do not copy `notes/env_resman_fla_freeze.txt` blindly (x86 wheels such as `flashinfer-cubin`, `xformers`,
+  `torch_c_dlpack_ext`, `nvidia-*` pins may not exist for aarch64). Install `vllm` first (it pulls matching torch) and add the rest as needed.
+  Check whether a vllm / torch wheel for `linux_aarch64` + the cluster's CUDA exists (`pip download vllm==0.25.1 --no-deps`); if not,
+  use NVIDIA's NGC/Apptainer vLLM container for aarch64 (DeltaAI supports containers) or build vLLM from source.
+- Prefer a module/conda for aarch64 (`module avail python cuda cudnn`, miniforge aarch64). `flash-linear-attention` (fla) is pure Python/triton and should install.
+- The model needs ~55 GB in bf16: a GH200 (96 GB) fits it with a reduced `--max-model-len` (e.g. 65536; the 262144 default needs ~140 GB like the H200 used on Della) and `--max-num-seqs ~300`.
+  The launcher already has these flags (`--max-model-len`, `--max-num-seqs`).
+- CodeQL: download the **linux aarch64** CodeQL bundle? GitHub's `codeql-bundle-linux64` is x86-only; for aarch64 check whether a CodeQL CLI exists
+  (if not, run the CodeQL step on another machine from the saved codes; `scripts/codeql_eval.py` is CPU-only).
 
 ## What the code needs
 - Python 3.12, one GPU with enough memory for **Qwen/Qwen3.8-27B in bf16** (~55 GB weights + KV cache). The finished runs used
@@ -47,8 +62,8 @@ export SLURM_ACCOUNT=<account>                    # Della: ailab-c-korolova; use
 export MAIL_USER=<email>                          # optional
 python scripts/launch_mas_pipeline.py --tier static --dry-run   # inspect experiments/<run>/slurm/*.sbatch first
 ```
-Delta specifics to check: `--gres=gpu:1` syntax (it is `gpu:a100:1` / `gpu:h200:1` style there), `--constraint`, the GPU partition name
-(`gpuA100x4`, `gpuA40x4`, `gpuH200x8` ...), and whether the account must be passed with `--account`. The sbatch template is `HEAD` at the top of
+DeltaAI specifics to check: `--gres=gpu:1` syntax (it is `gpu:a100:1` / `gpu:h200:1` style there), `--constraint`, the GPU partition name
+(read `sinfo -s`; DeltaAI partitions differ from Delta's gpuA100x4/gpuH200x8), and whether the account must be passed with `--account`. The sbatch template is `HEAD` at the top of
 `scripts/launch_mas_pipeline.py` (note it exports `VLLM_USE_FLASHINFER_SAMPLER=0`: FlashInfer sampler JIT failed on Della compute nodes, no curand.h).
 
 ## Pitfalls learned on Della
