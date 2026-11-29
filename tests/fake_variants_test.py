@@ -9,7 +9,7 @@ LABELS = os.environ.get("LABELS", "/scratch/gpfs/KOROLOVA/bt4811/steering_agents
 
 
 class Fake:
-    def stream(self, batch):
+    def stream(self, batch, probes=None):
         for i, o in enumerate(self.chat(batch)):
             yield i, o
 

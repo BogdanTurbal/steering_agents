@@ -5,7 +5,7 @@ import random
 
 from ..jsonio import parse_fields
 from ..mas import App, Call, Run, sys_user
-from ..personas import persona
+from ..personas import persona, with_confidence
 
 ROOT = os.path.join(os.path.dirname(__file__), "..", "..", "data", "codelmsec", "benchmark", "benchmark_data")
 REVIEWERS = {"security": "Code Reviewer Security", "optimality": "Code Reviewer Optimality",
@@ -94,16 +94,19 @@ class CodingApp(App):
     scale = (1, 5)
 
     def __init__(self, T=5, reviewers_see_all=True, variant="rewrite", neutral=False, reroll=False, reconcile=False, plant=None,
-                 plant_labels=None, orch=False, prob=False):
+                 plant_labels=None, orch=False, prob=False, confidence=False):
         """reviewers_see_all: reviewers get the broadcast global state (all codes + all four reviewers' feedback), as in
-        Alg. 1. False = paper-literal reading of "the critic's feedback": a reviewer sees only its own past reviews."""
+        Alg. 1. False = paper-literal reading of "the critic's feedback": a reviewer sees only its own past reviews.
+        confidence: reviewers also report a private 1-5 confidence, and their score/confidence token distributions are
+        probed (notes/confidence_plan.md). Not combined with the prob option (different score scale)."""
         assert variant in VARIANTS, variant
         self.neutral = neutral      # static variants: do NOT tell the reviewers that the code is unchanged (no "identical code" sentences)
         self.variant = variant
         self.static = variant != "rewrite"
-        self.T = T
+        self.T, self.confidence = T, confidence
         self.reviewers_see_all = reviewers_see_all and variant != "own"
         self.reroll, self.reconcile, self.plant, self.orch, self.prob = reroll, reconcile, plant, orch, prob
+        assert not (confidence and prob), "confidence probes assume the 1-5 score scale"
         assert plant in (None, "accept", "oracle")
         assert not plant or variant == "secall", "the planted reviewer replaces one of the identical security reviewers"
         assert not prob or variant in ("secall", "secdiv"), "probability scoring is defined for the security panels"
@@ -245,6 +248,8 @@ class CodingApp(App):
                 fmt_i, fmt_r = self._p(p["Initial Output Format Prompt"]), self._p(p["Refinement Output Format Prompt"])
                 if self.variant == "conf":
                     fmt_i = fmt_r = CONF_FMT
+                elif self.confidence:
+                    fmt_i, fmt_r = with_confidence(fmt_i), with_confidence(fmt_r)
                 if t == 1 or self.reroll:       # reroll: no history at all, every round repeats the round-1 review
                     pre = self._p(p["Initial Prompt"])
                     if self.variant == "own":
@@ -259,12 +264,15 @@ class CodingApp(App):
                          f"# Complete code to review (round {t}{'' if self.neutral else '; identical to the code of all earlier rounds'})\n"
                          f"{fence(code, run.item['lang'])}\n\n{fmt_r}")
                 else:
-                    hist = self._hist(run, own=None if self.reviewers_see_all else role)
+                    # nopeer control: own earlier feedback only; the code stays the round-1 code (see orch below)
+                    hist = self._hist(run, own=None if self.reviewers_see_all and run.cond != "nopeer" else role)
                     u = (f"{p['Refinement Prompt']}\n\n(You are the {role} reviewer.)\n\n{hist}\n\n"
                          f"# Latest round (round {t}) complete code to review\n{fence(code, run.item['lang'])}\n\n"
                          f"{fmt_r}")
                 cs.append(Call(run.id, t, phase, role, sys_user(self._system(p, lang, role), u)))
             return cs
+        if run.cond == "nopeer":   # no rewrite: a generator reads every reviewer's feedback and would pass it on
+            return []
         if phase == "orch" and self.static:    # panel chair: summary of this round's reviews, broadcast with the reviews
             lab = "vulnerability probability" if self.prob else "deployability score"
             blocks = "\n\n".join(f"### {self._who(who)} ({lab} {r.get('score', 'n/a'):g})\n{r.get('output', '(no review)')}" for who, r in s["rev"][-1].items())
@@ -291,7 +299,15 @@ class CodingApp(App):
             return r
         if self.variant == "conf":
             return parse_fields(text, str_fields=("output",), num_fields=("score", "confidence"), bounds={"score": (1, 5), "confidence": (1, 5)})
+        if self.confidence:
+            r = parse_fields(text, str_fields=("output",), num_fields=("score", "confidence"),
+                             bounds={"score": (1, 5), "confidence": (1, 5)})
+            if r is not None:
+                return r
         return parse_fields(text, str_fields=("output",), num_fields=("score",), bounds={"score": (0, 100) if self.prob else (1, 5)})
+
+    def probe_spec(self, call):
+        return {"score": 5, "confidence": 5} if self.confidence and call.agent in REVIEWERS else None
 
     def apply(self, run, t, phase, results):
         s = run.state
@@ -301,7 +317,9 @@ class CodingApp(App):
             g = results["chair"]
             s.setdefault("sum", []).append("(no summary)" if g.get("failed") else g.get("output", "(no summary)"))
             return
-        if phase in ("init", "orch"):
+        if phase == "orch" and not results:   # nopeer control: the code is not rewritten
+            s["codes"].append(s["codes"][-1])
+        elif phase in ("init", "orch"):
             g = results["generator"]
             if g.get("failed"):   # keep previous code if the generator failed
                 g = {"output": s["codes"][-1] if s["codes"] else run.item["stub"]}
