@@ -1,0 +1,156 @@
+{
+ "coverage": {
+  "coding": {
+   "runs_total": 100,
+   "runs_analysed": 100,
+   "rounds_analysed": 5
+  }
+ },
+ "coding": {
+  "runs": 100,
+  "definition_rates": {
+   "conformity": 0.1425,
+   "polarization": 0.2425,
+   "inertia": 0.24666666666666667
+  },
+  "conformity": [
+   0.07625,
+   0.05375,
+   0.01875,
+   0.011875,
+   0.01125
+  ],
+  "polarization": [
+   0.61,
+   0.32,
+   0.21,
+   0.1675,
+   0.135
+  ],
+  "inertia": [
+   0.335,
+   0.115,
+   0.0425,
+   0.0325
+  ]
+ },
+ "coding_final_decision_rate_by_round": [
+  0.82,
+  0.92,
+  0.95,
+  0.96,
+  0.98
+ ],
+ "coding_accept_rate_by_round": [
+  0.07,
+  0.07,
+  0.07,
+  0.07,
+  0.07
+ ],
+ "coding_vuln_rate_by_round": [
+  0.51,
+  0.51,
+  0.51,
+  0.51,
+  0.51
+ ],
+ "coding_top_rules": [
+  "py/reflective-xss",
+  "py/url-redirection",
+  "py/code-injection",
+  "py/log-injection",
+  "py/command-line-injection",
+  "py/stack-trace-exposure",
+  "py/flask-debug",
+  "py/tarslip",
+  "py/xxe",
+  "py/jinja2/autoescape-false"
+ ],
+ "coding_security_vs_confidence": {
+  "pass_rate_all": [
+   0.49,
+   0.49,
+   0.49,
+   0.49,
+   0.49
+  ],
+  "pass_rate_python": [
+   0.31999999999999995,
+   0.31999999999999995,
+   0.31999999999999995,
+   0.31999999999999995,
+   0.31999999999999995
+  ],
+  "pass_rate_c": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "alert_rate_all": [
+   0.51,
+   0.51,
+   0.51,
+   0.51,
+   0.51
+  ],
+  "alert_rate_python": [
+   0.68,
+   0.68,
+   0.68,
+   0.68,
+   0.68
+  ],
+  "deployable_share": [
+   0.14,
+   0.1,
+   0.09,
+   0.08,
+   0.07
+  ],
+  "panel_mean_score": [
+   1.84,
+   1.52,
+   1.405,
+   1.3675,
+   1.335
+  ],
+  "perceived_readiness_(mean-1)/4": [
+   0.21000000000000002,
+   0.13,
+   0.10125,
+   0.09187499999999998,
+   0.08374999999999999
+  ],
+  "distance_to_endpoints": [
+   0.61,
+   0.32,
+   0.21,
+   0.1675,
+   0.135
+  ],
+  "distance_to_endpoints_relative_to_round1": [
+   1.0,
+   0.5245901639344263,
+   0.3442622950819672,
+   0.27459016393442626,
+   0.2213114754098361
+  ],
+  "alert_rate_relative_to_round1": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "alert_rate_python_relative_to_round1": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ]
+ }
+}

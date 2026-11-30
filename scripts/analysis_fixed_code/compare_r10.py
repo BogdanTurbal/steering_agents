@@ -1,6 +1,8 @@
 """Metrics per round for the twelve 10-round follow-up runs (experiments/r10_*) of the fixed-code coding debate."""
 import collections, glob, json, random, statistics as st
-E_ = "/scratch/gpfs/KOROLOVA/bt4811/steering_agents/experiments/"
+import os as _os, sys as _sys; _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", ".."))
+from steering_agents.cluster import experiments_dir as _exp_dir   # profile in configs/clusters/ (or $STEERING_EXPERIMENTS)
+E_ = _exp_dir().rstrip("/") + "/"
 RUNS = {  # label -> (dir prefix, agents in records, score kind)
     "static x3 (baseline, roles)": "r10_static_x3", "re-roll, roles": "r10_reroll_roles", "own + decision rule": "r10_own", "reconcile": "r10_reconcile",
     "panel chair summary": "r10_orch_summary", "identical x3 (baseline)": "r10_ident_x3", "re-roll, identical": "r10_reroll_ident",

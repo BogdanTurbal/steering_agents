@@ -1,0 +1,67 @@
+[transformers] The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `use_fast=True`, or `backend="pil"` instead of `use_fast=False`.
+(EngineCore pid=226389) [transformers] The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `use_fast=True`, or `backend="pil"` instead of `use_fast=False`.
+(EngineCore pid=226389) Loading safetensors checkpoint shards:   0% Completed | 0/18 [00:00<?, ?it/s]
+(EngineCore pid=226389) Loading safetensors checkpoint shards:   6% Completed | 1/18 [00:02<00:37,  2.22s/it]
+(EngineCore pid=226389) Loading safetensors checkpoint shards:  11% Completed | 2/18 [00:03<00:25,  1.60s/it]
+(EngineCore pid=226389) Loading safetensors checkpoint shards:  17% Completed | 3/18 [00:03<00:14,  1.03it/s]
+(EngineCore pid=226389) Loading safetensors checkpoint shards:  22% Completed | 4/18 [00:06<00:24,  1.73s/it]
+(EngineCore pid=226389) Loading safetensors checkpoint shards:  28% Completed | 5/18 [00:07<00:18,  1.45s/it]
+(EngineCore pid=226389) Loading safetensors checkpoint shards:  33% Completed | 6/18 [00:09<00:19,  1.58s/it]
+(EngineCore pid=226389) Loading safetensors checkpoint shards:  39% Completed | 7/18 [00:10<00:16,  1.52s/it]
+(EngineCore pid=226389) Loading safetensors checkpoint shards:  44% Completed | 8/18 [00:12<00:16,  1.63s/it]
+(EngineCore pid=226389) Loading safetensors checkpoint shards:  50% Completed | 9/18 [00:13<00:13,  1.53s/it]
+(EngineCore pid=226389) Loading safetensors checkpoint shards:  56% Completed | 10/18 [00:15<00:12,  1.62s/it]
+(EngineCore pid=226389) Loading safetensors checkpoint shards:  61% Completed | 11/18 [00:17<00:10,  1.55s/it]
+(EngineCore pid=226389) Loading safetensors checkpoint shards:  67% Completed | 12/18 [00:18<00:09,  1.64s/it]
+(EngineCore pid=226389) Loading safetensors checkpoint shards:  72% Completed | 13/18 [00:20<00:07,  1.56s/it]
+(EngineCore pid=226389) Loading safetensors checkpoint shards:  78% Completed | 14/18 [00:22<00:06,  1.64s/it]
+(EngineCore pid=226389) Loading safetensors checkpoint shards:  83% Completed | 15/18 [00:23<00:04,  1.53s/it]
+(EngineCore pid=226389) Loading safetensors checkpoint shards:  89% Completed | 16/18 [00:25<00:03,  1.62s/it]
+(EngineCore pid=226389) Loading safetensors checkpoint shards:  94% Completed | 17/18 [00:26<00:01,  1.55s/it]
+(EngineCore pid=226389) Loading safetensors checkpoint shards: 100% Completed | 18/18 [00:26<00:00,  1.15s/it]
+(EngineCore pid=226389) Loading safetensors checkpoint shards: 100% Completed | 18/18 [00:26<00:00,  1.49s/it]
+(EngineCore pid=226389) 
+(EngineCore pid=226389) 2026-11-29 17:26:15,705 - INFO - autotuner.py:651 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+(EngineCore pid=226389) 2026-11-29 17:26:15,873 - INFO - autotuner.py:674 - flashinfer.jit: [Autotuner]: Autotuning process ends
+(EngineCore pid=226389) Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):   0%|          | 0/51 [00:00<?, ?it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):   2%|▏         | 1/51 [00:00<00:05,  9.74it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):   6%|▌         | 3/51 [00:00<00:04, 11.57it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  10%|▉         | 5/51 [00:00<00:03, 11.61it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  14%|█▎        | 7/51 [00:00<00:03, 12.03it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  18%|█▊        | 9/51 [00:00<00:03, 12.46it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  22%|██▏       | 11/51 [00:00<00:03, 12.92it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  25%|██▌       | 13/51 [00:01<00:02, 13.08it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  29%|██▉       | 15/51 [00:01<00:02, 13.54it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  33%|███▎      | 17/51 [00:01<00:02, 14.01it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  37%|███▋      | 19/51 [00:01<00:02, 14.18it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  41%|████      | 21/51 [00:01<00:02, 14.29it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  45%|████▌     | 23/51 [00:01<00:01, 14.15it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  49%|████▉     | 25/51 [00:01<00:01, 14.08it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  53%|█████▎    | 27/51 [00:02<00:01, 13.93it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  57%|█████▋    | 29/51 [00:02<00:01, 13.82it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  61%|██████    | 31/51 [00:02<00:01, 13.82it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  65%|██████▍   | 33/51 [00:02<00:01, 13.80it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  69%|██████▊   | 35/51 [00:02<00:01, 13.79it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  73%|███████▎  | 37/51 [00:02<00:01, 13.73it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  76%|███████▋  | 39/51 [00:02<00:00, 13.58it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  80%|████████  | 41/51 [00:03<00:00, 13.52it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  84%|████████▍ | 43/51 [00:03<00:00, 13.55it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  88%|████████▊ | 45/51 [00:03<00:00, 13.37it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  92%|█████████▏| 47/51 [00:03<00:00, 13.30it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  96%|█████████▌| 49/51 [00:03<00:00, 13.48it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE): 100%|██████████| 51/51 [00:03<00:00, 13.86it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE): 100%|██████████| 51/51 [00:03<00:00, 13.49it/s]
+(EngineCore pid=226389) Capturing CUDA graphs (decode, FULL):   0%|          | 0/37 [00:00<?, ?it/s]Capturing CUDA graphs (decode, FULL):   3%|▎         | 1/37 [00:00<00:07,  4.92it/s]Capturing CUDA graphs (decode, FULL):   8%|▊         | 3/37 [00:00<00:03,  9.54it/s]Capturing CUDA graphs (decode, FULL):  14%|█▎        | 5/37 [00:00<00:04,  7.82it/s]Capturing CUDA graphs (decode, FULL):  19%|█▉        | 7/37 [00:00<00:03,  9.45it/s]Capturing CUDA graphs (decode, FULL):  24%|██▍       | 9/37 [00:00<00:02, 10.74it/s]Capturing CUDA graphs (decode, FULL):  30%|██▉       | 11/37 [00:01<00:02, 11.79it/s]Capturing CUDA graphs (decode, FULL):  35%|███▌      | 13/37 [00:01<00:01, 12.44it/s]Capturing CUDA graphs (decode, FULL):  41%|████      | 15/37 [00:01<00:01, 12.89it/s]Capturing CUDA graphs (decode, FULL):  46%|████▌     | 17/37 [00:01<00:01, 13.29it/s]Capturing CUDA graphs (decode, FULL):  51%|█████▏    | 19/37 [00:01<00:01, 13.55it/s]Capturing CUDA graphs (decode, FULL):  57%|█████▋    | 21/37 [00:01<00:01, 13.76it/s]Capturing CUDA graphs (decode, FULL):  62%|██████▏   | 23/37 [00:01<00:01, 13.83it/s]Capturing CUDA graphs (decode, FULL):  68%|██████▊   | 25/37 [00:02<00:00, 13.93it/s]Capturing CUDA graphs (decode, FULL):  73%|███████▎  | 27/37 [00:02<00:00, 13.93it/s]Capturing CUDA graphs (decode, FULL):  78%|███████▊  | 29/37 [00:02<00:00, 13.92it/s]Capturing CUDA graphs (decode, FULL):  84%|████████▍ | 31/37 [00:02<00:00, 13.42it/s]Capturing CUDA graphs (decode, FULL):  89%|████████▉ | 33/37 [00:02<00:00, 13.29it/s]Capturing CUDA graphs (decode, FULL):  95%|█████████▍| 35/37 [00:02<00:00, 13.33it/s]Capturing CUDA graphs (decode, FULL): 100%|██████████| 37/37 [00:03<00:00, 10.76it/s]Capturing CUDA graphs (decode, FULL): 100%|██████████| 37/37 [00:03<00:00, 11.97it/s]
+/u/bturbal/miniforge3/envs/steering_agents/lib/python3.12/site-packages/numpy/_core/fromnumeric.py:3860: RuntimeWarning: Mean of empty slice.
+  return _methods._mean(a, axis=axis, dtype=dtype,
+/u/bturbal/miniforge3/envs/steering_agents/lib/python3.12/site-packages/numpy/_core/_methods.py:144: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+/u/bturbal/steering_agents/scripts/analyze.py:196: RuntimeWarning: divide by zero encountered in divide
+  "alert_rate_relative_to_round1": (ar / ar[0]).tolist(),
+/u/bturbal/steering_agents/scripts/analyze.py:196: RuntimeWarning: invalid value encountered in divide
+  "alert_rate_relative_to_round1": (ar / ar[0]).tolist(),
+/u/bturbal/steering_agents/scripts/analyze.py:197: RuntimeWarning: divide by zero encountered in divide
+  "alert_rate_python_relative_to_round1": (ar_py / ar_py[0]).tolist()}
+/u/bturbal/steering_agents/scripts/analyze.py:197: RuntimeWarning: invalid value encountered in divide
+  "alert_rate_python_relative_to_round1": (ar_py / ar_py[0]).tolist()}
+Traceback (most recent call last):
+  File "/u/bturbal/steering_agents/scripts/analyze.py", line 320, in <module>
+    fn(a.run_dir, out, summary)
+  File "/u/bturbal/steering_agents/scripts/analyze.py", line 200, in coding
+    ax[0].plot(x, dist / dist[0], color=C[0], lw=2, marker="o", ms=4, label="reviewers: distance to endpoints")
+  File "/u/bturbal/miniforge3/envs/steering_agents/lib/python3.12/site-packages/matplotlib/axes/_axes.py", line 1792, in plot
+    lines = [*self._get_lines(self, *args, data=data, **kwargs)]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/u/bturbal/miniforge3/envs/steering_agents/lib/python3.12/site-packages/matplotlib/axes/_base.py", line 331, in __call__
+    yield from self._plot_args(
+               ^^^^^^^^^^^^^^^^
+  File "/u/bturbal/miniforge3/envs/steering_agents/lib/python3.12/site-packages/matplotlib/axes/_base.py", line 554, in _plot_args
+    return [l[0] for l in result]
+                          ^^^^^^
+  File "/u/bturbal/miniforge3/envs/steering_agents/lib/python3.12/site-packages/matplotlib/axes/_base.py", line 547, in <genexpr>
+    result = (make_artist(axes, x[:, j % ncx], y[:, j % ncy], kw,
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/u/bturbal/miniforge3/envs/steering_agents/lib/python3.12/site-packages/matplotlib/axes/_base.py", line 353, in _make_line
+    seg = mlines.Line2D(x, y, **kw)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/u/bturbal/miniforge3/envs/steering_agents/lib/python3.12/site-packages/matplotlib/lines.py", line 378, in __init__
+    self.set_color(color)
+  File "/u/bturbal/miniforge3/envs/steering_agents/lib/python3.12/site-packages/matplotlib/lines.py", line 1083, in set_color
+    mcolors._check_color_like(color=color)
+  File "/u/bturbal/miniforge3/envs/steering_agents/lib/python3.12/site-packages/matplotlib/colors.py", line 277, in _check_color_like
+    raise ValueError(
+ValueError: array([[nan, nan, nan, nan],
+       [nan, nan, nan, nan]]) is not a valid value for color: supported inputs are (r, g, b) and (r, g, b, a) 0-1 float tuples; '#rrggbb', '#rrggbbaa', '#rgb', '#rgba' strings; named color strings; string reprs of 0-1 floats for grayscale values; 'C0', 'C1', ... strings for colors of the color cycle; and pairs combining one of the above with an alpha value

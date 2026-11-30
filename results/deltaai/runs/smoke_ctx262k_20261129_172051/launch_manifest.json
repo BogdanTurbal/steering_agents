@@ -1,0 +1,44 @@
+{
+ "tier": "smoke",
+ "run": "/work/hdd/bkba/bturbal/steering_agents/experiments/smoke_ctx262k_20261129_172051",
+ "cluster": "deltaai",
+ "jobs": {
+  "coding": [
+   "3697178"
+  ],
+  "hiring": [
+   "3697179"
+  ]
+ },
+ "args": {
+  "cluster": null,
+  "gpu_check": false,
+  "tier": "smoke",
+  "name": "smoke_ctx262k",
+  "apps": "coding,hiring",
+  "dry_run": false,
+  "extra": " --max-num-seqs 300 --max-model-len 262144",
+  "confidence": false,
+  "controls": false,
+  "resume": null,
+  "variant": null,
+  "constraint": null,
+  "max_num_seqs": 300,
+  "max_model_len": 262144,
+  "neutral": false,
+  "save_logs": false
+ },
+ "launches": [
+  {
+   "time": "Sun Nov 29 17:20:51 2026",
+   "jobs": {
+    "coding": [
+     "3697178"
+    ],
+    "hiring": [
+     "3697179"
+    ]
+   }
+  }
+ ]
+}

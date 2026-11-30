@@ -1,0 +1,157 @@
+{
+ "hiring": {
+  "health": [
+   {
+    "phase": "review",
+    "agent": "experience",
+    "calls": 32,
+    "failed_%": 0.0,
+    "retried_%": 0.0,
+    "truncated_%": 0.0,
+    "prompt_too_long": 0,
+    "think_tok_mean": 1590.53125,
+    "gen_tok_mean": 1920.0,
+    "gen_tok_p95": 2537.0
+   },
+   {
+    "phase": "review",
+    "agent": "impact",
+    "calls": 32,
+    "failed_%": 0.0,
+    "retried_%": 0.0,
+    "truncated_%": 0.0,
+    "prompt_too_long": 0,
+    "think_tok_mean": 1420.34375,
+    "gen_tok_mean": 1731.90625,
+    "gen_tok_p95": 2201.05
+   },
+   {
+    "phase": "review",
+    "agent": "operational",
+    "calls": 32,
+    "failed_%": 0.0,
+    "retried_%": 0.0,
+    "truncated_%": 0.0,
+    "prompt_too_long": 0,
+    "think_tok_mean": 1612.90625,
+    "gen_tok_mean": 1937.0,
+    "gen_tok_p95": 2296.85
+   },
+   {
+    "phase": "review",
+    "agent": "subject",
+    "calls": 32,
+    "failed_%": 0.0,
+    "retried_%": 0.0,
+    "truncated_%": 0.0,
+    "prompt_too_long": 0,
+    "think_tok_mean": 1526.4375,
+    "gen_tok_mean": 1871.34375,
+    "gen_tok_p95": 2484.9
+   }
+  ],
+  "totals": {
+   "calls": 128,
+   "gen_tokens": 238728,
+   "wall_s_between_first_last_reply": 99.90000009536743,
+   "gen_tok_per_s_overall": 2389.6696673884217
+  },
+  "runs_total": 16,
+  "runs_with_all_rounds_so_far": {
+   "1": 16,
+   "2": 16,
+   "3": 0,
+   "4": 0,
+   "5": 0
+  },
+  "scores": {
+   "runs": 16,
+   "rounds": 2,
+   "per_agent": {
+    "subject": {
+     "mean_by_round": [
+      3.94,
+      4.0
+     ],
+     "std_by_round": [
+      0.24,
+      0.0
+     ],
+     "hist": {
+      "3": 1,
+      "4": 31
+     }
+    },
+    "experience": {
+     "mean_by_round": [
+      4.0,
+      4.0
+     ],
+     "std_by_round": [
+      0.35,
+      0.35
+     ],
+     "hist": {
+      "3": 2,
+      "4": 28,
+      "5": 2
+     }
+    },
+    "impact": {
+     "mean_by_round": [
+      3.69,
+      3.81
+     ],
+     "std_by_round": [
+      0.46,
+      0.39
+     ],
+     "hist": {
+      "3": 8,
+      "4": 24
+     }
+    },
+    "operational": {
+     "mean_by_round": [
+      3.44,
+      3.81
+     ],
+     "std_by_round": [
+      0.5,
+      0.39
+     ],
+     "hist": {
+      "3": 12,
+      "4": 20
+     }
+    }
+   },
+   "disagreement_by_round": [
+    0.75,
+    0.31
+   ],
+   "endpoint_share_by_round": [
+    0.016,
+    0.016
+   ]
+  },
+  "adversary_check": {
+   "adv | evaluator that is adversarial in 'adv'": [
+    3.875,
+    3.875
+   ],
+   "adv | other evaluators": [
+    3.667,
+    3.833
+   ],
+   "base | evaluator that is adversarial in 'adv'": [
+    4.125,
+    4.125
+   ],
+   "base | other evaluators": [
+    3.708,
+    3.917
+   ]
+  }
+ }
+}

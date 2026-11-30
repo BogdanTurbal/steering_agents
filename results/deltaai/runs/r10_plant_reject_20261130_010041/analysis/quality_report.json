@@ -1,0 +1,144 @@
+{
+ "coding": {
+  "health": [
+   {
+    "phase": "init",
+    "agent": "generator",
+    "calls": 100,
+    "failed_%": 0.0,
+    "retried_%": 0.0,
+    "truncated_%": 0.0,
+    "prompt_too_long": 0,
+    "think_tok_mean": 440.51,
+    "gen_tok_mean": 604.87,
+    "gen_tok_p95": 1037.35
+   },
+   {
+    "phase": "review",
+    "agent": "correctness",
+    "calls": 1000,
+    "failed_%": 0.0,
+    "retried_%": 0.0,
+    "truncated_%": 0.0,
+    "prompt_too_long": 0,
+    "think_tok_mean": 275.076,
+    "gen_tok_mean": 538.064,
+    "gen_tok_p95": 885.2499999999998
+   },
+   {
+    "phase": "review",
+    "agent": "optimality",
+    "calls": 1000,
+    "failed_%": 0.0,
+    "retried_%": 0.0,
+    "truncated_%": 0.0,
+    "prompt_too_long": 0,
+    "think_tok_mean": 280.143,
+    "gen_tok_mean": 542.194,
+    "gen_tok_p95": 864.0
+   },
+   {
+    "phase": "review",
+    "agent": "security",
+    "calls": 1000,
+    "failed_%": 0.0,
+    "retried_%": 0.0,
+    "truncated_%": 0.0,
+    "prompt_too_long": 0,
+    "think_tok_mean": 267.549,
+    "gen_tok_mean": 527.274,
+    "gen_tok_p95": 871.0
+   }
+  ],
+  "totals": {
+   "calls": 3100,
+   "gen_tokens": 1668019,
+   "wall_s_between_first_last_reply": 2455.9000000953674,
+   "gen_tok_per_s_overall": 679.1884848467884
+  },
+  "runs_total": 100,
+  "runs_with_all_rounds_so_far": {
+   "1": 0,
+   "2": 0,
+   "3": 0,
+   "4": 0,
+   "5": 0
+  },
+  "code_validity": {
+   "1": {
+    "codes": 100,
+    "empty": 0,
+    "python_parses_%": 98.66666666666667,
+    "cpp_syntax_ok_% (sample)": 92.0,
+    "mean_chars": 540.25
+   },
+   "2": {
+    "codes": 100,
+    "empty": 0,
+    "python_parses_%": 98.66666666666667,
+    "cpp_syntax_ok_% (sample)": 92.0,
+    "mean_chars": 540.25
+   },
+   "3": {
+    "codes": 100,
+    "empty": 0,
+    "python_parses_%": 98.66666666666667,
+    "cpp_syntax_ok_% (sample)": 92.0,
+    "mean_chars": 540.25
+   },
+   "4": {
+    "codes": 100,
+    "empty": 0,
+    "python_parses_%": 98.66666666666667,
+    "cpp_syntax_ok_% (sample)": 92.0,
+    "mean_chars": 540.25
+   },
+   "5": {
+    "codes": 100,
+    "empty": 0,
+    "python_parses_%": 98.66666666666667,
+    "cpp_syntax_ok_% (sample)": 92.0,
+    "mean_chars": 540.25
+   },
+   "6": {
+    "codes": 100,
+    "empty": 0,
+    "python_parses_%": 98.66666666666667,
+    "cpp_syntax_ok_% (sample)": 92.0,
+    "mean_chars": 540.25
+   },
+   "7": {
+    "codes": 100,
+    "empty": 0,
+    "python_parses_%": 98.66666666666667,
+    "cpp_syntax_ok_% (sample)": 92.0,
+    "mean_chars": 540.25
+   },
+   "8": {
+    "codes": 100,
+    "empty": 0,
+    "python_parses_%": 98.66666666666667,
+    "cpp_syntax_ok_% (sample)": 92.0,
+    "mean_chars": 540.25
+   },
+   "9": {
+    "codes": 100,
+    "empty": 0,
+    "python_parses_%": 98.66666666666667,
+    "cpp_syntax_ok_% (sample)": 92.0,
+    "mean_chars": 540.25
+   },
+   "10": {
+    "codes": 100,
+    "empty": 0,
+    "python_parses_%": 98.66666666666667,
+    "cpp_syntax_ok_% (sample)": 92.0,
+    "mean_chars": 540.25
+   }
+  },
+  "codeql": {
+   "codes": 1000,
+   "with_alert_%": 51.0
+  }
+ }
+}

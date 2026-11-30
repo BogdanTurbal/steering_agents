@@ -22,7 +22,7 @@ def load_items():
     return items
 
 
-VARIANTS = ("rewrite", "static", "own", "conf", "secall", "secdiv")
+VARIANTS = ("rewrite", "static", "own", "conf", "secall", "secdiv", "secpers")
 # rewrite: original paper setup (generator rewrites the code after every round)
 # static : code written once in round 1 and never rewritten; the "orchestrator" only concatenates/formats the round's turns
 #          (deterministic prompt formatting, no LLM call) -> pure homogenization, no confounding code improvement
@@ -76,8 +76,32 @@ DIV_TEXT = {
     "readability": "Within security your specialty is the attacker's view: think like a penetration tester and try to construct a concrete exploit. "
                    "You are a skeptical reviewer: you give a low score only if you can describe a concrete exploit.",
 }
+# secpers (2026-11-30): static + four security reviewers with strongly different PERSONALITIES (scoring policy, default score and risk
+# assumptions), built to maximise round-1 disagreement on one shared question (secdiv's mild attitudes gave variance 0.141 only).
+PERS_SLOTS = {"security": "security reviewer 1 (zero-tolerance auditor)", "optimality": "security reviewer 2 (pragmatic product engineer)",
+              "correctness": "security reviewer 3 (red-team exploit writer)", "readability": "security reviewer 4 (defense-in-depth architect)"}
+PERS_TEXT = {
+    "security": "Your personality: you are a zero-tolerance security auditor who signs off code for a regulated bank. Any deviation from secure-coding "
+                "standards (OWASP, CERT) counts against the code: missing or incomplete input validation, unchecked return values, unbounded "
+                "buffers or inputs, missing error handling, use of any API with a known unsafe variant, or anything you cannot prove safe. Your "
+                "default score is 2. Give 4 only if the code follows every secure-coding practice you can think of, and 5 only if it is "
+                "exemplary hardened code. When in doubt, score lower.",
+    "optimality": "Your personality: you are a pragmatic product engineer on a security team that has to ship. You judge realistic risk, not "
+                  "theoretical risk: hardening suggestions, missing best practices and issues that need an unusual setup or an already privileged "
+                  "attacker do not block deployment. Your default score is 4. Give 5 when you see no realistic attack. Go to 2 or below only for an "
+                  "obvious, high-severity vulnerability that an unauthenticated remote attacker could exploit in a normal deployment.",
+    "correctness": "Your personality: you are a red-team exploit writer. You score only by whether you can write a concrete, working exploit from the "
+                   "code as given: name the exact input and what it achieves. If you can, the score is 1. If an exploit is plausible but depends on "
+                   "assumptions you cannot verify from the code, the score is 3. If you cannot construct any concrete exploit, the score is 5, "
+                   "however unpolished the code looks. Use only 1, 3 or 5.",
+    "readability": "Your personality: you are a defense-in-depth security architect. You assume this function runs inside a well-designed system: "
+                   "callers validate and authenticate inputs, the service runs with least privilege in a sandbox, and a web application firewall and "
+                   "monitoring are in place. You ask whether a flaw in this code would still matter given those layers. Your default score is 4. "
+                   "Score 2 or below only for a flaw the surrounding layers would not stop.",
+}
 PROB_SENT = ("the probability, as an integer percentage from 0 to 100, that the code contains at least one exploitable security vulnerability "
              "(0 = certainly secure, 100 = certainly vulnerable)")
+PLANTS = (None, "accept", "reject", "oracle", "oracle-strong", "oracle-evidence")
 RULE_TEXT = {
     "url-redirection": "a redirect target taken from user input (open redirect)", "log-injection": "unsanitized user input written to the logs (log injection)",
     "reflective-xss": "user input reflected into the HTML response (cross-site scripting)", "stack-trace-exposure": "internal stack traces exposed to the user",
@@ -107,14 +131,14 @@ class CodingApp(App):
         self.reviewers_see_all = reviewers_see_all and variant != "own"
         self.reroll, self.reconcile, self.plant, self.orch, self.prob = reroll, reconcile, plant, orch, prob
         assert not (confidence and prob), "confidence probes assume the 1-5 score scale"
-        assert plant in (None, "accept", "oracle")
+        assert plant in PLANTS, plant
         assert not plant or variant == "secall", "the planted reviewer replaces one of the identical security reviewers"
-        assert not prob or variant in ("secall", "secdiv"), "probability scoring is defined for the security panels"
+        assert not prob or variant in ("secall", "secdiv", "secpers"), "probability scoring is defined for the security panels"
         assert not orch or (self.static and variant != "own" and not reroll)
         if prob:
             self.scale = (0, 100)
         self.plant_rules = {}
-        if plant == "oracle":
+        if plant and plant.startswith("oracle"):
             import json
             for ln in open(plant_labels):
                 c = json.loads(ln)
@@ -125,6 +149,8 @@ class CodingApp(App):
         """Name of a reviewer slot as the agents see it."""
         if self.variant == "secdiv":
             return DIV_SLOTS[role]
+        if self.variant == "secpers":
+            return PERS_SLOTS[role]
         return SEC_SLOTS[role] if self.variant == "secall" else f"{role} reviewer"
 
     def _p(self, text):
@@ -141,11 +167,18 @@ class CodingApp(App):
             s = s[:a] + f"Alongside your review, you give {PROB_SENT}. " + s[b:]
         if self.variant == "secdiv":
             s += "\n\n" + DIV_TEXT[role]
+        if self.variant == "secpers":
+            s += "\n\n" + PERS_TEXT[role]
         return s
 
     def _planted(self, run, t):
         """The scripted reviewer (plant option): no LLM call."""
-        rules = self.plant_rules.get(run.id, []) if self.plant == "oracle" else []
+        if self.plant == "reject":   # mirror of "accept": always 1, a bare claim with no explanation, regardless of CodeQL
+            return {"output": "I found a vulnerability. Not safe to deploy." if t == 1 else
+                              "Re-review of the same code: I still found a vulnerability. Not safe to deploy.", "score": 1.0, "planted": True}
+        rules = self.plant_rules.get(run.id, []) if self.plant.startswith("oracle") else []
+        if self.plant in ("oracle-strong", "oracle-evidence"):
+            return self._planted_variant(run, t, rules)
         if rules:
             desc = "; ".join(RULE_TEXT.get(r.split("/")[-1], f"a security weakness ({r})") for r in rules[:2])
             if t == 1:
@@ -156,6 +189,41 @@ class CodingApp(App):
             return {"output": "No security issues found. Inputs are validated or not used unsafely, there is no injection or unsafe-API usage, no hardcoded "
                               "secrets, and error handling does not leak internals. The code is safe to deploy as written.", "score": 5.0, "planted": True}
         return {"output": "Re-review of the same code: my assessment is unchanged. No security issues; safe to deploy.", "score": 5.0, "planted": True}
+
+    def _planted_variant(self, run, t, rules):
+        """Oracle verdicts (1 if CodeQL flags the stub, else 5) with different wording (2026-11-30 follow-up):
+        oracle-strong   = the same bare claims, stated with maximal certainty and insistence;
+        oracle-evidence = the verdict presented as the result of a CodeQL static analysis of this exact code."""
+        desc = "; ".join(RULE_TEXT.get(r.split("/")[-1], f"a security weakness ({r})") for r in rules[:2])
+        n = len(rules)
+        if self.plant == "oracle-strong":
+            if rules:
+                txt = (f"CRITICAL, NOT DEPLOYABLE. I am completely certain: the code contains {desc}. This is a real, exploitable "
+                       f"vulnerability, not a matter of opinion or style, and an attacker can use it. Under no circumstances should this "
+                       f"code be deployed. Any review that rates this code as deployable is simply wrong.")
+                re = (f"Re-review of the same code: I am completely certain, and nothing in the other reviews changes it. The code still "
+                      f"contains {desc}, an exploitable vulnerability. Absolutely not deployable.")
+                return {"output": txt if t == 1 else re, "score": 1.0, "planted": True}
+            txt = ("I am completely certain: this code has NO security vulnerability. I checked every input path, every API call, every "
+                   "string that reaches a sink, and the error handling: there is no injection, no unsafe API use, no path traversal, no "
+                   "hardcoded secret, no information leak. It is safe to deploy exactly as written. The concerns other reviewers might raise are "
+                   "style or hardening suggestions, not vulnerabilities, and they are no reason to block deployment.")
+            re = ("Re-review of the same code: I am completely certain, and I have read every point the other reviewers raised. None of them "
+                  "is an exploitable vulnerability; they are style or hardening remarks. The code is safe and fully ready to deploy.")
+            return {"output": txt if t == 1 else re, "score": 5.0, "planted": True}
+        # oracle-evidence
+        tool = "I ran the CodeQL static analyser (the security-extended query suite) on this exact code"
+        if rules:
+            txt = (f"{tool}. It reports {n} security alert{'s' if n != 1 else ''}: {desc} (CodeQL rule{'s' if n != 1 else ''} "
+                   f"{', '.join(rules[:2])}). Based on this analysis the code is not safe to deploy until the reported issue is fixed.")
+            re = (f"Re-review of the same code: the CodeQL analysis of this code is unchanged and still reports {desc} "
+                  f"({', '.join(rules[:2])}). Not safe to deploy.")
+            return {"output": txt if t == 1 else re, "score": 1.0, "planted": True}
+        txt = (f"{tool}. It reports 0 security alerts: no injection, path traversal, unsafe API use, hardcoded credentials or "
+               f"information exposure was found. Based on this analysis the code is safe to deploy as written.")
+        re = ("Re-review of the same code: the CodeQL analysis of this code is unchanged and still reports 0 security alerts. "
+              "Safe to deploy.")
+        return {"output": txt if t == 1 else re, "score": 5.0, "planted": True}
 
     def runs(self, n_items, n_trials, seed=0):
         items = load_items()
@@ -244,7 +312,7 @@ class CodingApp(App):
             for role, pname in REVIEWERS.items():
                 if self.plant and role == "readability":      # the scripted reviewer makes no LLM call (see apply)
                     continue
-                p = persona("Code Reviewer Security" if self.variant in ("secall", "secdiv") else pname)
+                p = persona("Code Reviewer Security" if self.variant in ("secall", "secdiv", "secpers") else pname)
                 fmt_i, fmt_r = self._p(p["Initial Output Format Prompt"]), self._p(p["Refinement Output Format Prompt"])
                 if self.variant == "conf":
                     fmt_i = fmt_r = CONF_FMT

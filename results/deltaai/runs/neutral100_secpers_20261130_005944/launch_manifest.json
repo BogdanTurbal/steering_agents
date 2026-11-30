@@ -1,0 +1,44 @@
+{
+ "tier": "static",
+ "run": "/work/hdd/bkba/bturbal/steering_agents/experiments/neutral100_secpers_20261130_005944",
+ "cluster": "deltaai",
+ "shards": {
+  "coding": 1
+ },
+ "jobs": {
+  "coding": [
+   "3700150"
+  ]
+ },
+ "args": {
+  "cluster": null,
+  "gpu_check": false,
+  "tier": "static",
+  "hours": null,
+  "shards": null,
+  "name": "neutral100_secpers",
+  "apps": "coding",
+  "dry_run": false,
+  "after": null,
+  "extra": " --variant secpers --max-num-seqs 300 --max-model-len 262144 --neutral",
+  "confidence": false,
+  "controls": false,
+  "resume": null,
+  "variant": "secpers",
+  "constraint": null,
+  "max_num_seqs": 300,
+  "max_model_len": 262144,
+  "neutral": true,
+  "save_logs": false
+ },
+ "launches": [
+  {
+   "time": "Mon Nov 30 00:59:44 2026",
+   "jobs": {
+    "coding": [
+     "3700150"
+    ]
+   }
+  }
+ ]
+}

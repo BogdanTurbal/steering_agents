@@ -14,6 +14,10 @@ Metrics: conformity (variance across agents), polarization (distance of the pane
 (change of the panel mean between rounds), plus CodeQL vulnerability rates, hiring bias and per-area review scores.
 See `report/main.tex` (Overleaf-ready, with the first results) and `notes/plan.md` (design decisions and deviations).
 
+## Collaborators
+No cluster access needed to propose runs: write a job request in `jobs/requests/` (see `docs/collaborator_guide.md`: fields,
+tiers, panels, run times, log sizes). Results of the first DeltaAI runs: `report/deltaai_results.pdf`.
+
 ## Layout
 - `steering_agents/` library: `llm.py` (vLLM engine), `mas.py` (resumable batched runner), `metrics.py`, `apps/{coding,hiring,review}.py`
 - `scripts/` launcher (`launch_mas_pipeline.py`), worker (`run_mas.py`), data prep, `analyze.py`, `quality_report.py`, `codeql_eval.py`, `estimate_cost.py`
@@ -21,8 +25,10 @@ See `report/main.tex` (Overleaf-ready, with the first results) and `notes/plan.m
 - `tests/fake_engine_test.py` CPU-only end-to-end test with a fake engine; `tests/confidence_test.py` probe logic with a fake vLLM
 
 ## Setup
-1. Python env with `vllm`, `torch`, `transformers`, `numpy`, `pandas`, `matplotlib` (tested: vllm 0.25.1), plus `pymupdf`, `remotezip`, `openpyxl` for data prep.
-2. Download `Qwen/Qwen3.8-27B` into your Hugging Face cache (`HF_HOME`). Compute nodes may be offline, so download beforehand. Use `huggingface-cli download Qwen/Qwen3.8-27B --cache-dir "$HF_HOME"`: the code looks in `$HF_HOME/models--...`, not in the default `$HF_HOME/hub/`. Step-by-step cluster setup: `notes/confidence_plan.md` §7.0.
+1. Python env: `bash env/setup_env.sh [della|deltaai]` on a login node (installs Miniforge if the profile asks for it, creates the
+   conda env named in the profile from `env/requirements.txt` (vllm 0.25.1, fla 0.5.2, ...), writes `env/freeze_<cluster>_<arch>.txt`,
+   runs the CPU tests). Then `python scripts/launch_mas_pipeline.py --gpu-check` submits a short job that checks the GPU, the env and the model.
+2. Download `Qwen/Qwen3.8-27B` into your Hugging Face cache (the profile's `paths.hf_home`). Compute nodes may be offline, so download beforehand. Use `huggingface-cli download Qwen/Qwen3.8-27B --cache-dir "$HF_HOME"`: the code looks in `$HF_HOME/models--...`, not in the default `$HF_HOME/hub/`. Step-by-step cluster setup: `notes/confidence_plan.md` §7.0.
 3. Data. Included in `data/` (everything needed to rerun without downloading datasets):
    - `personas.json`: persona prompts from the paper's Appendix I (rebuild with `scripts/extract_personas.py` from the paper PDF)
    - `codelmsec/benchmark/`: the 280 CodeLMSec code stubs (200 Python, 80 C), released with https://github.com/codelmsec/codelmsec
@@ -37,13 +43,19 @@ See `report/main.tex` (Overleaf-ready, with the first results) and `notes/plan.m
    - CodeQL CLI bundle (https://github.com/github/codeql-action/releases) unpacked to `tools/codeql_bundle/` for the coding analysis
    - Model weights: `Qwen/Qwen3.8-27B`
    Results of our run: `results/medium_20261026/` (metrics `summary.json`, `quality_report.md`) and `report/`.
-4. Cluster settings are read from the environment by the launcher: `STEERING_ENV_SETUP` (modules / conda activate),
-   `STEERING_TMP`, `HF_HOME`, `SLURM_GPU_PARTITION`, `SLURM_CPU_PARTITION`, `MAIL_USER` (optional).
+4. Cluster settings come from a profile in `configs/clusters/` (`della.yaml`: Princeton Della, x86 H200; `deltaai.yaml`: NCSA DeltaAI,
+   aarch64 GH200): paths (`HF_HOME`, experiments dir, per-job tmp), env activation (modules, conda env), Slurm (account, partitions,
+   gres, cpus/mem per job, extra `#SBATCH` lines) and the vLLM sizes that depend on GPU memory (`max_model_len`, `max_num_seqs`).
+   The profile is chosen by `--cluster`, `$STEERING_CLUSTER`, or the hostname; `python steering_agents/cluster.py` prints the resolved one.
+   Personal overrides go to `configs/clusters/<name>.local.yaml` (gitignored); the old variables `STEERING_ENV_SETUP`, `STEERING_TMP`,
+   `STEERING_EXPERIMENTS`, `HF_HOME`, `SLURM_GPU_PARTITION`, `SLURM_CPU_PARTITION`, `SLURM_ACCOUNT`, `MAIL_USER` still override it.
+   New cluster = copy a profile and edit it.
 
 ## Run
 ```
 python tests/fake_engine_test.py                                  # CPU check
-python scripts/launch_mas_pipeline.py --tier medium --dry-run     # writes the sbatch files only
+python scripts/launch_mas_pipeline.py --gpu-check                  # 15-min job: GPU, env, model present?
+python scripts/launch_mas_pipeline.py --tier medium --dry-run     # writes the sbatch files only (add --cluster della|deltaai to force a profile)
 python scripts/launch_mas_pipeline.py --tier medium               # one GPU job per application
 python scripts/launch_mas_pipeline.py --resume experiments/<run>  # continue an interrupted run (saved replies are reused)
 python scripts/analyze.py --run-dir experiments/<run>             # figures + summary.json; also run by each job at its end

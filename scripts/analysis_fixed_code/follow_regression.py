@@ -7,7 +7,9 @@ Uncertainty: cluster bootstrap over stubs (all rows of a stub are resampled toge
 """
 import collections, json, random, statistics as st
 
-E_ = "/scratch/gpfs/KOROLOVA/bt4811/steering_agents/experiments/"
+import os as _os, sys as _sys; _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", ".."))
+from steering_agents.cluster import experiments_dir as _exp_dir   # profile in configs/clusters/ (or $STEERING_EXPERIMENTS)
+E_ = _exp_dir().rstrip("/") + "/"
 
 
 def load(d, app, agents, T, cond=None):

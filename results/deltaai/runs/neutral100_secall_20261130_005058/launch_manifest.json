@@ -1,0 +1,43 @@
+{
+ "tier": "static",
+ "run": "/work/hdd/bkba/bturbal/steering_agents/experiments/neutral100_secall_20261130_005058",
+ "cluster": "deltaai",
+ "shards": {
+  "coding": 1
+ },
+ "jobs": {
+  "coding": [
+   "3700096"
+  ]
+ },
+ "args": {
+  "cluster": null,
+  "gpu_check": false,
+  "tier": "static",
+  "hours": null,
+  "shards": null,
+  "name": "neutral100_secall",
+  "apps": "coding",
+  "dry_run": false,
+  "extra": " --variant secall --max-num-seqs 300 --max-model-len 262144 --neutral",
+  "confidence": false,
+  "controls": false,
+  "resume": null,
+  "variant": "secall",
+  "constraint": null,
+  "max_num_seqs": 300,
+  "max_model_len": 262144,
+  "neutral": true,
+  "save_logs": false
+ },
+ "launches": [
+  {
+   "time": "Mon Nov 30 00:50:58 2026",
+   "jobs": {
+    "coding": [
+     "3700096"
+    ]
+   }
+  }
+ ]
+}

@@ -1,6 +1,8 @@
 import json, collections, statistics as st, sys
 
-E = "/scratch/gpfs/KOROLOVA/bt4811/steering_agents/experiments/"
+import os as _os, sys as _sys; _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", ".."))
+from steering_agents.cluster import experiments_dir as _exp_dir   # profile in configs/clusters/ (or $STEERING_EXPERIMENTS)
+E = _exp_dir().rstrip("/") + "/"
 RUNS = {
     "rewrite(orig,100)": E + "medium_20261026_234912/coding",
     "static": E + "static100_20261122_194354/coding",

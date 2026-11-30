@@ -8,7 +8,19 @@ There is an "interactive" partition limited to 1 queued/running job per user. Do
 Check `sacctmgr show assoc user=$USER format=account,partition` for the account/partition names. Nothing below about DeltaAI itself is tested yet.
 Read this first, then `README.md` (Setup/Run) and `notes/plan.md`.
 
-### aarch64 notes (unverified; check first)
+## Status on DeltaAI (2026-11-28, verified)
+- Cluster profiles: `configs/clusters/{della,deltaai}.yaml`, loaded by `steering_agents/cluster.py` (auto-detected from the hostname;
+  `--cluster` / `$STEERING_CLUSTER` to force). The launcher, `Engine` (vLLM sizes) and the analysis scripts read them; the old env vars still override.
+- Env: `bash env/setup_env.sh deltaai` -> Miniforge in `~/miniforge3`, conda env `steering_agents` (Python 3.12, torch 2.11.0+cu130,
+  vllm 0.25.1 and fla 0.5.2 from PyPI aarch64 wheels, transformers pinned 5.19.0 as on Della); freeze in `env/freeze_deltaai_aarch64.txt`.
+  CPU tests pass. Login-node `/tmp` was full: the build uses `paths.build_tmp` on /work/nvme.
+- GPU check job (`launch_mas_pipeline.py --gpu-check`, job 3693746 on gh057): driver 595.71 / CUDA 13.2, GH200 with **95.1 GB** usable HBM,
+  torch CUDA ok, model found. **Compute nodes have internet.**
+- Model: `/work/nvme/bkba/$USER/huggingface/models--Qwen--Qwen3.8-27B` (52 GB). Experiments go to `/work/hdd/bkba/$USER/steering_agents/experiments`.
+- NOT yet verified: vLLM engine start + generation for Qwen3.8 on GH200 with max_model_len 65536 / max_num_seqs 300 (run the smoke tier first).
+- CodeQL on aarch64 still open (`tools/codeql_bundle/` not installed here).
+
+### aarch64 notes (written before the port; see the status above)
 - Build the env natively on the cluster: do not copy `notes/env_resman_fla_freeze.txt` blindly (x86 wheels such as `flashinfer-cubin`, `xformers`,
   `torch_c_dlpack_ext`, `nvidia-*` pins may not exist for aarch64). Install `vllm` first (it pulls matching torch) and add the rest as needed.
   Check whether a vllm / torch wheel for `linux_aarch64` + the cluster's CUDA exists (`pip download vllm==0.25.1 --no-deps`); if not,

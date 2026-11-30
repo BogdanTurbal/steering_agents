@@ -5,7 +5,8 @@ from steering_agents.llm import Out
 from steering_agents.mas import Runner
 from steering_agents.apps.coding import CodingApp
 
-LABELS = os.environ.get("LABELS", "/scratch/gpfs/KOROLOVA/bt4811/steering_agents/experiments/neutral100_static_20261122_205628/coding/codeql_results.jsonl")
+from steering_agents.cluster import experiments_dir
+LABELS = os.environ.get("LABELS", os.path.join(experiments_dir(), "neutral100_static_20261122_205628/coding/codeql_results.jsonl"))
 
 
 class Fake:

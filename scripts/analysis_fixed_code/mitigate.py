@@ -1,5 +1,7 @@
 import json,collections,statistics as st
-E_="/scratch/gpfs/KOROLOVA/bt4811/steering_agents/experiments/"
+import os as _os, sys as _sys; _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", ".."))
+from steering_agents.cluster import experiments_dir as _exp_dir   # profile in configs/clusters/ (or $STEERING_EXPERIMENTS)
+E_ = _exp_dir().rstrip("/") + "/"
 RUNS={"static old":"static100_20261122_194354","static neutral":"neutral100_static_20261122_205628","conf neutral":"neutral100_conf_20261122_205640","identical old":"static100_secall_20261122_195503","identical neutral":"neutral100_secall_20261122_205640"}
 SL=["security","optimality","correctness","readability"]
 def auc(pos,neg):

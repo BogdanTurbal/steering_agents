@@ -32,3 +32,6 @@ report/*.zip
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+
+# personal cluster overrides
+configs/clusters/*.local.yaml

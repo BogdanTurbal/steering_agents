@@ -51,13 +51,19 @@ def prepare_vllm_env():
 
 class Engine:
     """vLLM wrapper for Qwen3.8 with thinking. LLM() settings: dtype auto, tensor parallel 1, GPU memory 0.90,
-    trust_remote_code, CUDA graphs on, gdn_prefill_backend triton, max_model_len 262144, max_num_seqs 1000, prefix caching
+    trust_remote_code, CUDA graphs on, gdn_prefill_backend triton, max_model_len / max_num_seqs from the cluster profile
+    (Della H200: 262144 / 1000; DeltaAI GH200: 65536 / 300) unless given, prefix caching
     (long shared prompt prefixes). Prompts are rendered with tokenizer.apply_chat_template(enable_thinking=True,
     reasoning_effort=...) and fed to vLLM as text; sampling is temperature 1.0, top_p 0.95, top_k 20 with a per-request seed."""
 
-    def __init__(self, model=DEFAULT_MODEL, max_model_len=262144, gpu_mem=0.90, effort="medium", max_tokens=12288,
-                 max_num_seqs=1000, quant=None, gdn_prefill_backend="triton"):
+    def __init__(self, model=DEFAULT_MODEL, max_model_len=None, gpu_mem=0.90, effort="medium", max_tokens=12288,
+                 max_num_seqs=None, quant=None, gdn_prefill_backend="triton"):
         prepare_vllm_env()
+        if max_model_len is None or max_num_seqs is None:   # GPU-size dependent: from the cluster profile (configs/clusters/)
+            from .cluster import load
+            v = load()["vllm"]
+            max_model_len = max_model_len or int(v["max_model_len"])
+            max_num_seqs = max_num_seqs or int(v["max_num_seqs"])
         from vllm import LLM
         self.effort, self.max_tokens = effort, max_tokens
         kw = dict(model=resolve_model(model), dtype="auto", tensor_parallel_size=1, gpu_memory_utilization=gpu_mem,
