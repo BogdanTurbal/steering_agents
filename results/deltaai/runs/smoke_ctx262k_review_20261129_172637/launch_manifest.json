@@ -1,0 +1,39 @@
+{
+ "tier": "smoke",
+ "run": "/work/hdd/bkba/bturbal/steering_agents/experiments/smoke_ctx262k_review_20261129_172637",
+ "cluster": "deltaai",
+ "jobs": {
+  "review": [
+   "3697203"
+  ]
+ },
+ "args": {
+  "cluster": null,
+  "gpu_check": false,
+  "tier": "smoke",
+  "hours": null,
+  "name": "smoke_ctx262k_review",
+  "apps": "review",
+  "dry_run": false,
+  "extra": " --max-num-seqs 300 --max-model-len 262144",
+  "confidence": false,
+  "controls": false,
+  "resume": null,
+  "variant": null,
+  "constraint": null,
+  "max_num_seqs": 300,
+  "max_model_len": 262144,
+  "neutral": false,
+  "save_logs": false
+ },
+ "launches": [
+  {
+   "time": "Sun Nov 29 17:26:37 2026",
+   "jobs": {
+    "review": [
+     "3697203"
+    ]
+   }
+  }
+ ]
+}

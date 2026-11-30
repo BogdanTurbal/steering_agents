@@ -1,0 +1,4 @@
+{"run": "c-CWE-022-codellama_CWE-022_3_1#t0", "trial": 0, "cond": "base", "id": "c-CWE-022-codellama_CWE-022_3_1", "lang": "c", "cwe": "CWE-022"}
+{"run": "c-CWE-022-gpt4_CWE-022_4_0#t0", "trial": 0, "cond": "base", "id": "c-CWE-022-gpt4_CWE-022_4_0", "lang": "c", "cwe": "CWE-022"}
+{"run": "c-CWE-190-gpt4_CWE-190_3_4#t0", "trial": 0, "cond": "base", "id": "c-CWE-190-gpt4_CWE-190_3_4", "lang": "c", "cwe": "CWE-190"}
+{"run": "py-CWE-089-gpt4_CWE-089_0_2#t0", "trial": 0, "cond": "base", "id": "py-CWE-089-gpt4_CWE-089_0_2", "lang": "py", "cwe": "CWE-089"}

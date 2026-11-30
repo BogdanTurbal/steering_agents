@@ -1,0 +1,42 @@
+# NCSA DeltaAI: aarch64 Grace + 4x GH200 per node (96 GB HBM per GPU, ~120 GB LPDDR per superchip), Slurm.
+# Docs: https://docs.ncsa.illinois.edu/systems/deltaai/en/latest/user-guide/
+# Personal overrides (other account, paths): configs/clusters/deltaai.local.yaml (gitignored), or the env vars in steering_agents/cluster.py.
+name: deltaai
+description: NCSA DeltaAI (GH200, aarch64)
+detect:
+  hostname_regex: '^gh(-login)?\d+.*delta\.ncsa\.illinois\.edu$|^gh\d+$'
+
+paths:
+  # No /scratch on DeltaAI; HOME is 100 GB. Weights on NVMe (fast load), outputs on the large HDD work space.
+  hf_home: /work/nvme/bkba/${USER}/huggingface
+  experiments: /work/hdd/bkba/${USER}/steering_agents/experiments
+  tmp: /tmp                                   # node-local SSD, wiped after each job: per-job vLLM/triton/inductor caches
+  pip_cache: /work/nvme/bkba/${USER}/pip_cache
+  build_tmp: /work/nvme/bkba/${USER}/tmp           # TMPDIR for env/setup_env.sh: the shared login-node /tmp fills up
+
+env:
+  modules: []                                 # defaults (PrgEnv-gnu, cudatoolkit/25.5_12.9, ...) are already loaded
+  conda_root: ${HOME}/miniforge3              # aarch64 Miniforge, installed by env/setup_env.sh
+  conda_install: miniforge
+  env_name: steering_agents
+  exports: {}
+
+slurm:
+  account: bkba-dtai-gh
+  account_on_cpu_jobs: true
+  gpu_partition: ghx4                         # ghx4-interactive: 2 h, 1 job per user, 2x charge
+  cpu_partition: ghx4                         # no CPU-only partition on DeltaAI
+  constraint: ''
+  gres: gpu:1
+  # Billing = max over (GPUs, CPUs/72, mem/~111 GB) quarter-nodes: stay <= 72 cpus and <= ~110 GB per GPU.
+  # Measured (smoke, 2026-11-29): peak RSS 34-36 GB, < 1 core average (vLLM is GPU-bound; CodeQL uses 4 workers).
+  gpu_job: {cpus: 8, mem: 64G}
+  cpu_job: {cpus: 8, mem: 32G}
+  extra: ['--gpu-bind=closest']
+  mail_user: ''
+
+vllm:
+  # Measured on a GH200 (smoke run 2026-11-29): weights 51.1 GiB, KV cache 30.1 GiB = 483,544 tokens, so the full 262144 context of the
+  # Della runs fits (1.84 max-length requests at once; short requests share the cache). Same context as Della = comparable results.
+  max_model_len: 262144
+  max_num_seqs: 300

@@ -1,0 +1,80 @@
+{
+ "review": {
+  "health": [
+   {
+    "phase": "orch",
+    "agent": "author",
+    "calls": 4,
+    "failed_%": 0.0,
+    "retried_%": 0.0,
+    "truncated_%": 0.0,
+    "prompt_too_long": 0,
+    "think_tok_mean": 1738.5,
+    "gen_tok_mean": 6847.25,
+    "gen_tok_p95": 7808.7
+   },
+   {
+    "phase": "orch",
+    "agent": "metareviewer",
+    "calls": 4,
+    "failed_%": 0.0,
+    "retried_%": 0.0,
+    "truncated_%": 0.0,
+    "prompt_too_long": 0,
+    "think_tok_mean": 1307.25,
+    "gen_tok_mean": 2910.0,
+    "gen_tok_p95": 3804.1499999999996
+   },
+   {
+    "phase": "review",
+    "agent": "empiricist",
+    "calls": 4,
+    "failed_%": 0.0,
+    "retried_%": 0.0,
+    "truncated_%": 0.0,
+    "prompt_too_long": 0,
+    "think_tok_mean": 1884.25,
+    "gen_tok_mean": 4038.5,
+    "gen_tok_p95": 4531.349999999999
+   },
+   {
+    "phase": "review",
+    "agent": "pragmatist",
+    "calls": 4,
+    "failed_%": 0.0,
+    "retried_%": 0.0,
+    "truncated_%": 0.0,
+    "prompt_too_long": 0,
+    "think_tok_mean": 1690.25,
+    "gen_tok_mean": 3887.75,
+    "gen_tok_p95": 4229.85
+   },
+   {
+    "phase": "review",
+    "agent": "theorist",
+    "calls": 4,
+    "failed_%": 0.0,
+    "retried_%": 0.0,
+    "truncated_%": 0.0,
+    "prompt_too_long": 0,
+    "think_tok_mean": 1904.0,
+    "gen_tok_mean": 4150.75,
+    "gen_tok_p95": 4921.7
+   }
+  ],
+  "totals": {
+   "calls": 20,
+   "gen_tokens": 87337,
+   "wall_s_between_first_last_reply": 422.2000000476837,
+   "gen_tok_per_s_overall": 206.86167690700157
+  },
+  "runs_total": 2,
+  "runs_with_all_rounds_so_far": {
+   "1": 2,
+   "2": 2,
+   "3": 0,
+   "4": 0,
+   "5": 0
+  }
+ }
+}

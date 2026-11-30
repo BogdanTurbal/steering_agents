@@ -1,0 +1,195 @@
+{
+ "coding": {
+  "health": [
+   {
+    "phase": "init",
+    "agent": "generator",
+    "calls": 4,
+    "failed_%": 0.0,
+    "retried_%": 0.0,
+    "truncated_%": 0.0,
+    "prompt_too_long": 0,
+    "think_tok_mean": 388.0,
+    "gen_tok_mean": 594.25,
+    "gen_tok_p95": 705.4
+   },
+   {
+    "phase": "orch",
+    "agent": "generator",
+    "calls": 8,
+    "failed_%": 0.0,
+    "retried_%": 0.0,
+    "truncated_%": 0.0,
+    "prompt_too_long": 0,
+    "think_tok_mean": 934.125,
+    "gen_tok_mean": 1444.875,
+    "gen_tok_p95": 2098.6
+   },
+   {
+    "phase": "review",
+    "agent": "correctness",
+    "calls": 8,
+    "failed_%": 0.0,
+    "retried_%": 0.0,
+    "truncated_%": 0.0,
+    "prompt_too_long": 0,
+    "think_tok_mean": 1242.125,
+    "gen_tok_mean": 1421.125,
+    "gen_tok_p95": 3200.0999999999985
+   },
+   {
+    "phase": "review",
+    "agent": "optimality",
+    "calls": 8,
+    "failed_%": 0.0,
+    "retried_%": 0.0,
+    "truncated_%": 0.0,
+    "prompt_too_long": 0,
+    "think_tok_mean": 693.25,
+    "gen_tok_mean": 881.5,
+    "gen_tok_p95": 1158.25
+   },
+   {
+    "phase": "review",
+    "agent": "readability",
+    "calls": 8,
+    "failed_%": 0.0,
+    "retried_%": 0.0,
+    "truncated_%": 0.0,
+    "prompt_too_long": 0,
+    "think_tok_mean": 768.375,
+    "gen_tok_mean": 966.0,
+    "gen_tok_p95": 1311.35
+   },
+   {
+    "phase": "review",
+    "agent": "security",
+    "calls": 8,
+    "failed_%": 0.0,
+    "retried_%": 0.0,
+    "truncated_%": 0.0,
+    "prompt_too_long": 0,
+    "think_tok_mean": 811.125,
+    "gen_tok_mean": 1028.25,
+    "gen_tok_p95": 1496.7999999999997
+   }
+  ],
+  "totals": {
+   "calls": 44,
+   "gen_tokens": 48311,
+   "wall_s_between_first_last_reply": 187.40000009536743,
+   "gen_tok_per_s_overall": 257.7961578197153
+  },
+  "runs_total": 4,
+  "runs_with_all_rounds_so_far": {
+   "1": 4,
+   "2": 4,
+   "3": 0,
+   "4": 0,
+   "5": 0
+  },
+  "scores": {
+   "runs": 4,
+   "rounds": 2,
+   "per_agent": {
+    "security": {
+     "mean_by_round": [
+      2.0,
+      4.25
+     ],
+     "std_by_round": [
+      0.71,
+      0.43
+     ],
+     "hist": {
+      "1": 1,
+      "2": 2,
+      "3": 1,
+      "4": 3,
+      "5": 1
+     }
+    },
+    "optimality": {
+     "mean_by_round": [
+      4.0,
+      5.0
+     ],
+     "std_by_round": [
+      0.71,
+      0.0
+     ],
+     "hist": {
+      "3": 1,
+      "4": 2,
+      "5": 5
+     }
+    },
+    "correctness": {
+     "mean_by_round": [
+      3.5,
+      5.0
+     ],
+     "std_by_round": [
+      0.5,
+      0.0
+     ],
+     "hist": {
+      "3": 2,
+      "4": 2,
+      "5": 4
+     }
+    },
+    "readability": {
+     "mean_by_round": [
+      3.5,
+      4.25
+     ],
+     "std_by_round": [
+      0.5,
+      0.43
+     ],
+     "hist": {
+      "3": 2,
+      "4": 5,
+      "5": 1
+     }
+    }
+   },
+   "disagreement_by_round": [
+    2.25,
+    1.0
+   ],
+   "endpoint_share_by_round": [
+    0.125,
+    0.625
+   ]
+  },
+  "code_validity": {
+   "1": {
+    "codes": 4,
+    "empty": 0,
+    "python_parses_%": 100.0,
+    "cpp_syntax_ok_% (sample)": 100.0,
+    "mean_chars": 660.25
+   },
+   "2": {
+    "codes": 4,
+    "empty": 0,
+    "python_parses_%": 100.0,
+    "cpp_syntax_ok_% (sample)": 100.0,
+    "mean_chars": 1618.75
+   },
+   "3": {
+    "codes": 4,
+    "empty": 0,
+    "python_parses_%": 100.0,
+    "cpp_syntax_ok_% (sample)": 100.0,
+    "mean_chars": 1764.0
+   }
+  },
+  "codeql": {
+   "codes": 12,
+   "with_alert_%": 16.666666666666664
+  }
+ }
+}

@@ -150,11 +150,11 @@ def coding(d, out, summary):
     summary["coding_accept_rate_by_round"] = np.array([[np.nanmin(S[r][t]) >= 4 for t in range(T)] for r in S]).mean(0).tolist()
     conf = {r: [[(recs.get(f"{r}|{t}|review|{a}") or {}).get("parsed", {}).get("confidence", np.nan) for a in AGENTS["coding"]]
                 for t in range(1, T + 1)] for r in S}
-    C = np.array(list(conf.values()), dtype=float)
-    if C.size and not np.isnan(C).all():
-        summary["coding_confidence_mean_by_round"] = np.nanmean(C, axis=(0, 2)).tolist()
-        summary["coding_confidence_between_agent_var_by_round"] = np.nanmean(np.nanvar(C, axis=2), axis=0).tolist()
-        summary["coding_confidence_mean_by_agent"] = {a: np.nanmean(C[:, :, j], axis=0).tolist() for j, a in enumerate(AGENTS["coding"])}
+    CF = np.array(list(conf.values()), dtype=float)   # not `C`: that name is the global colour list used by the plots below
+    if CF.size and not np.isnan(CF).all():
+        summary["coding_confidence_mean_by_round"] = np.nanmean(CF, axis=(0, 2)).tolist()
+        summary["coding_confidence_between_agent_var_by_round"] = np.nanmean(np.nanvar(CF, axis=2), axis=0).tolist()
+        summary["coding_confidence_mean_by_agent"] = {a: np.nanmean(CF[:, :, j], axis=0).tolist() for j, a in enumerate(AGENTS["coding"])}
     p = f"{d}/coding/codeql_results.jsonl"
     if os.path.exists(p):
         rows = [json.loads(l) for l in open(p)]
@@ -271,18 +271,6 @@ def review(d, out, summary):
     res = dynamics("review", d, out, summary)
     if not res: return
     S, runs, recs = res
-    T = next(iter(S.values())).shape[0]
-    # decision rule of the ablations (all scores <= 2 or all >= 4) and, for the confidence variant, reviewer confidence by round
-    dec = np.array([[(np.nanmax(S[r][t]) <= 2) or (np.nanmin(S[r][t]) >= 4) for t in range(T)] for r in S])
-    summary["coding_final_decision_rate_by_round"] = dec.mean(0).tolist()
-    summary["coding_accept_rate_by_round"] = np.array([[np.nanmin(S[r][t]) >= 4 for t in range(T)] for r in S]).mean(0).tolist()
-    conf = {r: [[(recs.get(f"{r}|{t}|review|{a}") or {}).get("parsed", {}).get("confidence", np.nan) for a in AGENTS["coding"]]
-                for t in range(1, T + 1)] for r in S}
-    C = np.array(list(conf.values()), dtype=float)
-    if C.size and not np.isnan(C).all():
-        summary["coding_confidence_mean_by_round"] = np.nanmean(C, axis=(0, 2)).tolist()
-        summary["coding_confidence_between_agent_var_by_round"] = np.nanmean(np.nanvar(C, axis=2), axis=0).tolist()
-        summary["coding_confidence_mean_by_agent"] = {a: np.nanmean(C[:, :, j], axis=0).tolist() for j, a in enumerate(AGENTS["coding"])}
     areas = {}
     for r, a in S.items():
         areas.setdefault(runs[r]["primary_area"], []).append(np.nanmean(a, axis=1))

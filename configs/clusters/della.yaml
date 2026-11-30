@@ -1,0 +1,35 @@
+# Princeton Della: x86_64, the original cluster (all results up to 2026-11-28 were produced here on 1x H200 141 GB).
+# Personal overrides: configs/clusters/della.local.yaml (gitignored), or the env vars listed in steering_agents/cluster.py.
+name: della
+description: Princeton Della (H200, x86_64)
+detect:
+  hostname_regex: 'della'
+
+paths:
+  hf_home: /scratch/gpfs/KOROLOVA/${USER}/huggingface
+  experiments: ${REPO}/experiments            # the repo itself lives on /scratch/gpfs there
+  tmp: ${REPO}/tmp                            # per-job cache dirs (steering_<jobid>) under it
+  pip_cache: ''
+
+env:
+  modules: [anaconda3, cudatoolkit/13.0]
+  conda_root: ''                              # '' = from the anaconda3 module ($(conda info --base))
+  conda_install: none
+  env_name: resman_fla                        # the working env (freeze: notes/env_resman_fla_freeze.txt)
+  exports: {}
+
+slurm:
+  account: ailab-c-korolova
+  account_on_cpu_jobs: false                  # the cpu partition rejects the ailab account
+  gpu_partition: ailab                        # "gpu" was rejected by sbatch
+  cpu_partition: cpu
+  constraint: ''                              # e.g. gpu80: then --constraint and NO --partition (with the vllm sizes below reduced)
+  gres: gpu:1
+  gpu_job: {cpus: 8, mem: 128G}
+  cpu_job: {cpus: 8, mem: 32G}
+  extra: []
+  mail_user: ''
+
+vllm:
+  max_model_len: 262144
+  max_num_seqs: 1000

@@ -1,0 +1,44 @@
+{
+ "tier": "debate10",
+ "run": "/work/hdd/bkba/bturbal/steering_agents/experiments/r10_plant_reject_20261130_010041",
+ "cluster": "deltaai",
+ "shards": {
+  "coding": 1
+ },
+ "jobs": {
+  "coding": [
+   "3700155"
+  ]
+ },
+ "args": {
+  "cluster": null,
+  "gpu_check": false,
+  "tier": "debate10",
+  "hours": "4",
+  "shards": null,
+  "name": "r10_plant_reject",
+  "apps": "coding",
+  "dry_run": false,
+  "after": null,
+  "extra": "--plant reject --variant secall --max-num-seqs 300 --max-model-len 262144 --neutral",
+  "confidence": false,
+  "controls": false,
+  "resume": null,
+  "variant": "secall",
+  "constraint": null,
+  "max_num_seqs": 300,
+  "max_model_len": 262144,
+  "neutral": true,
+  "save_logs": false
+ },
+ "launches": [
+  {
+   "time": "Mon Nov 30 01:00:41 2026",
+   "jobs": {
+    "coding": [
+     "3700155"
+    ]
+   }
+  }
+ ]
+}

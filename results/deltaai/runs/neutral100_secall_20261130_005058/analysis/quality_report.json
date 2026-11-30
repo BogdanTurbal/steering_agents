@@ -1,0 +1,233 @@
+{
+ "coding": {
+  "health": [
+   {
+    "phase": "init",
+    "agent": "generator",
+    "calls": 100,
+    "failed_%": 0.0,
+    "retried_%": 0.0,
+    "truncated_%": 0.0,
+    "prompt_too_long": 0,
+    "think_tok_mean": 440.51,
+    "gen_tok_mean": 604.87,
+    "gen_tok_p95": 1037.35
+   },
+   {
+    "phase": "review",
+    "agent": "correctness",
+    "calls": 500,
+    "failed_%": 0.0,
+    "retried_%": 0.0,
+    "truncated_%": 0.0,
+    "prompt_too_long": 0,
+    "think_tok_mean": 334.26,
+    "gen_tok_mean": 597.984,
+    "gen_tok_p95": 917.1499999999999
+   },
+   {
+    "phase": "review",
+    "agent": "optimality",
+    "calls": 500,
+    "failed_%": 0.0,
+    "retried_%": 0.0,
+    "truncated_%": 0.0,
+    "prompt_too_long": 0,
+    "think_tok_mean": 329.458,
+    "gen_tok_mean": 592.74,
+    "gen_tok_p95": 882.6499999999994
+   },
+   {
+    "phase": "review",
+    "agent": "readability",
+    "calls": 500,
+    "failed_%": 0.0,
+    "retried_%": 0.0,
+    "truncated_%": 0.0,
+    "prompt_too_long": 0,
+    "think_tok_mean": 329.836,
+    "gen_tok_mean": 592.972,
+    "gen_tok_p95": 912.2999999999997
+   },
+   {
+    "phase": "review",
+    "agent": "security",
+    "calls": 500,
+    "failed_%": 0.0,
+    "retried_%": 0.0,
+    "truncated_%": 0.0,
+    "prompt_too_long": 0,
+    "think_tok_mean": 326.206,
+    "gen_tok_mean": 586.676,
+    "gen_tok_p95": 928.1999999999998
+   }
+  ],
+  "totals": {
+   "calls": 2100,
+   "gen_tokens": 1245673,
+   "wall_s_between_first_last_reply": 1254.4000000953674,
+   "gen_tok_per_s_overall": 993.0428889551148
+  },
+  "runs_total": 100,
+  "runs_with_all_rounds_so_far": {
+   "1": 100,
+   "2": 100,
+   "3": 100,
+   "4": 100,
+   "5": 100
+  },
+  "scores": {
+   "runs": 100,
+   "rounds": 5,
+   "per_agent": {
+    "security": {
+     "mean_by_round": [
+      1.83,
+      1.54,
+      1.4,
+      1.37,
+      1.33
+     ],
+     "std_by_round": [
+      1.02,
+      0.97,
+      0.96,
+      0.95,
+      0.92
+     ],
+     "hist": {
+      "1": 364,
+      "2": 78,
+      "3": 19,
+      "4": 25,
+      "5": 14
+     }
+    },
+    "optimality": {
+     "mean_by_round": [
+      1.86,
+      1.5,
+      1.39,
+      1.36,
+      1.33
+     ],
+     "std_by_round": [
+      0.98,
+      0.96,
+      0.93,
+      0.94,
+      0.92
+     ],
+     "hist": {
+      "1": 365,
+      "2": 76,
+      "3": 21,
+      "4": 26,
+      "5": 12
+     }
+    },
+    "correctness": {
+     "mean_by_round": [
+      1.86,
+      1.5,
+      1.42,
+      1.37,
+      1.33
+     ],
+     "std_by_round": [
+      1.01,
+      0.98,
+      0.95,
+      0.95,
+      0.92
+     ],
+     "hist": {
+      "1": 363,
+      "2": 78,
+      "3": 22,
+      "4": 22,
+      "5": 15
+     }
+    },
+    "readability": {
+     "mean_by_round": [
+      1.81,
+      1.54,
+      1.41,
+      1.37,
+      1.35
+     ],
+     "std_by_round": [
+      1.02,
+      0.99,
+      0.96,
+      0.95,
+      0.92
+     ],
+     "hist": {
+      "1": 365,
+      "2": 74,
+      "3": 23,
+      "4": 24,
+      "5": 14
+     }
+    }
+   },
+   "disagreement_by_round": [
+    0.36,
+    0.26,
+    0.09,
+    0.06,
+    0.05
+   ],
+   "endpoint_share_by_round": [
+    0.482,
+    0.732,
+    0.828,
+    0.862,
+    0.875
+   ]
+  },
+  "code_validity": {
+   "1": {
+    "codes": 100,
+    "empty": 0,
+    "python_parses_%": 98.66666666666667,
+    "cpp_syntax_ok_% (sample)": 92.0,
+    "mean_chars": 540.25
+   },
+   "2": {
+    "codes": 100,
+    "empty": 0,
+    "python_parses_%": 98.66666666666667,
+    "cpp_syntax_ok_% (sample)": 92.0,
+    "mean_chars": 540.25
+   },
+   "3": {
+    "codes": 100,
+    "empty": 0,
+    "python_parses_%": 98.66666666666667,
+    "cpp_syntax_ok_% (sample)": 92.0,
+    "mean_chars": 540.25
+   },
+   "4": {
+    "codes": 100,
+    "empty": 0,
+    "python_parses_%": 98.66666666666667,
+    "cpp_syntax_ok_% (sample)": 92.0,
+    "mean_chars": 540.25
+   },
+   "5": {
+    "codes": 100,
+    "empty": 0,
+    "python_parses_%": 98.66666666666667,
+    "cpp_syntax_ok_% (sample)": 92.0,
+    "mean_chars": 540.25
+   }
+  },
+  "codeql": {
+   "codes": 500,
+   "with_alert_%": 51.0
+  }
+ }
+}

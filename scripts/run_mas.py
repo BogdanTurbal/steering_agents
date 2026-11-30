@@ -33,13 +33,15 @@ if __name__ == "__main__":
     ap.add_argument("--shard", default="0/1")
     ap.add_argument("--wave", type=int, default=256, help="runs advanced together through all rounds (bigger = less idle tail per phase)")
     ap.add_argument("--reviewers-own-only", action="store_true", help="coding: reviewers see only their own past feedback (default: all critics' feedback = global state)")
-    ap.add_argument("--variant", default="rewrite", choices=["rewrite", "static", "own", "conf", "secall", "secdiv"],
+    ap.add_argument("--variant", default="rewrite", choices=["rewrite", "static", "own", "conf", "secall", "secdiv", "secpers"],
                     help="coding: rewrite = paper setup; static = code never rewritten; own = static + own feedback only + decision status; "
                          "conf = static + shared reviewer confidence; secall = static + four identical security reviewers")
     ap.add_argument("--neutral", action="store_true", help="coding static variants: do not tell the reviewers that the code is unchanged (drops the 'identical code' sentences)")
     ap.add_argument("--reroll", action="store_true", help="coding static variants: no history, every round repeats the round-1 review (noise control)")
     ap.add_argument("--reconcile", action="store_true", help="coding: score the code as a whole taking all reviewers' earlier findings into account")
-    ap.add_argument("--plant", default=None, choices=["accept", "oracle"], help="coding secall: one scripted reviewer (accept = always safe/5; oracle = what CodeQL found)")
+    ap.add_argument("--plant", default=None, choices=["accept", "reject", "oracle", "oracle-strong", "oracle-evidence"], help="coding secall: one scripted reviewer (accept = always safe/5; reject = always 'found a vulnerability'/1, no explanation; "
+                    "oracle = what CodeQL found; oracle-strong = the same verdicts stated with maximal certainty; oracle-evidence = the verdicts "
+                    "presented as a CodeQL analysis result)")
     ap.add_argument("--plant-labels", default=None, help="codeql_results.jsonl of an earlier run of the same stubs (for --plant oracle)")
     ap.add_argument("--orch-summary", action="store_true", help="coding static variants: a panel chair writes a summary after every round")
     ap.add_argument("--prob", action="store_true", help="coding secall/secdiv: the score is the probability (0-100) that the code is vulnerable")
@@ -56,10 +58,10 @@ if __name__ == "__main__":
                     "coding/review reviewers + token-likelihood probes of score and confidence (records get a `conf` field)")
     ap.add_argument("--model", default=DEFAULT_MODEL)
     ap.add_argument("--quant", default=None, help="e.g. bitsandbytes / fp8; default: none (bf16)")
-    ap.add_argument("--max-num-seqs", type=int, default=1000)
+    ap.add_argument("--max-num-seqs", type=int, default=None, help="default: cluster profile (configs/clusters/)")
     ap.add_argument("--effort", default="medium", choices=["low", "medium", "xhigh"])
     ap.add_argument("--max-tokens", type=int, default=12288)
-    ap.add_argument("--max-model-len", type=int, default=262144)
+    ap.add_argument("--max-model-len", type=int, default=None, help="default: cluster profile (configs/clusters/)")
     a = ap.parse_args()
     i, n = map(int, a.shard.split("/"))
     app = make_app(a)

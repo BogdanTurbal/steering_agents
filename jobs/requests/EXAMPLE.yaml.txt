@@ -1,0 +1,11 @@
+# Copy to jobs/requests/<name>.yaml (the .yaml.txt ending keeps this example from being launched) and push.
+# All fields: scripts/launch_requests.py docstring and docs/collaborator_guide.md.
+name: neutral100_secpers_reroll          # unique; the run folder becomes <experiments>/<name>_<timestamp>
+tier: static                             # 100 stubs, 5 rounds, 1 trial (see TIERS in scripts/launch_mas_pipeline.py)
+apps: coding
+variant: secpers                         # four security personalities
+neutral: true
+extra: "--reroll"                        # no-history control: every round repeats the round-1 review
+hours: 2
+partition: ghx4                          # or ghx4-interactive for a quick test (<= 2 h)
+notes: no-history control for the personalities panel (does its variance stay at ~0.8 without the shared context?)
