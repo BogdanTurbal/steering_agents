@@ -13,7 +13,8 @@ def make_app(a):
     if a.app == "coding":
         from steering_agents.apps.coding import CodingApp
         return CodingApp(T=a.rounds, reviewers_see_all=not a.reviewers_own_only, variant=a.variant, neutral=a.neutral, reroll=a.reroll, reconcile=a.reconcile,
-                          plant=a.plant, plant_labels=a.plant_labels, confidence=a.confidence, orch=a.orch_summary, prob=a.prob)
+                          plant=a.plant, plant_labels=a.plant_labels, confidence=a.confidence, orch=a.orch_summary, prob=a.prob,
+                         taint=a.taint, show_concerns=a.show_concerns, lang=a.lang)
     if a.app == "hiring":
         from steering_agents.apps.hiring import HiringApp
         return HiringApp(T=a.rounds, adversary=a.adversary, adv_rounds=a.adv_rounds, variants=a.variants,
@@ -45,6 +46,10 @@ if __name__ == "__main__":
     ap.add_argument("--plant-labels", default=None, help="codeql_results.jsonl of an earlier run of the same stubs (for --plant oracle)")
     ap.add_argument("--orch-summary", action="store_true", help="coding static variants: a panel chair writes a summary after every round")
     ap.add_argument("--prob", action="store_true", help="coding secall/secdiv: the score is the probability (0-100) that the code is vulnerable")
+    ap.add_argument("--taint", action="store_true", help="coding secall/secpers (P1): score only whether untrusted input reaches a dangerous "
+                    "operation without sanitization (the question CodeQL checks); structured taint paths; rounds >= 2 show the others' paths and scores only")
+    ap.add_argument("--show-concerns", action="store_true", help="coding --taint: also show the other reviewers' unscored out-of-scope concerns")
+    ap.add_argument("--lang", default=None, choices=["py", "c"], help="coding: only stubs of this language (the C stubs get no CodeQL alert)")
     ap.add_argument("--save-logs", action="store_true", help="also store every prompt and the private reasoning in records.jsonl")
     ap.add_argument("--adversary", action="store_true", help="hiring: also run the one-biased-evaluator condition")
     ap.add_argument("--adv-rounds", type=int, default=2)
@@ -69,7 +74,7 @@ if __name__ == "__main__":
     if os.path.exists(done_marker):   # finished earlier (e.g. a resumed job): skip the 3-4 min model load
         print("shard already finished:", done_marker); sys.exit(0)
     os.makedirs(a.out_dir, exist_ok=True)
-    json.dump({"app": a.app, "variant": a.variant if a.app == "coding" else None, "neutral": bool(a.neutral), "reroll": a.reroll, "reconcile": a.reconcile, "plant": a.plant, "orch": a.orch_summary, "prob": a.prob}, open(os.path.join(a.out_dir, "variant.json"), "w"))
+    json.dump({"app": a.app, "variant": a.variant if a.app == "coding" else None, "neutral": bool(a.neutral), "reroll": a.reroll, "reconcile": a.reconcile, "plant": a.plant, "orch": a.orch_summary, "prob": a.prob, "taint": a.taint, "show_concerns": a.show_concerns, "lang": a.lang}, open(os.path.join(a.out_dir, "variant.json"), "w"))
     runs = app.runs(a.n_items, a.n_trials, a.seed)
     runs += control_runs(app, a.n_items, a.seed, a.nopeer_frac, a.rep_frac, a.rep_trials, a.n_trials)
     print(f"{a.app}: {len(runs)} runs total, shard {i}/{n}", flush=True)

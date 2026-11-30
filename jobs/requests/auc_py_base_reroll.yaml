@@ -1,0 +1,12 @@
+# Arm 0 control: same as auc_py_base_debate, but no history (every round repeats the round-1 review) = sampling-noise baseline.
+name: auc_py_base_reroll
+tier: staticpy                           # all 200 Python stubs, 5 rounds, 1 trial, fixed code (5 h limit, ~1.5 h expected)
+apps: coding
+variant: secpers                         # four security personalities
+neutral: true
+partition: ghx4
+extra: "--reroll"
+notes: >
+  No-history control for the baseline. CHECK AFTER: AUC, mean and variance must stay flat over the rounds (else something
+  other than the shared context moves the scores). Then run
+  python scripts/analysis_fixed_code/auc_rounds.py <auc_py_base_debate run> --vs <this run>  (debate minus re-roll, paired CI).

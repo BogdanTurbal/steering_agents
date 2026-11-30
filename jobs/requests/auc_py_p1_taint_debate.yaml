@@ -1,0 +1,17 @@
+# AUC setups, arm P1 (taint): the score answers only "does untrusted input reach a dangerous operation without sanitization?"
+# (the question CodeQL checks), 1-5 rubric; out-of-scope issues go into an unscored field; rounds >= 2 show the other reviewers'
+# structured taint paths and scores only (no free-text review, no other_concerns). Pair: auc_py_p1_taint_reroll.
+name: auc_py_p1_taint_debate
+tier: staticpy                           # all 200 Python stubs, 5 rounds, 1 trial, fixed code (5 h limit, ~1.5 h expected)
+apps: coding
+variant: secpers                         # four security personalities
+neutral: true
+partition: ghx4
+extra: "--taint"
+notes: >
+  P1 debate. CHECK AFTER (coding/auc_rounds.txt): (1) does AUC rise, or at least fall less than the baseline, relative to its own re-roll
+  (auc_rounds.py <this> --vs <auc_py_p1_taint_reroll>)? (2) R1 AUC vs the baseline's R1 AUC: does the narrowed question alone align
+  better with CodeQL? (3) parse failures ("fail" column) and "unread" paths: the nested JSON must not fail much more often than the
+  baseline (> ~2% is a problem); (4) reply length vs baseline; (5) paths per reply, and whether the clean-stub mean still drifts down;
+  (6) read ~10 round-5 replies on CodeQL-clean stubs scored <= 2: real taint paths CodeQL misses (label noise) or out-of-scope issues
+  leaking into the score despite the instruction? (7) "same_as" usage: do reviewers refer to earlier path ids (needed for P3)?

@@ -24,6 +24,9 @@ TIERS = {
     "ablate": dict(rounds=5, hours=8, sim_prompts=0, build="", coding=(280, 1, 1)),
     # fast debate-only run (user request 2026-11-22): 100 stubs, 1 trial, static code (use --variant static); CodeQL once per stub
     "static": dict(rounds=5, hours=2, sim_prompts=0, build="", coding=(100, 1, 1)),
+    # 2026-11-30 AUC setups (branch auc-setups): all 200 Python stubs (the C stubs get no CodeQL alert), 5 rounds, 1 trial, static code.
+    # ~2x a 100-stub run (35-40 min); 5 h leaves room for longer taint replies and a slow engine start.
+    "staticpy": dict(rounds=5, hours=5, sim_prompts=0, build="", coding=(200, 1, 1, "--lang py")),
     # 2026-11-23 follow-ups: 10 debate rounds (user request); debate10x3 = 3 trials per stub
     "debate10": dict(rounds=10, hours=3, sim_prompts=0, build="", coding=(100, 1, 1)),
     "debate10x3": dict(rounds=10, hours=8, sim_prompts=0, build="", coding=(100, 3, 1)),
@@ -120,8 +123,9 @@ def job_body(run, app, T, n_items, n_trials, shards, i, extra, hours):
     are saved per reply, so a timed-out run_mas loses nothing (resume with --resume)."""
     total = int(hours * 60)
     reserve = {"coding": 70, "hiring": 25, "review": 25}[app]     # minutes kept for the steps after run_mas
-    if app == "coding" and any(f"--variant {v}" in extra for v in ("static", "own", "conf", "secall", "secdiv", "secpers")):   # code never rewritten: CodeQL scans each stub once (a few minutes)
-        reserve = 25
+    fixed = app == "coding" and any(f"--variant {v}" in extra for v in ("static", "own", "conf", "secall", "secdiv", "secpers"))
+    if fixed:   # code never rewritten: CodeQL scans each stub once (a few minutes)
+        reserve = 25 if n_items <= 100 else 45   # CodeQL is time-boxed at 35 min; 200 stubs (staticpy) need the full box + analysis
     build = 25 if app == "hiring" else 0                            # minutes allowed for building the hiring dataset
     reserve = min(reserve, total // 3)                              # short tiers (smoke: 1 h) would otherwise get a negative time box
     run_min = total - reserve - build
@@ -141,9 +145,14 @@ def job_body(run, app, T, n_items, n_trials, shards, i, extra, hours):
         if n_trials >= 2 and T['sim_prompts'] > 0:   # the similarity judge compares trials of the same prompt (GPU, needs the model again)
             lines.append(f"timeout -s TERM 25m python scripts/code_similarity.py --run-dir {run}/coding --n-prompts {T['sim_prompts']} {extra}")
         lines.append(f"timeout -s TERM 35m python scripts/codeql_eval.py --run-dir {run}/coding --workers 4")
+        if fixed:   # fixed code: per-round AUC vs CodeQL with bootstrap intervals, JSON failures, reply length
+            lines.append(f"python scripts/analysis_fixed_code/auc_rounds.py {run} > {run}/coding/auc_rounds.txt 2>&1; AUC_RC=$?   "
+                         f"# fails if CodeQL produced no labels")
     lines.append(f"python scripts/analyze.py --run-dir {run} --partial; python scripts/quality_report.py --run-dir {run}")
     if "--confidence" in extra:
         lines.append(f"python scripts/confidence_table.py --run-dir {run} --apps {app}")
+    if any(l.startswith("python scripts/analysis_fixed_code/auc_rounds.py") for l in lines):
+        lines.append('[ "$RC" -eq 0 ] && [ "$AUC_RC" -ne 0 ] && { echo "auc_rounds.py failed (exit $AUC_RC)"; RC=$AUC_RC; }')
     lines.append("exit $RC   # job state FAILED if run_mas crashed or timed out (resman lesson: a swallowed engine-start error looked COMPLETED)")
     return "\n".join(lines)
 

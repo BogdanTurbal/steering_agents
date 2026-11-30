@@ -1,0 +1,15 @@
+# AUC setups, arm P2 (prob): the current broad question and review text, but the score is the subjective probability (0-100) that
+# the code contains an exploitable vulnerability; personalities re-anchored to probabilities (auditor 70, pragmatic 25,
+# red-team 95/50/5, defense-in-depth 25); no base-rate hint. Pair: auc_py_p2_prob_reroll.
+name: auc_py_p2_prob_debate
+tier: staticpy                           # all 200 Python stubs, 5 rounds, 1 trial, fixed code (5 h limit, ~1.5 h expected)
+apps: coding
+variant: secpers                         # four security personalities
+neutral: true
+partition: ghx4
+extra: "--prob"
+notes: >
+  P2 debate. CHECK AFTER (coding/auc_rounds.txt; AUC uses the negated probability): (1) AUC change vs its re-roll (auc_rounds.py
+  <this> --vs <auc_py_p2_prob_reroll>): does removing the 1-5 floor stop the loss? (2) tie share should be near 0; (3) Brier per
+  round: does the panel get better calibrated or just more suspicious (mean probability on clean stubs rising)? (4) do the red-team
+  reviewer's answers stay on 95/50/5 and the others near their defaults (persona drift)?

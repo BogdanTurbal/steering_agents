@@ -1,0 +1,10 @@
+# Arm P2 control: probability scale, no history.
+name: auc_py_p2_prob_reroll
+tier: staticpy                           # all 200 Python stubs, 5 rounds, 1 trial, fixed code (5 h limit, ~1.5 h expected)
+apps: coding
+variant: secpers                         # four security personalities
+neutral: true
+partition: ghx4
+extra: "--prob --reroll"
+notes: >
+  No-history control for P2. CHECK AFTER: flat over rounds; R1 AUC vs the baseline re-roll's R1 AUC = the effect of the scale alone.
