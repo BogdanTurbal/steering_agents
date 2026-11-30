@@ -10,11 +10,11 @@ and push it; the cluster owner pulls and runs
 
 A request is launched at most once (its `name` is looked up in jobs/launched.jsonl). Fields of a request file:
   name        run name (required, unique; letters, digits, _ and -). The run folder is <experiments>/<name>_<timestamp>
-  tier        smoke | pilot | medium | ablate | static | debate10 | debate10x3 | full   (scripts/launch_mas_pipeline.py TIERS)
+  tier        smoke | pilot | medium | ablate | static | staticpy | debate10 | debate10x3 | full   (scripts/launch_mas_pipeline.py TIERS)
   apps        comma list of coding, hiring, review (default: all apps of the tier)
   variant     coding variant: rewrite | static | own | conf | secall | secdiv | secpers
   neutral     true/false (coding fixed-code variants: drop the "code is unchanged" sentences)
-  extra       extra arguments for scripts/run_mas.py, e.g. "--reroll" or "--plant oracle --plant-labels {run:other_request}/coding/codeql_results.jsonl"
+  extra       extra arguments for scripts/run_mas.py, e.g. "--reroll", "--taint", "--prob" or "--plant oracle --plant-labels {run:other_request}/coding/codeql_results.jsonl"
               ({run:NAME} is replaced by the run folder of the launched request NAME)
   after       name of another request that must finish successfully first (Slurm afterok)
   hours       job time limit: N, or per app "coding=4,review=16"

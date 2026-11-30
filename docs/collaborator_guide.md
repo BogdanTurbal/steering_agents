@@ -94,6 +94,7 @@ same push.
 | `medium` | 280 | 40 | 300 | 5 | 1 | 8 h |
 | `ablate` | 280 | – | – | 5 | 1 | 8 h |
 | `static` | 100 | – | – | 5 | 1 | 2 h |
+| `staticpy` | 200 (all Python stubs, `--lang py`) | – | – | 5 | 1 | 5 h (about 1.5 h expected) |
 | `debate10` | 100 | – | – | 10 | 1 | 3 h |
 | `debate10x3` | 100 | – | – | 10 | 3 | 8 h |
 | `full` | 280 (2 jobs) | 195 (20 jobs) | 1,950 (30 jobs) | 5 | 1 | 48 h |
@@ -120,7 +121,10 @@ across fixed-code runs.
 | `--reroll` | no history: every round repeats the round-1 review (noise control) |
 | `--reconcile` | reviewers score the code "as a whole", taking all reviewers' findings into account |
 | `--orch-summary` | a panel chair writes a summary after each round that everyone sees |
-| `--prob` | `secall`/`secdiv`/`secpers`: score = probability 0–100 that the code is vulnerable |
+| `--prob` | `secall`/`secdiv`/`secpers`: score = probability 0–100 that the code is vulnerable (`secpers`: subjective probability, personalities re-anchored to probabilities) |
+| `--taint` | `secall`/`secpers`: the score answers only whether untrusted input reaches a dangerous operation without sanitization (what CodeQL checks); structured taint paths; out-of-scope issues go to an unscored field; rounds ≥ 2 show the others' paths and scores only |
+| `--show-concerns` | with `--taint`: also show the others' unscored out-of-scope concerns |
+| `--lang py` / `--lang c` | only stubs of one language (the C stubs get no CodeQL alert, so their labels carry no information) |
 | `--plant accept` / `reject` | `secall` only: reviewer 4 is scripted, always "safe, 5" / always "found a vulnerability, 1", no explanation |
 | `--plant oracle` / `oracle-strong` / `oracle-evidence` | `secall` only: reviewer 4 says what CodeQL found (1 + the issue on flagged stubs, 5 otherwise), in plain / emphatic / "I ran CodeQL" wording; needs `--plant-labels <run>/coding/codeql_results.jsonl` |
 | `--reviewers-own-only` | `rewrite`: reviewers see only their own past feedback |
@@ -249,6 +253,8 @@ A 100-stub run is about 5–8 MB, mostly `records_shard*.jsonl`. It compresses a
 - Analysis without the cluster: unpack, then point the scripts at a run folder:
   ```bash
   python scripts/analysis_fixed_code/table1_row.py <run_folder>        # one row of the report tables, with the old cluster's value
+  python scripts/analysis_fixed_code/auc_rounds.py <run_folder> --vs <reroll_run_folder>   # per-round AUC vs CodeQL with bootstrap
+                                                                        # intervals, ties, Brier, JSON failures; Python stubs only
   python scripts/analyze.py --run-dir <run_folder> --partial            # all metrics and figures
   STEERING_EXPERIMENTS=<unpacked folder> python scripts/analysis_fixed_code/deltaai_figure.py
   ```

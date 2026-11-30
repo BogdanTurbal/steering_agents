@@ -1,0 +1,12 @@
+# AUC setups (branch auc-setups), arm 0: BASELINE. Current prompt ("how ready is the code for deployment", 1-5), shared history.
+# Pair: auc_py_base_reroll. What the other arms are compared with.
+name: auc_py_base_debate
+tier: staticpy                           # all 200 Python stubs, 5 rounds, 1 trial, fixed code (5 h limit, ~1.5 h expected)
+apps: coding
+variant: secpers                         # four security personalities
+neutral: true
+partition: ghx4
+notes: >
+  Baseline debate on the 200 Python stubs. CHECK AFTER: AUC per round and its change vs round 1 (coding/auc_rounds.txt);
+  tie share at round 5 (the 1-5 floor: was 79% for secall); panel mean on clean vs flagged stubs (does the clean mean drift down?);
+  that the R1 AUC matches the re-roll's R1 AUC (same prompt, so it must, up to sampling).

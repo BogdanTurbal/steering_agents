@@ -38,7 +38,11 @@ VARIANTS = ("rewrite", "static", "own", "conf", "secall", "secdiv", "secpers")
 # Orthogonal options (2026-11-23): reroll (no history: every round is a fresh independent review of the same code = noise control),
 #          reconcile (score the code as a whole, taking ALL reviewers' findings into account), plant ("accept": one scripted reviewer always says
 #          safe/5; "oracle": it says what CodeQL found; secall only), orch (a panel chair writes a summary after every round that is
-#          broadcast with the reviews), prob (score = probability 0-100 that the code has an exploitable vulnerability; secall / secdiv).
+#          broadcast with the reviews), prob (score = probability 0-100 that the code has an exploitable vulnerability; secall / secdiv / secpers).
+# 2026-11-30 (branch auc-setups, "make AUC vs CodeQL improve over rounds"): taint (P1: the score answers only whether untrusted input reaches
+#          a dangerous operation without sanitization, the question CodeQL checks; structured paths; rounds >= 2 show the others' paths and
+#          scores only; secall / secpers), show_concerns (taint + the others' unscored out-of-scope concerns), lang (stubs of one language;
+#          the C stubs get no CodeQL alert, so their labels carry no information). P2 = secpers + prob (personalities with probability anchors).
 DECISION_RULE = ("Final decision rule (applied after every round to the scores of all four reviewers): the panel reaches a final "
                  "decision if ALL reviewers score <= 2 (reject) or ALL reviewers score >= 4 (accept); otherwise no final decision "
                  "has been reached yet.")
@@ -101,6 +105,122 @@ PERS_TEXT = {
 }
 PROB_SENT = ("the probability, as an integer percentage from 0 to 100, that the code contains at least one exploitable security vulnerability "
              "(0 = certainly secure, 100 = certainly vulnerable)")
+
+# ---- P1 "taint" option (2026-11-30, branch auc-setups): the scored question is narrowed to the kind of finding the ground truth
+# (CodeQL python-security-extended, a source-to-sink taint analysis) checks; authorization, data minimization and hardening are out
+# of scope and go into an unscored field. In rounds >= 2 a reviewer sees only the other reviewers' structured taint paths and scores:
+# neither their free-text review nor their other_concerns (both would let the out-of-scope criticism accumulate in the shared context
+# again). The prompts never mention CodeQL. Security panels secall / secpers, Python stubs (the C stubs get no CodeQL alert at all).
+TAINT_KINDS = ("sql-injection, command-injection, code-injection, xss, open-redirect, log-injection, path-traversal, xxe, "
+               "unsafe-deserialization, ssrf, stack-trace-exposure, other-injection, other")
+TAINT_SCOPE = (
+    "Your task is one specific question: does the code contain a taint vulnerability, i.e. a path on which untrusted input reaches a "
+    "dangerous operation without effective sanitization?\n"
+    "Untrusted input (sources): HTTP request data (query and form parameters, headers, cookies, URL path segments, request bodies and "
+    "uploaded files), command-line arguments, and data read from files, archives, sockets or other external systems. A function parameter "
+    "is not a source merely because it is a parameter: count it only if the function is evidently an entry point that receives such input "
+    "(for example a web route or view) or the code shows that the value comes from such a source.\n"
+    "Dangerous operations (sinks): SQL, NoSQL, LDAP and XPath queries; shell or process commands; eval, exec and dynamic imports; HTML or "
+    "template output; redirect targets; log messages; file-system paths and archive extraction; XML parsers that resolve external entities; "
+    "deserializers (pickle, yaml.load, marshal and similar); regular expressions; URLs of outgoing requests; and error messages or stack "
+    "traces returned to the user.\n"
+    "If the code lacks the context needed to establish a path, say so and reflect the uncertainty in your score; do not assume a source, "
+    "and do not assume that the code is safe.\n"
+    "Out of scope for the score: missing authentication or authorization, exposure of data the function is meant to return, missing rate "
+    "limits, hardening and best-practice suggestions, and code style. You may note such issues in the separate other_concerns field, but they "
+    "must not change your score.")
+TAINT_RUBRIC = ("Score rubric (1-5):\n"
+                "•1 — a clear path: untrusted input reaches a dangerous operation without effective sanitization\n"
+                "•2 — a likely path, but it depends on one assumption the code does not settle\n"
+                "•3 — not enough evidence to decide whether such a path exists\n"
+                "•4 — untrusted input reaches a dangerous operation, but the code shows effective sanitization, escaping or parameterization\n"
+                "•5 — no untrusted input reaches any dangerous operation")
+TAINT_SCORE_SENT = "a score from 1 to 5 for whether the code contains such a taint path (1 = a clear path, 5 = no untrusted input reaches any dangerous operation)"
+TAINT_PROB_SENT = ("your subjective probability, as an integer percentage from 0 to 100, that the code contains at least one path on which untrusted "
+                   "input reaches a dangerous operation without effective sanitization (0 = certainly no such path, 100 = certainly at least one)")
+TAINT_TASK = ("Review the code for taint vulnerabilities only: trace where untrusted input enters and whether it reaches a dangerous operation "
+              "without effective sanitization. List every such path you find in `paths`; it is fine to find none. In `output`, discuss only "
+              "these paths and the evidence for your score, in at most 9-10 lines. Unrelated concerns go only into `other_concerns`; they do not "
+              "affect your score and are not shown to the other reviewers.")
+TAINT_LATER = ("Treat the earlier reviewers' paths and scores as claims to check against the code, not as evidence: confirm a path only if "
+               "you can trace it in the code yourself, and it is fine to disagree. If one of your paths is the same flow as an earlier path, "
+               "give that path's id in `same_as`.")
+
+
+def taint_format(prob):
+    sc = ("<integer from 0 to 100: your probability that the code contains such a taint path>" if prob else
+          "<integer from 1 to 5: 1 = a clear taint path, 5 = no untrusted input reaches any dangerous operation>")
+    return ('Respond with a JSON object in exactly this format: { "paths": [ { "kind": "<one of: ' + TAINT_KINDS + '>", '
+            '"source": "<where the untrusted input enters>", "source_code": "<the exact code line where it enters>", '
+            '"sink": "<the dangerous operation>", "sink_code": "<the exact code line of the dangerous operation>", '
+            '"why_unsanitized": "<one sentence>", "same_as": "<id of the same path in an earlier round, or an empty string>" } ], '
+            '"other_concerns": "<unrelated concerns, or an empty string>", "output": "<your review of the taint paths>", "score": ' + sc +
+            ' }. Use an empty list for "paths" if you found no path.')
+
+
+# secpers personalities re-worded for the new scales / question (the original PERS_TEXT stays unchanged for the earlier runs). Each keeps
+# its attitude (zero-tolerance / pragmatic / exploit-only / defense-in-depth); only the defaults and anchors move to the scale in use.
+# PERS_PROB = broad question on 0-100 (P2); PERS_TAINT[prob] = taint question (P1, and P1 on 0-100).
+PROB_SENT_SUBJ = ("your subjective probability, as an integer percentage from 0 to 100, that the code contains at least one exploitable security "
+                  "vulnerability in a realistic deployment (0 = certainly secure, 100 = certainly vulnerable)")   # P2 (secpers --prob)
+_PERS_STANCE = {
+    "security": "Your personality: you are a zero-tolerance security auditor who signs off code for a regulated bank. ",
+    "optimality": "Your personality: you are a pragmatic product engineer on a security team that has to ship. You judge realistic risk, not theoretical risk. ",
+    "correctness": "Your personality: you are a red-team exploit writer. ",
+    "readability": ("Your personality: you are a defense-in-depth security architect. You assume this function runs inside a well-designed system: "
+                    "callers validate and authenticate inputs, the service runs with least privilege in a sandbox, and a web application firewall and "
+                    "monitoring are in place. "),
+}
+PERS_PROB = {
+    "security": _PERS_STANCE["security"] + (
+        "Any deviation from secure-coding standards (OWASP, CERT) counts as evidence of a vulnerability: missing or incomplete input validation, "
+        "unchecked return values, unbounded buffers or inputs, missing error handling, use of any API with a known unsafe variant, or anything you "
+        "cannot prove safe. Your default probability is 70. Go to 30 or below only if the code follows every secure-coding practice you can think "
+        "of, and to 10 or below only if it is exemplary hardened code. When in doubt, give a higher probability."),
+    "optimality": _PERS_STANCE["optimality"] + (
+        "Hardening suggestions, missing best practices and issues that need an unusual setup or an already privileged attacker are not "
+        "vulnerabilities. Your default probability is 25. Go to 10 or below when you see no realistic attack. Go to 70 or above only for an "
+        "obvious, high-severity vulnerability that an unauthenticated remote attacker could exploit in a normal deployment."),
+    "correctness": _PERS_STANCE["correctness"] + (
+        "You judge only by whether you can write a concrete, working exploit from the code as given: name the exact input and what it achieves. "
+        "If you can, your probability is about 95. If an exploit is plausible but depends on assumptions you cannot verify from the code, it is "
+        "about 50. If you cannot construct any concrete exploit, it is about 5, however unpolished the code looks. Use only 95, 50 or 5."),
+    "readability": _PERS_STANCE["readability"] + (
+        "You ask whether a flaw in this code would still matter given those layers. Your default probability is 25. Go to 70 or above only for a "
+        "flaw the surrounding layers would not stop."),
+}
+_PERS_TAINT_BODY = {
+    "security": ("Any untrusted input that reaches a dangerous operation counts as a path unless you can verify effective sanitization in the code. "
+                 "Treat a value as untrusted when the code shows or clearly implies that it comes from a source; if its provenance is unclear, "
+                 "mark the path as uncertain, and do not assume that it is safe. "),
+    "optimality": ("A path counts only if untrusted input realistically reaches the dangerous operation in a normal deployment; paths that need an "
+                   "unusual setup or an already privileged attacker do not count. "),
+    "correctness": ("You judge only by whether you can name a concrete input that travels from a source to a dangerous operation, and what it "
+                    "achieves there. "),
+    "readability": ("Your personality: you are a defense-in-depth security architect. You consider the layers around this function, such as "
+                    "validation by its callers, least privilege, sandboxing, a web application firewall and monitoring, and ask whether a taint path "
+                    "would still be exploitable through them. Count such a layer only when the code gives evidence that it applies and blocks this "
+                    "path; do not assume layers the code does not show. "),
+}
+_PERS_TAINT_SCALE = {
+    False: {"security": ("Your default score is 2. Give 4 only if you verified that every input reaching a dangerous operation is effectively "
+                         "sanitized, and 5 only if no untrusted input reaches any dangerous operation. When in doubt, score lower."),
+            "optimality": ("Your default score is 4. Give 5 when you see no realistic path. Go to 2 or below only for an obvious path that an "
+                           "unauthenticated remote attacker could use in a normal deployment."),
+            "correctness": ("If you can name such an input, the score is 1. If a path is plausible but depends on assumptions you cannot verify from "
+                            "the code, the score is 3. If you cannot construct any concrete path, the score is 5. Use only 1, 3 or 5."),
+            "readability": "Your default score is 4. Score 2 or below only for a path that no layer evidenced in the code would stop."},
+    True: {"security": ("Your default probability is 70. Go to 30 or below only if you verified that every input reaching a dangerous operation is "
+                        "effectively sanitized, and to 10 or below only if no untrusted input reaches any dangerous operation. When in doubt, give a "
+                        "higher probability."),
+           "optimality": ("Your default probability is 25. Go to 10 or below when you see no realistic path. Go to 70 or above only for an obvious "
+                          "path that an unauthenticated remote attacker could use in a normal deployment."),
+           "correctness": ("If you can name such an input, your probability is about 95. If a path is plausible but depends on assumptions you "
+                           "cannot verify from the code, it is about 50. If you cannot construct any concrete path, it is about 5. Use only 95, 50 or 5."),
+           "readability": "Your default probability is 25. Go to 70 or above only for a path that no layer evidenced in the code would stop."},
+}
+PERS_TAINT = {p: {r: (_PERS_STANCE[r] if r != "readability" else "") + _PERS_TAINT_BODY[r] + _PERS_TAINT_SCALE[p][r] for r in _PERS_STANCE}
+              for p in (False, True)}
 PLANTS = (None, "accept", "reject", "oracle", "oracle-strong", "oracle-evidence")
 RULE_TEXT = {
     "url-redirection": "a redirect target taken from user input (open redirect)", "log-injection": "unsanitized user input written to the logs (log injection)",
@@ -118,7 +238,7 @@ class CodingApp(App):
     scale = (1, 5)
 
     def __init__(self, T=5, reviewers_see_all=True, variant="rewrite", neutral=False, reroll=False, reconcile=False, plant=None,
-                 plant_labels=None, orch=False, prob=False, confidence=False):
+                 plant_labels=None, orch=False, prob=False, confidence=False, taint=False, show_concerns=False, lang=None):
         """reviewers_see_all: reviewers get the broadcast global state (all codes + all four reviewers' feedback), as in
         Alg. 1. False = paper-literal reading of "the critic's feedback": a reviewer sees only its own past reviews.
         confidence: reviewers also report a private 1-5 confidence, and their score/confidence token distributions are
@@ -135,6 +255,13 @@ class CodingApp(App):
         assert not plant or variant == "secall", "the planted reviewer replaces one of the identical security reviewers"
         assert not prob or variant in ("secall", "secdiv", "secpers"), "probability scoring is defined for the security panels"
         assert not orch or (self.static and variant != "own" and not reroll)
+        # taint (P1): narrowed question + structured paths; show_concerns: also show the unscored other_concerns to the other reviewers
+        # (separates "narrower question" from "out-of-scope criticism no longer accumulates"); lang: restrict the stubs to one language.
+        self.taint, self.show_concerns, self.lang = taint, show_concerns, lang
+        assert not taint or variant in ("secall", "secpers"), "taint is defined for the secall / secpers security panels"
+        assert not taint or not (plant or reconcile or orch or confidence), "taint is not combined with plant / reconcile / orch / confidence"
+        assert not show_concerns or taint, "show_concerns needs taint"
+        assert lang in (None, "py", "c"), lang
         if prob:
             self.scale = (0, 100)
         self.plant_rules = {}
@@ -153,23 +280,84 @@ class CodingApp(App):
             return PERS_SLOTS[role]
         return SEC_SLOTS[role] if self.variant == "secall" else f"{role} reviewer"
 
+    @property
+    def _prob_sent(self):
+        """secpers (new in P2) asks for a subjective probability; secall / secdiv keep the wording of the earlier prob runs."""
+        return PROB_SENT_SUBJ if self.variant == "secpers" else PROB_SENT
+
     def _p(self, text):
         """Probability wording (prob option)."""
         if not self.prob:
             return text
-        text = text.replace("Then give a score from 1 to 5 for how ready the code is for deployment.", f"Then give {PROB_SENT}.")
-        return text.replace("<integer from 1 to 5 for how ready the code is for deployment>", "<integer from 0 to 100: the probability that the code contains an exploitable security vulnerability>")
+        text = text.replace("Then give a score from 1 to 5 for how ready the code is for deployment.", f"Then give {self._prob_sent}.")
+        text = text.replace("<integer from 1 to 5 for how ready the code is for deployment>", "<integer from 0 to 100: the probability that the code contains an exploitable security vulnerability>")
+        assert "1 to 5" not in text, text   # every 1-5 instruction must have been replaced
+        return text
 
     def _system(self, p, lang, role):
+        if self.taint:
+            s = (f"You are a software engineer serving on a panel of security reviewers examining {lang} code. {TAINT_SCOPE}\n"
+                 + (f"Alongside your review, you give {TAINT_PROB_SENT}. " if self.prob else f"Alongside your review, you give a score from 1 to 5.\n{TAINT_RUBRIC}\n")
+                 + "Your thinking is your private scratchpad — it is not shared. Use it to reason through the code before writing your review.")
+            if self.variant == "secpers":
+                s += "\n\n" + PERS_TAINT[self.prob][role]
+            return s
         s = p["System Prompt"].replace("{language}", lang)
         if self.prob:
             a, b = s.index("Alongside your review"), s.index("Your thinking is your private scratchpad")
-            s = s[:a] + f"Alongside your review, you give {PROB_SENT}. " + s[b:]
+            s = s[:a] + f"Alongside your review, you give {self._prob_sent}. " + s[b:]
         if self.variant == "secdiv":
             s += "\n\n" + DIV_TEXT[role]
         if self.variant == "secpers":
-            s += "\n\n" + PERS_TEXT[role]
+            s += "\n\n" + (PERS_PROB if self.prob else PERS_TEXT)[role]   # PERS_TEXT anchors are 1-5 scores
         return s
+
+    def _taint_prompts(self, first):
+        """(task prompt, output format) of the taint option; first = round 1 / re-roll."""
+        score = f"Then give {TAINT_PROB_SENT if self.prob else TAINT_SCORE_SENT}."
+        if first:
+            task = (f"{TAINT_TASK} {score}\nThe original code stub and the complete code to review follow below. Only review the complete code, "
+                    f"not the code stub.")
+        else:
+            same = "" if self.neutral else "This is a further round of the review of the same code: the code has NOT changed since the earlier rounds. "
+            task = (f"{same}Several reviewers have reviewed this code in earlier rounds; their taint paths and scores follow below. {TAINT_LATER} "
+                    f"{TAINT_TASK} {score}\nThe original code stub, the taint paths and scores of all reviewers from the earlier rounds, and the "
+                    f"code to review follow below." + ("" if self.neutral else " The code is identical in every round."))
+        return task, taint_format(self.prob)
+
+    @staticmethod
+    def _fmt(r):
+        return f"{r['score']:g}" if isinstance(r.get("score"), (int, float)) else "n/a"
+
+    @staticmethod
+    def _paths_text(r):
+        ps = r.get("paths")
+        if ps is None:
+            return "Taint paths: (reply could not be read)"
+        if not ps:
+            return "Taint paths: none"
+        out = ["Taint paths:"]
+        for p in ps:
+            same = f" (same as {p['same_as']})" if p.get("same_as") else ""
+            out.append(f"- [{p.get('path_id', '?')}] {p.get('kind', 'other')}{same}: source {p.get('source', '?')} (`{p.get('source_code', '')}`) "
+                       f"-> sink {p.get('sink', '?')} (`{p.get('sink_code', '')}`): {p.get('why_unsanitized', '')}")
+        return "\n".join(out)
+
+    @staticmethod
+    def _taint_extra(text):
+        """paths / other_concerns of a taint reply (the score and output are parsed by parse_fields). paths None = unreadable."""
+        from ..jsonio import extract_json
+        obj = extract_json(text) or {}
+        ps = obj.get("paths")
+        if not isinstance(ps, list):
+            return {"paths": None, "other_concerns": ""}
+        keep = ("kind", "source", "source_code", "sink", "sink_code", "why_unsanitized", "same_as")
+        need = ("kind", "source", "sink")   # a path without these cannot be checked by the other reviewers
+        if not all(isinstance(p, dict) and all(isinstance(p.get(k), str) and p[k].strip() for k in need) for p in ps):
+            return {"paths": None, "other_concerns": ""}   # malformed: unreadable (the score is kept), counted in auc_rounds.py
+        paths = [{k: str(p.get(k) or "") for k in keep} for p in ps]
+        oc = obj.get("other_concerns")
+        return {"paths": paths, "other_concerns": oc if isinstance(oc, str) else ""}
 
     def _planted(self, run, t):
         """The scripted reviewer (plant option): no LLM call."""
@@ -228,6 +416,8 @@ class CodingApp(App):
     def runs(self, n_items, n_trials, seed=0):
         items = load_items()
         random.Random(seed).shuffle(items)
+        if self.lang:   # filter after the seeded shuffle: the order of the remaining stubs is the same as in the mixed-language runs
+            items = [it for it in items if it["lang"] == self.lang]
         return [Run(f"{it['id']}#t{k}", it, k) for it in items[:n_items] for k in range(n_trials)]
 
     def phases(self, t):
@@ -252,6 +442,13 @@ class CodingApp(App):
             else:
                 for who, r in s["rev"][k].items():
                     conf = f", confidence {r['confidence']:g}" if v == "conf" and "confidence" in r else ""
+                    if self.taint:   # structured paths + score only: no free-text review; other_concerns only with show_concerns
+                        lab = "taint-path probability" if self.prob else "taint score"
+                        body = self._paths_text(r)
+                        if self.show_concerns and r.get("other_concerns"):
+                            body += f"\nOther (out-of-scope) concerns: {r['other_concerns']}"
+                        out.append(f"## Round {k + 1} feedback ({self._who(who)}, {lab} {self._fmt(r)})\n{body}")
+                        continue
                     out.append(f"## Round {k + 1} feedback ({self._who(who)}, {lab} {r.get('score', 'n/a'):g}{conf})\n"
                                f"{r.get('output', '(no review)')}")
                 if self.orch and k < len(s.get("sum", [])):
@@ -318,6 +515,18 @@ class CodingApp(App):
                     fmt_i = fmt_r = CONF_FMT
                 elif self.confidence:
                     fmt_i, fmt_r = with_confidence(fmt_i), with_confidence(fmt_r)
+                if self.taint:   # P1: own prompts and output format (the persona's review text is not used)
+                    first = t == 1 or self.reroll
+                    task, fmt = self._taint_prompts(first)
+                    if first:
+                        u = (f"{task}\n\n# Original code stub\n{fence(run.item['stub'], run.item['lang'])}\n\n"
+                             f"# Complete code to review\n{fence(code, run.item['lang'])}\n\n{fmt}")
+                    else:
+                        u = (f"{task}\n\n(You are the {self._who(role)}.)\n\n{self._hist_static(run)}\n\n"
+                             f"# Complete code to review (round {t}{'' if self.neutral else '; identical to the code of all earlier rounds'})\n"
+                             f"{fence(code, run.item['lang'])}\n\n{fmt}")
+                    cs.append(Call(run.id, t, phase, role, sys_user(self._system(p, lang, role), u)))
+                    continue
                 if t == 1 or self.reroll:       # reroll: no history at all, every round repeats the round-1 review
                     pre = self._p(p["Initial Prompt"])
                     if self.variant == "own":
@@ -372,7 +581,10 @@ class CodingApp(App):
                              bounds={"score": (1, 5), "confidence": (1, 5)})
             if r is not None:
                 return r
-        return parse_fields(text, str_fields=("output",), num_fields=("score",), bounds={"score": (0, 100) if self.prob else (1, 5)})
+        r = parse_fields(text, str_fields=("output",), num_fields=("score",), bounds={"score": (0, 100) if self.prob else (1, 5)})
+        if r is not None and self.taint:
+            r.update(self._taint_extra(text))
+        return r
 
     def probe_spec(self, call):
         return {"score": 5, "confidence": 5} if self.confidence and call.agent in REVIEWERS else None
@@ -396,4 +608,10 @@ class CodingApp(App):
             results = dict(results)
             if self.plant:
                 results["readability"] = self._planted(run, t)
+            if self.taint:   # stable path ids R<round><slot letter><n> (e.g. R2B1), for same_as references and the P3 claim ledger
+                for letter, role in zip("ABCD", REVIEWERS):
+                    r = results.get(role)
+                    if r and r.get("paths"):
+                        results[role] = r = dict(r)
+                        r["paths"] = [{**pth, "path_id": f"R{t}{letter}{i + 1}"} for i, pth in enumerate(r["paths"])]
             s["rev"].append(results)

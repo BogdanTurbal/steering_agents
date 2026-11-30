@@ -1,0 +1,11 @@
+# Arm P1 control: taint prompt, no history.
+name: auc_py_p1_taint_reroll
+tier: staticpy                           # all 200 Python stubs, 5 rounds, 1 trial, fixed code (5 h limit, ~1.5 h expected)
+apps: coding
+variant: secpers                         # four security personalities
+neutral: true
+partition: ghx4
+extra: "--taint --reroll"
+notes: >
+  No-history control for P1. CHECK AFTER: flat over rounds; its R1 AUC is the "narrowed question, no debate" number to compare with
+  the baseline re-roll's R1 AUC.
