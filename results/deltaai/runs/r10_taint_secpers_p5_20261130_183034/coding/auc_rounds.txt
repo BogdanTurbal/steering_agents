@@ -1,0 +1,14 @@
+/work/hdd/bkba/bturbal/steering_agents/experiments/r10_taint_secpers_p5_20261130_183034/coding
+variant secpers [neutral, taint]  35 complete stubs (Python only), 5 scored reviewers, 9 rounds, CodeQL flags 80%
+coverage: 35/100 stubs complete in all rounds; excluded 65 (CodeQL-flagged 41, clean 24)  WARNING: more than 5% excluded, the AUC cohort may be biased
+AUC round 1 = 0.814 [0.583, 0.968]
+round    AUC      change vs R1 [95% CI]  ties   flag  clean     var  fail  tokens  think paths unread
+    1  0.814                             0.18   1.95   4.17   0.155  0.0%     345    908  0.85   0.0%
+    2  0.827    +0.013 [+0.000, +0.051]  0.20   1.83   4.00   0.057  0.2%     371    817  0.95   0.2%
+    3  0.816    +0.003 [-0.030, +0.040]  0.21   1.82   3.89   0.027  0.2%     374    754  0.98   0.0%
+    4  0.770    -0.043 [-0.185, +0.052]  0.32   1.81   3.86   0.014  0.0%     379    735  0.99   0.0%
+    5  0.770    -0.043 [-0.185, +0.052]  0.32   1.81   3.86   0.016  0.0%     377    684  0.99   0.2%
+    6  0.776    -0.038 [-0.169, +0.063]  0.33   1.80   3.86   0.009  0.2%     379    686  1.00   0.0%
+    7  0.776    -0.038 [-0.169, +0.063]  0.33   1.80   3.86   0.009  0.0%     380    680  1.00   0.0%
+    8  0.776    -0.038 [-0.169, +0.063]  0.33   1.81   3.86   0.011  0.0%     382    681  1.01   0.0%
+    9  0.776    -0.038 [-0.169, +0.063]  0.33   1.80   3.86   0.009  0.0%     383    725  0.93   0.0%

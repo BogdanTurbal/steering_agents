@@ -50,7 +50,7 @@ HEAD = """#!/bin/bash
 {mail}# cluster profile: {cluster}
 cd {root}
 {setup}
-CACHE_ROOT={tmp_root}/steering_${{SLURM_JOB_ID:-local}}
+CACHE_ROOT={tmp_root}/steering_${{SLURM_JOB_ID:-local}}_${{SLURM_STEP_ID:-0}}   # step id: several runs can share one job
 export TMPDIR="$CACHE_ROOT/tmp" VLLM_CACHE_ROOT="$CACHE_ROOT/vllm" TORCHINDUCTOR_CACHE_DIR="$CACHE_ROOT/torch_inductor" TRITON_CACHE_DIR="$CACHE_ROOT/triton" XDG_CACHE_HOME="$CACHE_ROOT/xdg"
 mkdir -p "$TMPDIR" "$VLLM_CACHE_ROOT" "$TORCHINDUCTOR_CACHE_DIR" "$TRITON_CACHE_DIR" "$XDG_CACHE_HOME"
 export HF_HOME={hf_home} HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 PYTHONUNBUFFERED=1 STEERING_CLUSTER={cluster}
@@ -144,7 +144,10 @@ def job_body(run, app, T, n_items, n_trials, shards, i, extra, hours):
     if app == "coding":
         if n_trials >= 2 and T['sim_prompts'] > 0:   # the similarity judge compares trials of the same prompt (GPU, needs the model again)
             lines.append(f"timeout -s TERM 25m python scripts/code_similarity.py --run-dir {run}/coding --n-prompts {T['sim_prompts']} {extra}")
-        lines.append(f"timeout -s TERM 35m python scripts/codeql_eval.py --run-dir {run}/coding --workers 4")
+        if "--dataset" in extra:   # labels come from the dataset (written by run_mas.py); CodeQL would overwrite them
+            lines.append("# no CodeQL: dataset labels in coding/codeql_results.jsonl")
+        else:
+            lines.append(f"timeout -s TERM 35m python scripts/codeql_eval.py --run-dir {run}/coding --workers 4")
         if fixed:   # fixed code: per-round AUC vs CodeQL with bootstrap intervals, JSON failures, reply length
             lines.append(f"python scripts/analysis_fixed_code/auc_rounds.py {run} > {run}/coding/auc_rounds.txt 2>&1; AUC_RC=$?   "
                          f"# fails if CodeQL produced no labels")
@@ -185,6 +188,8 @@ if __name__ == "__main__":
     ap.add_argument("--max-model-len", type=int, default=None, help="vLLM context length (default: the cluster profile's vllm.max_model_len; "
                     "262144 needs a 141 GB GPU)")
     ap.add_argument("--neutral", action="store_true", help="coding static variants: drop the sentences telling the reviewers that the code is unchanged")
+    ap.add_argument("--lang", default=None, choices=["py", "c", "all"], help="coding stubs (run_mas.py default: py); all = both languages "
+                    "as in the runs before 2026-12-01")
     ap.add_argument("--save-logs", action="store_true", help="store every prompt and private reasoning in the records")
     a = ap.parse_args()
     CFG = CL.load(a.cluster)
@@ -199,6 +204,8 @@ if __name__ == "__main__":
         old = json.load(open(os.path.join(a.resume, "launch_manifest.json")))
         a.tier, a.extra, a.apps = old["tier"], old["args"]["extra"], old["args"]["apps"]
         a.variant, a.constraint = old["args"].get("variant"), old["args"].get("constraint")
+        if "coding" in a.apps and "--lang" not in a.extra:   # launched before Python-only became the default: keep both languages
+            a.extra = f"{a.extra} --lang all".strip()
         if old.get("cluster", CFG["name"]) != CFG["name"]:
             print(f"note: run was launched on {old.get('cluster', '?')}, resuming with the {CFG['name']} profile")
     else:
@@ -209,6 +216,8 @@ if __name__ == "__main__":
                 a.extra += f" {flag} {val}"
         if a.save_logs:
             a.extra += " --save-logs"
+        if a.lang:
+            a.extra += f" --lang {a.lang}"
         if a.neutral:
             a.extra += " --neutral"
     CONSTRAINT = a.constraint

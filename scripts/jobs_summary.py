@@ -24,6 +24,11 @@ WHAT = {   # human description by run-name prefix (longest match wins); unknown 
     "r10_plant_reject": "3 identical + planted 'found a vulnerability, 1' (new), 100 stubs x 10 rounds",
     "r10_plant_oracle_strong": "3 identical + planted oracle, emphatic wording (new), 100 stubs x 10 rounds",
     "r10_plant_oracle_evidence": "3 identical + planted oracle, 'I ran CodeQL' wording (new), 100 stubs x 10 rounds",
+    "r10_taint_secall_p5": "taint prompt, 5 identical reviewers, 100 Python stubs x 10 rounds (8 reached); shares a 2-GPU job with the next run",
+    "r10_taint_secpers_p5": "taint prompt, 5 personalities, 100 Python stubs x 10 rounds (8 reached); shares a 2-GPU job with the previous run",
+    "scp_vuln_secall_p5": "SecCodePLT, 100 tasks x vulnerable/patched (200 items), 'vuln' objective, 5 identical reviewers, 5 rounds",
+    "scp_vuln_secpers_p5": "SecCodePLT, same 200 items, 'vuln' objective, 5 personalities, 5 rounds",
+    "scp_vulnsc_secall_p5": "SecCodePLT, same 200 items, 'vulnsc' objective (+ severity, confidence), 5 identical reviewers, 5 rounds",
 }
 
 
@@ -76,6 +81,12 @@ def main():
         run = os.path.basename(d)
         name = re.sub(r"_\d{8}_\d{6}$", "", run)
         jobs = m.get("jobs") or {}
+        if any(j.startswith("dry-") for js in jobs.values() for j in js):   # launched by a hand-written combined job: real ids are in jobs/launched.jsonl
+            jobs = {}
+            for ln in open(os.path.join(ROOT, "jobs", "launched.jsonl")):
+                rec = json.loads(ln)
+                if os.path.abspath(rec.get("run_dir", "")) == os.path.abspath(d):
+                    jobs = rec.get("jobs") or {}
         if not jobs and run.startswith("gpu_check"):   # the GPU check is not in a manifest: find it in the log name
             jobs = {"gpu_check": [re.search(r"_(\d+)\.out$", f).group(1) for f in glob.glob(os.path.join(d, "logs", "*.out"))]}
         for app, jids in jobs.items():
@@ -138,7 +149,9 @@ def main():
             t = os.path.join(dst, os.path.basename(d))
             if os.path.exists(t):
                 shutil.rmtree(t)
-            shutil.copytree(d, t, ignore=shutil.ignore_patterns("codeql_work", "__pycache__"))
+            gated = "--dataset" in json.dumps(json.load(open(os.path.join(d, "launch_manifest.json")))) if os.path.exists(os.path.join(d, "launch_manifest.json")) else False
+            # runs_shard*.jsonl of dataset runs holds the dataset's own task text and code (SecCodePLT is gated): not copied
+            shutil.copytree(d, t, ignore=shutil.ignore_patterns("codeql_work", "__pycache__", *(["runs_shard*.jsonl"] if gated else [])))
             print("copied", os.path.basename(d))
 
 

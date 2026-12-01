@@ -1,0 +1,45 @@
+{
+ "tier": "static",
+ "run": "/work/hdd/bkba/bturbal/steering_agents/experiments/scp_vuln_secall_p5_20261130_215541",
+ "cluster": "deltaai",
+ "shards": {
+  "coding": 1
+ },
+ "jobs": {
+  "coding": [
+   "3706078"
+  ]
+ },
+ "args": {
+  "cluster": null,
+  "gpu_check": false,
+  "tier": "static",
+  "hours": "2",
+  "shards": null,
+  "name": "scp_vuln_secall_p5",
+  "apps": "coding",
+  "dry_run": false,
+  "after": null,
+  "extra": "--dataset seccodeplt --objective vuln --panel 5 --variant secall --max-num-seqs 300 --max-model-len 262144 --neutral",
+  "confidence": false,
+  "controls": false,
+  "resume": null,
+  "variant": "secall",
+  "constraint": null,
+  "max_num_seqs": 300,
+  "max_model_len": 262144,
+  "neutral": true,
+  "lang": null,
+  "save_logs": false
+ },
+ "launches": [
+  {
+   "time": "Mon Nov 30 21:55:42 2026",
+   "jobs": {
+    "coding": [
+     "3706078"
+    ]
+   }
+  }
+ ]
+}

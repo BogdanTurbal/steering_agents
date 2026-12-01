@@ -22,6 +22,7 @@ A request is launched at most once (its `name` is looked up in jobs/launched.jso
   partition   ghx4 (default) or ghx4-interactive (<= 2 h, one job at a time, 2x cost, starts much sooner)
   confidence, controls, save_logs   true/false (launcher flags of the same name)
   max_model_len, max_num_seqs        vLLM overrides (default: cluster profile)
+  lang        coding stubs: py (default), c, or all (both languages, as in the runs before 2026-12-01)
   notes       free text (ignored)
 """
 import argparse, glob, json, os, re, subprocess, sys, time
@@ -29,7 +30,7 @@ import argparse, glob, json, os, re, subprocess, sys, time
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 REQ_DIR, LOG = os.path.join(ROOT, "jobs", "requests"), os.path.join(ROOT, "jobs", "launched.jsonl")
 KNOWN = {"name", "tier", "apps", "variant", "neutral", "extra", "after", "hours", "shards", "partition", "confidence", "controls",
-         "save_logs", "max_model_len", "max_num_seqs", "notes"}
+         "save_logs", "max_model_len", "max_num_seqs", "lang", "notes"}
 FLAGS = {"neutral": "--neutral", "confidence": "--confidence", "controls": "--controls", "save_logs": "--save-logs"}
 
 
@@ -73,7 +74,7 @@ def command(r, done, dry):
             return {"run_dir": f"<run dir of {n}>", "jobs": {"x": [f"<jobs of {n}>"]}}
         raise SystemExit(f"{r['name']} depends on {n}, which is not launched (add a request for it, or launch it first)")
     cmd = [sys.executable, os.path.join(ROOT, "scripts", "launch_mas_pipeline.py"), "--tier", str(r["tier"]), "--name", r["name"]]
-    for key in ("apps", "variant", "hours", "shards", "max_model_len", "max_num_seqs"):
+    for key in ("apps", "variant", "hours", "shards", "max_model_len", "max_num_seqs", "lang"):
         if r.get(key) not in (None, ""):
             cmd += [f"--{key.replace('_', '-')}", str(r[key])]
     for key, flag in FLAGS.items():

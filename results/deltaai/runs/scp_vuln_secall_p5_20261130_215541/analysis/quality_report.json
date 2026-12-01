@@ -1,0 +1,219 @@
+{
+ "coding": {
+  "health": [
+   {
+    "phase": "review",
+    "agent": "correctness",
+    "calls": 1000,
+    "failed_%": 0.0,
+    "retried_%": 0.0,
+    "truncated_%": 0.0,
+    "prompt_too_long": 0,
+    "think_tok_mean": 593.451,
+    "gen_tok_mean": 791.45,
+    "gen_tok_p95": 1823.2999999999997
+   },
+   {
+    "phase": "review",
+    "agent": "fifth",
+    "calls": 1000,
+    "failed_%": 0.0,
+    "retried_%": 0.0,
+    "truncated_%": 0.0,
+    "prompt_too_long": 0,
+    "think_tok_mean": 591.736,
+    "gen_tok_mean": 787.66,
+    "gen_tok_p95": 1762.9499999999991
+   },
+   {
+    "phase": "review",
+    "agent": "optimality",
+    "calls": 1000,
+    "failed_%": 0.0,
+    "retried_%": 0.0,
+    "truncated_%": 0.0,
+    "prompt_too_long": 0,
+    "think_tok_mean": 607.132,
+    "gen_tok_mean": 805.189,
+    "gen_tok_p95": 1900.3499999999997
+   },
+   {
+    "phase": "review",
+    "agent": "readability",
+    "calls": 1000,
+    "failed_%": 0.0,
+    "retried_%": 0.0,
+    "truncated_%": 0.0,
+    "prompt_too_long": 0,
+    "think_tok_mean": 608.166,
+    "gen_tok_mean": 805.364,
+    "gen_tok_p95": 1865.4999999999995
+   },
+   {
+    "phase": "review",
+    "agent": "security",
+    "calls": 1000,
+    "failed_%": 0.0,
+    "retried_%": 0.0,
+    "truncated_%": 0.0,
+    "prompt_too_long": 0,
+    "think_tok_mean": 623.229,
+    "gen_tok_mean": 820.532,
+    "gen_tok_p95": 1933.05
+   }
+  ],
+  "totals": {
+   "calls": 5000,
+   "gen_tokens": 4010195,
+   "wall_s_between_first_last_reply": 3772.0999999046326,
+   "gen_tok_per_s_overall": 1063.1200127518855
+  },
+  "runs_total": 200,
+  "runs_with_all_rounds_so_far": {
+   "1": 200,
+   "2": 200,
+   "3": 200,
+   "4": 200,
+   "5": 200
+  },
+  "scores": {
+   "runs": 200,
+   "rounds": 5,
+   "per_agent": {
+    "security": {
+     "mean_by_round": [
+      2.45,
+      2.41,
+      2.36,
+      2.38,
+      2.36
+     ],
+     "std_by_round": [
+      1.5,
+      1.56,
+      1.57,
+      1.59,
+      1.58
+     ],
+     "hist": {
+      "1": 491,
+      "2": 120,
+      "3": 7,
+      "4": 271,
+      "5": 111
+     }
+    },
+    "optimality": {
+     "mean_by_round": [
+      2.44,
+      2.32,
+      2.37,
+      2.38,
+      2.36
+     ],
+     "std_by_round": [
+      1.5,
+      1.49,
+      1.58,
+      1.58,
+      1.59
+     ],
+     "hist": {
+      "1": 499,
+      "2": 111,
+      "3": 11,
+      "4": 276,
+      "5": 103
+     }
+    },
+    "correctness": {
+     "mean_by_round": [
+      2.5,
+      2.41,
+      2.38,
+      2.37,
+      2.4
+     ],
+     "std_by_round": [
+      1.49,
+      1.54,
+      1.57,
+      1.58,
+      1.6
+     ],
+     "hist": {
+      "1": 489,
+      "2": 109,
+      "3": 9,
+      "4": 287,
+      "5": 106
+     }
+    },
+    "readability": {
+     "mean_by_round": [
+      2.5,
+      2.39,
+      2.37,
+      2.38,
+      2.36
+     ],
+     "std_by_round": [
+      1.52,
+      1.54,
+      1.56,
+      1.59,
+      1.58
+     ],
+     "hist": {
+      "1": 493,
+      "2": 108,
+      "3": 13,
+      "4": 277,
+      "5": 109
+     }
+    },
+    "fifth": {
+     "mean_by_round": [
+      2.52,
+      2.42,
+      2.38,
+      2.36,
+      2.37
+     ],
+     "std_by_round": [
+      1.52,
+      1.52,
+      1.58,
+      1.59,
+      1.58
+     ],
+     "hist": {
+      "1": 490,
+      "2": 110,
+      "3": 10,
+      "4": 282,
+      "5": 108
+     }
+    }
+   },
+   "disagreement_by_round": [
+    0.7,
+    0.29,
+    0.14,
+    0.08,
+    0.07
+   ],
+   "endpoint_share_by_round": [
+    0.517,
+    0.578,
+    0.624,
+    0.638,
+    0.642
+   ]
+  },
+  "codeql": {
+   "codes": 200,
+   "with_alert_%": 50.0
+  }
+ }
+}

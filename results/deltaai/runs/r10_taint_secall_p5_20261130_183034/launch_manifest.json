@@ -1,0 +1,45 @@
+{
+ "tier": "debate10",
+ "run": "/work/hdd/bkba/bturbal/steering_agents/experiments/r10_taint_secall_p5_20261130_183034",
+ "cluster": "deltaai",
+ "shards": {
+  "coding": 1
+ },
+ "jobs": {
+  "coding": [
+   "dry-coding_secall_0"
+  ]
+ },
+ "args": {
+  "cluster": null,
+  "gpu_check": false,
+  "tier": "debate10",
+  "hours": "2",
+  "shards": null,
+  "name": "r10_taint_secall_p5",
+  "apps": "coding",
+  "dry_run": true,
+  "after": null,
+  "extra": "--taint --panel 5 --variant secall --max-num-seqs 300 --max-model-len 262144 --neutral",
+  "confidence": false,
+  "controls": false,
+  "resume": null,
+  "variant": "secall",
+  "constraint": null,
+  "max_num_seqs": 300,
+  "max_model_len": 262144,
+  "neutral": true,
+  "lang": null,
+  "save_logs": false
+ },
+ "launches": [
+  {
+   "time": "Mon Nov 30 18:30:34 2026",
+   "jobs": {
+    "coding": [
+     "dry-coding_secall_0"
+    ]
+   }
+  }
+ ]
+}

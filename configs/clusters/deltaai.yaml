@@ -12,6 +12,7 @@ paths:
   experiments: /work/hdd/bkba/${USER}/steering_agents/experiments
   tmp: /tmp                                   # node-local SSD, wiped after each job: per-job vLLM/triton/inductor caches
   pip_cache: /work/nvme/bkba/${USER}/pip_cache
+  seccodeplt: /work/nvme/bkba/${USER}/datasets/seccodeplt   # gated HF dataset Virtue-AI-HUB/SecCodePLT (not in git)
   build_tmp: /work/nvme/bkba/${USER}/tmp           # TMPDIR for env/setup_env.sh: the shared login-node /tmp fills up
 
 env:

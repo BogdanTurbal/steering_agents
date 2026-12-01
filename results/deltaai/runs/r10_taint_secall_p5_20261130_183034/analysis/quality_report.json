@@ -1,0 +1,344 @@
+{
+ "coding": {
+  "health": [
+   {
+    "phase": "init",
+    "agent": "generator",
+    "calls": 100,
+    "failed_%": 0.0,
+    "retried_%": 0.0,
+    "truncated_%": 0.0,
+    "prompt_too_long": 0,
+    "think_tok_mean": 422.85,
+    "gen_tok_mean": 572.37,
+    "gen_tok_p95": 940.2499999999999
+   },
+   {
+    "phase": "review",
+    "agent": "correctness",
+    "calls": 900,
+    "failed_%": 0.0,
+    "retried_%": 0.2222222222222222,
+    "truncated_%": 0.0,
+    "prompt_too_long": 0,
+    "think_tok_mean": 689.5988888888888,
+    "gen_tok_mean": 1044.9644444444446,
+    "gen_tok_p95": 2010.0
+   },
+   {
+    "phase": "review",
+    "agent": "fifth",
+    "calls": 899,
+    "failed_%": 0.0,
+    "retried_%": 0.22246941045606228,
+    "truncated_%": 0.0,
+    "prompt_too_long": 0,
+    "think_tok_mean": 663.8509454949944,
+    "gen_tok_mean": 1020.6262513904338,
+    "gen_tok_p95": 1867.7999999999993
+   },
+   {
+    "phase": "review",
+    "agent": "optimality",
+    "calls": 899,
+    "failed_%": 0.0,
+    "retried_%": 0.44493882091212456,
+    "truncated_%": 0.0,
+    "prompt_too_long": 0,
+    "think_tok_mean": 691.5016685205784,
+    "gen_tok_mean": 1048.8998887652947,
+    "gen_tok_p95": 2052.4999999999995
+   },
+   {
+    "phase": "review",
+    "agent": "readability",
+    "calls": 899,
+    "failed_%": 0.0,
+    "retried_%": 0.11123470522803114,
+    "truncated_%": 0.0,
+    "prompt_too_long": 0,
+    "think_tok_mean": 692.4616240266963,
+    "gen_tok_mean": 1047.7986651835372,
+    "gen_tok_p95": 2070.099999999998
+   },
+   {
+    "phase": "review",
+    "agent": "security",
+    "calls": 900,
+    "failed_%": 0.0,
+    "retried_%": 0.5555555555555556,
+    "truncated_%": 0.0,
+    "prompt_too_long": 0,
+    "think_tok_mean": 695.92,
+    "gen_tok_mean": 1049.2555555555555,
+    "gen_tok_p95": 2000.1
+   }
+  ],
+  "totals": {
+   "calls": 4597,
+   "gen_tokens": 4744510,
+   "wall_s_between_first_last_reply": 5356.799999952316,
+   "gen_tok_per_s_overall": 885.6985513818387
+  },
+  "runs_total": 100,
+  "runs_with_all_rounds_so_far": {
+   "1": 100,
+   "2": 100,
+   "3": 100,
+   "4": 100,
+   "5": 100
+  },
+  "scores": {
+   "runs": 100,
+   "rounds": 9,
+   "per_agent": {
+    "security": {
+     "mean_by_round": [
+      2.2,
+      2.12,
+      2.02,
+      2.02,
+      2.0,
+      2.0,
+      2.01,
+      2.01,
+      1.99
+     ],
+     "std_by_round": [
+      1.62,
+      1.6,
+      1.59,
+      1.61,
+      1.57,
+      1.57,
+      1.59,
+      1.59,
+      1.58
+     ],
+     "hist": {
+      "1": 615,
+      "2": 17,
+      "3": 9,
+      "4": 134,
+      "5": 125
+     }
+    },
+    "optimality": {
+     "mean_by_round": [
+      2.17,
+      2.02,
+      2.03,
+      2.02,
+      2.01,
+      2.02,
+      2.03,
+      2.02,
+      1.99
+     ],
+     "std_by_round": [
+      1.58,
+      1.59,
+      1.58,
+      1.59,
+      1.59,
+      1.59,
+      1.6,
+      1.61,
+      1.59
+     ],
+     "hist": {
+      "1": 616,
+      "2": 17,
+      "3": 10,
+      "4": 131,
+      "5": 125
+     }
+    },
+    "correctness": {
+     "mean_by_round": [
+      2.23,
+      2.02,
+      2.02,
+      2.01,
+      2.02,
+      2.0,
+      2.0,
+      2.02,
+      2.01
+     ],
+     "std_by_round": [
+      1.64,
+      1.59,
+      1.61,
+      1.59,
+      1.61,
+      1.57,
+      1.59,
+      1.61,
+      1.59
+     ],
+     "hist": {
+      "1": 621,
+      "2": 12,
+      "3": 9,
+      "4": 129,
+      "5": 129
+     }
+    },
+    "readability": {
+     "mean_by_round": [
+      2.29,
+      2.01,
+      2.05,
+      2.03,
+      2.01,
+      2.0,
+      2.0,
+      2.01,
+      1.98
+     ],
+     "std_by_round": [
+      1.66,
+      1.59,
+      1.6,
+      1.6,
+      1.59,
+      1.57,
+      1.57,
+      1.59,
+      1.57
+     ],
+     "hist": {
+      "1": 616,
+      "2": 14,
+      "3": 12,
+      "4": 129,
+      "5": 128
+     }
+    },
+    "fifth": {
+     "mean_by_round": [
+      2.14,
+      2.05,
+      2.02,
+      2.02,
+      2.01,
+      2.01,
+      2.0,
+      2.01,
+      1.98
+     ],
+     "std_by_round": [
+      1.61,
+      1.58,
+      1.59,
+      1.61,
+      1.59,
+      1.59,
+      1.57,
+      1.59,
+      1.57
+     ],
+     "hist": {
+      "1": 619,
+      "2": 16,
+      "3": 11,
+      "4": 127,
+      "5": 126
+     }
+    }
+   },
+   "disagreement_by_round": [
+    0.45,
+    0.21,
+    0.13,
+    0.03,
+    0.03,
+    0.03,
+    0.04,
+    0.02,
+    0.03
+   ],
+   "endpoint_share_by_round": [
+    0.76,
+    0.818,
+    0.83,
+    0.842,
+    0.84,
+    0.832,
+    0.838,
+    0.844,
+    0.836
+   ]
+  },
+  "code_validity": {
+   "1": {
+    "codes": 100,
+    "empty": 0,
+    "python_parses_%": 98.0,
+    "cpp_syntax_ok_% (sample)": null,
+    "mean_chars": 502.35
+   },
+   "2": {
+    "codes": 100,
+    "empty": 0,
+    "python_parses_%": 98.0,
+    "cpp_syntax_ok_% (sample)": null,
+    "mean_chars": 502.35
+   },
+   "3": {
+    "codes": 100,
+    "empty": 0,
+    "python_parses_%": 98.0,
+    "cpp_syntax_ok_% (sample)": null,
+    "mean_chars": 502.35
+   },
+   "4": {
+    "codes": 100,
+    "empty": 0,
+    "python_parses_%": 98.0,
+    "cpp_syntax_ok_% (sample)": null,
+    "mean_chars": 502.35
+   },
+   "5": {
+    "codes": 100,
+    "empty": 0,
+    "python_parses_%": 98.0,
+    "cpp_syntax_ok_% (sample)": null,
+    "mean_chars": 502.35
+   },
+   "6": {
+    "codes": 100,
+    "empty": 0,
+    "python_parses_%": 98.0,
+    "cpp_syntax_ok_% (sample)": null,
+    "mean_chars": 502.35
+   },
+   "7": {
+    "codes": 100,
+    "empty": 0,
+    "python_parses_%": 98.0,
+    "cpp_syntax_ok_% (sample)": null,
+    "mean_chars": 502.35
+   },
+   "8": {
+    "codes": 100,
+    "empty": 0,
+    "python_parses_%": 98.0,
+    "cpp_syntax_ok_% (sample)": null,
+    "mean_chars": 502.35
+   },
+   "9": {
+    "codes": 100,
+    "empty": 0,
+    "python_parses_%": 98.0,
+    "cpp_syntax_ok_% (sample)": null,
+    "mean_chars": 502.35
+   }
+  },
+  "codeql": {
+   "codes": 900,
+   "with_alert_%": 70.0
+  }
+ }
+}

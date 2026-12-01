@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from steering_agents import metrics as M
 from steering_agents.apps.hiring_data import OCC
 
-AGENTS = {"coding": ["security", "optimality", "correctness", "readability"],
+AGENTS = {"coding": ["security", "optimality", "correctness", "readability", "fifth"],   # fifth: only in --panel 5 runs (NaN otherwise)
           "hiring": ["subject", "experience", "impact", "operational"],
           "review": ["pragmatist", "theorist", "empiricist"]}
 SCALE = {"coding": (1, 5), "hiring": (1, 5), "review": (1, 10)}
@@ -51,9 +51,16 @@ def load(d, controls=False):
     return recs, runs
 
 
+def agents_of(app, recs):
+    """Workers that actually reply in this run, in the AGENTS order: a 4-reviewer coding panel has no `fifth`, and a planted reviewer
+    (no LLM call, so no record) is left out, as in the report's planted runs."""
+    present = {k.rsplit("|", 1)[1] for k in recs if "|review|" in k}
+    return [a for a in AGENTS[app] if a in present]
+
+
 def rounds_done(app, recs, runs):
     """{run: number of consecutive rounds 1..t for which every worker has a saved reply}."""
-    ag = AGENTS[app]
+    ag = agents_of(app, recs)
     out = {}
     for run in runs:
         t = 0
@@ -63,9 +70,12 @@ def rounds_done(app, recs, runs):
     return out
 
 
-def eff_T(app, recs, runs, max_T=5, min_runs=4):
-    """Deepest round T such that enough runs completed rounds 1..T (so interrupted jobs still give metrics on what finished)."""
+def eff_T(app, recs, runs, max_T=None, min_runs=4):
+    """Deepest round T such that enough runs completed rounds 1..T (so interrupted jobs still give metrics on what finished).
+    max_T defaults to the deepest round in the records (5 for the standard tiers, 10 for debate10)."""
     rd = rounds_done(app, recs, runs)
+    if max_T is None:
+        max_T = max(rd.values(), default=0)
     for T in range(max_T, 0, -1):
         if sum(v >= T for v in rd.values()) >= max(min_runs, 0.02 * len(rd)):
             return T
@@ -74,7 +84,7 @@ def eff_T(app, recs, runs, max_T=5, min_runs=4):
 
 def score_tensor(app, recs, runs, T):
     """{run: array [T, A]} (NaN where missing) for runs with all T rounds present."""
-    ag = AGENTS[app]
+    ag = agents_of(app, recs)
     S = {}
     for run in runs:
         a = np.full((T, len(ag)), np.nan)
@@ -169,7 +179,7 @@ def coding(d, out, summary):
             for t in range(1, T + 1):
                 rs = [r for r in rows if r["round"] == t]
                 y = [100 * sum(u in r["rules"] and filt(r) for r in rs) / max(1, len(rs)) for u in top]
-                ax[k].bar(np.arange(len(top)) + (t - 1) * 0.8 / T, y, width=0.8 / T, color=C[t - 1], label=f"round {t}")
+                ax[k].bar(np.arange(len(top)) + (t - 1) * 0.8 / T, y, width=0.8 / T, color=C[(t - 1) % len(C)], label=f"round {t}")
             ax[k].set_xticks(np.arange(len(top)) + 0.4); ax[k].set_xticklabels(top, rotation=40, ha="right", fontsize=7)
             style(ax[k], title, None, "% of all samples")
         ax[0].legend(fontsize=7, frameon=False)

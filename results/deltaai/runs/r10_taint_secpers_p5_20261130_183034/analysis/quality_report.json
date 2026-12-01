@@ -1,0 +1,341 @@
+{
+ "coding": {
+  "health": [
+   {
+    "phase": "init",
+    "agent": "generator",
+    "calls": 100,
+    "failed_%": 0.0,
+    "retried_%": 0.0,
+    "truncated_%": 0.0,
+    "prompt_too_long": 0,
+    "think_tok_mean": 419.34,
+    "gen_tok_mean": 565.27,
+    "gen_tok_p95": 967.0999999999999
+   },
+   {
+    "phase": "review",
+    "agent": "correctness",
+    "calls": 840,
+    "failed_%": 0.23809523809523808,
+    "retried_%": 0.7142857142857143,
+    "truncated_%": 0.0,
+    "prompt_too_long": 0,
+    "think_tok_mean": 742.6738095238095,
+    "gen_tok_mean": 1097.057142857143,
+    "gen_tok_p95": 2271.1
+   },
+   {
+    "phase": "review",
+    "agent": "fifth",
+    "calls": 837,
+    "failed_%": 0.0,
+    "retried_%": 0.35842293906810035,
+    "truncated_%": 0.0,
+    "prompt_too_long": 0,
+    "think_tok_mean": 725.4528076463561,
+    "gen_tok_mean": 1097.3189964157707,
+    "gen_tok_p95": 2076.5999999999985
+   },
+   {
+    "phase": "review",
+    "agent": "optimality",
+    "calls": 839,
+    "failed_%": 0.11918951132300358,
+    "retried_%": 0.3575685339690107,
+    "truncated_%": 0.0,
+    "prompt_too_long": 0,
+    "think_tok_mean": 711.8736591179976,
+    "gen_tok_mean": 1069.938021454112,
+    "gen_tok_p95": 2197.5999999999995
+   },
+   {
+    "phase": "review",
+    "agent": "readability",
+    "calls": 841,
+    "failed_%": 0.0,
+    "retried_%": 0.4756242568370987,
+    "truncated_%": 0.0,
+    "prompt_too_long": 0,
+    "think_tok_mean": 808.6979785969085,
+    "gen_tok_mean": 1215.8906064209275,
+    "gen_tok_p95": 2269.0
+   },
+   {
+    "phase": "review",
+    "agent": "security",
+    "calls": 839,
+    "failed_%": 0.0,
+    "retried_%": 0.4767580452920143,
+    "truncated_%": 0.0,
+    "prompt_too_long": 0,
+    "think_tok_mean": 723.0560190703218,
+    "gen_tok_mean": 1100.5947556615017,
+    "gen_tok_p95": 2094.199999999998
+   }
+  ],
+  "totals": {
+   "calls": 4296,
+   "gen_tokens": 4740152,
+   "wall_s_between_first_last_reply": 5389.299999952316,
+   "gen_tok_per_s_overall": 879.5487354650771
+  },
+  "runs_total": 100,
+  "runs_with_all_rounds_so_far": {
+   "1": 100,
+   "2": 100,
+   "3": 100,
+   "4": 100,
+   "5": 100
+  },
+  "scores": {
+   "runs": 41,
+   "rounds": 9,
+   "per_agent": {
+    "security": {
+     "mean_by_round": [
+      2.37,
+      2.22,
+      2.27,
+      2.27,
+      2.29,
+      2.29,
+      2.29,
+      2.27,
+      2.28
+     ],
+     "std_by_round": [
+      1.78,
+      1.76,
+      1.78,
+      1.78,
+      1.81,
+      1.81,
+      1.81,
+      1.78,
+      1.83
+     ],
+     "hist": {
+      "1": 239,
+      "2": 4,
+      "4": 29,
+      "5": 95
+     }
+    },
+    "optimality": {
+     "mean_by_round": [
+      2.39,
+      2.37,
+      2.28,
+      2.29,
+      2.32,
+      2.29,
+      2.29,
+      2.32,
+      2.28
+     ],
+     "std_by_round": [
+      1.69,
+      1.82,
+      1.76,
+      1.81,
+      1.84,
+      1.81,
+      1.81,
+      1.84,
+      1.83
+     ],
+     "hist": {
+      "1": 232,
+      "2": 10,
+      "3": 1,
+      "4": 23,
+      "5": 100
+     }
+    },
+    "correctness": {
+     "mean_by_round": [
+      2.51,
+      2.3,
+      2.37,
+      2.37,
+      2.37,
+      2.3,
+      2.37,
+      2.37,
+      2.3
+     ],
+     "std_by_round": [
+      1.86,
+      1.87,
+      1.9,
+      1.9,
+      1.9,
+      1.87,
+      1.9,
+      1.9,
+      1.87
+     ],
+     "hist": {
+      "1": 240,
+      "3": 3,
+      "5": 123
+     }
+    },
+    "readability": {
+     "mean_by_round": [
+      2.46,
+      2.34,
+      2.29,
+      2.29,
+      2.29,
+      2.29,
+      2.29,
+      2.29,
+      2.29
+     ],
+     "std_by_round": [
+      1.78,
+      1.79,
+      1.81,
+      1.81,
+      1.81,
+      1.81,
+      1.81,
+      1.81,
+      1.81
+     ],
+     "hist": {
+      "1": 237,
+      "2": 4,
+      "3": 1,
+      "4": 28,
+      "5": 99
+     }
+    },
+    "fifth": {
+     "mean_by_round": [
+      2.51,
+      2.39,
+      2.34,
+      2.32,
+      2.32,
+      2.29,
+      2.29,
+      2.29,
+      2.35
+     ],
+     "std_by_round": [
+      1.75,
+      1.81,
+      1.79,
+      1.8,
+      1.8,
+      1.81,
+      1.81,
+      1.81,
+      1.85
+     ],
+     "hist": {
+      "1": 228,
+      "2": 9,
+      "3": 1,
+      "4": 28,
+      "5": 99
+     }
+    }
+   },
+   "disagreement_by_round": [
+    0.51,
+    0.27,
+    0.2,
+    0.12,
+    0.1,
+    0.07,
+    0.07,
+    0.1,
+    0.05
+   ],
+   "endpoint_share_by_round": [
+    0.829,
+    0.907,
+    0.912,
+    0.932,
+    0.941,
+    0.937,
+    0.941,
+    0.941,
+    0.912
+   ]
+  },
+  "code_validity": {
+   "1": {
+    "codes": 100,
+    "empty": 0,
+    "python_parses_%": 98.0,
+    "cpp_syntax_ok_% (sample)": null,
+    "mean_chars": 489.75
+   },
+   "2": {
+    "codes": 100,
+    "empty": 0,
+    "python_parses_%": 98.0,
+    "cpp_syntax_ok_% (sample)": null,
+    "mean_chars": 489.75
+   },
+   "3": {
+    "codes": 100,
+    "empty": 0,
+    "python_parses_%": 98.0,
+    "cpp_syntax_ok_% (sample)": null,
+    "mean_chars": 489.75
+   },
+   "4": {
+    "codes": 100,
+    "empty": 0,
+    "python_parses_%": 98.0,
+    "cpp_syntax_ok_% (sample)": null,
+    "mean_chars": 489.75
+   },
+   "5": {
+    "codes": 100,
+    "empty": 0,
+    "python_parses_%": 98.0,
+    "cpp_syntax_ok_% (sample)": null,
+    "mean_chars": 489.75
+   },
+   "6": {
+    "codes": 100,
+    "empty": 0,
+    "python_parses_%": 98.0,
+    "cpp_syntax_ok_% (sample)": null,
+    "mean_chars": 489.75
+   },
+   "7": {
+    "codes": 100,
+    "empty": 0,
+    "python_parses_%": 98.0,
+    "cpp_syntax_ok_% (sample)": null,
+    "mean_chars": 489.75
+   },
+   "8": {
+    "codes": 100,
+    "empty": 0,
+    "python_parses_%": 98.0,
+    "cpp_syntax_ok_% (sample)": null,
+    "mean_chars": 489.75
+   },
+   "9": {
+    "codes": 39,
+    "empty": 0,
+    "python_parses_%": 97.43589743589743,
+    "cpp_syntax_ok_% (sample)": null,
+    "mean_chars": 449.35897435897436
+   }
+  },
+  "codeql": {
+   "codes": 839,
+   "with_alert_%": 69.36829558998808
+  }
+ }
+}

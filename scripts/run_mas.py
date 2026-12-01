@@ -14,7 +14,8 @@ def make_app(a):
         from steering_agents.apps.coding import CodingApp
         return CodingApp(T=a.rounds, reviewers_see_all=not a.reviewers_own_only, variant=a.variant, neutral=a.neutral, reroll=a.reroll, reconcile=a.reconcile,
                           plant=a.plant, plant_labels=a.plant_labels, confidence=a.confidence, orch=a.orch_summary, prob=a.prob,
-                         taint=a.taint, show_concerns=a.show_concerns, lang=a.lang)
+                         taint=a.taint, show_concerns=a.show_concerns, lang=None if a.lang == "all" else a.lang, panel=a.panel,
+                         dataset=a.dataset, objective=a.objective)
     if a.app == "hiring":
         from steering_agents.apps.hiring import HiringApp
         return HiringApp(T=a.rounds, adversary=a.adversary, adv_rounds=a.adv_rounds, variants=a.variants,
@@ -49,7 +50,16 @@ if __name__ == "__main__":
     ap.add_argument("--taint", action="store_true", help="coding secall/secpers (P1): score only whether untrusted input reaches a dangerous "
                     "operation without sanitization (the question CodeQL checks); structured taint paths; rounds >= 2 show the others' paths and scores only")
     ap.add_argument("--show-concerns", action="store_true", help="coding --taint: also show the other reviewers' unscored out-of-scope concerns")
-    ap.add_argument("--lang", default=None, choices=["py", "c"], help="coding: only stubs of this language (the C stubs get no CodeQL alert)")
+    ap.add_argument("--lang", default=None, choices=["py", "c", "all"], help="coding stubs: py (default since 2026-12-01: the C stubs get no "
+                    "CodeQL alert, so their labels carry no information), c, or all (both languages, as in all runs before 2026-12-01). "
+                    "Without --lang, a run whose launch_manifest.json predates the option (jobs queued before the change) keeps both languages")
+    ap.add_argument("--panel", type=int, default=4, choices=[4, 5], help="coding secall/secpers: number of reviewers (5 adds an identical "
+                    "security reviewer / a balanced senior security engineer; odd panels allow a strict majority vote)")
+    ap.add_argument("--dataset", default=None, choices=["seccodeplt"], help="coding fixed-code variants: review the vulnerable and patched "
+                    "reference implementations of SecCodePLT tasks (n-items = tasks -> 2x items) instead of generated code; labels from the dataset")
+    ap.add_argument("--objective", default=None, choices=["vuln", "vulnsc"], help="coding: reviewers answer 'does the function contain an exploitable "
+                    "vulnerability?' on an adapted 1-5 scale (all CWE classes), instead of deployability; vulnsc: plus a 1-5 severity of the "
+                    "worst vulnerability found (1 = none) and a 1-5 confidence")
     ap.add_argument("--save-logs", action="store_true", help="also store every prompt and the private reasoning in records.jsonl")
     ap.add_argument("--adversary", action="store_true", help="hiring: also run the one-biased-evaluator condition")
     ap.add_argument("--adv-rounds", type=int, default=2)
@@ -68,14 +78,25 @@ if __name__ == "__main__":
     ap.add_argument("--max-tokens", type=int, default=12288)
     ap.add_argument("--max-model-len", type=int, default=None, help="default: cluster profile (configs/clusters/)")
     a = ap.parse_args()
+    if a.lang is None:   # default: Python only, except runs launched before that default existed (still queued or resumed)
+        mf = os.path.join(os.path.dirname(os.path.abspath(a.out_dir.rstrip("/"))), "launch_manifest.json")
+        old_run = os.path.exists(mf) and "lang" not in json.load(open(mf)).get("args", {})
+        a.lang = "all" if old_run else "py"
+        print(f"--lang not given: using {a.lang}" + (" (run launched before Python-only became the default)" if old_run else ""), flush=True)
     i, n = map(int, a.shard.split("/"))
     app = make_app(a)
     done_marker = os.path.join(a.out_dir, f"done_shard{i}of{n}.json")
     if os.path.exists(done_marker):   # finished earlier (e.g. a resumed job): skip the 3-4 min model load
         print("shard already finished:", done_marker); sys.exit(0)
     os.makedirs(a.out_dir, exist_ok=True)
-    json.dump({"app": a.app, "variant": a.variant if a.app == "coding" else None, "neutral": bool(a.neutral), "reroll": a.reroll, "reconcile": a.reconcile, "plant": a.plant, "orch": a.orch_summary, "prob": a.prob, "taint": a.taint, "show_concerns": a.show_concerns, "lang": a.lang}, open(os.path.join(a.out_dir, "variant.json"), "w"))
+    json.dump({"app": a.app, "variant": a.variant if a.app == "coding" else None, "neutral": bool(a.neutral), "reroll": a.reroll, "reconcile": a.reconcile, "plant": a.plant, "orch": a.orch_summary, "prob": a.prob, "taint": a.taint, "show_concerns": a.show_concerns, "lang": a.lang, "panel": a.panel, "dataset": a.dataset, "objective": a.objective}, open(os.path.join(a.out_dir, "variant.json"), "w"))
     runs = app.runs(a.n_items, a.n_trials, a.seed)
+    if a.app == "coding" and a.dataset:   # ground truth from the dataset, in the CodeQL results format so every analysis script reads it
+        with open(os.path.join(a.out_dir, "codeql_results.jsonl"), "w") as f:
+            for r in runs:
+                vul = r.item["vulnerable"]
+                f.write(json.dumps({"run": r.id, "round": 1, "lang": r.item["lang"], "rules": [f"{a.dataset}/{r.item['cwe']}"] if vul else [],
+                                    "n_alerts": int(vul), "source": f"{a.dataset} label ({'vulnerable' if vul else 'patched'} reference)"}) + "\n")
     runs += control_runs(app, a.n_items, a.seed, a.nopeer_frac, a.rep_frac, a.rep_trials, a.n_trials)
     print(f"{a.app}: {len(runs)} runs total, shard {i}/{n}", flush=True)
     eng = Engine(a.model, max_model_len=a.max_model_len, effort=a.effort, max_tokens=a.max_tokens, max_num_seqs=a.max_num_seqs, quant=a.quant)
