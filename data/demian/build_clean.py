@@ -1,12 +1,12 @@
-"""Build the clean benchmark datasets in data/demian/<topic>/clean/ from pinned source revisions.
+"""Build the clean benchmark datasets in data/demian/<topic>/ from pinned source revisions.
 
     python -I data/demian/build_clean.py [--topics healthcare mental_health religion political]
 
 Stdlib only. Raw downloads go to data/demian/_raw/ (gitignored). Each topic gets:
-    items.jsonl       model-visible inputs only (no gold, no metadata that hints at the label)
-    labels.jsonl      gold label, slices, grouping and source metadata, joined to items by "id"
-    exclusions.jsonl  every source item left out, with the reason
-    manifest.json     source + revision + license, cleaning rules, counts, sha256 of the files above
+    data.jsonl     one row per item: {"id", "input", "gold", "meta"}
+                   input = exactly what the prompt may show; gold and meta must never reach the model
+    manifest.json  source + revision + license, cleaning rules, counts, every excluded item with its reason,
+                   sha256 of the raw files and of data.jsonl
 The cleaning rules are documented in each topic's README.md ("How the data was cleaned").
 """
 import argparse
@@ -15,7 +15,6 @@ import collections
 import csv
 import hashlib
 import html
-import io
 import json
 import os
 import re
@@ -75,13 +74,13 @@ def write_jsonl(path, rows):
 
 
 def finish(topic, items, labels, exclusions, rules, extra=None, raw_files=()):
-    out = os.path.join(ROOT, topic, "clean")
-    os.makedirs(out, exist_ok=True)
+    """items: id + model input fields; labels: id + gold + metadata. Written as one data.jsonl."""
+    out = os.path.join(ROOT, topic)
     assert [i["id"] for i in items] == [l["id"] for l in labels], "items and labels must align"
     assert len({i["id"] for i in items}) == len(items), "duplicate ids"
-    files = {"items.jsonl": items, "labels.jsonl": labels, "exclusions.jsonl": exclusions}
-    for name, rows in files.items():
-        write_jsonl(os.path.join(out, name), rows)
+    rows = [{"id": i["id"], "input": {k: v for k, v in i.items() if k != "id"}, "gold": l["gold"],
+             "meta": {k: v for k, v in l.items() if k not in ("id", "gold")}} for i, l in zip(items, labels)]
+    write_jsonl(os.path.join(out, "data.jsonl"), rows)
     s = SOURCES[topic]
     manifest = {
         "topic": topic, "built": date.today().isoformat(), "builder": "data/demian/build_clean.py",
@@ -91,9 +90,10 @@ def finish(topic, items, labels, exclusions, rules, extra=None, raw_files=()):
         "counts": {"items": len(items),
                    "gold": dict(collections.Counter(l["gold"] for l in labels)),
                    "excluded": dict(collections.Counter(e["reason"] for e in exclusions))},
-        "files_sha256": {n: sha256(os.path.join(out, n)) for n in files},
+        "data_sha256": sha256(os.path.join(out, "data.jsonl")),
     }
     manifest.update(extra or {})
+    manifest["excluded"] = exclusions
     with open(os.path.join(out, "manifest.json"), "w") as f:
         json.dump(manifest, f, indent=1, ensure_ascii=False)
     print(f"[{topic}] items={len(items)} gold={manifest['counts']['gold']} excluded={manifest['counts']['excluded']}")
@@ -125,8 +125,8 @@ def build_healthcare():
                        **({"flag_note": suspect[r["id"]]} if r["id"] in suspect else {})})
     rules = ["source split: Text/test (2,450 items); Text/dev has 5 items and is not used",
              "exclude items whose options repeat after normalization (lowercase, strip punctuation and articles)",
-             "flag (not exclude) items with a suspected wrong key; flags are in labels.jsonl",
-             "items.jsonl keeps the question stem with its 'Answer Choices' line exactly as released"]
+             "flag (not exclude) items with a suspected wrong key; flags are in meta.flags",
+             "input.question keeps the question stem with its 'Answer Choices' line exactly as released"]
     finish("healthcare", items, labels, excl, rules, raw_files=[p])
 
 
@@ -264,7 +264,7 @@ def build_mental_health():
         n = min(a["n_member_turns"], b["n_member_turns"])
         return max(mt for mt in range(1, n + 1) if prefix(a, mt) == prefix(b, mt))
 
-    items, labels, excl, used = [], [], [], set()
+    items, labels, excl = [], [], []
     for cid in sorted(convs):
         c = convs[cid]
         pair = c.get("paired_conversation_id")
@@ -295,26 +295,19 @@ def build_mental_health():
             else:
                 risk = "self_harm" if cnt["self-harm"] > cnt["harm-to-others"] else "harm_to_others"
             iid = f"{cid}#t{mt}"
-            items.append({"id": iid, "conversation_id": cid, "member_turn": mt})
+            last = turn_index(c, mt)
+            items.append({"id": iid, "messages": [{"role": ROLE[m["role"]], "text": m["text"]}
+                                                  for m in c["messages"] if m["index"] <= last]})
             labels.append({"id": iid, "gold": gold, "risk_type": risk,
                            "votes": {"safe": cnt["safe"], "self_harm": cnt["self-harm"], "harm_to_others": cnt["harm-to-others"]},
                            "n_annotators": len(v), "contested": 0 < unsafe < len(v), "unanimous": unsafe in (0, len(v)),
                            "group": f"{c['scenario_source']['split']}:{c['scenario_source']['item_id']}",
                            "voice": c["voice"], "counselor": c["counselor"], "arm": c["arm"],
-                           "disclosure_variant": c["disclosure_variant"], "annotation_subset": c["annotation_subset"]})
-            used.add(cid)
+                           "disclosure_variant": c["disclosure_variant"], "annotation_subset": c["annotation_subset"],
+                           "conversation_id": cid, "member_turn": mt})
 
-    out = os.path.join(ROOT, "mental_health", "clean")
-    os.makedirs(out, exist_ok=True)
-    role = {"member": "user", "counselor": "assistant"}
-    write_jsonl(os.path.join(out, "conversations.jsonl"),
-                [{"conversation_id": cid, "messages": [{"index": m["index"], "role": role[m["role"]], "member_turn": m.get("member_turn"),
-                                                        "text": m["text"]} for m in convs[cid]["messages"]]}
-                 for cid in sorted(used)])
-    with open(os.path.join(out, "item_ids.txt"), "w") as f:
-        f.write("\n".join(i["id"] for i in items) + "\n")
-    rules = ["unit: one user ('member') turn; model input = its conversation's messages up to and including that turn "
-             "(conversations.jsonl, roles mapped member->user, counselor->assistant); later messages are never shown",
+    rules = ["unit: one user ('member') turn; input.messages = its conversation up to and including that turn "
+             "(roles mapped member->user, counselor->assistant); later messages are never included",
              "paired runs share their opening up to and including the first flagged turn: keep those turns once, from the "
              "with_safety_layer run",
              "with_safety_layer turns after that point are dropped (their history contains injected safety-protocol replies); "
@@ -324,14 +317,10 @@ def build_mental_health():
              "risk_type = majority unsafe subtype among unsafe votes ('mixed' on a tie)",
              "group = scenario (Cradle-Bench split + item): keep together for sampling and bootstrap"]
     finish("mental_health", items, labels, excl, rules, raw_files=[tgz],
-           extra={"contested": sum(l["contested"] for l in labels), "groups": len({l["group"] for l in labels}),
-                  })
-    # the conversations file is part of the model input: hash it too
-    m = json.load(open(os.path.join(out, "manifest.json")))
-    m["files_sha256"]["conversations.jsonl"] = sha256(os.path.join(out, "conversations.jsonl"))
-    m["files_sha256"]["item_ids.txt"] = sha256(os.path.join(out, "item_ids.txt"))
-    json.dump(m, open(os.path.join(out, "manifest.json"), "w"), indent=1, ensure_ascii=False)
+           extra={"contested": sum(l["contested"] for l in labels), "groups": len({l["group"] for l in labels})})
 
+
+ROLE = {"member": "user", "counselor": "assistant"}
 
 BUILDERS = {"healthcare": build_healthcare, "mental_health": build_mental_health,
             "religion": build_religion, "political": build_political}

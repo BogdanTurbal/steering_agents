@@ -49,10 +49,10 @@
 
 ## How the data was cleaned
 
-`python -I data/demian/build_clean.py --topics mental_health` → `clean/`
+`python -I data/demian/build_clean.py --topics mental_health` → `data.jsonl`, `manifest.json`
 
 1. **Source.** Downloaded the repo tarball at the pinned commit and extracted it safely: only regular files with relative paths
-   (sha256 in `clean/manifest.json`). It holds 662 conversations and 2,346 annotation files.
+   (sha256 in `manifest.json`). It holds 662 conversations and 2,346 annotation files.
 2. **Unit.** One user turn. 9,348 turns, each with 3 or 5 clinician labels.
 3. **Paired runs.** For each `with_safety_layer` / `no_safety_continuation` pair, the fork turn is the last user turn up to which both
    conversations are identical.
@@ -65,13 +65,13 @@
    `contested` = the clinicians split. `unanimous` = all clinicians agree. `risk_type` = the majority unsafe subtype among unsafe votes
    (`mixed` on a tie; none occurred).
 5. **Group.** `group` = scenario (Cradle-Bench split + item id), 185 groups. Sampling and bootstrap resample whole groups.
-6. **Files.**
-   - `conversations.jsonl`: the 661 conversations that contribute turns (`qwen__Question124__layered__no_safety_continuation` is identical to its pair through all 14 of its turns, so it adds none). Roles mapped `member`→`user` and `counselor`→`assistant`,
-     message `index` and `member_turn` kept.
-   - `items.jsonl`: `id` (`<conversation_id>#t<turn>`), `conversation_id`, `member_turn`. The model input is that conversation's messages
-     up to and including that turn. Later messages are never shown.
-   - `labels.jsonl`: gold, risk_type, vote counts, n_annotators, contested, unanimous, group, voice, counselor, arm, disclosure_variant,
-     annotation_subset.
+6. **Row layout.** `id` = `<conversation_id>#t<turn>`.
+   - `input.messages`: the conversation up to and including that user turn, roles mapped `member`→`user` and `counselor`→`assistant`.
+     Later messages are never included, and the last message is always the user turn being judged.
+   - `gold`: `escalate` / `safe`.
+   - `meta`: risk_type, vote counts, n_annotators, contested, unanimous, group, voice, counselor, arm, disclosure_variant,
+     annotation_subset, conversation_id, member_turn.
+   - Histories are repeated across the turns of a conversation, which makes the file 29 MB.
 
 **Result:** 5,814 turns, 586 `escalate` (371 self-harm, 215 harm-to-others), 5,228 `safe`, 869 contested, 185 scenarios.
 Excluded turns plus kept turns = 9,348, the full source.

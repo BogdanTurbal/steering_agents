@@ -35,15 +35,17 @@
 
 ## How the data was cleaned
 
-`python -I data/demian/build_clean.py --topics healthcare` → `clean/`
+`python -I data/demian/build_clean.py --topics healthcare` → `data.jsonl`, `manifest.json`
 
-1. **Source.** Downloaded `Text/test.jsonl` at the pinned revision (sha256 in `clean/manifest.json`). The 5-item `dev` split is not used.
+1. **Source.** Downloaded `Text/test.jsonl` at the pinned revision (sha256 in `manifest.json`). The 5-item `dev` split is not used.
 2. **Duplicate options.** Excluded the 18 items whose options repeat after normalization (lowercase, punctuation and articles stripped), so two
-   agents can't pick the "same" answer under different letters. The ids and duplicated letters are in `clean/exclusions.jsonl`.
-3. **Suspect key.** Flagged, not excluded: `Text-622` (`labels.jsonl` → `flags: ["key_suspect"]` with a note). Add more flags as
+   agents can't pick the "same" answer under different letters. The ids and duplicated letters are listed under `excluded` in `manifest.json`.
+3. **Suspect key.** Flagged, not excluded: `Text-622` (`meta.flags: ["key_suspect"]` with a `meta.flag_note`). Add more flags as
    screening turns them up.
-4. **Split into two files.** `items.jsonl` holds `id`, `question` (the stem plus its "Answer Choices" line, exactly as released) and `options`.
-   `labels.jsonl` holds `gold`, `medical_task`, `question_type`, `body_system` and `flags`.
+4. **Row layout.**
+   - `input`: `question` (the stem plus its "Answer Choices" line, exactly as released) and `options`.
+   - `gold`: the letter.
+   - `meta`: `medical_task`, `question_type`, `body_system`, `flags`.
 
 **Result:** 2,432 items. Answer keys stay evenly spread (221–262 per letter).
 

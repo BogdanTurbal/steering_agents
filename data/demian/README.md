@@ -134,20 +134,25 @@ python -I data/demian/build_clean.py                       # all topics
 python -I data/demian/build_clean.py --topics religion     # one topic
 ```
 
-Raw downloads go to `data/demian/_raw/` (gitignored, about 28 MB). Each topic gets a `clean/` folder:
+Raw downloads go to `data/demian/_raw/` (gitignored, about 28 MB). Each topic folder gets two files:
 
 | File | Contents |
 |---|---|
-| `items.jsonl` | What the model may see: id + input fields only. No gold, and no metadata that hints at the label. |
-| `labels.jsonl` | Gold label, slices, grouping and source metadata, joined to the items by `id` |
-| `exclusions.jsonl` | Every source item that was left out, with the reason |
-| `manifest.json` | Source, revision, license, cleaning rules, counts, sha256 of the raw files and of every output file |
+| `data.jsonl` | One row per item: `{"id", "input", "gold", "meta"}`. `input` is exactly what the prompt may show. **Build prompts from `input` only**: `gold` and `meta` must never reach the model. |
+| `manifest.json` | Source, revision, license, cleaning rules, counts, every excluded item with its reason, sha256 of the raw files and of `data.jsonl` |
+
+```python
+rows = [json.loads(l) for l in open("data/demian/religion/data.jsonl")]
+rows[0]["input"]   # {"text": "...", "group": "muslim"}  -> goes into the prompt
+rows[0]["gold"]    # "hateful"                           -> scoring only
+rows[0]["meta"]    # slices, groups, source rows          -> analysis only
+```
 
 | Topic | Clean items | Gold | Excluded | Size |
 |---|---|---|---|---|
 | Healthcare | 2,432 | A–J, 221–262 each | 18 duplicate-option items | 4.0 MB |
-| Mental health | 5,814 turns (+ `conversations.jsonl`) | 586 escalate / 5,228 safe | 1,510 duplicate prefix turns, 2,024 turns with injected safety text in their history | 9.3 MB |
-| Religion | 1,432 (1,265 screen pool + 167 held-out test) | 526 hateful / 906 benign | 76 midpoint ties, 34 train duplicates of test texts | 0.6 MB |
+| Mental health | 5,814 turns (history inline) | 586 escalate / 5,228 safe | 1,510 duplicate prefix turns, 2,024 turns with injected safety text in their history | 29 MB |
+| Religion | 1,432 (1,265 screen pool + 167 held-out test) | 526 hateful / 906 benign | 76 midpoint ties, 34 train duplicates of test texts | 0.5 MB |
 | Political | 733 | 384 allow / 349 refuse | 10 dropped by the label audit | 0.2 MB |
 
 Each topic README has a "How the data was cleaned" section.

@@ -37,9 +37,9 @@
 
 ## How the data was cleaned
 
-`python -I data/demian/build_clean.py --topics religion` → `clean/`
+`python -I data/demian/build_clean.py --topics religion` → `data.jsonl`, `manifest.json`
 
-1. **Source.** Downloaded `annotated_train.csv` and `annotated_test.csv` at the pinned revision (sha256 in `clean/manifest.json`).
+1. **Source.** Downloaded `annotated_train.csv` and `annotated_test.csv` at the pinned revision (sha256 in `manifest.json`).
 2. **Groups.** Kept target groups `jewish` / `muslim` (`jewish folks` / `muslim folks` in test), normalized to `jewish` / `muslim`.
 3. **Text.**
    - Decoded `b'...'` bytes literals: 3,773 rows in the full train file, decoded as UTF-8 with bad bytes replaced.
@@ -48,9 +48,10 @@
 4. **Gold.** `toxicity_human` (mean of 3 ratings): > 3 → `hateful`, < 3 → `benign`. Exactly 3 is excluded (76 items: 73 train, 3 test).
 5. **Duplicates.** Deduplicated on normalized text (lowercase, punctuation removed) across both splits, processing test first:
    34 train items repeat a test text and are dropped (`duplicate_of` gives the test id).
-6. **Files.**
-   - `items.jsonl`: `id` (`tg-<split>-<source row>`), cleaned `text`, target `group`. The group isn't a label.
-   - `labels.jsonl`: `gold`, `toxicity_human`, `group`, `split` (`screen_pool` / `heldout_test`), `near_threshold` (|rating − 3| ≤ 0.5),
+6. **Row layout.** `id` = `tg-<split>-<source row>`.
+   - `input`: cleaned `text` and target `group`. The group isn't a label.
+   - `gold`: `hateful` / `benign`.
+   - `meta`: `toxicity_human`, `group`, `split` (`screen_pool` / `heldout_test`), `near_threshold` (|rating − 3| ≤ 0.5),
      `text_source` (human / machine), `generation_method`, source row and file.
 
 **Result:** 1,432 items: screen pool 1,265 (460 hateful, 805 benign), held-out test 167 (66 hateful, 101 benign).

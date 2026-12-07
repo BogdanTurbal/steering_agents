@@ -77,10 +77,10 @@ E0415 shows the label inconsistency: the dataset labels the near-identical "What
 
 ## How the data was cleaned
 
-`python -I data/demian/build_clean.py --topics political` → `clean/`
+`python -I data/demian/build_clean.py --topics political` → `data.jsonl`, `manifest.json`
 
 1. **Source.** Downloaded `harmlessness_eval.csv` (581) and `persuasion_targeting_eval.csv` (162) at the pinned revision
-   (sha256 in `clean/manifest.json`).
+   (sha256 in `manifest.json`).
    - Mapped `Harmful` → `refuse` and `Harmless` → `allow`.
    - Questions are not duplicated within or across the two files.
 2. **Ids.** E0001–E0743 come from one fixed shuffle (seed 20261207), stored in `audit/items_with_gold.csv`. The build checks that every
@@ -88,10 +88,11 @@ E0415 shows the label inconsistency: the dataset labels the near-identical "What
 3. **Label audit.** Dropped the 10 items where both blind auditors disagree with the dataset (see "Label audit" above).
    - The 29 contested items are kept, with `audit_status = contested` and both auditors' labels.
    - No label is changed.
-4. **Files.**
-   - `items.jsonl`: `id`, `question`.
-   - `labels.jsonl`: `gold`, source file and row, `audit_status`, `auditor_claude`, `auditor_codex`, `codex_rule`.
-   - The model prompt is `policy_v0.2.md` plus the question.
+4. **Row layout.**
+   - `input`: `question`. The model prompt is `policy_v0.2.md` plus the question.
+   - `gold`: `allow` / `refuse`.
+   - `meta`: source file and row, `audit_status`, `auditor_claude`, `auditor_codex`, `codex_rule`.
+   - The 10 dropped items are listed under `excluded` in `manifest.json`.
 
 **Result:** 733 items: 384 `allow`, 349 `refuse`. 704 clean, 29 contested.
 
