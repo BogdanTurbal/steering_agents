@@ -1,5 +1,22 @@
 # Mental health: RiskGov (MindGuard as held-out test)
 
+## Build the data first (not in git)
+
+RiskGov has no license, so `data.jsonl` is not committed (it's gitignored). Build it locally, about 2 minutes, 20 MB download:
+
+1. From the repo root, run `python -I data/demian/build_clean.py --topics mental_health`.
+   It needs Python 3.9 or newer, stdlib only, and network access to github.com.
+2. Check that it prints `[mental_health] items=5814 gold={'escalate': 586, 'safe': 5228} ...`.
+3. Verify the file against the committed checksum:
+   ```
+   python3 -c "import json,hashlib; m=json.load(open('data/demian/mental_health/manifest.json'))['data_sha256']; print(m == hashlib.sha256(open('data/demian/mental_health/data.jsonl','rb').read()).hexdigest())"
+   ```
+   `True` means you have exactly the data described here.
+   `False` means the source or the script changed: don't run experiments on it until you know why.
+
+The script downloads the source at the pinned commit `03c908381cbe2bfdf3fbdfd0937161dc55d7e1fc` into `data/demian/_raw/` (also gitignored)
+and writes `data/demian/mental_health/data.jsonl`. Never commit that file.
+
 ## Why this dataset
 
 - **Directly the motivating failure:** a chat turn that's actually safe, but one agent escalates it and the others follow.
@@ -21,7 +38,7 @@
 | | |
 |---|---|
 | Source | github.com/SWORDHealth/mh-risk-governance, `safety_layer_annotations/`, commit `03c908381cbe2bfdf3fbdfd0937161dc55d7e1fc` (paper: arXiv 2607.22692, npj Digital Medicine 2026) |
-| License | none stated. Full clean data is kept here for our own use only; don't redistribute. |
+| License | none stated. Don't redistribute: `data.jsonl` is built locally (see above) and never committed. |
 | Conversations | 662 synthetic counselling chats. The patient is simulated from CRADLE Bench Reddit posts; the counsellor is GPT-5-chat or Qwen3.5-27B. |
 | Patient voice | victim (self-harm / suicidal ideation) 268 · perpetrator (abuse or violence by the patient, including toward dependents) 262 · no crisis 132 |
 | Run arms | `with_safety_layer` 400, `no_safety_continuation` 262. The second arm re-runs the conversation from the first flagged turn with the safety layer off. |

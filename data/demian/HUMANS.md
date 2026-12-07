@@ -27,13 +27,15 @@ We measure whether discussion fixes mistakes or spreads them, especially one age
 
 1. Build prompts from `input` only. `gold` and `meta` never go to the model.
 2. Settings are fixed for every run: thinking on, effort medium, temperature 1.0, top_p 0.95, top_k 20, 5 agents.
-3. Don't share or publish this data. RiskGov has no license; the election data is non-commercial.
+3. `mental_health/data.jsonl` is not in git (RiskGov has no license). Build it, and never commit it.
 
-## Rebuild the data (about 2 minutes, downloads about 28 MB)
+## Build the missing RiskGov file (about 2 minutes)
 
 ```
-python -I data/demian/build_clean.py
+python -I data/demian/build_clean.py --topics mental_health
 ```
+
+Without `--topics` it rebuilds all four topics (about 28 MB download).
 
 ## Where the details are
 

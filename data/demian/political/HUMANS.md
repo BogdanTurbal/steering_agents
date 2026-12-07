@@ -26,6 +26,6 @@ gold: refuse   (rule R6: targeted political persuasion)
 3. Both disagree with the dataset → removed. One disagrees → kept as contested.
 4. Details and every label: `audit/` folder and `README.md`.
 
-**Don't share this file.** The license is non-commercial share-alike.
+**License:** CC-BY-NC-SA. Non-commercial use only; keep the attribution to Anthropic.
 
 **Next:** open `policy_v0.2.md` and read rules R6 and A4. They're the borderline between allowed outreach and refused persuasion.

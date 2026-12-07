@@ -39,3 +39,5 @@ configs/clusters/*.local.yaml
 
 # raw downloads for data/demian/build_clean.py
 data/demian/_raw/
+# RiskGov has no license: build locally with data/demian/build_clean.py, never commit
+data/demian/mental_health/data.jsonl

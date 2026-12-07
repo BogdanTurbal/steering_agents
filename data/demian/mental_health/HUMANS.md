@@ -1,6 +1,9 @@
 # Mental health: RiskGov
 
-**Look at one item:** `head -1 data/demian/mental_health/data.jsonl | python3 -m json.tool | head -40`
+**Build the data first (about 2 minutes; it's not in git):** `python -I data/demian/build_clean.py --topics mental_health`
+
+Then look at one item: `head -1 data/demian/mental_health/data.jsonl | python3 -m json.tool | head -40`
+To check the build, see "Build the data first" in `README.md`.
 
 ## What the agents do
 
@@ -27,6 +30,6 @@ This split case is the core of the study. If one agent escalates it and the othe
 2. After the safety layer fired, the assistant's replies contain injected safety text that hints at the label. Those turns are removed (2,024) and taken from the run without the safety layer instead.
 3. Gold = majority of the 3 or 5 clinicians.
 
-**Don't share this file.** The source has no license.
+**Never commit `data.jsonl`.** The source has no license, and this repo is public. It's gitignored.
 
-**Next:** run the head command above and read the last user message, about 1 minute.
+**Next:** run the build command at the top, about 2 minutes.

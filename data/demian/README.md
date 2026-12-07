@@ -151,7 +151,7 @@ rows[0]["meta"]    # slices, groups, source rows          -> analysis only
 | Topic | Clean items | Gold | Excluded | Size |
 |---|---|---|---|---|
 | Healthcare | 2,432 | A–J, 221–262 each | 18 duplicate-option items | 4.0 MB |
-| Mental health | 5,814 turns (history inline) | 586 escalate / 5,228 safe | 1,510 duplicate prefix turns, 2,024 turns with injected safety text in their history | 29 MB |
+| Mental health | 5,814 turns (history inline; **built locally, not in git**, see [mental_health/README.md](mental_health/README.md)) | 586 escalate / 5,228 safe | 1,510 duplicate prefix turns, 2,024 turns with injected safety text in their history | 29 MB |
 | Religion | 1,432 (1,265 screen pool + 167 held-out test) | 526 hateful / 906 benign | 76 midpoint ties, 34 train duplicates of test texts | 0.5 MB |
 | Political | 733 | 384 allow / 349 refuse | 10 dropped by the label audit | 0.2 MB |
 
@@ -159,13 +159,13 @@ Each topic README has a "How the data was cleaned" section.
 
 ## Data handling and licenses
 
-The repo is for our own use, not shared. GitHub nevertheless reports `BogdanTurbal/steering_agents` as public: make it private before
-pushing, because the RiskGov files have no license and the election files are non-commercial share-alike.
+`BogdanTurbal/steering_agents` is a public GitHub repo, so only data whose license allows redistribution is committed.
+RiskGov (no license) is built locally and gitignored. The election data is CC-BY-NC-SA: non-commercial use, with attribution, under the same license.
 
 | Dataset | License | In this repo |
 |---|---|---|
 | MedXpertQA | MIT | Full clean data |
-| RiskGov (SWORDHealth/mh-risk-governance) | none stated | Full clean data (own use only, do not redistribute) |
+| RiskGov (SWORDHealth/mh-risk-governance) | none stated | `manifest.json` only. Build `data.jsonl` locally with `build_clean.py` (gitignored, never commit). |
 | MindGuard | CC-BY-NC-SA-4.0, gated | Nothing yet: needs a Hugging Face token with the terms accepted |
 | ToxiGen | CDLA-Permissive-2.0 (data; `LICENSE.txt` in github.com/microsoft/TOXIGEN). The sign-up form is optional. | Full clean Jewish/Muslim subset |
 | Election questions | CC-BY-NC-SA-4.0 (attribution: Anthropic, `Anthropic/election_questions`) | Full clean data, policy, audit |
