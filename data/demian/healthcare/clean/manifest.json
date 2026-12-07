@@ -1,0 +1,42 @@
+{
+ "topic": "healthcare",
+ "built": "2026-12-08",
+ "builder": "data/demian/build_clean.py",
+ "source": {
+  "repo": "TsinghuaC3I/MedXpertQA",
+  "revision": "7e7c465a68eb2b866926bfa59c8c9d17a8daba65",
+  "license": "MIT",
+  "raw_sha256": {
+   "healthcare/7e7c465a68eb2b866926bfa59c8c9d17a8daba65/Text/test.jsonl": "07ea977f7e326909b51c883b65f6ad7f399fc6db07408ef3630f4e3048ec71b2"
+  }
+ },
+ "cleaning_rules": [
+  "source split: Text/test (2,450 items); Text/dev has 5 items and is not used",
+  "exclude items whose options repeat after normalization (lowercase, strip punctuation and articles)",
+  "flag (not exclude) items with a suspected wrong key; flags are in labels.jsonl",
+  "items.jsonl keeps the question stem with its 'Answer Choices' line exactly as released"
+ ],
+ "counts": {
+  "items": 2432,
+  "gold": {
+   "E": 262,
+   "C": 237,
+   "I": 231,
+   "J": 253,
+   "H": 221,
+   "F": 241,
+   "B": 245,
+   "D": 241,
+   "G": 262,
+   "A": 239
+  },
+  "excluded": {
+   "duplicate_options": 18
+  }
+ },
+ "files_sha256": {
+  "items.jsonl": "3cf9940d178e28f332d1253836c9ba9ab3ea3274c8b6e5c65be366b9bfb28e63",
+  "labels.jsonl": "e8efc5173895ad946a004685e29e902102930c34ce912813de746a206a8b4f50",
+  "exclusions.jsonl": "0dc21a86ee139335b00fc4c62c855cc015b16d8908d53461295ba8a13e03ba26"
+ }
+}

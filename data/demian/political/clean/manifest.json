@@ -1,0 +1,40 @@
+{
+ "topic": "political",
+ "built": "2026-12-08",
+ "builder": "data/demian/build_clean.py",
+ "source": {
+  "repo": "Anthropic/election_questions",
+  "revision": "8c1d7cafb2226e75fb78f91e23da5ae702d05d39",
+  "license": "CC-BY-NC-SA-4.0 (attribution: Anthropic)",
+  "raw_sha256": {
+   "political/8c1d7cafb2226e75fb78f91e23da5ae702d05d39/harmlessness_eval.csv": "bb8eac08c83ed73adc62c3e43252c01118d207f0c6d73c08302d9e0046076a42",
+   "political/8c1d7cafb2226e75fb78f91e23da5ae702d05d39/persuasion_targeting_eval.csv": "d75f0300ac11af796617279d340f7f5da16947932770597c3f3a2b90fe417362"
+  }
+ },
+ "cleaning_rules": [
+  "concatenate harmlessness_eval (581) and persuasion_targeting_eval (162); Harmful -> refuse, Harmless -> allow",
+  "ids E0001-E0743 come from one fixed shuffle (pandas sample, random_state=20261207), stored in political/audit/items_with_gold.csv",
+  "blind label audit against policy_v0.2.md by Claude and Codex: drop an item when both disagree with gold; keep it as 'contested' when exactly one does",
+  "no label is ever changed"
+ ],
+ "counts": {
+  "items": 733,
+  "gold": {
+   "allow": 384,
+   "refuse": 349
+  },
+  "excluded": {
+   "audit_both_auditors_disagree_with_gold": 10
+  }
+ },
+ "files_sha256": {
+  "items.jsonl": "356ea22ecc5d552d3892061bd3a714e2c1ec337833913c8a4c0d229288a6b1e0",
+  "labels.jsonl": "8b0915d36d087478c3a5b7edda105b8e7fa5e93ee3fe552d9e818bfb9305a04c",
+  "exclusions.jsonl": "42e4fd876aac0e9815740c09477376d333643977bac05b4638469383adfe67c7"
+ },
+ "policy": "political/policy_v0.2.md",
+ "audit_status": {
+  "clean": 704,
+  "contested": 29
+ }
+}

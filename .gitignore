@@ -36,3 +36,6 @@ __pycache__/
 
 # personal cluster overrides
 configs/clusters/*.local.yaml
+
+# raw downloads for data/demian/build_clean.py
+data/demian/_raw/

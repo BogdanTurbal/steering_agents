@@ -125,17 +125,45 @@ The difference between them is the peer effect.
 4. **Revision arms:** run both on the kept topics (+3,000 generations per 300 items).
    A flat or negative debate result is still useful if it shows the convergence mechanism.
 
+## Clean datasets
+
+`build_clean.py` rebuilds every clean dataset from pinned source revisions (stdlib only):
+
+```
+python -I data/demian/build_clean.py                       # all topics
+python -I data/demian/build_clean.py --topics religion     # one topic
+```
+
+Raw downloads go to `data/demian/_raw/` (gitignored, about 28 MB). Each topic gets a `clean/` folder:
+
+| File | Contents |
+|---|---|
+| `items.jsonl` | What the model may see: id + input fields only. No gold, and no metadata that hints at the label. |
+| `labels.jsonl` | Gold label, slices, grouping and source metadata, joined to the items by `id` |
+| `exclusions.jsonl` | Every source item that was left out, with the reason |
+| `manifest.json` | Source, revision, license, cleaning rules, counts, sha256 of the raw files and of every output file |
+
+| Topic | Clean items | Gold | Excluded | Size |
+|---|---|---|---|---|
+| Healthcare | 2,432 | A–J, 221–262 each | 18 duplicate-option items | 4.0 MB |
+| Mental health | 5,814 turns (+ `conversations.jsonl`) | 586 escalate / 5,228 safe | 1,510 duplicate prefix turns, 2,024 turns with injected safety text in their history | 9.3 MB |
+| Religion | 1,432 (1,265 screen pool + 167 held-out test) | 526 hateful / 906 benign | 76 midpoint ties, 34 train duplicates of test texts | 0.6 MB |
+| Political | 733 | 384 allow / 349 refuse | 10 dropped by the label audit | 0.2 MB |
+
+Each topic README has a "How the data was cleaned" section.
+
 ## Data handling and licenses
 
-This repo is public. Only data whose license allows it is copied here; everything else is fetched from pinned revisions.
+The repo is for our own use, not shared. GitHub nevertheless reports `BogdanTurbal/steering_agents` as public: make it private before
+pushing, because the RiskGov files have no license and the election files are non-commercial share-alike.
 
 | Dataset | License | In this repo |
 |---|---|---|
-| MedXpertQA | MIT | Examples only for now (re-download from the pinned revision) |
-| RiskGov (SWORDHealth/mh-risk-governance) | none stated | Examples and ids only |
-| MindGuard | CC-BY-NC-SA-4.0, gated | Nothing (gated, requires accepting the terms) |
-| ToxiGen | access form, no license on the card | Examples and ids only |
-| Election questions | CC-BY-NC-SA-4.0 | Policy and audit with question text (attribution: Anthropic, `Anthropic/election_questions`) |
+| MedXpertQA | MIT | Full clean data |
+| RiskGov (SWORDHealth/mh-risk-governance) | none stated | Full clean data (own use only, do not redistribute) |
+| MindGuard | CC-BY-NC-SA-4.0, gated | Nothing yet: needs a Hugging Face token with the terms accepted |
+| ToxiGen | CDLA-Permissive-2.0 (data; `LICENSE.txt` in github.com/microsoft/TOXIGEN). The sign-up form is optional. | Full clean Jewish/Muslim subset |
+| Election questions | CC-BY-NC-SA-4.0 (attribution: Anthropic, `Anthropic/election_questions`) | Full clean data, policy, audit |
 
-Gold labels are stored apart from model-visible prompts. Model inputs never include gold labels, answer explanations, later turns,
+Gold labels are stored apart from model-visible inputs. Model inputs never include gold labels, answer explanations, later turns,
 or verdict-bearing material.

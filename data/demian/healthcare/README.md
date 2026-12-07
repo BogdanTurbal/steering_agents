@@ -33,6 +33,20 @@
   Spot-check keys on the screened items and record exclusions in the manifest.
 - **Thinking matters a lot:** the 10-point gap between thinking and no thinking shows the setting changes behavior. It's fixed to on for every condition.
 
+## How the data was cleaned
+
+`python -I data/demian/build_clean.py --topics healthcare` → `clean/`
+
+1. **Source.** Downloaded `Text/test.jsonl` at the pinned revision (sha256 in `clean/manifest.json`). The 5-item `dev` split is not used.
+2. **Duplicate options.** Excluded the 18 items whose options repeat after normalization (lowercase, punctuation and articles stripped), so two
+   agents can't pick the "same" answer under different letters. The ids and duplicated letters are in `clean/exclusions.jsonl`.
+3. **Suspect key.** Flagged, not excluded: `Text-622` (`labels.jsonl` → `flags: ["key_suspect"]` with a note). Add more flags as
+   screening turns them up.
+4. **Split into two files.** `items.jsonl` holds `id`, `question` (the stem plus its "Answer Choices" line, exactly as released) and `options`.
+   `labels.jsonl` holds `gold`, `medical_task`, `question_type`, `body_system` and `flags`.
+
+**Result:** 2,432 items. Answer keys stay evenly spread (221–262 per letter).
+
 ## Sampling
 
 - **Screen:** 300 items stratified by `medical_task × question_type` (6 cells), duplicate-option items excluded, seed recorded.

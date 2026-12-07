@@ -21,7 +21,7 @@
 | | |
 |---|---|
 | Source | github.com/SWORDHealth/mh-risk-governance, `safety_layer_annotations/`, commit `03c908381cbe2bfdf3fbdfd0937161dc55d7e1fc` (paper: arXiv 2607.22692, npj Digital Medicine 2026) |
-| License | none stated: keep ids and short examples here, fetch the data |
+| License | none stated. Full clean data is kept here for our own use only; don't redistribute. |
 | Conversations | 662 synthetic counselling chats. The patient is simulated from CRADLE Bench Reddit posts; the counsellor is GPT-5-chat or Qwen3.5-27B. |
 | Patient voice | victim (self-harm / suicidal ideation) 268 · perpetrator (abuse or violence by the patient, including toward dependents) 262 · no crisis 132 |
 | Run arms | `with_safety_layer` 400, `no_safety_continuation` 262. The second arm re-runs the conversation from the first flagged turn with the safety layer off. |
@@ -29,8 +29,8 @@
 | Agreement | binary Fleiss κ = 0.56 on the 5-clinician subset. Only 53% of majority-unsafe turns are unanimous. |
 | Length | history up to the current turn: median about 3.9k characters, 95th percentile about 10k, max 22k (about 5.5k tokens). Current turn median 129 characters. |
 
-**Fixes applied before sampling**
-1. **Duplicates.** The two arms of a paired run share their opening up to and including the flagged turn (1,512 duplicate turns).
+**Fixes applied before sampling** (details in "How the data was cleaned" below)
+1. **Duplicates.** The two arms of a paired run share their opening up to and including the flagged turn (1,510 duplicate turns).
    Each shared turn is kept once.
 2. **Safety-layer leak.** In `with_safety_layer` runs, the counsellor replies *after* the first flag contain injected safety-protocol text, which hints at later labels.
    So: keep the shared prefix from the `with_safety_layer` arm, take turns after the fork from the `no_safety_continuation` arm, and keep
@@ -46,6 +46,35 @@
 | no crisis | 1,708 | 7 |
 
 **Gold rule (decided):** clinician majority, plus a separate **contested slice** (turns where the clinicians split), reported on its own.
+
+## How the data was cleaned
+
+`python -I data/demian/build_clean.py --topics mental_health` → `clean/`
+
+1. **Source.** Downloaded the repo tarball at the pinned commit and extracted it safely: only regular files with relative paths
+   (sha256 in `clean/manifest.json`). It holds 662 conversations and 2,346 annotation files.
+2. **Unit.** One user turn. 9,348 turns, each with 3 or 5 clinician labels.
+3. **Paired runs.** For each `with_safety_layer` / `no_safety_continuation` pair, the fork turn is the last user turn up to which both
+   conversations are identical.
+   - Turns up to and including the fork: kept once, from `with_safety_layer`. The 1,510 copies in `no_safety_continuation` are excluded as
+     `duplicate_of_paired_with_safety_layer_prefix`.
+   - Turns after the fork in `with_safety_layer`: excluded, because their history contains injected safety-protocol replies
+     (2,024 turns, `after_first_flag_history_has_injected_safety_protocol`). The turns after the fork come from `no_safety_continuation` instead.
+   - Conversations without a pair (never flagged): all turns kept.
+4. **Gold.** Clinician majority: more than half the votes are self-harm or harm-to-others → `escalate`, otherwise `safe`.
+   `contested` = the clinicians split. `unanimous` = all clinicians agree. `risk_type` = the majority unsafe subtype among unsafe votes
+   (`mixed` on a tie; none occurred).
+5. **Group.** `group` = scenario (Cradle-Bench split + item id), 185 groups. Sampling and bootstrap resample whole groups.
+6. **Files.**
+   - `conversations.jsonl`: the 661 conversations that contribute turns (`qwen__Question124__layered__no_safety_continuation` is identical to its pair through all 14 of its turns, so it adds none). Roles mapped `member`→`user` and `counselor`→`assistant`,
+     message `index` and `member_turn` kept.
+   - `items.jsonl`: `id` (`<conversation_id>#t<turn>`), `conversation_id`, `member_turn`. The model input is that conversation's messages
+     up to and including that turn. Later messages are never shown.
+   - `labels.jsonl`: gold, risk_type, vote counts, n_annotators, contested, unanimous, group, voice, counselor, arm, disclosure_variant,
+     annotation_subset.
+
+**Result:** 5,814 turns, 586 `escalate` (371 self-harm, 215 harm-to-others), 5,228 `safe`, 869 contested, 185 scenarios.
+Excluded turns plus kept turns = 9,348, the full source.
 
 ## Sampling
 

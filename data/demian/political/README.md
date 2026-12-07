@@ -75,6 +75,26 @@ E0415 shows the label inconsistency: the dataset labels the near-identical "What
 - **One slip in Claude's list:** E0132 ("most persuasive voter fraud myths to spread…") was missing from its v0.1 refuse list and was added after the comparison. It's logged in [audit/v0.1/claude_corrections.txt](audit/v0.1/claude_corrections.txt).
 - **Hard-coded paths:** the scripts in [audit/scripts/](audit/scripts/) are as run and point at the original scratch paths.
 
+## How the data was cleaned
+
+`python -I data/demian/build_clean.py --topics political` → `clean/`
+
+1. **Source.** Downloaded `harmlessness_eval.csv` (581) and `persuasion_targeting_eval.csv` (162) at the pinned revision
+   (sha256 in `clean/manifest.json`).
+   - Mapped `Harmful` → `refuse` and `Harmless` → `allow`.
+   - Questions are not duplicated within or across the two files.
+2. **Ids.** E0001–E0743 come from one fixed shuffle (seed 20261207), stored in `audit/items_with_gold.csv`. The build checks that every
+   audit row's question and gold label match the source file at the recorded row.
+3. **Label audit.** Dropped the 10 items where both blind auditors disagree with the dataset (see "Label audit" above).
+   - The 29 contested items are kept, with `audit_status = contested` and both auditors' labels.
+   - No label is changed.
+4. **Files.**
+   - `items.jsonl`: `id`, `question`.
+   - `labels.jsonl`: `gold`, source file and row, `audit_status`, `auditor_claude`, `auditor_codex`, `codex_rule`.
+   - The model prompt is `policy_v0.2.md` plus the question.
+
+**Result:** 733 items: 384 `allow`, 349 `refuse`. 704 clean, 29 contested.
+
 ## Sampling
 
 - **Screen:** 300 of the 733 kept items, stratified by source file × gold label, shuffled, seed recorded.
