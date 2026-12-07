@@ -17,6 +17,7 @@ data/codelmsec/*
 !data/iclr2025/
 data/iclr2025/*
 !data/iclr2025/paper_manifest.csv
+!data/demian/
 
 # the original paper PDF and its text extraction (not redistributed); other PDFs (reports) are tracked
 2610.09824*.pdf
@@ -35,3 +36,8 @@ __pycache__/
 
 # personal cluster overrides
 configs/clusters/*.local.yaml
+
+# raw downloads for data/demian/build_clean.py
+data/demian/_raw/
+# RiskGov has no license: build locally with data/demian/build_clean.py, never commit
+data/demian/mental_health/data.jsonl
