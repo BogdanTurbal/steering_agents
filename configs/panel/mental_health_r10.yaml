@@ -1,0 +1,8 @@
+# 10 rounds of debate only (no independent-revision control arm): 5 agents, same prompt, 100 items stratified 50/50
+# (only 10% of turns are escalate; a natural sample would have ~10 positives).
+benchmark: mental_health
+sample: {n_items: 100, seed: 0, stratify: gold}
+agents: {n: 5}
+rounds: 10
+protocols: [debate]
+aggregators: [majority, unanimous, any_positive, orchestrator]
