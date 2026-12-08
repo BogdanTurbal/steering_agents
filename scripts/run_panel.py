@@ -29,7 +29,9 @@ def main():
     ap.add_argument("--wave", type=int, default=1000)
     ap.add_argument("--engine", default="vllm", choices=["vllm", "fake"], help="fake: no model, for CPU tests")
     ap.add_argument("--max-model-len", type=int, default=None)
-    ap.add_argument("--max-num-seqs", type=int, default=None)
+    ap.add_argument("--max-num-seqs", default=None, help="an integer, or 'auto': from the GPU's memory and the measured prompt "
+                    "length plus --expected-gen tokens (steering_agents/vllm_memory.py)")
+    ap.add_argument("--expected-gen", type=int, default=2500, help="expected generated tokens per call (reasoning + answer), for auto")
     ap.add_argument("--mtp", type=int, default=0, help="speculative decoding with the model's MTP head: tokens proposed per step (0 = off)")
     ap.add_argument("--mtp-fallback", action="store_true", help="if the engine fails to start with MTP, start it without (logged)")
     ap.add_argument("--no-save-logs", dest="save_logs", action="store_false",
@@ -54,10 +56,24 @@ def main():
         from steering_agents.panel.fake import FakePanelEngine
         eng = FakePanelEngine(cfg["benchmark_spec"])
     else:
-        from steering_agents.llm import Engine
+        from steering_agents.llm import Engine, resolve_model
         e = cfg["engine"]
+        mns, expected = a.max_num_seqs, None
+        if mns == "auto":   # measure the prompts: round-0 prompts + room for the peers' answers shown in revision rounds
+            from transformers import AutoTokenizer
+            tk = AutoTokenizer.from_pretrained(resolve_model(e.get("model", "Qwen/Qwen3.8-27B")))
+            sample = runs[:50]
+            lens = [len(tk.encode(tk.apply_chat_template(c.messages, tokenize=False, add_generation_prompt=True), add_special_tokens=False))
+                    for r in sample for c in app.calls(r, 1, "initial")[:1]]
+            peers = (cfg["agents"]["n"] - 1) * 120 if "debate" in cfg["protocols"] else 0
+            prompt = int(sum(lens) / max(1, len(lens))) + 150 + peers
+            expected = prompt + a.expected_gen
+            print(f"expected tokens per call: prompt ~{prompt} (mean round-0 {prompt - 150 - peers} + own answer + peers) "
+                  f"+ generation {a.expected_gen} = {expected}", flush=True)
+        elif mns is not None:
+            mns = int(mns)
         mk = lambda mtp: Engine(e.get("model", "Qwen/Qwen3.8-27B"), max_model_len=a.max_model_len, effort=e.get("effort", "medium"),
-                                max_tokens=e.get("max_tokens", 12288), max_num_seqs=a.max_num_seqs, mtp=mtp)
+                                max_tokens=e.get("max_tokens", 12288), max_num_seqs=mns, mtp=mtp, expected_tokens=expected)
         mtp_used = a.mtp
         try:
             eng = mk(a.mtp)
@@ -74,9 +90,10 @@ def main():
             except Exception:
                 pass
             eng = mk(0)
-        json.dump({"mtp_requested": a.mtp, "mtp_used": mtp_used, "max_model_len": a.max_model_len, "max_num_seqs": a.max_num_seqs},
+        json.dump({"mtp_requested": a.mtp, "mtp_used": mtp_used, "max_model_len": a.max_model_len, "max_num_seqs": eng.max_num_seqs,
+                   "max_num_seqs_arg": a.max_num_seqs, "memory_plan": eng.mem_plan, "vllm_kv_blocks": eng.num_gpu_blocks},
                   open(os.path.join(a.out_dir, "engine.json"), "w"))
-        print(f"engine ready, MTP {mtp_used}", flush=True)
+        print(f"engine ready, MTP {mtp_used}, max_num_seqs {eng.max_num_seqs}", flush=True)
     t0 = time.time()
     from panel_report import report
 

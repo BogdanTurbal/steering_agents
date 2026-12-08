@@ -28,6 +28,7 @@ def main():
     ap.add_argument("--resume", default=None, help="existing run folder: resubmit it (saved replies are reused)")
     ap.add_argument("--mtp", type=int, default=0, help="speculative decoding with the model's MTP head (tokens per step; 0 = off)")
     ap.add_argument("--wave", type=int, default=None, help="items per wave (default: all items in one wave = one big batch per round)")
+    ap.add_argument("--max-num-seqs", default="auto", help="'auto' (from GPU memory, default) or an integer; '' = cluster profile")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
     LMP.CFG = CL.load(a.cluster)
@@ -36,6 +37,7 @@ def main():
         old = json.load(open(os.path.join(run, "launch_manifest.json")))
         a.config, a.n_items = old["args"]["config"], old["args"].get("n_items")
         a.mtp, a.wave = old["args"].get("mtp", 0), old["args"].get("wave")
+        a.max_num_seqs = old["args"].get("max_num_seqs", a.max_num_seqs)
         name = old["args"]["name"]
     else:
         assert a.config, "--config is required"
@@ -48,7 +50,7 @@ def main():
     run_min = max(10, a.hours * 60 - 15)   # time box for generation; the report runs after it either way
     body = "\n".join([
         f"timeout -s TERM {run_min}m python scripts/run_panel.py --config {cfg_path} --out-dir {run}/panel "
-        f"--max-model-len {v['max_model_len']} --max-num-seqs {v['max_num_seqs']}" + (f" --n-items {a.n_items}" if a.n_items else "")
+        f"--max-model-len {v['max_model_len']} --max-num-seqs {a.max_num_seqs or v['max_num_seqs']}" + (f" --n-items {a.n_items}" if a.n_items else "")
         + (f" --mtp {a.mtp} --mtp-fallback" if a.mtp else "") + (f" --wave {a.wave}" if a.wave else ""),
         'RC=$?; echo "run_panel exit code $RC (124 = hit the time box)"',
         f"python scripts/panel_report.py {run}/panel > {run}/panel/report.log 2>&1 || echo 'panel_report failed'",

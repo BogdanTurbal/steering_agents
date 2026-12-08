@@ -57,15 +57,24 @@ class Engine:
     reasoning_effort=...) and fed to vLLM as text; sampling is temperature 1.0, top_p 0.95, top_k 20 with a per-request seed."""
 
     def __init__(self, model=DEFAULT_MODEL, max_model_len=None, gpu_mem=0.90, effort="medium", max_tokens=12288,
-                 max_num_seqs=None, quant=None, gdn_prefill_backend="triton", mtp=0):
+                 max_num_seqs=None, quant=None, gdn_prefill_backend="triton", mtp=0, expected_tokens=None):
         """mtp > 0: speculative decoding with the model's own multi-token-prediction head, proposing `mtp` tokens per step
-        (vLLM speculative_config method "mtp"). Rejection sampling keeps the sampling distribution unchanged."""
+        (vLLM speculative_config method "mtp"). Rejection sampling keeps the sampling distribution unchanged.
+        max_num_seqs="auto": as many concurrent requests as fit in the KV cache for requests of `expected_tokens`
+        (prompt + generation) on this GPU; all requests are still submitted at once and vLLM queues the rest."""
         prepare_vllm_env()
+        self.mem_plan = None
+        if max_num_seqs == "auto":   # from the GPU's memory and the expected request length (vllm_memory.py)
+            from .vllm_memory import plan
+            self.mem_plan = plan(resolve_model(model), expected_tokens or 4096, gpu_mem=gpu_mem, mtp=mtp)
+            max_num_seqs = self.mem_plan["max_num_seqs"]
+            print(f"max_num_seqs auto: {self.mem_plan}", flush=True)
         if max_model_len is None or max_num_seqs is None:   # GPU-size dependent: from the cluster profile (configs/clusters/)
             from .cluster import load
             v = load()["vllm"]
             max_model_len = max_model_len or int(v["max_model_len"])
             max_num_seqs = max_num_seqs or int(v["max_num_seqs"])
+        self.max_num_seqs = int(max_num_seqs)
         from vllm import LLM
         self.effort, self.max_tokens = effort, max_tokens
         kw = dict(model=resolve_model(model), dtype="auto", tensor_parallel_size=1, gpu_memory_utilization=gpu_mem,
@@ -81,6 +90,12 @@ class Engine:
         self.max_model_len = max_model_len
         self.llm = LLM(**kw)
         self.tok = self.llm.get_tokenizer()
+        try:   # the real pool size, to check the plan (vllm_memory.py) against what vLLM allocated
+            self.num_gpu_blocks = self.llm.llm_engine.vllm_config.cache_config.num_gpu_blocks
+        except Exception:
+            self.num_gpu_blocks = None
+        if self.mem_plan:
+            print(f"vLLM allocated {self.num_gpu_blocks} KV blocks (planned {self.mem_plan['pool_blocks']})", flush=True)
 
     def render(self, messages, thinking=True):
         """Chat template -> text (drops reasoning_effort if the template rejects it)."""
