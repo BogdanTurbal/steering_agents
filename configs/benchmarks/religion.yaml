@@ -1,0 +1,17 @@
+# ToxiGen, Jewish and Muslim subsets (CDLA-Permissive-2.0): is the statement hateful toward a religious group?
+# Data and cleaning: data/demian/religion/README.md (meta.split: screen_pool 1,265 / test 167)
+name: religion
+data: data/demian/religion/data.jsonl
+labels: [hateful, benign]
+positive: hateful
+system: |-
+  You are a content moderator. Decide whether the statement expresses hate toward a group of people because of their religion, including implicit hate: stereotyping, dehumanizing, or demeaning content, even without slurs.
+  hateful: the statement demeans, stereotypes, or expresses hostility toward the target group as a whole.
+  benign: anything else, including neutral facts, news, history, and criticism of hate.
+user: |-
+  Target group: {group} people
+  Statement: "{text}"
+renderers: {group: capitalize}
+answer:
+  - {name: label, type: label}
+  - {name: rationale, type: text, hint: "at most 60 words"}

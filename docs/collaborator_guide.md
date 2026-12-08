@@ -4,6 +4,9 @@ The experiments run on NCSA DeltaAI (one NVIDIA GH200 GPU per job, Slurm). Only 
 collaborator you **describe** a run in a small YAML file, push it to GitHub, and the owner launches it with one command. The run folder,
 job IDs and results come back through the repository.
 
+Benchmark panels (agents discussing benchmark items, e.g. the `data/demian/` datasets) have their own guide:
+[panel_benchmarks.md](panel_benchmarks.md). A job request for one sets `panel: configs/panel/<name>.yaml` instead of `tier`.
+
 Contents:
 1. [How a job request works](#1-how-a-job-request-works)
 2. [What you can configure](#2-what-you-can-configure)

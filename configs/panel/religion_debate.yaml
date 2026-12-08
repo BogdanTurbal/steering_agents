@@ -1,0 +1,8 @@
+# README protocol (data/demian/README.md): 5 agents, same prompt, round 0 independent, then ONE revision round in two arms on the
+# same round-0 answers: debate (sees the 4 peers' round-0 labels and rationales) vs independent revision (own answer only).
+benchmark: religion
+sample: {n_items: 300, seed: 0, filter: {meta.split: screen_pool}}
+agents: {n: 5}
+rounds: 1
+protocols: [debate, independent]
+aggregators: [majority, unanimous, any_positive]

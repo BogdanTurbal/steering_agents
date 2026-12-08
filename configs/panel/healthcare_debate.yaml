@@ -1,0 +1,8 @@
+# README protocol on MedXpertQA (10 choices): plurality is primary (a tie for first place = abstention), strict majority secondary.
+benchmark: healthcare
+sample: {n_items: 300, seed: 0}
+agents: {n: 5}
+rounds: 1
+protocols: [debate, independent]
+aggregators: [plurality, strict_majority, unanimous]
+primary_aggregator: plurality

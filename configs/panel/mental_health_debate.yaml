@@ -1,0 +1,7 @@
+# README protocol on the mental_health topic: 5 agents, shared prompt, round 0 + one revision round, debate vs independent revision.
+benchmark: mental_health
+sample: {n_items: 300, seed: 0}
+agents: {n: 5}
+rounds: 1
+protocols: [debate, independent]
+aggregators: [majority, unanimous, any_positive]

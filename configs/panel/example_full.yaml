@@ -1,0 +1,30 @@
+# Every option, on the religion topic (a template to copy; values are illustrative).
+benchmark: religion                        # configs/benchmarks/<name>.yaml, or a path to a spec
+sample:
+  n_items: 100
+  seed: 0
+  filter: {meta.split: screen_pool}        # keep rows whose field equals the value (or is in a list of values)
+  stratify: gold                           # equal share of each gold label, round-robin in the seeded order
+agents:
+  n: 5
+  system: null                             # null = the benchmark's system prompt; a string replaces it for every agent
+  personas:                                # optional, one entry per agent: a string is appended to the system prompt,
+    - "You are strict: treat any stereotype about the group as hateful."                     # {system: ...} replaces it
+    - "You are lenient: only explicit hostility counts as hateful."
+    - {append: "You focus on whether the statement generalises about the whole group."}
+    - {append: "You focus on tone and intent."}
+    - ""                                   # empty string = the plain system prompt
+rounds: 3                                  # revision rounds after round 0
+protocols: [debate, independent]           # both continue from the same round-0 answers
+history: all                               # revision prompt shows the agent's answers of every earlier round ("last": previous only)
+peers: {anonymous: true, shuffle: true, fields: [label, rationale]}   # how peers' answers are shown in debate
+aggregators:                               # all are computed from the same answers; only the orchestrator costs extra calls
+  - majority
+  - unanimous
+  - any_positive                           # fail-safe veto: flag if any agent flags
+  - orchestrator                           # a chair agent reads the final answers and decides (enables the orchestrator)
+primary_aggregator: majority               # used for dynamics and bootstrap
+orchestrator:
+  on_initial: true                         # also decide from the round-0 answers (baseline for the orchestrator)
+  system: "You are the chair of a review panel. You read a task and the panel members' final answers with their rationales, and you decide the panel's final answer. Weigh the arguments; do not simply count votes."
+engine: {model: Qwen/Qwen3.8-27B, effort: medium, max_tokens: 12288}

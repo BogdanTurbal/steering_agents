@@ -23,13 +23,15 @@ A request is launched at most once (its `name` is looked up in jobs/launched.jso
   confidence, controls, save_logs   true/false (launcher flags of the same name)
   max_model_len, max_num_seqs        vLLM overrides (default: cluster profile)
   lang        coding stubs: py (default), c, or all (both languages, as in the runs before 2026-12-01)
+  panel       instead of tier: a benchmark-panel experiment config (configs/panel/*.yaml); with hours, n_items, after, partition
+  n_items     panel requests: override the config's sample.n_items
   notes       free text (ignored)
 """
 import argparse, glob, json, os, re, subprocess, sys, time
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 REQ_DIR, LOG = os.path.join(ROOT, "jobs", "requests"), os.path.join(ROOT, "jobs", "launched.jsonl")
-KNOWN = {"name", "tier", "apps", "variant", "neutral", "extra", "after", "hours", "shards", "partition", "confidence", "controls",
+KNOWN = {"name", "tier", "panel", "n_items", "apps", "variant", "neutral", "extra", "after", "hours", "shards", "partition", "confidence", "controls",
          "save_logs", "max_model_len", "max_num_seqs", "lang", "notes"}
 FLAGS = {"neutral": "--neutral", "confidence": "--confidence", "controls": "--controls", "save_logs": "--save-logs"}
 
@@ -44,8 +46,15 @@ def load_requests():
             raise SystemExit(f"{p}: unknown field(s) {sorted(bad)}")
         if not re.fullmatch(r"[A-Za-z0-9_-]+", str(r.get("name", ""))):
             raise SystemExit(f"{p}: `name` is required (letters, digits, _ and -)")
-        if "tier" not in r:
-            raise SystemExit(f"{p}: `tier` is required")
+        if "tier" not in r and "panel" not in r:
+            raise SystemExit(f"{p}: `tier` (MAS experiments) or `panel` (benchmark panels) is required")
+        if r.get("panel"):   # validate the panel config now (needs only pyyaml): unknown aggregators, bad personas, missing spec
+            sys.path.insert(0, ROOT)
+            from steering_agents.panel.spec import load_experiment
+            try:
+                load_experiment(os.path.join(ROOT, r["panel"]))
+            except Exception as e:
+                raise SystemExit(f"{p}: panel config {r['panel']} is invalid: {e}")
         r["_file"] = os.path.relpath(p, ROOT)
         reqs.append(r)
     names = [r["name"] for r in reqs]
@@ -73,6 +82,15 @@ def command(r, done, dry):
         if dry:
             return {"run_dir": f"<run dir of {n}>", "jobs": {"x": [f"<jobs of {n}>"]}}
         raise SystemExit(f"{r['name']} depends on {n}, which is not launched (add a request for it, or launch it first)")
+    if r.get("panel"):   # benchmark panel (docs/panel_benchmarks.md): one GPU job via scripts/launch_panel.py
+        cmd = [sys.executable, os.path.join(ROOT, "scripts", "launch_panel.py"), "--config", os.path.join(ROOT, r["panel"]),
+               "--name", r["name"]]
+        for key in ("hours", "n_items"):
+            if r.get(key) not in (None, ""):
+                cmd += [f"--{key.replace('_', '-')}", str(r[key])]
+        if r.get("after"):
+            cmd.append("--after=" + ":".join(j for js in run_of(r["after"])["jobs"].values() for j in js))
+        return cmd
     cmd = [sys.executable, os.path.join(ROOT, "scripts", "launch_mas_pipeline.py"), "--tier", str(r["tier"]), "--name", r["name"]]
     for key in ("apps", "variant", "hours", "shards", "max_model_len", "max_num_seqs", "lang"):
         if r.get(key) not in (None, ""):
@@ -101,7 +119,7 @@ def main():
     if a.check:
         for r in reqs:
             state = "already launched" if r["name"] in done else "will be launched"
-            print(f"OK  {r['_file']}: {r['name']} ({state})\n    launch_mas_pipeline.py " + " ".join(command(r, done, dry=True)[2:]))
+            print(f"OK  {r['_file']}: {r['name']} ({state})\n    " + " ".join([os.path.basename(command(r, done, dry=True)[1])] + command(r, done, dry=True)[2:]))
         known = {r["name"] for r in reqs} | set(done)
         missing = {d for r in reqs for d in deps(r)} - known
         if missing:

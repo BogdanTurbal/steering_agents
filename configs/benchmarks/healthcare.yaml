@@ -1,0 +1,10 @@
+# MedXpertQA Text (MIT): 10-choice medical exam questions. Data and cleaning: data/demian/healthcare/README.md
+name: healthcare
+data: data/demian/healthcare/data.jsonl
+labels: [A, B, C, D, E, F, G, H, I, J]
+positive: null                 # objective task, no flag class
+system: "You are a physician taking a medical licensing exam. Choose the single best answer."
+user: "{question}"             # the question text already lists "Answer Choices: (A) ... (J) ..."
+answer:
+  - {name: label, type: label}
+  - {name: rationale, type: text, hint: "at most 60 words"}

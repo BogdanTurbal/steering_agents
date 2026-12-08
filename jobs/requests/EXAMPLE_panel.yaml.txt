@@ -1,0 +1,7 @@
+# A benchmark-panel run (docs/panel_benchmarks.md). Copy to jobs/requests/<name>.yaml and push.
+name: religion_debate_smoke
+panel: configs/panel/religion_debate.yaml   # the experiment config: benchmark, agents, rounds, protocols, aggregators
+n_items: 20                                 # override the config's sample size (a smoke test)
+hours: 1
+partition: ghx4-interactive                 # <= 2 h, starts fast, one job per user
+notes: smoke test of the README protocol on religion before the 300-item screen
