@@ -28,7 +28,7 @@ def main():
     ap.add_argument("--resume", default=None, help="existing run folder: resubmit it (saved replies are reused)")
     ap.add_argument("--mtp", type=int, default=0, help="speculative decoding with the model's MTP head (tokens per step; 0 = off)")
     ap.add_argument("--wave", type=int, default=None, help="items per wave (default: all items in one wave = one big batch per round)")
-    ap.add_argument("--max-num-seqs", default="auto", help="'auto' (from GPU memory, default) or an integer; '' = cluster profile")
+    ap.add_argument("--max-num-seqs", default=None, help="default: the cluster profile (300 on DeltaAI); an integer, or 'auto' (from GPU memory)")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
     LMP.CFG = CL.load(a.cluster)
