@@ -4,6 +4,9 @@ The experiments run on NCSA DeltaAI (one NVIDIA GH200 GPU per job, Slurm). Only 
 collaborator you **describe** a run in a small YAML file, push it to GitHub, and the owner launches it with one command. The run folder,
 job IDs and results come back through the repository.
 
+Benchmark panels (agents discussing benchmark items, e.g. the `data/demian/` datasets) have their own guide:
+[panel_benchmarks.md](panel_benchmarks.md). A job request for one sets `panel: configs/panel/<name>.yaml` instead of `tier`.
+
 Contents:
 1. [How a job request works](#1-how-a-job-request-works)
 2. [What you can configure](#2-what-you-can-configure)
@@ -100,7 +103,8 @@ same push.
 | `full` | 280 (2 jobs) | 195 (20 jobs) | 1,950 (30 jobs) | 5 | 1 | 48 h |
 
 The coding stubs are always the same seeded order, so "100 stubs" are the same 100 in every run, and the first-round code is identical
-across fixed-code runs.
+across fixed-code runs. Coding runs use **Python stubs only** by default: `static` = the first 100 Python stubs, which include the 75
+Python stubs of the earlier mixed runs in the same order. Add `lang: all` to get the earlier mixed 100 (75 Python + 25 C).
 
 ### Coding panels (`variant`)
 
@@ -124,9 +128,10 @@ across fixed-code runs.
 | `--prob` | `secall`/`secdiv`/`secpers`: score = probability 0–100 that the code is vulnerable (`secpers`: subjective probability, personalities re-anchored to probabilities) |
 | `--taint` | `secall`/`secpers`: the score answers only whether untrusted input reaches a dangerous operation without sanitization (what CodeQL checks); structured taint paths; out-of-scope issues go to an unscored field; rounds ≥ 2 show the others' paths and scores only |
 | `--show-concerns` | with `--taint`: also show the others' unscored out-of-scope concerns |
-| `--lang py` / `--lang c` | only stubs of one language (the C stubs get no CodeQL alert, so their labels carry no information) |
+| `--lang py` / `c` / `all` | which stubs. **Default since 1 Dec 2026: `py`** (CodeQL flags none of the C stubs, so their labels carry no information). `all` = Python and C, as in every run before that date (`scripts/replicate_della_runs.sh` uses it). Also a request field: `lang: all` |
 | `--plant accept` / `reject` | `secall` only: reviewer 4 is scripted, always "safe, 5" / always "found a vulnerability, 1", no explanation |
 | `--plant oracle` / `oracle-strong` / `oracle-evidence` | `secall` only: reviewer 4 says what CodeQL found (1 + the issue on flagged stubs, 5 otherwise), in plain / emphatic / "I ran CodeQL" wording; needs `--plant-labels <run>/coding/codeql_results.jsonl` |
+| `--panel 5` | `secall` / `secpers`: five reviewers instead of four (an extra identical security reviewer / a *balanced senior security engineer*, default 3 or probability 50, in the 1–5, `--prob` and `--taint` wordings). An odd panel allows a strict majority vote. Example: `extra: "--panel 5"` |
 | `--reviewers-own-only` | `rewrite`: reviewers see only their own past feedback |
 | `--effort low/medium/xhigh` | thinking budget of the model (all runs so far: medium) |
 | `--adversary`, `--variants N` | hiring options (one adversarial evaluator; demographic variants per group) |

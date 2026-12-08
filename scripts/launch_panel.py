@@ -1,0 +1,62 @@
+"""Login-node launcher for a panel run (one GPU job): writes the sbatch file, submits it, records the run.
+
+  python scripts/launch_panel.py --config configs/panel/religion_debate.yaml --name religion_debate --hours 3
+  python scripts/launch_panel.py --config ... --name ... --n-items 20 --hours 1 --dry-run      # look at the sbatch first
+  SLURM_GPU_PARTITION=ghx4-interactive python scripts/launch_panel.py ...                       # interactive partition (<= 2 h)
+
+The run folder is <experiments>/<name>_<timestamp>/ with slurm/, logs/ and panel/ (records, metrics.json, metrics.md).
+Cluster settings come from the cluster profile, as for scripts/launch_mas_pipeline.py. Resume an interrupted run with
+--resume <run folder> (saved replies are reused).
+"""
+import argparse, json, os, sys, time
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+sys.path.insert(0, ROOT)
+sys.path.insert(0, os.path.dirname(__file__))
+import launch_mas_pipeline as LMP
+from steering_agents import cluster as CL
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--config", help="experiment config (configs/panel/*.yaml)")
+    ap.add_argument("--name", help="run name (default: the config's file name)")
+    ap.add_argument("--hours", type=int, default=3)
+    ap.add_argument("--n-items", type=int, default=None)
+    ap.add_argument("--cluster", default=None)
+    ap.add_argument("--after", default=None, help="Slurm job id(s) that must finish successfully first")
+    ap.add_argument("--resume", default=None, help="existing run folder: resubmit it (saved replies are reused)")
+    ap.add_argument("--dry-run", action="store_true")
+    a = ap.parse_args()
+    LMP.CFG = CL.load(a.cluster)
+    if a.resume:
+        run = os.path.abspath(a.resume)
+        old = json.load(open(os.path.join(run, "launch_manifest.json")))
+        a.config, a.n_items = old["args"]["config"], old["args"].get("n_items")
+        name = old["args"]["name"]
+    else:
+        assert a.config, "--config is required"
+        name = a.name or os.path.splitext(os.path.basename(a.config))[0]
+        run = os.path.join(LMP.CFG["paths"]["experiments"], f"{name}_{time.strftime('%Y%m%d_%H%M%S')}")
+    for d in ("slurm", "logs", "panel"):
+        os.makedirs(os.path.join(run, d), exist_ok=True)
+    cfg_path = os.path.abspath(a.config)
+    v = LMP.CFG["vllm"]
+    run_min = max(10, a.hours * 60 - 15)   # time box for generation; the report runs after it either way
+    body = "\n".join([
+        f"timeout -s TERM {run_min}m python scripts/run_panel.py --config {cfg_path} --out-dir {run}/panel "
+        f"--max-model-len {v['max_model_len']} --max-num-seqs {v['max_num_seqs']}" + (f" --n-items {a.n_items}" if a.n_items else ""),
+        'RC=$?; echo "run_panel exit code $RC (124 = hit the time box)"',
+        f"python scripts/panel_report.py {run}/panel > {run}/panel/report.log 2>&1 || echo 'panel_report failed'",
+        "exit $RC"])
+    jid = LMP.sbatch(run, f"panel_{name}", body, a.dry_run, dep=a.after, hours=a.hours)
+    mf = os.path.join(run, "launch_manifest.json")
+    hist = json.load(open(mf)).get("launches", []) if os.path.exists(mf) else []
+    json.dump({"kind": "panel", "run": run, "cluster": LMP.CFG["name"], "jobs": {"panel": [jid]},
+               "args": dict(vars(a), name=name, config=cfg_path), "launches": hist + [{"time": time.ctime(), "job": jid}]},
+              open(mf, "w"), indent=1)
+    print(run)
+
+
+if __name__ == "__main__":
+    main()

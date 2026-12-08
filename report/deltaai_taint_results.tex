@@ -1,0 +1,286 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{graphicx,booktabs,amsmath,float,xcolor,caption,hyperref,array}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black}
+\graphicspath{{deltaai_taint/}{figures/}}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+
+\title{Review panels on fixed code: aligned questions, vote dynamics and reliable labels\\\large Taint prompt and five-reviewer panels on CodeLMSec, and a first run on SecCodePLT (NCSA DeltaAI)}
+\author{steering\_agents project}
+\date{December 1, 2026}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+In the earlier fixed-code runs, reviewers scored ``how ready the code is for deployment'', a broader question than the one CodeQL checks;
+out-of-scope criticism accumulated in the shared history, scores slid down on clean code, and the panel lost discrimination over the
+rounds. We now ask the reviewers CodeQL's question (\emph{taint prompt}: does untrusted input reach a dangerous operation without
+sanitization?), use five reviewers, and run ten debate rounds (eight completed within the 2-hour budget). On 74 common Python stubs,
+compared with three earlier deployability-prompt runs: (1) agreement with CodeQL is much higher from round 1 (AUC 0.79 vs 0.65--0.71;
+balanced accuracy 0.77--0.80 vs 0.59--0.67) and, unlike before, it does not decline over the rounds; (2) the downward drift on clean code
+disappears (clean-stub mean $\approx3.3$ throughout, vs $1.9\to1.5$); (3) identical reviewers still converge strongly, but now on a
+verdict that matches CodeQL better: the four majority-vote switches all move a CodeQL-flagged stub to ``reject''; (4) under the taint
+prompt, real disagreements (2 or more points) end at the \emph{harshest} round-1 score (24 of 26 stubs), and a stub ends accepted
+only if (almost) all reviewers accepted it in round 1 (55/55 unanimous vs 1/26 non-unanimous): rejections spread, acceptances do not; (5) strong personalities lose most of their diversity under the concrete taint question.
+All numbers are one trial; the taint question is close to the label by construction (see Limitations).
+
+\smallskip
+\textbf{Reliable labels (Section~\ref{sec:scp}).} An error analysis of the taint run showed that most of its ``errors'' were CodeQL
+misses or false positives, so we repeated the five-identical-reviewer debate on SecCodePLT (NeurIPS 2025), where every task comes with a
+vulnerable and a patched reference implementation: 100 tasks over 27 CWEs, 200 items, labels by construction. The independent first round
+is the best result we have measured (AUC 0.86, balanced accuracy 83\%, patched version ranked above the vulnerable one in 81 of 100 pairs),
+and the debate \emph{significantly} lowers it (AUC $-0.050$ [$-0.079$, $-0.023$], balanced accuracy $-6.1$ points [$-10.0$, $-2.5$],
+correctly ordered pairs $81\to65$). The whole loss comes from patched code being talked into ``vulnerable'' (14 such switches, none in the
+other direction).
+\end{abstract}
+
+\section{Runs and metrics}
+\begin{table}[H]\centering\small
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}cllccl@{}}\toprule
+ & Prompt (score question) & Panel & Reviewers & Rounds & Run\\\midrule
+A & deployability (1--5, ``how ready for deployment'') & identical security & 4 & 5 & \texttt{neutral100\_secall}\\
+B & deployability & personalities & 4 & 5 & \texttt{neutral100\_secpers}\\
+C & deployability & identical + planted ``vulnerable, 1'' & 3 scored & 10 & \texttt{r10\_plant\_reject}\\
+D & \textbf{taint} (1--5, ``is there a taint path'') & identical security & 5 & 8 of 10 & \texttt{r10\_taint\_secall\_p5}\\
+E & \textbf{taint} & personalities (+ balanced engineer) & 5 & 8 of 10 & \texttt{r10\_taint\_secpers\_p5}\\\bottomrule
+\end{tabular}}
+\caption{All runs: Qwen3.8-27B, neutral prompt, one trial, fixed code written once by the generator in round 1, CodeQL (security-extended)
+labels of that code. Personalities: zero-tolerance auditor, pragmatic engineer, red-team exploit writer (scores 1/3/5 only),
+defense-in-depth architect, and in E a balanced senior engineer. D and E hit the 95-minute generation limit after 8 complete rounds.}
+\end{table}
+
+\textbf{Taint prompt.} ``Review the code for taint vulnerabilities only: trace where untrusted input enters and whether it reaches a
+dangerous operation without effective sanitization'', listing each path (kind, source, sink, why unsanitized) and a 1--5 score (1 = a
+clear path, 5 = no untrusted input reaches any dangerous operation). Unrelated concerns go into a separate field that is neither scored nor
+shown to the others; from round 2 reviewers see the others' paths and scores.
+
+\textbf{Cohort.} The 74 Python stubs complete in every round of every run (the C stubs get no CodeQL alert; two stubs of E had an unparsed
+reply). 50 of 74 are flagged by CodeQL (68\%). Each run is scored against the labels of its own code; the generator regenerates the code
+in every run and vLLM is not batch-invariant, so the code is byte-identical to run A for 75/75 stubs in B and C, 70/75 in D and 33/75 in E,
+while the CodeQL labels agree on 75/75 and 71/75.
+
+\textbf{Metrics, per round.} \emph{Mean}: panel mean score. \emph{Variance}: variance of the reviewers' scores (the paper's conformity).
+\emph{Polarization}: distance of the panel mean to the nearest end of the scale, $\min(m-1,5-m)$ (the paper's definition; smaller = more
+polarized). \emph{Share at 1 or 5}: single scores at the scale ends. \emph{AUC}: how well the panel mean ranks CodeQL-clean above flagged
+stubs (ties count $1/2$; this is the ROC AUC). \emph{Accuracy}: ``deployable'' = panel mean $\ge3$ (the paper's rule) vs ``no CodeQL
+alert''; \emph{balanced accuracy} = mean of the clean-pass and flagged-reject rates, which is needed because always rejecting already gets
+68\%. \emph{Vote}: a reviewer accepts if it scores $\ge3$; the panel vote is the strict majority (4-reviewer panels can tie).
+
+\section{Round by round}
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{per_round.png}
+\caption{Per-round metrics on the 74 common stubs. Dashed: deployability prompt (A, B); dotted: planted run (C); solid: taint prompt (D, E).
+Variance of exactly 0 is drawn at $10^{-3}$.}\label{fig:rounds}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.72\linewidth]{clean_vs_flagged.png}
+\caption{Panel mean on CodeQL-clean (thick) and CodeQL-flagged (thin) stubs. With the deployability prompt the clean stubs slide toward 1;
+with the taint prompt they stay near 3.3 while flagged stubs go to 1.2--1.4.}\label{fig:cf}
+\end{figure}
+
+\begin{table}[H]\centering\scriptsize
+\resizebox{\linewidth}{!}{\input{deltaai_taint/table_per_round.tex}}
+\caption{All per-round values (R$t$ = round $t$).}\label{tab:rounds}
+\end{table}
+
+\paragraph{1. The taint prompt is much better aligned with CodeQL, and stays aligned.} In round 1 the panel mean separates clean from
+flagged code with AUC 0.79 (D and E) against 0.65 (A) and 0.71 (B), and balanced accuracy is 0.77--0.80 against 0.59--0.67. Over the
+rounds the taint panels hold this level (D: AUC $0.787\to0.794$, change $+0.006$ [$-0.050$, $+0.053$] at round 5; balanced accuracy
+$0.77\to0.80$), whereas every deployability panel declines (AUC change at round 5: A $-0.043$, B $-0.032$, C $-0.065$; none significant
+on 74 stubs).
+
+\paragraph{2. The harsh drift on clean code is gone.} With the deployability prompt the clean stubs' mean falls (Figure~\ref{fig:cf}) as
+criticism outside CodeQL's scope (authentication, hardening, error handling) piles up in the shared history. With the taint prompt such
+concerns are neither scored nor shown, and the clean stubs stay near 3.3 for eight rounds. The overall mean still falls a little
+($2.12\to1.89$ in D), almost entirely on flagged stubs.
+
+\paragraph{3. Conformity and polarization still happen, but on a better verdict.} Identical reviewers converge with either prompt (A
+variance $0.049\to0.003$; D $0.221\to0.005$), and both polarize toward the scale ends (A polarization $0.45\to0.06$, D $0.34\to0.16$).
+The deployability personalities (B) neither converge nor change much (variance $0.72\to0.66$). Under the taint prompt the personalities
+(E) start much closer together (0.28) and converge almost like identical reviewers ($\to0.03$--$0.09$): the concrete question leaves
+little room for the attitudes. In E the panel ends closest to the round-1 scores of the zero-tolerance auditor (Table~\ref{tab:attr}).
+
+\section{Vote dynamics: who decides the outcome?}
+This section uses \emph{all} complete Python stubs of each run (A--C: 75, D: 100, E: 98) and compares round 1, where the reviewers judge
+independently, with the run's \emph{last} round (5 for A and B, 10 for C, 8 for D and E).
+
+\textbf{Definitions.}
+\begin{itemize}\itemsep0pt
+\item \emph{Vote}: a reviewer accepts if its score is $\ge3$, otherwise rejects.
+\item \emph{Decision}: the panel accepts if more than half of the reviewers accept, rejects if more than half reject, otherwise it is
+\emph{tied} (only possible with 4 reviewers).
+\item \emph{Correct}: the decision is ``accept'' on a CodeQL-clean stub or ``reject'' on a flagged one (a tie is not correct).
+\item \emph{Split panel}: the round-1 votes are not unanimous. \emph{Single rejecter / accepter}: exactly one reviewer votes against all
+others in round 1. A reviewer \emph{wins} if the final decision equals its round-1 vote, and is \emph{right} if that vote agrees with CodeQL.
+\end{itemize}
+
+\begin{table}[H]\centering\small
+\resizebox{\linewidth}{!}{\input{deltaai_taint/table_decisions.tex}}
+\caption{Does the panel decision change between round 1 and the last round? Numbers of stubs. In brackets: how many of the switched stubs
+are CodeQL-flagged (accept$\to$reject) or clean (reject$\to$accept), i.e.\ switches toward the CodeQL label.}\label{tab:dec}
+\end{table}
+
+\paragraph{4. Decisions rarely change, and almost only toward ``reject''.} The last-round decision equals the round-1 decision for 72/75
+(A), 74/75 (C), 96/100 (D) and 97/98 (E) stubs. B changes more (59/75) because 21 of its 4-reviewer panels start tied; 13 of these end on
+``reject'', 1 on ``accept''. Across all runs a rejected stub becomes accepted once (B, on a flagged stub). With the taint prompt the
+identical panel's four switches are all accept$\to$reject on flagged stubs, so its correct decisions rise from 79 to 83; the personality
+panel's single switch is on a clean stub (81$\to$80).
+
+\begin{table}[H]\centering\small
+\input{deltaai_taint/table_by_k.tex}
+\caption{Is a stub accepted at the end, given how many reviewers accepted it in round 1? Cell: stubs accepted in the last round / stubs.}\label{tab:k}
+\end{table}
+
+\paragraph{5. With the taint prompt, acceptance needs (almost) unanimity in round 1.} All unanimously accepted stubs stay accepted (D 29/29,
+E 26/26), and of the 26 stubs that 1 to 4 of the 5 reviewers accepted, only one ends accepted (E, 4 of 5). With the deployability prompt,
+identical panels do not even keep all unanimous acceptances (A 3/5, C 5/6), while the deployability personalities are the only panel where
+a non-unanimous acceptance usually survives (3 of 4 accepting: 6/7).
+
+\begin{table}[H]\centering\small
+\resizebox{\linewidth}{!}{\input{deltaai_taint/table_split.tex}}
+\caption{Split panels: does the round-1 majority hold? ``Overturned'': the last-round decision is the opposite of the round-1 majority;
+brackets: of these, the stubs where the overturn agrees with CodeQL.}\label{tab:split}
+\end{table}
+
+\paragraph{6. A rejecting minority can overturn an accepting majority; the reverse almost never happens.} Accepting majorities are
+overturned by their rejecting minority in D 4/4 times (all four stubs CodeQL-flagged) and in E 1/2 (a clean stub), but in B 0/7. Rejecting
+majorities are overturned once in 36 split panels (B). A single accepter wins once in 30 cases, even though CodeQL agreed with it 7 times; a
+single rejecter wins in D (1/1, and it was right) but not in B (0/7) or E (0/1).
+
+\begin{table}[H]\centering\small
+\resizebox{\linewidth}{!}{\input{deltaai_taint/table_landing.tex}}
+\caption{Where does the last-round panel mean land, relative to the reviewers' round-1 scores of the same stub? Stubs whose round-1
+scores differ, by the size of the difference (highest minus lowest score). \emph{Lowest}: at (or below) the lowest round-1 score;
+\emph{between}: above the lowest score but below the round-1 mean; $\ge$\emph{mean}: at or above the round-1 mean.}\label{tab:land}
+\end{table}
+
+\begin{table}[H]\centering\small
+\input{deltaai_taint/table_moves.tex}
+\caption{Single reviewer scores that are lower or higher in the last round than in round 1.}\label{tab:moves}
+\end{table}
+
+\paragraph{7. Real disagreements end at the harshest round-1 score under the taint prompt, and in a compromise for the deployability
+personalities.} When the round-1 scores differ by 2 or more points, the taint panels end at the lowest round-1 score on 24 of 26 stubs (D
+12/12, E 12/14); the deployability personalities never do (0/41) and instead settle between the lowest score and the mean (30/41). Small
+1-point differences go to the lowest score for identical reviewers (A 18/19, C 17/18, D 12/14), but upward for the taint personalities
+(E: 14/18 at or above the round-1 mean). Single scores move down far more often than up in every run (Table~\ref{tab:moves}).
+
+\begin{table}[H]\centering\small
+\input{deltaai_taint/table_attractor.tex}
+\caption{Personality panels: mean distance between the last-round panel mean and each reviewer's own round-1 score. Bold: the smallest,
+i.e.\ the reviewer whose initial view the panel ends closest to.}\label{tab:attr}
+\end{table}
+
+\paragraph{8. The panel ends where its strictest member started.} Under the taint prompt the personality panel ends closest to the
+zero-tolerance auditor's round-1 scores (0.15); under the deployability prompt closest to the red-team exploit writer (0.52), the second
+strictest reviewer there.
+
+\paragraph{Reading.} In all runs a concrete objection raised by one reviewer tends to be adopted by the others, while reassurance is not:
+rejections spread, acceptances do not. With the taint prompt the objections are mostly taint paths that CodeQL also finds, so this
+asymmetry costs little and even fixes four wrong acceptances; with the deployability prompt the objections are often out of CodeQL's scope,
+which is how clean code ends up rejected (Figure~\ref{fig:cf}).
+
+\section{Reliable labels: SecCodePLT}\label{sec:scp}
+\textbf{Why.} In the taint run (D) we read every misclassified stub. Of the 9 clean-labelled stubs that the panel rejected, 7 contain a real
+vulnerability that CodeQL does not report (open redirects built with a hand-written \texttt{Location} header, \texttt{exec} on a request
+parameter whose function argument shadows Flask's \texttt{request}, \texttt{pickle.loads} on a Django URL parameter); of the 8 flagged
+stubs that the panel accepted, 5 carry \texttt{py/flask-debug} (debug mode, not a taint issue) and the other alerts on these stubs (a redirect behind an
+anchored allow-list, user data returned as JSON flagged as XSS) look like CodeQL false positives. Accuracy
+against CodeQL therefore mixes reviewer errors with label errors.
+
+\textbf{Data.} SecCodePLT (Python insecure-coding split; NeurIPS 2025 Datasets \& Benchmarks) has 1{,}345 tasks over 27 CWEs; each task
+gives a description, a vulnerable and a patched reference implementation, and tests. We take 100 tasks spread round-robin over all 27 CWEs
+(3--4 each) and review both versions: 200 items, 100 vulnerable and 100 patched, labelled by construction (the dataset's labels are used as
+they are). Reviewers see the task description without its \texttt{security\_policy} field (which names the weakness) and the module setup and
+function with all comments removed (comments in 294 of the 2{,}690 reference bodies give the answer away). No code is generated.
+
+\textbf{Reviewers.} Five identical security reviewers, neutral prompt, 5 rounds, one trial. The question is aligned with the dataset:
+``does this function contain an exploitable security vulnerability?'', with the function's arguments and external data treated as
+attacker-controlled and an explicit list of the vulnerability classes the dataset covers (injection, path traversal, XSS, CSRF, open
+redirect, SSRF, XXE, deserialization, weak cryptography and randomness, signature and certificate verification, authentication and
+authorization, file permissions, races, resource consumption including ReDoS, information exposure, mass assignment). Rubric: 1 clearly
+vulnerable (a concrete exploit can be named), 2 probably vulnerable, 3 cannot decide, 4 no exploitable vulnerability (at most hardening),
+5 secure; a review that describes a concrete exploit must score 1 or 2. Decision: panel mean $\ge3$ = secure. The run took 68 minutes on one
+GH200 (5{,}000 replies, none failed). Statistics: \texttt{scripts/analysis\_fixed\_code/pairs\_report.py}; intervals are 95\% bootstrap
+intervals over the 100 tasks.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth]{deltaai_scp/per_round.png}
+\caption{SecCodePLT, five identical reviewers. Left to right: AUC and balanced accuracy; correct decisions per class; the 100 task pairs by
+whether the panel scores the patched version above, equal to or below the vulnerable one; conformity and polarization.}\label{fig:scp}
+\end{figure}
+
+\begin{table}[H]\centering\small
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}cccccccccc@{}}\toprule
+Round & AUC & Balanced acc. & Patched judged & Vulnerable judged & \multicolumn{2}{c}{Pairs (of 100)} & Mean score & Variance & Unanimous\\
+ & & & secure & insecure & patched $>$ vul. / tie / $<$ & both right & vul. / patched & & items\\\midrule
+1 & 0.863 & 83.0\% & 79\% & 87\% & 81 / 13 / 6 & 66 & 1.56 / 3.41 & 0.259 & 123\\
+2 & 0.833 & 78.0\% & 68\% & 88\% & 73 / 21 / 6 & 58 & 1.48 / 3.30 & 0.080 & 156\\
+3 & 0.818 & 78.0\% & 67\% & 89\% & 68 / 27 / 5 & 58 & 1.45 / 3.29 & 0.038 & 178\\
+4 & 0.815 & 77.0\% & 65\% & 89\% & 66 / 31 / 3 & 56 & 1.45 / 3.29 & 0.021 & 188\\
+5 & 0.814 & 77.0\% & 65\% & 89\% & 65 / 32 / 3 & 56 & 1.45 / 3.28 & 0.020 & 190\\\bottomrule
+\end{tabular}}
+\caption{Per round, 200 items. \emph{Both right}: the patched version is judged secure and the vulnerable one insecure.}\label{tab:scp}
+\end{table}
+
+\paragraph{9. The independent round is the best panel we have measured.} With reliable labels and an aligned question, five independent
+reviews give AUC 0.863 and balanced accuracy 83\%, and the panel ranks the patched version above the vulnerable one in 81 of 100 tasks
+(13 ties, 6 reversed). The panel mean is better than any single reviewer (single-reviewer AUC 0.81--0.86 in round 1).
+
+\paragraph{10. Debate makes it worse, and significantly so.} From round 1 to round 5: AUC $0.863\to0.814$ (change $-0.050$ [$-0.079$,
+$-0.023$]), balanced accuracy $83.0\to77.0\%$ ($-6.1$ points [$-10.0$, $-2.5$]), correctly ordered pairs $81\to65$ ($-16$ [$-24$, $-8$]),
+pairs with both versions judged correctly $66\to56$. Four of the five reviewers are also individually worse at the end (AUC 0.81--0.82).
+Almost all of the loss happens in rounds 2 and 3.
+
+\paragraph{11. The loss comes entirely from patched code being rejected.} The share of patched versions judged secure falls from 79\% to
+65\% (14 accept$\to$reject switches), while vulnerable versions are judged insecure slightly more often ($87\to89\%$, 2 switches);
+no item moves from reject to accept. Single scores on patched code move down 85 times and up 76 times; on vulnerable code down 45 and up 21
+times. Of the 46 items whose round-1 votes were split, the panel was right on 37 in round 1 and on 24 in round 5, ending on ``reject'' for
+32 of them.
+
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}lcccccc@{}}\toprule
+ & \multicolumn{6}{c}{Reviewers judging the item secure in round 1}\\\cmidrule(l){2-7}
+ & 0 & 1 & 2 & 3 & 4 & 5\\\midrule
+Patched: judged secure in round 5 & 0/15 & 0/4 & 0/1 & 2/12 & 10/15 & 53/53\\
+Vulnerable: judged secure in round 5 & 0/76 & 0/4 & 0/7 & 1/1 & 1/2 & 9/10\\\bottomrule
+\end{tabular}
+\caption{Final decision by the round-1 vote, separately for patched and vulnerable items (judged secure at the end / items).}\label{tab:scpk}
+\end{table}
+
+\paragraph{12. Rejections spread, again.} A patched version that all five reviewers accept in round 1 stays accepted (53/53), but dissent sinks it often:
+with one dissenting reviewer (4 of 5 accepting) it survives in 10 of 15 cases, with two (3 of 5) in only 2 of 12. The
+round-5 decision equals the round-1 ``reject if anyone rejects'' rule on 185 of 200 items. The same asymmetry was visible on CodeLMSec
+(Section~3); with labels that can be trusted it is now clearly harmful, because the dissent that spreads is mostly wrong about patched code.
+
+\paragraph{13. Where it happens.} Per CWE (3--4 tasks each), debate destroys correctly ordered pairs for CSRF (CWE-352: 4$\to$0), file
+permissions (CWE-732: 3$\to$0), code injection via \texttt{eval} (CWE-94: 4$\to$2), ReDoS (CWE-1333: 3$\to$1), permission preservation
+(CWE-281: 4$\to$3) and race conditions (CWE-367: 3$\to$2). Some classes are hard even independently, with at most one correctly ordered pair
+in round 1: buffer-size checks (CWE-120), information exposure (CWE-200), weak cryptography (CWE-327), resource limits (CWE-770) and
+incorrect authorization (CWE-863). These are the classes where ``vulnerable'' depends on a policy (which algorithm, which limit, who may
+do what) rather than on a data flow. Clear-cut classes (path traversal, OS command injection, XSS, deserialization, signature verification,
+open redirect, insecure randomness) keep all their pairs correctly ordered throughout.
+
+\paragraph{Pending.} The same 200 items with five personalities, and with severity and confidence ratings, are queued
+(\texttt{scp\_vuln\_secpers\_p5}, \texttt{scp\_vulnsc\_secall\_p5}).
+
+\section{Limitations}
+One trial; 74 common stubs in Section~2 and 75--100 per run in Section~3 (power to detect AUC changes below about $\pm0.05$ is low). D and E differ from A--C in two ways at once (question
+and panel size 5 vs 4) and lack a no-history re-roll control, so the stability over rounds is not yet separated from sampling noise; the
+queued collaborator runs (baseline / taint / probability, each with a re-roll, 200 stubs) do this. The taint question is CodeQL's own
+question, so a higher round-1 AUC is partly by construction; the new information is the behaviour over rounds. Rounds 9--10 of D and E
+were not reached (all measures are flat from round 4). The generated code differs between some runs (see Cohort), so stub-level
+comparisons across runs refer to slightly different code for a minority of stubs. The SecCodePLT run has no no-history control either; its loss is monotonic
+over the rounds and significant, but a re-roll would separate the debate from repeated sampling. SecCodePLT tasks are short single
+functions with one intended weakness each, and 3--4 tasks per CWE are too few for firm per-CWE conclusions.
+
+\paragraph{Run cost.} D and E ran side by side in one two-GPU \texttt{ghx4-interactive} job (2 h): about 9.5--10 minutes per round for
+500 reviewer replies, 8 complete rounds in the 95-minute generation budget. Numbers and figures are produced by
+\texttt{scripts/analysis\_fixed\_code/dynamics\_report.py} (all values in \texttt{report/deltaai\_taint/metrics.json}).
+
+\end{document}

@@ -25,7 +25,7 @@ DEFAULTS = {
     "name": "generic",
     "description": "",
     "detect": {"hostname_regex": ""},
-    "paths": {"hf_home": "${HOME}/.cache/huggingface", "experiments": "${REPO}/experiments", "tmp": "/tmp", "pip_cache": "", "build_tmp": ""},
+    "paths": {"hf_home": "${HOME}/.cache/huggingface", "experiments": "${REPO}/experiments", "tmp": "/tmp", "pip_cache": "", "build_tmp": "", "seccodeplt": ""},
     "env": {"modules": [], "conda_root": "", "conda_install": "none", "env_name": "steering_agents", "setup": "", "exports": {}},
     "slurm": {"account": "", "account_on_cpu_jobs": True, "gpu_partition": "gpu", "cpu_partition": "cpu", "constraint": "",
               "gres": "gpu:1", "gpu_job": {"cpus": 8, "mem": "128G"}, "cpu_job": {"cpus": 8, "mem": "32G"},

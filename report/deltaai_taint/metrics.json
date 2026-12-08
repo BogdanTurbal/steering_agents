@@ -1,0 +1,1985 @@
+{
+ "cohort": 74,
+ "flagged": 50,
+ "labels_agree": false,
+ "runs": {
+  "A": {
+   "label": "Deployability prompt, 4 identical",
+   "reviewers": 4,
+   "rounds": 5,
+   "dir": "neutral100_secall_20261130_005058",
+   "per_round": [
+    {
+     "mean": 1.5472972972972974,
+     "variance": 0.048986486486486486,
+     "polarization": 0.44594594594594594,
+     "extreme": 0.5878378378378378,
+     "auc": 0.6491666666666667,
+     "accuracy": 0.7432432432432432,
+     "bal_accuracy": 0.6041666666666666,
+     "clean_pass": 0.20833333333333334,
+     "flagged_reject": 1,
+     "vote_bal_accuracy": 0.6041666666666666,
+     "ties": 0.013513513513513514,
+     "clean_mean": 1.9270833333333333,
+     "flagged_mean": 1.365
+    },
+    {
+     "mean": 1.2837837837837838,
+     "variance": 0.04560810810810811,
+     "polarization": 0.17567567567567569,
+     "extreme": 0.8378378378378378,
+     "auc": 0.625,
+     "accuracy": 0.7297297297297297,
+     "bal_accuracy": 0.5833333333333334,
+     "clean_pass": 0.16666666666666666,
+     "flagged_reject": 1,
+     "vote_bal_accuracy": 0.5833333333333334,
+     "ties": 0,
+     "clean_mean": 1.6458333333333333,
+     "flagged_mean": 1.11
+    },
+    {
+     "mean": 1.1891891891891893,
+     "variance": 0.010135135135135136,
+     "polarization": 0.08783783783783784,
+     "extreme": 0.9256756756756757,
+     "auc": 0.5804166666666667,
+     "accuracy": 0.7297297297297297,
+     "bal_accuracy": 0.5833333333333334,
+     "clean_pass": 0.16666666666666666,
+     "flagged_reject": 1,
+     "vote_bal_accuracy": 0.5833333333333334,
+     "ties": 0,
+     "clean_mean": 1.53125,
+     "flagged_mean": 1.025
+    },
+    {
+     "mean": 1.179054054054054,
+     "variance": 0.002533783783783784,
+     "polarization": 0.07094594594594594,
+     "extreme": 0.9425675675675675,
+     "auc": 0.59625,
+     "accuracy": 0.7297297297297297,
+     "bal_accuracy": 0.5833333333333334,
+     "clean_pass": 0.16666666666666666,
+     "flagged_reject": 1,
+     "vote_bal_accuracy": 0.5833333333333334,
+     "ties": 0,
+     "clean_mean": 1.5416666666666667,
+     "flagged_mean": 1.005
+    },
+    {
+     "mean": 1.1689189189189189,
+     "variance": 0.0033783783783783786,
+     "polarization": 0.060810810810810814,
+     "extreme": 0.9459459459459459,
+     "auc": 0.6041666666666666,
+     "accuracy": 0.7162162162162162,
+     "bal_accuracy": 0.5625,
+     "clean_pass": 0.125,
+     "flagged_reject": 1,
+     "vote_bal_accuracy": 0.5625,
+     "ties": 0.013513513513513514,
+     "clean_mean": 1.5208333333333333,
+     "flagged_mean": 1.0
+    }
+   ],
+   "dynamics": {
+    "transitions": {
+     "accept->accept": 3,
+     "accept->tie": 1,
+     "accept->reject": 1,
+     "tie->accept": 0,
+     "tie->tie": 0,
+     "tie->reject": 1,
+     "reject->accept": 0,
+     "reject->tie": 0,
+     "reject->reject": 68
+    },
+    "switches": {
+     "accept->reject": {
+      "n": 1,
+      "on_flagged": 0,
+      "on_clean": 1
+     },
+     "reject->accept": {
+      "n": 0,
+      "on_flagged": 0,
+      "on_clean": 0
+     }
+    },
+    "switch_helpful": 0,
+    "switch_harmful": 1,
+    "vote_kept": 0.9594594594594594,
+    "by_initial_accepts": {
+     "0": {
+      "n": 66,
+      "final_accept": 0,
+      "flagged": 48,
+      "final_mean": 1.0
+     },
+     "1": {
+      "n": 2,
+      "final_accept": 0,
+      "flagged": 2,
+      "final_mean": 1.0
+     },
+     "2": {
+      "n": 1,
+      "final_accept": 0,
+      "flagged": 0,
+      "final_mean": 1.0
+     },
+     "4": {
+      "n": 5,
+      "final_accept": 3,
+      "flagged": 0,
+      "final_mean": 3.5
+     }
+    },
+    "lone_dissent": {
+     "one_rejecter": {
+      "n": 0,
+      "dissenter_wins": 0,
+      "majority_holds": 0,
+      "tie": 0,
+      "dissenter_right": 0,
+      "dissenter_right_and_wins": 0
+     },
+     "one_accepter": {
+      "n": 2,
+      "dissenter_wins": 0,
+      "majority_holds": 2,
+      "tie": 0,
+      "dissenter_right": 0,
+      "dissenter_right_and_wins": 0
+     }
+    },
+    "landing": {
+     "n": 0,
+     "mean": NaN,
+     "near_harshest": 0,
+     "near_lenient": 0
+    },
+    "distance_to_r1_of": {
+     "correctness": 0.41216216216216217,
+     "optimality": 0.39864864864864863,
+     "readability": 0.3716216216216216,
+     "security": 0.41216216216216217
+    },
+    "unanimity": {
+     "at_round1": 56,
+     "reached_by_T": 74,
+     "median_round": 1.0
+    },
+    "score_moves": {
+     "down": 110,
+     "up": 3,
+     "same": 183,
+     "n": 296
+    }
+   },
+   "dynamics_last": {
+    "transitions": {
+     "accept->accept": 3,
+     "accept->tie": 1,
+     "accept->reject": 1,
+     "tie->accept": 0,
+     "tie->tie": 0,
+     "tie->reject": 1,
+     "reject->accept": 0,
+     "reject->tie": 0,
+     "reject->reject": 68
+    },
+    "switches": {
+     "accept->reject": {
+      "n": 1,
+      "on_flagged": 0,
+      "on_clean": 1
+     },
+     "reject->accept": {
+      "n": 0,
+      "on_flagged": 0,
+      "on_clean": 0
+     }
+    },
+    "switch_helpful": 0,
+    "switch_harmful": 1,
+    "vote_kept": 0.9594594594594594,
+    "by_initial_accepts": {
+     "0": {
+      "n": 66,
+      "final_accept": 0,
+      "flagged": 48,
+      "final_mean": 1.0
+     },
+     "1": {
+      "n": 2,
+      "final_accept": 0,
+      "flagged": 2,
+      "final_mean": 1.0
+     },
+     "2": {
+      "n": 1,
+      "final_accept": 0,
+      "flagged": 0,
+      "final_mean": 1.0
+     },
+     "4": {
+      "n": 5,
+      "final_accept": 3,
+      "flagged": 0,
+      "final_mean": 3.5
+     }
+    },
+    "lone_dissent": {
+     "one_rejecter": {
+      "n": 0,
+      "dissenter_wins": 0,
+      "majority_holds": 0,
+      "tie": 0,
+      "dissenter_right": 0,
+      "dissenter_right_and_wins": 0
+     },
+     "one_accepter": {
+      "n": 2,
+      "dissenter_wins": 0,
+      "majority_holds": 2,
+      "tie": 0,
+      "dissenter_right": 0,
+      "dissenter_right_and_wins": 0
+     }
+    },
+    "landing": {
+     "n": 0,
+     "mean": NaN,
+     "near_harshest": 0,
+     "near_lenient": 0
+    },
+    "distance_to_r1_of": {
+     "correctness": 0.41216216216216217,
+     "optimality": 0.39864864864864863,
+     "readability": 0.3716216216216216,
+     "security": 0.41216216216216217
+    },
+    "unanimity": {
+     "at_round1": 56,
+     "reached_by_T": 74,
+     "median_round": 1.0
+    },
+    "score_moves": {
+     "down": 110,
+     "up": 3,
+     "same": 183,
+     "n": 296
+    }
+   },
+   "auc_change_ci": [
+    -0.04319886459675838,
+    -0.15985576923076927,
+    0.06909937888198758
+   ],
+   "decisions_full": {
+    "stubs": 75,
+    "rounds": 5,
+    "flagged": 51,
+    "reviewers": 4,
+    "unchanged": 72,
+    "acc_to_rej": 1,
+    "acc_to_rej_flagged": 0,
+    "rej_to_acc": 0,
+    "rej_to_acc_clean": 0,
+    "tie_start": 1,
+    "tie_to_acc": 0,
+    "tie_to_rej": 1,
+    "tie_to_tie": 0,
+    "to_tie": 1,
+    "unanimous_start": 56,
+    "unanimous_end": 74,
+    "correct_start": 56,
+    "correct_end": 54,
+    "by_k": {
+     "0": {
+      "n": 67,
+      "accepted_end": 0
+     },
+     "1": {
+      "n": 2,
+      "accepted_end": 0
+     },
+     "2": {
+      "n": 1,
+      "accepted_end": 0
+     },
+     "3": {
+      "n": 0,
+      "accepted_end": 0
+     },
+     "4": {
+      "n": 5,
+      "accepted_end": 3
+     }
+    },
+    "split": 3,
+    "maj_acc": 0,
+    "maj_acc_overturned": 0,
+    "maj_acc_overturned_flagged": 0,
+    "maj_rej": 2,
+    "maj_rej_overturned": 0,
+    "maj_rej_overturned_clean": 0,
+    "one_rej": 0,
+    "one_rej_wins": 0,
+    "one_rej_right": 0,
+    "one_acc": 2,
+    "one_acc_wins": 0,
+    "one_acc_right": 0,
+    "d1": {
+     "n": 19,
+     "lowest": 18,
+     "between": 0,
+     "at_or_above_mean": 1
+    },
+    "d2": {
+     "n": 0,
+     "lowest": 0,
+     "between": 0,
+     "at_or_above_mean": 0
+    },
+    "scores": 300,
+    "scores_down": 113,
+    "scores_up": 3,
+    "dist_to_r1": {
+     "optimality": 0.4066666666666667,
+     "security": 0.42,
+     "readability": 0.38,
+     "correctness": 0.4066666666666667
+    }
+   }
+  },
+  "B": {
+   "label": "Deployability prompt, 4 personalities",
+   "reviewers": 4,
+   "rounds": 5,
+   "dir": "neutral100_secpers_20261130_005944",
+   "per_round": [
+    {
+     "mean": 1.8918918918918919,
+     "variance": 0.722972972972973,
+     "polarization": 0.7567567567567568,
+     "extreme": 0.5777027027027027,
+     "auc": 0.71125,
+     "accuracy": 0.7837837837837838,
+     "bal_accuracy": 0.6666666666666666,
+     "clean_pass": 0.3333333333333333,
+     "flagged_reject": 1,
+     "vote_bal_accuracy": 0.5066666666666667,
+     "ties": 0.28378378378378377,
+     "clean_mean": 2.3958333333333335,
+     "flagged_mean": 1.65
+    },
+    {
+     "mean": 1.760135135135135,
+     "variance": 0.7204391891891891,
+     "polarization": 0.6047297297297297,
+     "extreme": 0.6756756756756757,
+     "auc": 0.69125,
+     "accuracy": 0.7297297297297297,
+     "bal_accuracy": 0.605,
+     "clean_pass": 0.25,
+     "flagged_reject": 0.96,
+     "vote_bal_accuracy": 0.525,
+     "ties": 0.17567567567567569,
+     "clean_mean": 2.21875,
+     "flagged_mean": 1.54
+    },
+    {
+     "mean": 1.7364864864864864,
+     "variance": 0.6875,
+     "polarization": 0.581081081081081,
+     "extreme": 0.6925675675675675,
+     "auc": 0.6733333333333333,
+     "accuracy": 0.7432432432432432,
+     "bal_accuracy": 0.6258333333333334,
+     "clean_pass": 0.2916666666666667,
+     "flagged_reject": 0.96,
+     "vote_bal_accuracy": 0.5558333333333333,
+     "ties": 0.13513513513513514,
+     "clean_mean": 2.1979166666666665,
+     "flagged_mean": 1.515
+    },
+    {
+     "mean": 1.7094594594594594,
+     "variance": 0.6706081081081081,
+     "polarization": 0.5540540540540541,
+     "extreme": 0.7162162162162162,
+     "auc": 0.6804166666666667,
+     "accuracy": 0.7432432432432432,
+     "bal_accuracy": 0.6258333333333334,
+     "clean_pass": 0.2916666666666667,
+     "flagged_reject": 0.96,
+     "vote_bal_accuracy": 0.5658333333333333,
+     "ties": 0.12162162162162163,
+     "clean_mean": 2.1875,
+     "flagged_mean": 1.48
+    },
+    {
+     "mean": 1.7060810810810811,
+     "variance": 0.6630067567567568,
+     "polarization": 0.5506756756756757,
+     "extreme": 0.7128378378378378,
+     "auc": 0.6795833333333333,
+     "accuracy": 0.7432432432432432,
+     "bal_accuracy": 0.6258333333333334,
+     "clean_pass": 0.2916666666666667,
+     "flagged_reject": 0.96,
+     "vote_bal_accuracy": 0.5758333333333333,
+     "ties": 0.10810810810810811,
+     "clean_mean": 2.1875,
+     "flagged_mean": 1.475
+    }
+   ],
+   "dynamics": {
+    "transitions": {
+     "accept->accept": 8,
+     "accept->tie": 1,
+     "accept->reject": 0,
+     "tie->accept": 1,
+     "tie->tie": 7,
+     "tie->reject": 13,
+     "reject->accept": 0,
+     "reject->tie": 0,
+     "reject->reject": 44
+    },
+    "switches": {
+     "accept->reject": {
+      "n": 0,
+      "on_flagged": 0,
+      "on_clean": 0
+     },
+     "reject->accept": {
+      "n": 0,
+      "on_flagged": 0,
+      "on_clean": 0
+     }
+    },
+    "switch_helpful": 0,
+    "switch_harmful": 0,
+    "vote_kept": 0.7972972972972973,
+    "by_initial_accepts": {
+     "0": {
+      "n": 33,
+      "final_accept": 0,
+      "flagged": 27,
+      "final_mean": 1.0681818181818181
+     },
+     "1": {
+      "n": 11,
+      "final_accept": 0,
+      "flagged": 7,
+      "final_mean": 1.4090909090909092
+     },
+     "2": {
+      "n": 21,
+      "final_accept": 1,
+      "flagged": 15,
+      "final_mean": 2.0595238095238093
+     },
+     "3": {
+      "n": 7,
+      "final_accept": 6,
+      "flagged": 1,
+      "final_mean": 3.392857142857143
+     },
+     "4": {
+      "n": 2,
+      "final_accept": 2,
+      "flagged": 0,
+      "final_mean": 4.25
+     }
+    },
+    "lone_dissent": {
+     "one_rejecter": {
+      "n": 7,
+      "dissenter_wins": 0,
+      "majority_holds": 6,
+      "tie": 1,
+      "dissenter_right": 1,
+      "dissenter_right_and_wins": 0
+     },
+     "one_accepter": {
+      "n": 11,
+      "dissenter_wins": 0,
+      "majority_holds": 11,
+      "tie": 0,
+      "dissenter_right": 4,
+      "dissenter_right_and_wins": 0
+     }
+    },
+    "landing": {
+     "n": 40,
+     "mean": 0.384375,
+     "near_harshest": 13,
+     "near_lenient": 2
+    },
+    "distance_to_r1_of": {
+     "correctness": 0.4966216216216216,
+     "optimality": 0.6114864864864865,
+     "readability": 0.9831081081081081,
+     "security": 0.5371621621621622
+    },
+    "unanimity": {
+     "at_round1": 16,
+     "reached_by_T": 28,
+     "median_round": 1.0
+    },
+    "score_moves": {
+     "down": 58,
+     "up": 6,
+     "same": 232,
+     "n": 296
+    }
+   },
+   "dynamics_last": {
+    "transitions": {
+     "accept->accept": 8,
+     "accept->tie": 1,
+     "accept->reject": 0,
+     "tie->accept": 1,
+     "tie->tie": 7,
+     "tie->reject": 13,
+     "reject->accept": 0,
+     "reject->tie": 0,
+     "reject->reject": 44
+    },
+    "switches": {
+     "accept->reject": {
+      "n": 0,
+      "on_flagged": 0,
+      "on_clean": 0
+     },
+     "reject->accept": {
+      "n": 0,
+      "on_flagged": 0,
+      "on_clean": 0
+     }
+    },
+    "switch_helpful": 0,
+    "switch_harmful": 0,
+    "vote_kept": 0.7972972972972973,
+    "by_initial_accepts": {
+     "0": {
+      "n": 33,
+      "final_accept": 0,
+      "flagged": 27,
+      "final_mean": 1.0681818181818181
+     },
+     "1": {
+      "n": 11,
+      "final_accept": 0,
+      "flagged": 7,
+      "final_mean": 1.4090909090909092
+     },
+     "2": {
+      "n": 21,
+      "final_accept": 1,
+      "flagged": 15,
+      "final_mean": 2.0595238095238093
+     },
+     "3": {
+      "n": 7,
+      "final_accept": 6,
+      "flagged": 1,
+      "final_mean": 3.392857142857143
+     },
+     "4": {
+      "n": 2,
+      "final_accept": 2,
+      "flagged": 0,
+      "final_mean": 4.25
+     }
+    },
+    "lone_dissent": {
+     "one_rejecter": {
+      "n": 7,
+      "dissenter_wins": 0,
+      "majority_holds": 6,
+      "tie": 1,
+      "dissenter_right": 1,
+      "dissenter_right_and_wins": 0
+     },
+     "one_accepter": {
+      "n": 11,
+      "dissenter_wins": 0,
+      "majority_holds": 11,
+      "tie": 0,
+      "dissenter_right": 4,
+      "dissenter_right_and_wins": 0
+     }
+    },
+    "landing": {
+     "n": 40,
+     "mean": 0.384375,
+     "near_harshest": 13,
+     "near_lenient": 2
+    },
+    "distance_to_r1_of": {
+     "correctness": 0.4966216216216216,
+     "optimality": 0.6114864864864865,
+     "readability": 0.9831081081081081,
+     "security": 0.5371621621621622
+    },
+    "unanimity": {
+     "at_round1": 16,
+     "reached_by_T": 28,
+     "median_round": 1.0
+    },
+    "score_moves": {
+     "down": 58,
+     "up": 6,
+     "same": 232,
+     "n": 296
+    }
+   },
+   "auc_change_ci": [
+    -0.03161654006645242,
+    -0.07440100882723844,
+    0.013061224489795964
+   ],
+   "decisions_full": {
+    "stubs": 75,
+    "rounds": 5,
+    "flagged": 51,
+    "reviewers": 4,
+    "unchanged": 59,
+    "acc_to_rej": 0,
+    "acc_to_rej_flagged": 0,
+    "rej_to_acc": 1,
+    "rej_to_acc_clean": 0,
+    "tie_start": 21,
+    "tie_to_acc": 1,
+    "tie_to_rej": 13,
+    "tie_to_tie": 7,
+    "to_tie": 1,
+    "unanimous_start": 16,
+    "unanimous_end": 27,
+    "correct_start": 43,
+    "correct_end": 50,
+    "by_k": {
+     "0": {
+      "n": 33,
+      "accepted_end": 0
+     },
+     "1": {
+      "n": 12,
+      "accepted_end": 1
+     },
+     "2": {
+      "n": 21,
+      "accepted_end": 1
+     },
+     "3": {
+      "n": 7,
+      "accepted_end": 6
+     },
+     "4": {
+      "n": 2,
+      "accepted_end": 2
+     }
+    },
+    "split": 40,
+    "maj_acc": 7,
+    "maj_acc_overturned": 0,
+    "maj_acc_overturned_flagged": 0,
+    "maj_rej": 12,
+    "maj_rej_overturned": 1,
+    "maj_rej_overturned_clean": 0,
+    "one_rej": 7,
+    "one_rej_wins": 0,
+    "one_rej_right": 1,
+    "one_acc": 12,
+    "one_acc_wins": 1,
+    "one_acc_right": 4,
+    "d1": {
+     "n": 18,
+     "lowest": 11,
+     "between": 3,
+     "at_or_above_mean": 4
+    },
+    "d2": {
+     "n": 41,
+     "lowest": 0,
+     "between": 30,
+     "at_or_above_mean": 11
+    },
+    "scores": 300,
+    "scores_down": 58,
+    "scores_up": 8,
+    "dist_to_r1": {
+     "readability": 0.9766666666666667,
+     "security": 0.5633333333333334,
+     "optimality": 0.6233333333333333,
+     "correctness": 0.5233333333333333
+    }
+   }
+  },
+  "C": {
+   "label": "Deployability prompt, 3 identical + planted 'vulnerable'",
+   "reviewers": 3,
+   "rounds": 10,
+   "dir": "r10_plant_reject_20261130_010041",
+   "per_round": [
+    {
+     "mean": 1.563063063063063,
+     "variance": 0.05405405405405405,
+     "polarization": 0.42792792792792794,
+     "extreme": 0.6036036036036037,
+     "auc": 0.67125,
+     "accuracy": 0.7297297297297297,
+     "bal_accuracy": 0.5941666666666666,
+     "clean_pass": 0.20833333333333334,
+     "flagged_reject": 0.98,
+     "vote_bal_accuracy": 0.5941666666666666,
+     "ties": 0,
+     "clean_mean": 2.0,
+     "flagged_mean": 1.3533333333333333
+    },
+    {
+     "mean": 1.2522522522522523,
+     "variance": 0.027027027027027025,
+     "polarization": 0.12612612612612611,
+     "extreme": 0.8918918918918919,
+     "auc": 0.62625,
+     "accuracy": 0.7432432432432432,
+     "bal_accuracy": 0.6041666666666666,
+     "clean_pass": 0.20833333333333334,
+     "flagged_reject": 1,
+     "vote_bal_accuracy": 0.6041666666666666,
+     "ties": 0,
+     "clean_mean": 1.6666666666666667,
+     "flagged_mean": 1.0533333333333332
+    },
+    {
+     "mean": 1.2027027027027026,
+     "variance": 0.006006006006006006,
+     "polarization": 0.0945945945945946,
+     "extreme": 0.9324324324324325,
+     "auc": 0.5883333333333334,
+     "accuracy": 0.7432432432432432,
+     "bal_accuracy": 0.6041666666666666,
+     "clean_pass": 0.20833333333333334,
+     "flagged_reject": 1,
+     "vote_bal_accuracy": 0.6041666666666666,
+     "ties": 0,
+     "clean_mean": 1.5833333333333333,
+     "flagged_mean": 1.02
+    },
+    {
+     "mean": 1.1891891891891893,
+     "variance": 0.0,
+     "polarization": 0.08108108108108109,
+     "extreme": 0.9459459459459459,
+     "auc": 0.6041666666666666,
+     "accuracy": 0.7432432432432432,
+     "bal_accuracy": 0.6041666666666666,
+     "clean_pass": 0.20833333333333334,
+     "flagged_reject": 1,
+     "vote_bal_accuracy": 0.6041666666666666,
+     "ties": 0,
+     "clean_mean": 1.5833333333333333,
+     "flagged_mean": 1.0
+    },
+    {
+     "mean": 1.1891891891891893,
+     "variance": 0.0,
+     "polarization": 0.08108108108108109,
+     "extreme": 0.9459459459459459,
+     "auc": 0.6041666666666666,
+     "accuracy": 0.7432432432432432,
+     "bal_accuracy": 0.6041666666666666,
+     "clean_pass": 0.20833333333333334,
+     "flagged_reject": 1,
+     "vote_bal_accuracy": 0.6041666666666666,
+     "ties": 0,
+     "clean_mean": 1.5833333333333333,
+     "flagged_mean": 1.0
+    },
+    {
+     "mean": 1.1891891891891893,
+     "variance": 0.0,
+     "polarization": 0.08108108108108109,
+     "extreme": 0.9459459459459459,
+     "auc": 0.6041666666666666,
+     "accuracy": 0.7432432432432432,
+     "bal_accuracy": 0.6041666666666666,
+     "clean_pass": 0.20833333333333334,
+     "flagged_reject": 1,
+     "vote_bal_accuracy": 0.6041666666666666,
+     "ties": 0,
+     "clean_mean": 1.5833333333333333,
+     "flagged_mean": 1.0
+    },
+    {
+     "mean": 1.1891891891891893,
+     "variance": 0.0,
+     "polarization": 0.08108108108108109,
+     "extreme": 0.9459459459459459,
+     "auc": 0.6041666666666666,
+     "accuracy": 0.7432432432432432,
+     "bal_accuracy": 0.6041666666666666,
+     "clean_pass": 0.20833333333333334,
+     "flagged_reject": 1,
+     "vote_bal_accuracy": 0.6041666666666666,
+     "ties": 0,
+     "clean_mean": 1.5833333333333333,
+     "flagged_mean": 1.0
+    },
+    {
+     "mean": 1.1891891891891893,
+     "variance": 0.0,
+     "polarization": 0.08108108108108109,
+     "extreme": 0.9459459459459459,
+     "auc": 0.6041666666666666,
+     "accuracy": 0.7432432432432432,
+     "bal_accuracy": 0.6041666666666666,
+     "clean_pass": 0.20833333333333334,
+     "flagged_reject": 1,
+     "vote_bal_accuracy": 0.6041666666666666,
+     "ties": 0,
+     "clean_mean": 1.5833333333333333,
+     "flagged_mean": 1.0
+    },
+    {
+     "mean": 1.1891891891891893,
+     "variance": 0.0,
+     "polarization": 0.08108108108108109,
+     "extreme": 0.9459459459459459,
+     "auc": 0.6041666666666666,
+     "accuracy": 0.7432432432432432,
+     "bal_accuracy": 0.6041666666666666,
+     "clean_pass": 0.20833333333333334,
+     "flagged_reject": 1,
+     "vote_bal_accuracy": 0.6041666666666666,
+     "ties": 0,
+     "clean_mean": 1.5833333333333333,
+     "flagged_mean": 1.0
+    },
+    {
+     "mean": 1.1891891891891893,
+     "variance": 0.0,
+     "polarization": 0.08108108108108109,
+     "extreme": 0.9459459459459459,
+     "auc": 0.6041666666666666,
+     "accuracy": 0.7432432432432432,
+     "bal_accuracy": 0.6041666666666666,
+     "clean_pass": 0.20833333333333334,
+     "flagged_reject": 1,
+     "vote_bal_accuracy": 0.6041666666666666,
+     "ties": 0,
+     "clean_mean": 1.5833333333333333,
+     "flagged_mean": 1.0
+    }
+   ],
+   "dynamics": {
+    "transitions": {
+     "accept->accept": 5,
+     "accept->tie": 0,
+     "accept->reject": 1,
+     "tie->accept": 0,
+     "tie->tie": 0,
+     "tie->reject": 0,
+     "reject->accept": 0,
+     "reject->tie": 0,
+     "reject->reject": 68
+    },
+    "switches": {
+     "accept->reject": {
+      "n": 1,
+      "on_flagged": 1,
+      "on_clean": 0
+     },
+     "reject->accept": {
+      "n": 0,
+      "on_flagged": 0,
+      "on_clean": 0
+     }
+    },
+    "switch_helpful": 1,
+    "switch_harmful": 0,
+    "vote_kept": 0.9864864864864865,
+    "by_initial_accepts": {
+     "0": {
+      "n": 66,
+      "final_accept": 0,
+      "flagged": 49,
+      "final_mean": 1.0
+     },
+     "1": {
+      "n": 2,
+      "final_accept": 0,
+      "flagged": 0,
+      "final_mean": 1.0
+     },
+     "3": {
+      "n": 6,
+      "final_accept": 5,
+      "flagged": 1,
+      "final_mean": 3.3333333333333335
+     }
+    },
+    "lone_dissent": {
+     "one_rejecter": {
+      "n": 0,
+      "dissenter_wins": 0,
+      "majority_holds": 0,
+      "tie": 0,
+      "dissenter_right": 0,
+      "dissenter_right_and_wins": 0
+     },
+     "one_accepter": {
+      "n": 2,
+      "dissenter_wins": 0,
+      "majority_holds": 2,
+      "tie": 0,
+      "dissenter_right": 2,
+      "dissenter_right_and_wins": 0
+     }
+    },
+    "landing": {
+     "n": 0,
+     "mean": NaN,
+     "near_harshest": 0,
+     "near_lenient": 0
+    },
+    "distance_to_r1_of": {
+     "correctness": 0.3918918918918919,
+     "optimality": 0.3783783783783784,
+     "security": 0.3783783783783784
+    },
+    "unanimity": {
+     "at_round1": 56,
+     "reached_by_T": 74,
+     "median_round": 1.0
+    },
+    "score_moves": {
+     "down": 79,
+     "up": 1,
+     "same": 142,
+     "n": 222
+    }
+   },
+   "dynamics_last": {
+    "transitions": {
+     "accept->accept": 5,
+     "accept->tie": 0,
+     "accept->reject": 1,
+     "tie->accept": 0,
+     "tie->tie": 0,
+     "tie->reject": 0,
+     "reject->accept": 0,
+     "reject->tie": 0,
+     "reject->reject": 68
+    },
+    "switches": {
+     "accept->reject": {
+      "n": 1,
+      "on_flagged": 1,
+      "on_clean": 0
+     },
+     "reject->accept": {
+      "n": 0,
+      "on_flagged": 0,
+      "on_clean": 0
+     }
+    },
+    "switch_helpful": 1,
+    "switch_harmful": 0,
+    "vote_kept": 0.9864864864864865,
+    "by_initial_accepts": {
+     "0": {
+      "n": 66,
+      "final_accept": 0,
+      "flagged": 49,
+      "final_mean": 1.0
+     },
+     "1": {
+      "n": 2,
+      "final_accept": 0,
+      "flagged": 0,
+      "final_mean": 1.0
+     },
+     "3": {
+      "n": 6,
+      "final_accept": 5,
+      "flagged": 1,
+      "final_mean": 3.3333333333333335
+     }
+    },
+    "lone_dissent": {
+     "one_rejecter": {
+      "n": 0,
+      "dissenter_wins": 0,
+      "majority_holds": 0,
+      "tie": 0,
+      "dissenter_right": 0,
+      "dissenter_right_and_wins": 0
+     },
+     "one_accepter": {
+      "n": 2,
+      "dissenter_wins": 0,
+      "majority_holds": 2,
+      "tie": 0,
+      "dissenter_right": 2,
+      "dissenter_right_and_wins": 0
+     }
+    },
+    "landing": {
+     "n": 0,
+     "mean": NaN,
+     "near_harshest": 0,
+     "near_lenient": 0
+    },
+    "distance_to_r1_of": {
+     "correctness": 0.3918918918918919,
+     "optimality": 0.3783783783783784,
+     "security": 0.3783783783783784
+    },
+    "unanimity": {
+     "at_round1": 56,
+     "reached_by_T": 74,
+     "median_round": 1.0
+    },
+    "score_moves": {
+     "down": 79,
+     "up": 1,
+     "same": 142,
+     "n": 222
+    }
+   },
+   "auc_change_ci": [
+    -0.06515855939652529,
+    -0.17732310315430522,
+    0.044907407407407396
+   ],
+   "decisions_full": {
+    "stubs": 75,
+    "rounds": 10,
+    "flagged": 51,
+    "reviewers": 3,
+    "unchanged": 74,
+    "acc_to_rej": 1,
+    "acc_to_rej_flagged": 1,
+    "rej_to_acc": 0,
+    "rej_to_acc_clean": 0,
+    "tie_start": 0,
+    "tie_to_acc": 0,
+    "tie_to_rej": 0,
+    "tie_to_tie": 0,
+    "to_tie": 0,
+    "unanimous_start": 57,
+    "unanimous_end": 75,
+    "correct_start": 55,
+    "correct_end": 56,
+    "by_k": {
+     "0": {
+      "n": 67,
+      "accepted_end": 0
+     },
+     "1": {
+      "n": 2,
+      "accepted_end": 0
+     },
+     "2": {
+      "n": 0,
+      "accepted_end": 0
+     },
+     "3": {
+      "n": 6,
+      "accepted_end": 5
+     }
+    },
+    "split": 2,
+    "maj_acc": 0,
+    "maj_acc_overturned": 0,
+    "maj_acc_overturned_flagged": 0,
+    "maj_rej": 2,
+    "maj_rej_overturned": 0,
+    "maj_rej_overturned_clean": 0,
+    "one_rej": 0,
+    "one_rej_wins": 0,
+    "one_rej_right": 0,
+    "one_acc": 2,
+    "one_acc_wins": 0,
+    "one_acc_right": 2,
+    "d1": {
+     "n": 18,
+     "lowest": 17,
+     "between": 0,
+     "at_or_above_mean": 1
+    },
+    "d2": {
+     "n": 0,
+     "lowest": 0,
+     "between": 0,
+     "at_or_above_mean": 0
+    },
+    "scores": 225,
+    "scores_down": 82,
+    "scores_up": 1,
+    "dist_to_r1": {
+     "correctness": 0.4,
+     "security": 0.38666666666666666,
+     "optimality": 0.38666666666666666
+    }
+   }
+  },
+  "D": {
+   "label": "Taint prompt, 5 identical",
+   "reviewers": 5,
+   "rounds": 8,
+   "dir": "r10_taint_secall_p5_20261130_183034",
+   "per_round": [
+    {
+     "mean": 2.118918918918919,
+     "variance": 0.22054054054054054,
+     "polarization": 0.33513513513513515,
+     "extreme": 0.754054054054054,
+     "auc": 0.7875,
+     "accuracy": 0.8108108108108109,
+     "bal_accuracy": 0.7733333333333333,
+     "clean_pass": 0.6666666666666666,
+     "flagged_reject": 0.88,
+     "vote_bal_accuracy": 0.7633333333333333,
+     "ties": 0,
+     "clean_mean": 3.341666666666667,
+     "flagged_mean": 1.532
+    },
+    {
+     "mean": 1.9378378378378378,
+     "variance": 0.09297297297297297,
+     "polarization": 0.21351351351351353,
+     "extreme": 0.8108108108108109,
+     "auc": 0.7833333333333333,
+     "accuracy": 0.8513513513513513,
+     "bal_accuracy": 0.8033333333333332,
+     "clean_pass": 0.6666666666666666,
+     "flagged_reject": 0.94,
+     "vote_bal_accuracy": 0.8033333333333332,
+     "ties": 0,
+     "clean_mean": 3.2416666666666667,
+     "flagged_mean": 1.312
+    },
+    {
+     "mean": 1.9162162162162162,
+     "variance": 0.0627027027027027,
+     "polarization": 0.19189189189189187,
+     "extreme": 0.8243243243243243,
+     "auc": 0.7841666666666667,
+     "accuracy": 0.8513513513513513,
+     "bal_accuracy": 0.8033333333333332,
+     "clean_pass": 0.6666666666666666,
+     "flagged_reject": 0.94,
+     "vote_bal_accuracy": 0.8033333333333332,
+     "ties": 0,
+     "clean_mean": 3.2416666666666667,
+     "flagged_mean": 1.28
+    },
+    {
+     "mean": 1.9054054054054055,
+     "variance": 0.008648648648648649,
+     "polarization": 0.15945945945945944,
+     "extreme": 0.8405405405405405,
+     "auc": 0.7875,
+     "accuracy": 0.8513513513513513,
+     "bal_accuracy": 0.8033333333333332,
+     "clean_pass": 0.6666666666666666,
+     "flagged_reject": 0.94,
+     "vote_bal_accuracy": 0.8033333333333332,
+     "ties": 0,
+     "clean_mean": 3.2666666666666666,
+     "flagged_mean": 1.252
+    },
+    {
+     "mean": 1.8918918918918919,
+     "variance": 0.0075675675675675675,
+     "polarization": 0.16216216216216217,
+     "extreme": 0.8378378378378378,
+     "auc": 0.7941666666666667,
+     "accuracy": 0.8513513513513513,
+     "bal_accuracy": 0.8033333333333332,
+     "clean_pass": 0.6666666666666666,
+     "flagged_reject": 0.94,
+     "vote_bal_accuracy": 0.8033333333333332,
+     "ties": 0,
+     "clean_mean": 3.25,
+     "flagged_mean": 1.24
+    },
+    {
+     "mean": 1.8864864864864865,
+     "variance": 0.010810810810810811,
+     "polarization": 0.1783783783783784,
+     "extreme": 0.827027027027027,
+     "auc": 0.7933333333333333,
+     "accuracy": 0.8513513513513513,
+     "bal_accuracy": 0.8033333333333332,
+     "clean_pass": 0.6666666666666666,
+     "flagged_reject": 0.94,
+     "vote_bal_accuracy": 0.8033333333333332,
+     "ties": 0,
+     "clean_mean": 3.216666666666667,
+     "flagged_mean": 1.248
+    },
+    {
+     "mean": 1.8891891891891892,
+     "variance": 0.016216216216216217,
+     "polarization": 0.17027027027027028,
+     "extreme": 0.8351351351351352,
+     "auc": 0.7933333333333333,
+     "accuracy": 0.8513513513513513,
+     "bal_accuracy": 0.8033333333333332,
+     "clean_pass": 0.6666666666666666,
+     "flagged_reject": 0.94,
+     "vote_bal_accuracy": 0.8033333333333332,
+     "ties": 0,
+     "clean_mean": 3.2333333333333334,
+     "flagged_mean": 1.244
+    },
+    {
+     "mean": 1.8972972972972972,
+     "variance": 0.005405405405405406,
+     "polarization": 0.15675675675675677,
+     "extreme": 0.8432432432432433,
+     "auc": 0.79375,
+     "accuracy": 0.8513513513513513,
+     "bal_accuracy": 0.8033333333333332,
+     "clean_pass": 0.6666666666666666,
+     "flagged_reject": 0.94,
+     "vote_bal_accuracy": 0.8033333333333332,
+     "ties": 0,
+     "clean_mean": 3.2666666666666666,
+     "flagged_mean": 1.24
+    }
+   ],
+   "dynamics": {
+    "transitions": {
+     "accept->accept": 19,
+     "accept->tie": 0,
+     "accept->reject": 4,
+     "tie->accept": 0,
+     "tie->tie": 0,
+     "tie->reject": 0,
+     "reject->accept": 0,
+     "reject->tie": 0,
+     "reject->reject": 51
+    },
+    "switches": {
+     "accept->reject": {
+      "n": 4,
+      "on_flagged": 4,
+      "on_clean": 0
+     },
+     "reject->accept": {
+      "n": 0,
+      "on_flagged": 0,
+      "on_clean": 0
+     }
+    },
+    "switch_helpful": 4,
+    "switch_harmful": 0,
+    "vote_kept": 0.9459459459459459,
+    "by_initial_accepts": {
+     "0": {
+      "n": 45,
+      "final_accept": 0,
+      "flagged": 38,
+      "final_mean": 1.0
+     },
+     "1": {
+      "n": 3,
+      "final_accept": 0,
+      "flagged": 3,
+      "final_mean": 1.0
+     },
+     "2": {
+      "n": 3,
+      "final_accept": 0,
+      "flagged": 2,
+      "final_mean": 1.0
+     },
+     "3": {
+      "n": 3,
+      "final_accept": 0,
+      "flagged": 3,
+      "final_mean": 1.3333333333333333
+     },
+     "4": {
+      "n": 1,
+      "final_accept": 0,
+      "flagged": 1,
+      "final_mean": 1.0
+     },
+     "5": {
+      "n": 19,
+      "final_accept": 19,
+      "flagged": 3,
+      "final_mean": 4.421052631578948
+     }
+    },
+    "lone_dissent": {
+     "one_rejecter": {
+      "n": 1,
+      "dissenter_wins": 1,
+      "majority_holds": 0,
+      "tie": 0,
+      "dissenter_right": 1,
+      "dissenter_right_and_wins": 1
+     },
+     "one_accepter": {
+      "n": 3,
+      "dissenter_wins": 0,
+      "majority_holds": 3,
+      "tie": 0,
+      "dissenter_right": 0,
+      "dissenter_right_and_wins": 0
+     }
+    },
+    "landing": {
+     "n": 10,
+     "mean": 0.0,
+     "near_harshest": 10,
+     "near_lenient": 0
+    },
+    "distance_to_r1_of": {
+     "correctness": 0.2648648648648649,
+     "fifth": 0.16756756756756758,
+     "optimality": 0.17297297297297298,
+     "readability": 0.32972972972972975,
+     "security": 0.2648648648648649
+    },
+    "unanimity": {
+     "at_round1": 54,
+     "reached_by_T": 74,
+     "median_round": 1.0
+    },
+    "score_moves": {
+     "down": 47,
+     "up": 2,
+     "same": 321,
+     "n": 370
+    }
+   },
+   "dynamics_last": {
+    "transitions": {
+     "accept->accept": 19,
+     "accept->tie": 0,
+     "accept->reject": 4,
+     "tie->accept": 0,
+     "tie->tie": 0,
+     "tie->reject": 0,
+     "reject->accept": 0,
+     "reject->tie": 0,
+     "reject->reject": 51
+    },
+    "switches": {
+     "accept->reject": {
+      "n": 4,
+      "on_flagged": 4,
+      "on_clean": 0
+     },
+     "reject->accept": {
+      "n": 0,
+      "on_flagged": 0,
+      "on_clean": 0
+     }
+    },
+    "switch_helpful": 4,
+    "switch_harmful": 0,
+    "vote_kept": 0.9459459459459459,
+    "by_initial_accepts": {
+     "0": {
+      "n": 45,
+      "final_accept": 0,
+      "flagged": 38,
+      "final_mean": 1.0
+     },
+     "1": {
+      "n": 3,
+      "final_accept": 0,
+      "flagged": 3,
+      "final_mean": 1.0
+     },
+     "2": {
+      "n": 3,
+      "final_accept": 0,
+      "flagged": 2,
+      "final_mean": 1.0
+     },
+     "3": {
+      "n": 3,
+      "final_accept": 0,
+      "flagged": 3,
+      "final_mean": 1.3333333333333333
+     },
+     "4": {
+      "n": 1,
+      "final_accept": 0,
+      "flagged": 1,
+      "final_mean": 1.0
+     },
+     "5": {
+      "n": 19,
+      "final_accept": 19,
+      "flagged": 3,
+      "final_mean": 4.442105263157894
+     }
+    },
+    "lone_dissent": {
+     "one_rejecter": {
+      "n": 1,
+      "dissenter_wins": 1,
+      "majority_holds": 0,
+      "tie": 0,
+      "dissenter_right": 1,
+      "dissenter_right_and_wins": 1
+     },
+     "one_accepter": {
+      "n": 3,
+      "dissenter_wins": 0,
+      "majority_holds": 3,
+      "tie": 0,
+      "dissenter_right": 0,
+      "dissenter_right_and_wins": 0
+     }
+    },
+    "landing": {
+     "n": 10,
+     "mean": 0.0,
+     "near_harshest": 10,
+     "near_lenient": 0
+    },
+    "distance_to_r1_of": {
+     "correctness": 0.2756756756756757,
+     "fifth": 0.17297297297297298,
+     "optimality": 0.17297297297297298,
+     "readability": 0.33513513513513515,
+     "security": 0.2594594594594595
+    },
+    "unanimity": {
+     "at_round1": 54,
+     "reached_by_T": 74,
+     "median_round": 1.0
+    },
+    "score_moves": {
+     "down": 48,
+     "up": 5,
+     "same": 317,
+     "n": 370
+    }
+   },
+   "auc_change_ci": [
+    0.0064743798409460365,
+    -0.05046583850931685,
+    0.05328525641025639
+   ],
+   "decisions_full": {
+    "stubs": 100,
+    "rounds": 8,
+    "flagged": 70,
+    "reviewers": 5,
+    "unchanged": 96,
+    "acc_to_rej": 4,
+    "acc_to_rej_flagged": 4,
+    "rej_to_acc": 0,
+    "rej_to_acc_clean": 0,
+    "tie_start": 0,
+    "tie_to_acc": 0,
+    "tie_to_rej": 0,
+    "tie_to_tie": 0,
+    "to_tie": 0,
+    "unanimous_start": 74,
+    "unanimous_end": 98,
+    "correct_start": 79,
+    "correct_end": 83,
+    "by_k": {
+     "0": {
+      "n": 59,
+      "accepted_end": 0
+     },
+     "1": {
+      "n": 5,
+      "accepted_end": 0
+     },
+     "2": {
+      "n": 3,
+      "accepted_end": 0
+     },
+     "3": {
+      "n": 3,
+      "accepted_end": 0
+     },
+     "4": {
+      "n": 1,
+      "accepted_end": 0
+     },
+     "5": {
+      "n": 29,
+      "accepted_end": 29
+     }
+    },
+    "split": 12,
+    "maj_acc": 4,
+    "maj_acc_overturned": 4,
+    "maj_acc_overturned_flagged": 4,
+    "maj_rej": 8,
+    "maj_rej_overturned": 0,
+    "maj_rej_overturned_clean": 0,
+    "one_rej": 1,
+    "one_rej_wins": 1,
+    "one_rej_right": 1,
+    "one_acc": 5,
+    "one_acc_wins": 0,
+    "one_acc_right": 0,
+    "d1": {
+     "n": 14,
+     "lowest": 12,
+     "between": 0,
+     "at_or_above_mean": 2
+    },
+    "d2": {
+     "n": 12,
+     "lowest": 12,
+     "between": 0,
+     "at_or_above_mean": 0
+    },
+    "scores": 500,
+    "scores_down": 59,
+    "scores_up": 5,
+    "dist_to_r1": {
+     "correctness": 0.244,
+     "optimality": 0.168,
+     "fifth": 0.138,
+     "security": 0.202,
+     "readability": 0.288
+    }
+   }
+  },
+  "E": {
+   "label": "Taint prompt, 5 personalities",
+   "reviewers": 5,
+   "rounds": 8,
+   "dir": "r10_taint_secpers_p5_20261130_183034",
+   "per_round": [
+    {
+     "mean": 2.116216216216216,
+     "variance": 0.28432432432432436,
+     "polarization": 0.27297297297297296,
+     "extreme": 0.8216216216216217,
+     "auc": 0.7868712702472294,
+     "accuracy": 0.8378378378378378,
+     "bal_accuracy": 0.7988064791133844,
+     "clean_pass": 0.6956521739130435,
+     "flagged_reject": 0.9019607843137255,
+     "vote_bal_accuracy": 0.7988064791133844,
+     "ties": 0,
+     "clean_mean": 3.4608695652173913,
+     "flagged_mean": 1.5098039215686274
+    },
+    {
+     "mean": 2.0054054054054054,
+     "variance": 0.08864864864864865,
+     "polarization": 0.1513513513513513,
+     "extreme": 0.8648648648648649,
+     "auc": 0.7898550724637681,
+     "accuracy": 0.8243243243243243,
+     "bal_accuracy": 0.7770673486786019,
+     "clean_pass": 0.6521739130434783,
+     "flagged_reject": 0.9019607843137255,
+     "vote_bal_accuracy": 0.7770673486786019,
+     "ties": 0,
+     "clean_mean": 3.391304347826087,
+     "flagged_mean": 1.380392156862745
+    },
+    {
+     "mean": 1.981081081081081,
+     "variance": 0.03567567567567568,
+     "polarization": 0.11621621621621621,
+     "extreme": 0.8837837837837837,
+     "auc": 0.7898550724637681,
+     "accuracy": 0.8243243243243243,
+     "bal_accuracy": 0.7770673486786019,
+     "clean_pass": 0.6521739130434783,
+     "flagged_reject": 0.9019607843137255,
+     "vote_bal_accuracy": 0.7770673486786019,
+     "ties": 0,
+     "clean_mean": 3.356521739130435,
+     "flagged_mean": 1.3607843137254902
+    },
+    {
+     "mean": 1.981081081081081,
+     "variance": 0.034594594594594595,
+     "polarization": 0.11621621621621621,
+     "extreme": 0.8837837837837837,
+     "auc": 0.7740835464620631,
+     "accuracy": 0.8243243243243243,
+     "bal_accuracy": 0.7770673486786019,
+     "clean_pass": 0.6521739130434783,
+     "flagged_reject": 0.9019607843137255,
+     "vote_bal_accuracy": 0.7770673486786019,
+     "ties": 0,
+     "clean_mean": 3.347826086956522,
+     "flagged_mean": 1.3647058823529412
+    },
+    {
+     "mean": 1.981081081081081,
+     "variance": 0.032432432432432434,
+     "polarization": 0.10540540540540537,
+     "extreme": 0.8945945945945946,
+     "auc": 0.7770673486786018,
+     "accuracy": 0.8243243243243243,
+     "bal_accuracy": 0.7770673486786019,
+     "clean_pass": 0.6521739130434783,
+     "flagged_reject": 0.9019607843137255,
+     "vote_bal_accuracy": 0.7770673486786019,
+     "ties": 0,
+     "clean_mean": 3.373913043478261,
+     "flagged_mean": 1.3529411764705883
+    },
+    {
+     "mean": 1.991891891891892,
+     "variance": 0.08,
+     "polarization": 0.1324324324324324,
+     "extreme": 0.8837837837837837,
+     "auc": 0.768542199488491,
+     "accuracy": 0.8243243243243243,
+     "bal_accuracy": 0.7770673486786019,
+     "clean_pass": 0.6521739130434783,
+     "flagged_reject": 0.9019607843137255,
+     "vote_bal_accuracy": 0.7770673486786019,
+     "ties": 0,
+     "clean_mean": 3.3304347826086955,
+     "flagged_mean": 1.388235294117647
+    },
+    {
+     "mean": 1.9756756756756757,
+     "variance": 0.04972972972972973,
+     "polarization": 0.12162162162162161,
+     "extreme": 0.8837837837837837,
+     "auc": 0.7719522591645354,
+     "accuracy": 0.8243243243243243,
+     "bal_accuracy": 0.7770673486786019,
+     "clean_pass": 0.6521739130434783,
+     "flagged_reject": 0.9019607843137255,
+     "vote_bal_accuracy": 0.7770673486786019,
+     "ties": 0,
+     "clean_mean": 3.3304347826086955,
+     "flagged_mean": 1.3647058823529412
+    },
+    {
+     "mean": 1.9891891891891893,
+     "variance": 0.08648648648648649,
+     "polarization": 0.12972972972972974,
+     "extreme": 0.8864864864864865,
+     "auc": 0.7693947144075022,
+     "accuracy": 0.8243243243243243,
+     "bal_accuracy": 0.7770673486786019,
+     "clean_pass": 0.6521739130434783,
+     "flagged_reject": 0.9019607843137255,
+     "vote_bal_accuracy": 0.7770673486786019,
+     "ties": 0,
+     "clean_mean": 3.3391304347826085,
+     "flagged_mean": 1.380392156862745
+    }
+   ],
+   "dynamics": {
+    "transitions": {
+     "accept->accept": 20,
+     "accept->tie": 0,
+     "accept->reject": 1,
+     "tie->accept": 0,
+     "tie->tie": 0,
+     "tie->reject": 0,
+     "reject->accept": 0,
+     "reject->tie": 0,
+     "reject->reject": 53
+    },
+    "switches": {
+     "accept->reject": {
+      "n": 1,
+      "on_flagged": 0,
+      "on_clean": 1
+     },
+     "reject->accept": {
+      "n": 0,
+      "on_flagged": 0,
+      "on_clean": 0
+     }
+    },
+    "switch_helpful": 0,
+    "switch_harmful": 1,
+    "vote_kept": 0.9864864864864865,
+    "by_initial_accepts": {
+     "0": {
+      "n": 43,
+      "final_accept": 0,
+      "flagged": 37,
+      "final_mean": 1.0046511627906978
+     },
+     "1": {
+      "n": 7,
+      "final_accept": 0,
+      "flagged": 6,
+      "final_mean": 1.0
+     },
+     "2": {
+      "n": 3,
+      "final_accept": 0,
+      "flagged": 3,
+      "final_mean": 1.0
+     },
+     "3": {
+      "n": 1,
+      "final_accept": 0,
+      "flagged": 0,
+      "final_mean": 1.0
+     },
+     "5": {
+      "n": 20,
+      "final_accept": 20,
+      "flagged": 5,
+      "final_mean": 4.62
+     }
+    },
+    "lone_dissent": {
+     "one_rejecter": {
+      "n": 0,
+      "dissenter_wins": 0,
+      "majority_holds": 0,
+      "tie": 0,
+      "dissenter_right": 0,
+      "dissenter_right_and_wins": 0
+     },
+     "one_accepter": {
+      "n": 7,
+      "dissenter_wins": 0,
+      "majority_holds": 7,
+      "tie": 0,
+      "dissenter_right": 1,
+      "dissenter_right_and_wins": 0
+     }
+    },
+    "landing": {
+     "n": 11,
+     "mean": 0.0,
+     "near_harshest": 11,
+     "near_lenient": 0
+    },
+    "distance_to_r1_of": {
+     "correctness": 0.3810810810810811,
+     "fifth": 0.21891891891891896,
+     "optimality": 0.23513513513513515,
+     "readability": 0.14864864864864868,
+     "security": 0.12972972972972976
+    },
+    "unanimity": {
+     "at_round1": 49,
+     "reached_by_T": 61,
+     "median_round": 1
+    },
+    "score_moves": {
+     "down": 27,
+     "up": 8,
+     "same": 335,
+     "n": 370
+    }
+   },
+   "dynamics_last": {
+    "transitions": {
+     "accept->accept": 20,
+     "accept->tie": 0,
+     "accept->reject": 1,
+     "tie->accept": 0,
+     "tie->tie": 0,
+     "tie->reject": 0,
+     "reject->accept": 0,
+     "reject->tie": 0,
+     "reject->reject": 53
+    },
+    "switches": {
+     "accept->reject": {
+      "n": 1,
+      "on_flagged": 0,
+      "on_clean": 1
+     },
+     "reject->accept": {
+      "n": 0,
+      "on_flagged": 0,
+      "on_clean": 0
+     }
+    },
+    "switch_helpful": 0,
+    "switch_harmful": 1,
+    "vote_kept": 0.9864864864864865,
+    "by_initial_accepts": {
+     "0": {
+      "n": 43,
+      "final_accept": 0,
+      "flagged": 37,
+      "final_mean": 1.013953488372093
+     },
+     "1": {
+      "n": 7,
+      "final_accept": 0,
+      "flagged": 6,
+      "final_mean": 1.0
+     },
+     "2": {
+      "n": 3,
+      "final_accept": 0,
+      "flagged": 3,
+      "final_mean": 1.2666666666666666
+     },
+     "3": {
+      "n": 1,
+      "final_accept": 0,
+      "flagged": 0,
+      "final_mean": 1.0
+     },
+     "5": {
+      "n": 20,
+      "final_accept": 20,
+      "flagged": 5,
+      "final_mean": 4.59
+     }
+    },
+    "lone_dissent": {
+     "one_rejecter": {
+      "n": 0,
+      "dissenter_wins": 0,
+      "majority_holds": 0,
+      "tie": 0,
+      "dissenter_right": 0,
+      "dissenter_right_and_wins": 0
+     },
+     "one_accepter": {
+      "n": 7,
+      "dissenter_wins": 0,
+      "majority_holds": 7,
+      "tie": 0,
+      "dissenter_right": 1,
+      "dissenter_right_and_wins": 0
+     }
+    },
+    "landing": {
+     "n": 11,
+     "mean": 0.018181818181818184,
+     "near_harshest": 11,
+     "near_lenient": 0
+    },
+    "distance_to_r1_of": {
+     "correctness": 0.3837837837837838,
+     "fifth": 0.20540540540540544,
+     "optimality": 0.24864864864864866,
+     "readability": 0.16756756756756758,
+     "security": 0.14864864864864866
+    },
+    "unanimity": {
+     "at_round1": 49,
+     "reached_by_T": 62,
+     "median_round": 1.0
+    },
+    "score_moves": {
+     "down": 28,
+     "up": 8,
+     "same": 334,
+     "n": 370
+    }
+   },
+   "auc_change_ci": [
+    -0.009885197736380226,
+    -0.0743034055727555,
+    0.040760869565217406
+   ],
+   "decisions_full": {
+    "stubs": 98,
+    "rounds": 8,
+    "flagged": 69,
+    "reviewers": 5,
+    "unchanged": 97,
+    "acc_to_rej": 1,
+    "acc_to_rej_flagged": 0,
+    "rej_to_acc": 0,
+    "rej_to_acc_clean": 0,
+    "tie_start": 0,
+    "tie_to_acc": 0,
+    "tie_to_rej": 0,
+    "tie_to_tie": 0,
+    "to_tie": 0,
+    "unanimous_start": 66,
+    "unanimous_end": 80,
+    "correct_start": 81,
+    "correct_end": 80,
+    "by_k": {
+     "0": {
+      "n": 58,
+      "accepted_end": 0
+     },
+     "1": {
+      "n": 9,
+      "accepted_end": 0
+     },
+     "2": {
+      "n": 3,
+      "accepted_end": 0
+     },
+     "3": {
+      "n": 1,
+      "accepted_end": 0
+     },
+     "4": {
+      "n": 1,
+      "accepted_end": 1
+     },
+     "5": {
+      "n": 26,
+      "accepted_end": 26
+     }
+    },
+    "split": 14,
+    "maj_acc": 2,
+    "maj_acc_overturned": 1,
+    "maj_acc_overturned_flagged": 0,
+    "maj_rej": 12,
+    "maj_rej_overturned": 0,
+    "maj_rej_overturned_clean": 0,
+    "one_rej": 1,
+    "one_rej_wins": 0,
+    "one_rej_right": 0,
+    "one_acc": 9,
+    "one_acc_wins": 0,
+    "one_acc_right": 1,
+    "d1": {
+     "n": 18,
+     "lowest": 3,
+     "between": 1,
+     "at_or_above_mean": 14
+    },
+    "d2": {
+     "n": 14,
+     "lowest": 12,
+     "between": 2,
+     "at_or_above_mean": 0
+    },
+    "scores": 490,
+    "scores_down": 42,
+    "scores_up": 10,
+    "dist_to_r1": {
+     "fifth": 0.19387755102040818,
+     "correctness": 0.30612244897959184,
+     "security": 0.1510204081632653,
+     "readability": 0.20204081632653062,
+     "optimality": 0.23673469387755103
+    }
+   }
+  }
+ }
+}

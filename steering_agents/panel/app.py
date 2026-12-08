@@ -1,0 +1,122 @@
+"""PanelApp: a multi-agent panel on a labelled benchmark, as an App for the resumable batched Runner (steering_agents/mas.py).
+
+Rounds (Runner t = 1..T, T = 1 + config rounds):
+  t = 1   phase "initial": every agent answers the item independently (round 0 of the protocol description).
+  t >= 2  phase "rev:<protocol>" for every protocol in the config, each continuing from its own previous round
+          (round 1 of every protocol continues from the shared round-0 answers, so round 0 is generated once):
+            debate       the agent sees the task, its own earlier answer(s) and the peers' previous-round answers
+            independent  the agent sees the task and its own earlier answer(s) only
+  orchestrator (optional): phase "orch:<protocol>" after the last round (and "orch:initial" after round 0 if on_initial),
+          one extra call that reads the task and the panel's answers and returns the panel's answer.
+One Runner run = one item (trial 0). Agent slots are a1..aN; their seeds differ, so with a shared prompt they differ only by
+sampling. Inputs are kept out of the run records (self.inputs), only id / gold / meta are written.
+"""
+import json
+import random
+
+from ..mas import App, Call, Run, sys_user
+from . import spec as S
+
+LETTERS = "BCDEFGHIJKLMNOPQRSTUVWXYZ"
+
+
+class PanelApp(App):
+    name = "panel"
+
+    def __init__(self, cfg):
+        self.cfg, self.spec = cfg, cfg["benchmark_spec"]
+        self.T = 1 + int(cfg["rounds"])
+        self.agents = [f"a{i + 1}" for i in range(cfg["agents"]["n"])]
+        self.systems = dict(zip(self.agents, S.agent_systems(cfg)))
+        self.fmt = S.answer_instruction(self.spec)
+        self.inputs = {}
+
+    # ------------------------------------------------------------ runs and phases
+    def runs(self, n_items, n_trials, seed=0):
+        cfg = dict(self.cfg, sample=dict(self.cfg["sample"], n_items=n_items, seed=seed))
+        items, self.inputs = S.load_items(cfg)
+        return [Run(f"{it['id']}#t{k}", it, k) for it in items for k in range(n_trials)]
+
+    def phases(self, t):
+        orch = self.cfg["orchestrator"]["enabled"]
+        if t == 1:
+            return ["initial"] + (["orch:initial"] if orch and self.cfg["orchestrator"].get("on_initial") else [])
+        ph = [f"rev:{p}" for p in self.cfg["protocols"]]
+        if orch and t == self.T:
+            ph += [f"orch:{p}" for p in self.cfg["protocols"]]
+        return ph
+
+    # ------------------------------------------------------------ prompts
+    def _task(self, run):
+        return S.render_user(self.spec, self.inputs[run.item["id"]])
+
+    def _show(self, ans):
+        """An answer as the agents see it: the configured peer fields as JSON (or a marker if it failed)."""
+        if not ans or ans.get("failed"):
+            return "(no valid answer)"
+        return json.dumps({k: ans[k] for k in self.cfg["peers"]["fields"] if k in ans}, ensure_ascii=False)
+
+    def _peer_lines(self, run, t, agent, prev):
+        others = [a for a in self.agents if a != agent]
+        if self.cfg["peers"]["shuffle"]:   # a fresh order per item, round and agent, so position carries no signal
+            random.Random(f"{run.id}|{t}|{agent}").shuffle(others)
+        lines = []
+        for i, a in enumerate(others):
+            who = f"Agent {LETTERS[i]}" if self.cfg["peers"]["anonymous"] else a
+            p = prev.get(a) or {}
+            if p.get("failed") or "label" not in p:
+                lines.append(f"  {who}: (no valid answer)")
+            else:
+                extra = " ".join(f'"{p[k]}"' if k == "rationale" else f"{k}={p[k]}" for k in self.cfg["peers"]["fields"]
+                                 if k != "label" and k in p)
+                lines.append(f"  {who}: {p['label']}. {extra}".rstrip())
+        return "\n".join(lines)
+
+    def _history(self, run, proto, t):
+        """Answers of rounds 1..t-1 of this protocol (round 1 = the shared initial round): list of {agent: answer}."""
+        st = run.state
+        return [st["initial"]] + [st[f"rev:{proto}"][k] for k in range(2, t)]
+
+    def calls(self, run, t, phase):
+        st = run.state
+        task = self._task(run)
+        if phase == "initial":
+            return [Call(run.id, t, phase, a, sys_user(self.systems[a], f"{task}\n\n{self.fmt}")) for a in self.agents]
+        if phase.startswith("rev:"):
+            proto, P = phase[4:], self.cfg["prompts"]
+            hist = self._history(run, proto, t)
+            cs = []
+            for a in self.agents:
+                if self.cfg["history"] == "all" and len(hist) > 1:
+                    own = P["own_all"].format(own="\n".join(f"  round {i}: {self._show(h.get(a))}" for i, h in enumerate(hist)))
+                else:
+                    own = P["own"].format(own=self._show(hist[-1].get(a)))
+                parts = [task, P["revise_intro"], own]
+                if proto == "debate":
+                    parts.append(P["peers"].format(peers=self._peer_lines(run, t, a, hist[-1])))
+                parts += [P["close"], self.fmt]
+                cs.append(Call(run.id, t, phase, a, sys_user(self.systems[a], "\n\n".join(parts))))
+            return cs
+        if phase.startswith("orch:"):
+            src = phase[5:]
+            final = st["initial"] if src == "initial" else st[f"rev:{src}"][t]
+            O = self.cfg["orchestrator"]
+            order = list(self.agents)
+            if self.cfg["peers"]["shuffle"]:   # no fixed position for any agent
+                random.Random(f"{run.id}|{t}|{phase}").shuffle(order)
+            lines = "\n".join(f"  Member {chr(65 + i)}: {self._show(final.get(a))}" for i, a in enumerate(order))
+            user = f"{task}\n\n{O['instruction'].format(answers=lines)}\n\n{self.fmt}"
+            return [Call(run.id, t, phase, "orchestrator", sys_user(S._includes(O["system"]), user))]
+        raise ValueError(phase)
+
+    def parse(self, call, text):
+        return S.parse_answer(self.spec, text)
+
+    def apply(self, run, t, phase, results):
+        st = run.state
+        if phase == "initial":
+            st["initial"] = results
+        elif phase.startswith("rev:"):
+            st.setdefault(phase, {})[t] = results
+        elif phase.startswith("orch:"):
+            st[phase] = results.get("orchestrator")

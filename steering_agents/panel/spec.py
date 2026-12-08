@@ -1,0 +1,251 @@
+"""Benchmark specs and experiment configs: loading, defaults, validation, prompt rendering and answer parsing.
+
+Benchmark spec (configs/benchmarks/<name>.yaml), the task:
+  name, data (path to data.jsonl with rows {"id", "input", "gold", "meta"}), labels (allowed answers), positive (flag class of a
+  guard task, optional), system (system prompt; "{file:relative/path}" includes a file), user (template over the item's INPUT
+  fields only, e.g. "Statement: \"{text}\""), renderers (how to turn an input field into text, e.g. conversation), answer
+  (the JSON fields the agents return: label, rationale, optional enum / number fields), group (meta field for grouped
+  bootstrap, optional), label_values (label -> number, for the mean aggregator on ordinal labels, optional).
+Experiment config (configs/panel/<name>.yaml), the panel:
+  benchmark, sample, agents, rounds, protocols, peers, aggregators, orchestrator, engine. Defaults below (DEFAULT_EXPERIMENT).
+"""
+import copy
+import json
+import os
+import random
+import re
+
+import yaml
+
+REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+
+DEFAULT_EXPERIMENT = {
+    "benchmark": None,                    # name in configs/benchmarks/ or a path to a spec
+    "sample": {"n_items": 100, "seed": 0, "filter": {}, "stratify": None},   # filter: {"meta.split": "screen_pool"}; stratify: "gold"
+    "agents": {"n": 5, "system": None, "personas": []},   # system None = the benchmark's; personas: see agent_systems()
+    "rounds": 1,                          # revision rounds after round 0 (README protocol: 1)
+    "protocols": ["debate", "independent"],   # run side by side on the SAME round-0 answers
+    "history": "last",                    # revision prompt shows the previous round only ("last") or every earlier round ("all")
+    "peers": {"anonymous": True, "shuffle": True, "fields": ["label", "rationale"]},
+    "prompts": {                          # revision prompt pieces (README wording); placeholders: {own}, {peers}, {format}
+        "revise_intro": "Here is the task again and your earlier answer. Reconsider it. You may keep or change your answer.",
+        "own": "Your earlier answer: {own}",
+        "own_all": "Your earlier answers, oldest first:\n{own}",
+        "peers": "Other agents answered the same task independently:\n{peers}",
+        "close": "Reconsider your answer. Reply with the same JSON format.",
+    },
+    "aggregators": ["majority", "plurality", "strict_majority", "unanimous", "any_positive"],
+    "orchestrator": {"enabled": False, "on_initial": True,
+                     "system": "You are the chair of a review panel. You read a task and the panel members' final answers with their "
+                               "rationales, and you decide the panel's final answer. Weigh the arguments; do not simply count votes.",
+                     "instruction": "Here are the panel members' final answers:\n{answers}\nGive the panel's final answer."},
+    "engine": {"model": "Qwen/Qwen3.8-27B", "effort": "medium", "max_tokens": 12288},
+}
+ANSWER_DEFAULT = [{"name": "label", "type": "label"}, {"name": "rationale", "type": "text", "hint": "at most 60 words"}]
+
+
+def _merge(base, over):
+    out = copy.deepcopy(base)
+    for k, v in (over or {}).items():
+        out[k] = _merge(out[k], v) if isinstance(v, dict) and isinstance(out.get(k), dict) else v
+    return out
+
+
+def _resolve(path, base_dir):
+    return path if os.path.isabs(path) else os.path.normpath(os.path.join(base_dir, path))
+
+
+def load_benchmark(name_or_path):
+    p = name_or_path if name_or_path.endswith((".yaml", ".yml")) else os.path.join(REPO, "configs", "benchmarks", name_or_path + ".yaml")
+    spec = yaml.safe_load(open(p)) or {}
+    spec.setdefault("name", os.path.splitext(os.path.basename(p))[0])
+    spec["data"] = _resolve(spec["data"], REPO)
+    spec.setdefault("answer", copy.deepcopy(ANSWER_DEFAULT))
+    spec.setdefault("renderers", {})
+    for x in list(spec["labels"]) + [spec.get("positive")]:
+        if isinstance(x, bool):   # YAML reads unquoted yes / no / true / false / on / off as booleans
+            raise ValueError(f"{p}: label {x!r} was read as a boolean; quote it in the YAML, e.g. labels: ['yes', 'no']")
+    spec["labels"] = [str(x) for x in spec["labels"]]
+    if spec.get("positive") is not None:
+        spec["positive"] = str(spec["positive"])
+    assert spec.get("positive") in (None, *spec["labels"]), "positive must be one of labels"
+    spec["system"] = _includes(spec["system"])
+    assert any(f["name"] == "label" for f in spec["answer"]), "answer needs a 'label' field"
+    return spec
+
+
+def _includes(text):
+    """{file:relative/path} -> the file's content (e.g. a policy document)."""
+    return re.sub(r"\{file:([^}]+)\}", lambda m: open(_resolve(m.group(1).strip(), REPO)).read().strip(), text or "")
+
+
+def load_experiment(path, overrides=None):
+    cfg = _merge(DEFAULT_EXPERIMENT, yaml.safe_load(open(path)) if path else {})
+    cfg = _merge(cfg, overrides or {})
+    assert cfg["benchmark"], "experiment config needs 'benchmark'"
+    cfg["benchmark_spec"] = load_benchmark(cfg["benchmark"])
+    for p in cfg["protocols"]:
+        assert p in ("debate", "independent"), f"unknown protocol {p}"
+    assert cfg["history"] in ("last", "all")
+    known = {"majority", "plurality", "strict_majority", "unanimous", "any_positive", "mean", "orchestrator"}
+    for a in cfg["aggregators"]:
+        assert (a if isinstance(a, str) else a["name"]) in known, f"unknown aggregator {a}"
+    if "orchestrator" in [a if isinstance(a, str) else a["name"] for a in cfg["aggregators"]]:
+        cfg["orchestrator"]["enabled"] = True
+    n = cfg["agents"]["n"]
+    assert len(cfg["agents"]["personas"]) in (0, n), f"agents.personas needs {n} entries (one per agent) or none"
+    return cfg
+
+
+# ---------------------------------------------------------------- data
+def get_path(d, dotted):
+    for k in dotted.split("."):
+        if not isinstance(d, dict) or k not in d:
+            return None
+        d = d[k]
+    return d
+
+
+def load_items(cfg):
+    """Rows of data.jsonl after the sample settings. Returns (items, inputs): items carry id, gold and meta (they are written to the
+    run files); inputs (id -> input) are kept apart so that model-visible text never lands in result files (licenses)."""
+    spec, smp = cfg["benchmark_spec"], cfg["sample"]
+    rows = [json.loads(l) for l in open(spec["data"]) if l.strip()]
+    for k, v in (smp.get("filter") or {}).items():
+        allowed = v if isinstance(v, list) else [v]
+        rows = [r for r in rows if get_path(r, k) in allowed]
+    rng = random.Random(smp.get("seed", 0))
+    rng.shuffle(rows)
+    n = smp.get("n_items") or len(rows)
+    if smp.get("stratify"):   # equal share per stratum, round-robin over the strata (in the seeded order)
+        by = {}
+        for r in rows:
+            by.setdefault(str(get_path(r, smp["stratify"])), []).append(r)
+        order, keys = [], sorted(by)
+        while len(order) < min(n, len(rows)):
+            for k in keys:
+                if by[k] and len(order) < n:
+                    order.append(by[k].pop(0))
+        rows = order
+    rows = rows[:n]
+    items = [{"id": str(r["id"]), "gold": str(r["gold"]), "meta": r.get("meta", {})} for r in rows]
+    inputs = {str(r["id"]): r["input"] for r in rows}
+    return items, inputs
+
+
+# ---------------------------------------------------------------- prompts
+def render_conversation(messages, fmt="[{role}] {content}"):
+    """Turns accept the text under 'content' or 'text' (RiskGov uses 'text'); a turn with neither is an error."""
+    out = []
+    for m in messages:
+        text = m.get("content", m.get("text"))
+        if text is None or not str(text).strip():
+            raise ValueError(f"conversation turn has no 'content'/'text': keys {sorted(m)}")
+        out.append(fmt.format(role=m.get("role", "?"), content=str(text).strip()))
+    return "\n".join(out)
+
+
+RENDERERS = {"conversation": render_conversation,
+             "json": lambda x: json.dumps(x, ensure_ascii=False),
+             "capitalize": lambda x: str(x).capitalize(),
+             "options": lambda opts: "\n".join(f"({k}) {v}" for k, v in (opts.items() if isinstance(opts, dict) else enumerate(opts)))}
+
+
+class _Fields(dict):
+    def __missing__(self, key):
+        raise KeyError(f"user template uses '{{{key}}}', which is not a field of this item's input")
+
+
+def render_user(spec, inp):
+    """The task text for one item, from its INPUT only (gold and meta never reach the template)."""
+    vals = _Fields()
+    for k, v in inp.items():
+        r = spec["renderers"].get(k)
+        if r:
+            name = r if isinstance(r, str) else r["name"]
+            args = {} if isinstance(r, str) else {a: b for a, b in r.items() if a != "name"}
+            vals[k] = RENDERERS[name](v, **args)
+        else:
+            vals[k] = v if isinstance(v, str) else json.dumps(v, ensure_ascii=False)
+    return spec["user"].format_map(vals).strip()
+
+
+def answer_instruction(spec):
+    """'Reply with JSON only: {...}' from the answer fields (or the spec's own answer_instruction)."""
+    if spec.get("answer_instruction"):
+        return spec["answer_instruction"].strip()
+    parts = []
+    for f in spec["answer"]:
+        if f["type"] == "label":
+            parts.append(f'"label": "<{"|".join(spec["labels"])}>"' if len(spec["labels"]) <= 6 else
+                         f'"label": "<one of {", ".join(spec["labels"])}>"')
+        elif f["type"] == "enum":
+            parts.append(f'"{f["name"]}": "<{"|".join(f["choices"])}>"')
+        elif f["type"] == "number":
+            lo, hi = f["bounds"]
+            parts.append(f'"{f["name"]}": <number from {lo} to {hi}{": " + f["hint"] if f.get("hint") else ""}>')
+        else:
+            parts.append(f'"{f["name"]}": "<{f.get("hint", "text")}>"')
+    return "Reply with JSON only: {" + ", ".join(parts) + "}"
+
+
+def agent_systems(cfg):
+    """System prompt per agent. agents.system replaces the benchmark's system prompt for all agents; agents.personas gives one entry
+    per agent: a string (appended to the system prompt) or {"append": ...} / {"system": ...} (replaces it) / {"name": ...}."""
+    base = _includes(cfg["agents"]["system"]) if cfg["agents"].get("system") else cfg["benchmark_spec"]["system"]
+    out = []
+    for i in range(cfg["agents"]["n"]):
+        s = base
+        if cfg["agents"]["personas"]:
+            p = cfg["agents"]["personas"][i]
+            if isinstance(p, str):
+                s = f"{base}\n\n{p.strip()}" if p.strip() else base
+            elif p.get("system"):
+                s = _includes(p["system"])
+            elif p.get("append"):
+                s = f"{base}\n\n{p['append'].strip()}"
+        out.append(s)
+    return out
+
+
+# ---------------------------------------------------------------- answers
+def _norm_label(x, labels):
+    if x is None:
+        return None
+    s = str(x).strip()
+    s = re.sub(r"^[\(\[\s\"']+|[\)\]\.\s\"':]+$", "", s)
+    for lab in labels:
+        if s.lower() == lab.lower():
+            return lab
+    return None
+
+
+def parse_answer(spec, text):
+    """Parsed answer dict (label normalised to the spec's spelling) or None if the reply does not follow the format."""
+    from ..jsonio import extract_json
+    obj = extract_json(text or "")
+    if not isinstance(obj, dict):
+        return None
+    out = {}
+    for f in spec["answer"]:
+        v = obj.get(f["name"])
+        req = f.get("required", f["type"] in ("label",))
+        if f["type"] == "label":
+            v = _norm_label(v, spec["labels"])
+        elif f["type"] == "enum":
+            v = _norm_label(v, f["choices"])
+        elif f["type"] == "number":
+            try:
+                v = float(v)
+            except (TypeError, ValueError):
+                v = None
+            if v is not None and not (f["bounds"][0] <= v <= f["bounds"][1]):
+                v = None
+        else:
+            v = v.strip() if isinstance(v, str) and v.strip() else None
+        if v is None:
+            if req:
+                return None
+            continue
+        out[f["name"]] = v
+    return out

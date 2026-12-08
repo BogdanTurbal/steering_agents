@@ -11,7 +11,8 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 DRY="--dry-run"; [ "${1:-}" = "--submit" ] && DRY=""
 RUN_GROUPS="${RUN_GROUPS:-medium static r10}"
-L() { echo "+ launch $*"; python scripts/launch_mas_pipeline.py $DRY "$@" | tail -1; }
+# Della runs used both languages (Python and C stubs), so --lang all keeps them comparable (default is Python only since 2026-12-01)
+L() { echo "+ launch $*"; python scripts/launch_mas_pipeline.py $DRY --lang all "$@" | tail -1; }
 EXP="$(python -c 'from steering_agents.cluster import experiments_dir; print(experiments_dir())')"
 
 for g in $RUN_GROUPS; do case $g in

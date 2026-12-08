@@ -1,0 +1,12 @@
+# 2026-12-01: as scp_vuln_secall_p5 (SecCodePLT, same 200 items: 100 tasks x vulnerable/patched, dataset labels, five identical security
+# reviewers, neutral, 5 rounds, 1 trial), but objective "vulnsc": each review also gives a 1-5 SEVERITY of the worst vulnerability found
+# (1 = none ... 5 = critical) and a 1-5 CONFIDENCE (1 = guessing ... 5 = certain); both are shown to the other reviewers in later rounds.
+name: scp_vulnsc_secall_p5
+tier: static
+apps: coding
+variant: secall
+neutral: true
+extra: "--dataset seccodeplt --objective vulnsc --panel 5"
+hours: 2
+partition: ghx4               # ghx4-interactive allows one job per user and is held by scp_vuln_secall_p5
+notes: same items as scp_vuln_secall_p5; does asking for severity and confidence change the scores and their dynamics? Is confidence calibrated (higher on correct verdicts)? Does severity separate vulnerable from patched code?

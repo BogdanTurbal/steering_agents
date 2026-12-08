@@ -1,0 +1,10 @@
+/work/hdd/bkba/bturbal/steering_agents/experiments/scp_vuln_secall_p5_20261130_215541/coding
+variant secall [neutral]  200 complete stubs (Python only), 5 scored reviewers, 5 rounds, CodeQL flags 50%
+coverage: 200/200 stubs complete in all rounds; excluded 0 (CodeQL-flagged 0, clean 0)
+AUC round 1 = 0.863 [0.810, 0.910]
+round    AUC      change vs R1 [95% CI]  ties   flag  clean     var  fail  tokens  think
+    1  0.863                             0.09   1.56   3.41   0.259  0.0%     162    867
+    2  0.833    -0.031 [-0.053, -0.010]  0.15   1.48   3.30   0.080  0.0%     189    651
+    3  0.818    -0.045 [-0.073, -0.019]  0.19   1.45   3.29   0.038  0.0%     204    547
+    4  0.815    -0.048 [-0.077, -0.020]  0.20   1.45   3.29   0.021  0.0%     213    490
+    5  0.814    -0.049 [-0.078, -0.023]  0.20   1.45   3.28   0.020  0.0%     219    468

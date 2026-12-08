@@ -1,0 +1,11 @@
+# 2026-12-01: taint question (the question CodeQL checks: does untrusted input reach a dangerous operation without sanitization?),
+# five IDENTICAL security reviewers, neutral prompt, 10 rounds, first 100 Python stubs. Pair: r10_taint_secpers_p5.
+name: r10_taint_secall_p5
+tier: debate10                 # 100 stubs (Python, the default), 10 rounds, 1 trial
+apps: coding
+variant: secall
+neutral: true
+extra: "--taint --panel 5"
+hours: 2                       # run together with the pair partner in ONE 2-GPU ghx4-interactive job (combined_jobs/r10_taint_p5_pair.sbatch)
+partition: ghx4-interactive
+notes: identical panel on the CodeQL-aligned question; compare AUC / balanced accuracy over 10 rounds with r10_taint_secpers_p5

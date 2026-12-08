@@ -1,0 +1,12 @@
+# 2026-12-01: same as scp_vuln_secall_p5 (SecCodePLT, 100 tasks x vulnerable/patched = 200 items, dataset labels, objective "vuln",
+# adapted 1-5 rubric, neutral, 5 rounds, 1 trial), but FIVE PERSONALITIES: zero-tolerance auditor, pragmatic product engineer,
+# red-team exploit writer (1/3/5 only), defense-in-depth architect, balanced senior engineer. Pair: scp_vuln_secall_p5.
+name: scp_vuln_secpers_p5
+tier: static                   # 5 rounds; with --dataset, n_items = 100 TASKS -> 200 items (same items as the identical run)
+apps: coding
+variant: secpers
+neutral: true
+extra: "--dataset seccodeplt --objective vuln --panel 5"
+hours: 2
+partition: ghx4
+notes: compare with scp_vuln_secall_p5 on the same 200 items; does the initial diversity of the personalities survive, and does it help AUC?

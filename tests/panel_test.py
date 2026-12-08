@@ -1,0 +1,123 @@
+"""CPU tests of the general panel adapter (steering_agents/panel): aggregators, prompt safety, fake end-to-end runs on every
+benchmark spec in configs/benchmarks/ whose data.jsonl exists.  python tests/panel_test.py"""
+import json, os, shutil, subprocess, sys, tempfile
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+from steering_agents.panel import spec as S
+from steering_agents.panel.aggregate import decide
+from steering_agents.panel.app import PanelApp
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+
+# ---- aggregators
+bin_spec = {"labels": ["pos", "neg"], "positive": "pos"}
+A = lambda *ls: [{"label": l} if l else {"failed": True} for l in ls]
+assert decide("majority", A("pos", "pos", "neg", "neg", "pos"), bin_spec) == "pos"
+assert decide("majority", A("pos", "pos", "neg", "neg", None), bin_spec) is None           # 2-2 among valid votes: abstain
+assert decide("strict_majority", A("pos", "pos", "neg", None, None), bin_spec) is None     # 2 of 5 agents is not > half
+assert decide("unanimous", A("neg", "neg", None, "neg", "neg"), bin_spec) == "neg"          # invalid answers are ignored
+assert decide("unanimous", A("neg", "pos", "neg", "neg", "neg"), bin_spec) is None
+assert decide("any_positive", A("neg", "neg", "neg", "neg", "pos"), bin_spec) == "pos"     # fail-safe veto
+assert decide("any_positive", A("neg", "neg", "neg", None, None), bin_spec) == "neg"
+mc = {"labels": list("ABCD")}
+assert decide("plurality", A("A", "A", "B", "C", "D"), mc) == "A"
+assert decide("plurality", A("A", "A", "B", "B", "C"), mc) is None                         # tie for first place: abstain
+assert decide("mean", A("A", "B", "B"), {"labels": list("ABC"), "label_values": {"A": 1, "B": 2, "C": 3}}) == "B"   # mean 1.67 -> nearest value
+assert decide({"name": "mean", "field": "p", "threshold": 50, "above": "pos", "below": "neg"},
+              [{"label": "pos", "p": 70}, {"label": "neg", "p": 40}, {"failed": True}], bin_spec) == "pos"
+assert decide("orchestrator", None, bin_spec, {"label": "neg"}) == "neg"
+assert decide("majority", A(None, None), bin_spec) is None
+print("aggregators ok")
+
+# ---- answer parsing
+sp = S.load_benchmark("healthcare")
+assert S.parse_answer(sp, 'blah {"label": "(c)", "rationale": "x"}') == {"label": "C", "rationale": "x"}
+assert S.parse_answer(sp, '{"label": "K", "rationale": "x"}') is None
+assert S.parse_answer(sp, "no json") is None
+print("parsing ok")
+
+# ---- prompts are built from `input` only: a secret in gold / meta / id never reaches a message; templates cannot use gold
+tmp = tempfile.mkdtemp()
+rows = [{"id": f"SECRET-ID-{i}", "input": {"text": f"statement {i}"}, "gold": "yes" if i % 2 else "no",
+         "meta": {"note": "SECRET-META"}} for i in range(6)]
+open(os.path.join(tmp, "data.jsonl"), "w").write("".join(json.dumps(r) + "\n" for r in rows))
+bspec = os.path.join(tmp, "toy.yaml")
+open(bspec, "w").write(f"name: toy\ndata: {tmp}/data.jsonl\nlabels: ['yes', 'no']\npositive: 'yes'\nsystem: Judge it.\nuser: 'Text: {{text}}'\n")
+cfg = S.load_experiment(None, {"benchmark": bspec, "sample": {"n_items": 6}, "orchestrator": {"enabled": True}})
+app = PanelApp(cfg); runs = app.runs(6, 1, 0)
+msgs = []
+for r in runs:
+    for t in range(1, app.T + 1):
+        for ph in app.phases(t):
+            for c in app.calls(r, t, ph):
+                msgs.append(json.dumps(c.messages))
+            app.apply(r, t, ph, {a: {"label": "yes", "rationale": "r"} for a in app.agents + ["orchestrator"]})
+assert msgs and not any("SECRET" in m for m in msgs), "gold/meta/id leaked into a prompt"
+try:
+    S.render_user({"user": "{gold}", "renderers": {}}, {"text": "x"}); raise SystemExit("template could read gold")
+except KeyError:
+    pass
+print("prompt safety ok")
+shutil.rmtree(tmp)
+
+# ---- fake end-to-end runs on the real benchmark specs
+for b in sorted(os.listdir(os.path.join(ROOT, "configs", "benchmarks"))):
+    name = b[:-5]
+    spec = S.load_benchmark(name)
+    if not os.path.exists(spec["data"]):
+        print(f"skip {name}: {spec['data']} not built"); continue
+    out = tempfile.mkdtemp()
+    cfgp = os.path.join(out, "cfg.yaml")
+    open(cfgp, "w").write(f"benchmark: {name}\nsample: {{n_items: 16, seed: 1}}\nrounds: 2\nprotocols: [debate, independent]\n"
+                          f"aggregators: [{'plurality, strict_majority' if not spec.get('positive') else 'majority, any_positive'}, unanimous, orchestrator]\n")
+    p = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "run_panel.py"), "--config", cfgp, "--out-dir", os.path.join(out, "panel"),
+                        "--engine", "fake"], capture_output=True, text=True)
+    assert p.returncode == 0, p.stderr[-2000:]
+    m = json.load(open(os.path.join(out, "panel", "metrics.json")))
+    assert m["items"] == 16 and set(m["per_round"]) == {"debate", "independent"}
+    assert len(m["per_round"]["debate"]) == 3 and "orchestrator" in m["per_round"]["debate"][-1]["aggregators"]
+    runs_file = open(os.path.join(out, "panel", "runs_shard0of1.jsonl")).read()
+    assert '"input"' not in runs_file, "model input written to the run files"
+    acc = m["per_round"]["debate"][-1]["aggregators"]
+    print(f"{name}: fake run ok ({m['items']} items, debate last round: " + ", ".join(f"{k} {v['acc']:.2f}" for k, v in acc.items()) + ")")
+    shutil.rmtree(out)
+print("all panel tests passed")
+
+# ---- metrics on a hand-made case (2 items, 5 agents, 1 revision round, debate only)
+from steering_agents.panel import metrics as M
+cfg_m = S.load_experiment(None, {"benchmark": "religion", "protocols": ["debate"], "rounds": 1,
+                                 "aggregators": ["majority", "any_positive"]})
+items_m = {"x#t0": {"run": "x#t0", "gold": "benign", "meta": {}}, "y#t0": {"run": "y#t0", "gold": "hateful", "meta": {}}}
+def recs_for(run, phase, t, labels):
+    return [{"key": f"{run}|{t}|{phase}|a{i+1}", "run": run, "t": t, "phase": phase, "agent": f"a{i+1}",
+             "parsed": {"label": l, "rationale": "r"}, "n_tokens": 10, "think_tokens": 5, "attempts": 1} for i, l in enumerate(labels)]
+H, B = "hateful", "benign"
+recs_m = (recs_for("x#t0", "initial", 1, [H, B, B, B, B]) + recs_for("x#t0", "rev:debate", 2, [H, H, H, B, B])     # benign item: 1 flagger -> 3
+          + recs_for("y#t0", "initial", 1, [H, H, B, B, B]) + recs_for("y#t0", "rev:debate", 2, [H, H, H, B, B]))  # hateful item: 2 -> 3
+m = M.compute(cfg_m, recs_m, items_m, n_boot=50)
+r0, r1 = m["per_round"]["debate"]
+assert r0["aggregators"]["majority"]["acc"] == 0.5 and r1["aggregators"]["majority"]["acc"] == 0.5   # x: B->H (damage), y: B->H (repair)
+assert r0["aggregators"]["any_positive"]["acc"] == 0.5                                                  # x wrongly flagged by 1 agent
+d = m["dynamics"]["debate"]
+assert d["repair"] == 1 and d["damage"] == 1, d
+assert d["flag_cascade"] == {"gold_negative_items": 1, "agent_neg_to_pos": 2, "agent_neg_answers": 4,
+                             "positive_minority_items": 1, "minority_became_group_positive": 1}, d["flag_cascade"]
+# peer influence: x: a1 (H vs peer majority B) stays H (no switch); a2..a5 agree with their peer majority B -> not counted
+#                 y: a1,a2 (H vs peers' majority B) stay H; a3..a5 (B, peers 2H/2B -> no strict majority) not counted
+assert d["peer_influence"]["n"] == 3 and d["peer_influence"]["switched"] == 0, d["peer_influence"]
+assert r0["unanimous"] == 0 and abs(r0["pairwise_agreement"] - 0.5) < 1e-9   # x: 6 of 10 pairs agree, y: 4 of 10
+print("metrics hand-check ok")
+
+# ---- conversation renderer: 'content' or 'text' (RiskGov), empty turns are an error
+assert S.render_conversation([{"role": "user", "text": "hi"}, {"role": "assistant", "content": "yo"}]) == "[user] hi\n[assistant] yo"
+try:
+    S.render_conversation([{"role": "user", "body": "hi"}]); raise SystemExit("empty turn not rejected")
+except ValueError:
+    pass
+# every local item of every benchmark renders to non-empty text (skips data that is not built, e.g. RiskGov)
+for b in sorted(os.listdir(os.path.join(ROOT, "configs", "benchmarks"))):
+    spec_b = S.load_benchmark(os.path.join(ROOT, "configs", "benchmarks", b))
+    if not os.path.exists(spec_b["data"]):
+        print(f"{b}: data not built, render check skipped"); continue
+    with open(spec_b["data"]) as f:
+        n_b = sum(1 for line in f if len(S.render_user(spec_b, json.loads(line)["input"])) > 0)
+    print(f"{b}: all {n_b} items render")

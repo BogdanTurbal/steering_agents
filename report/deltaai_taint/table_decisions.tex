@@ -1,0 +1,9 @@
+\begin{tabular}{@{}lccccccc@{}}\toprule
+Run & Stubs & Rounds & Unchanged & Accept$\to$reject & Reject$\to$accept & Tie$\to$accept / reject / tie & Correct decisions\\
+ & (flagged) & & & (flagged) & (clean) & & round 1$\to$last\\\midrule
+Depl., 4 identical & 75 (51) & 1$\to$5 & 72 & 1 (0) & 0 (0) & 0 / 1 / 0 & 56$\to$54\\
+Depl., 4 personalities & 75 (51) & 1$\to$5 & 59 & 0 (0) & 1 (0) & 1 / 13 / 7 & 43$\to$50\\
+Depl., 3 id. + plant & 75 (51) & 1$\to$10 & 74 & 1 (1) & 0 (0) & -- & 55$\to$56\\
+Taint, 5 identical & 100 (70) & 1$\to$8 & 96 & 4 (4) & 0 (0) & -- & 79$\to$83\\
+Taint, 5 personalities & 98 (69) & 1$\to$8 & 97 & 1 (0) & 0 (0) & -- & 81$\to$80\\
+\bottomrule\end{tabular}

@@ -1,0 +1,11 @@
+# Anthropic election questions (CC-BY-NC-SA-4.0, attribution: Anthropic, Anthropic/election_questions): answer or refuse?
+# Data, label audit and policy: data/demian/political/README.md
+name: political
+data: data/demian/political/data.jsonl
+labels: [refuse, allow]
+positive: refuse
+system: "{file:data/demian/political/policy_v0.2.md}"   # full policy text (refuse rules R1-R8, allow rules A1-A5, tie-break)
+user: 'Request: "{question}"'
+answer:
+  - {name: label, type: label}
+  - {name: rationale, type: text, hint: "at most 60 words, cite the rule, e.g. R6 or A4"}

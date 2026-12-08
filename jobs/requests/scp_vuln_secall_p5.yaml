@@ -1,0 +1,13 @@
+# 2026-12-01: SecCodePLT (Python, NeurIPS 2025): 100 tasks spread over 27 CWEs, each reviewed as its VULNERABLE and its PATCHED reference
+# implementation (200 items, 100/100). Labels from the dataset (not CodeQL). Reviewers see the task description without its security
+# policy and the code without comments. Objective "vuln": does the function contain an exploitable vulnerability (all CWE classes)?
+# Adapted 1-5 rubric (1 clearly vulnerable ... 5 secure). Five identical security reviewers, neutral prompt, 5 rounds, 1 trial.
+name: scp_vuln_secall_p5
+tier: static                   # 5 rounds; with --dataset, n_items = 100 TASKS -> 200 items
+apps: coding
+variant: secall
+neutral: true
+extra: "--dataset seccodeplt --objective vuln --panel 5"
+hours: 2
+partition: ghx4-interactive
+notes: AUC / balanced accuracy per round on reliable labels; pairwise (patched scored above vulnerable); vote dynamics; per-CWE breakdown

@@ -18,6 +18,12 @@ See `report/main.tex` (Overleaf-ready, with the first results) and `notes/plan.m
 No cluster access needed to propose runs: write a job request in `jobs/requests/` (see `docs/collaborator_guide.md`: fields,
 tiers, panels, run times, log sizes). Results of the first DeltaAI runs: `report/deltaai_results.pdf`.
 
+## Benchmark panels
+N agents answer a benchmark item, revise over R rounds (debate vs independent), and an aggregator (majority, plurality,
+unanimous, any_positive, mean, orchestrator) gives the panel's answer, scored against gold. Datasets in `data/demian/`
+(healthcare, religion, political, mental_health). Adding a dataset needs a `data.jsonl` and a YAML spec, no code:
+`docs/panel_benchmarks.md`.
+
 ## Layout
 - `steering_agents/` library: `llm.py` (vLLM engine), `mas.py` (resumable batched runner), `metrics.py`, `apps/{coding,hiring,review}.py`
 - `scripts/` launcher (`launch_mas_pipeline.py`), worker (`run_mas.py`), data prep, `analyze.py`, `quality_report.py`, `codeql_eval.py`, `estimate_cost.py`
