@@ -57,12 +57,22 @@ def main():
         eng = Engine(e.get("model", "Qwen/Qwen3.8-27B"), max_model_len=a.max_model_len, effort=e.get("effort", "medium"),
                      max_tokens=e.get("max_tokens", 12288), max_num_seqs=a.max_num_seqs)
     t0 = time.time()
-    Runner(app, eng, a.out_dir, shard=(i, n), wave=a.wave, save_logs=a.save_logs,
+    from panel_report import report
+
+    def refresh(t):   # after every round: metrics.json / metrics.md / decisions.jsonl cover the rounds finished so far
+        if n > 1:     # sharded runs are reported once all shards are done
+            return
+        try:
+            report(a.out_dir, n_boot=200, quiet=True)
+            print(f"[{time.time() - t0:7.0f}s] metrics refreshed after round {t - 1}", flush=True)
+        except Exception as ex:   # a report problem must never stop the generation
+            print(f"[{time.time() - t0:7.0f}s] metrics refresh failed after round {t - 1}: {ex!r}", flush=True)
+
+    Runner(app, eng, a.out_dir, shard=(i, n), wave=a.wave, save_logs=a.save_logs, on_round=refresh,
            log=lambda m: print(f"[{time.time() - t0:7.0f}s] {m}", flush=True)).run(runs)
     json.dump({"seconds": time.time() - t0, "args": vars(a)}, open(os.path.join(a.out_dir, f"done_shard{i}of{n}.json"), "w"))
     if n == 1:
-        from panel_report import report
-        report(a.out_dir)
+        report(a.out_dir)   # final report with the full bootstrap
 
 
 if __name__ == "__main__":

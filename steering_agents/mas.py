@@ -88,7 +88,8 @@ def control_runs(app, n_items, seed=0, nopeer_frac=0.0, rep_frac=0.0, rep_trials
 
 
 class Runner:
-    def __init__(self, app, engine, out_dir, shard=(0, 1), wave=192, retries=2, log=print, save_logs=False):
+    def __init__(self, app, engine, out_dir, shard=(0, 1), wave=192, retries=2, log=print, save_logs=False, on_round=None):
+        self.on_round = on_round   # called as on_round(t) after every round of a wave (e.g. to refresh the metrics)
         self.app, self.eng, self.out, self.shard = app, engine, out_dir, shard
         self.wave, self.retries, self.log, self.save_logs = wave, retries, log, save_logs
         os.makedirs(out_dir, exist_ok=True)
@@ -162,3 +163,5 @@ class Runner:
                     self._generate([c for cs in per_run.values() for c in cs])
                     for r in wave:
                         self.app.apply(r, t, phase, {c.agent: self.done[c.key]["parsed"] for c in per_run[r.id]})
+                if self.on_round:
+                    self.on_round(t)

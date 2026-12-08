@@ -35,7 +35,8 @@ def load_records(run_dir):
 
 def organise(cfg, recs, items):
     """answers[run][proto][r] = list of agent answers (agent order a1..aN; failed -> {"failed": True}); orch[run][key] = answer.
-    Only runs complete in every round of every protocol are kept."""
+    Each run keeps the rounds 0..k that are complete in EVERY protocol (k may be below cfg rounds if the job stopped early);
+    runs without a complete round 0 are dropped."""
     n = cfg["agents"]["n"]
     agents = [f"a{i + 1}" for i in range(n)]
     R = int(cfg["rounds"])
@@ -50,18 +51,15 @@ def organise(cfg, recs, items):
         if any(x is None for x in a0):
             continue
         per = {}
-        ok = True
         for p in cfg["protocols"]:
             per[p] = {0: a0}
             for k in range(1, R + 1):
                 row = [d.get((f"rev:{p}", k + 1, a)) for a in agents]
                 if any(x is None for x in row):
-                    ok = False
                     break
                 per[p][k] = row
-        if not ok:
-            continue
-        answers[run] = per
+        done = min(len(v) for v in per.values()) - 1          # rounds complete in every protocol
+        answers[run] = {p: {k: v[k] for k in range(done + 1)} for p, v in per.items()}
         orch[run] = {key[0][5:]: v for key, v in d.items() if key[0].startswith("orch:")}
     return answers, orch
 
@@ -104,20 +102,28 @@ def compute(cfg, recs, items, n_boot=1000, seed=0):
     spec = cfg["benchmark_spec"]
     pos, labels = spec.get("positive"), spec["labels"]
     binary = pos is not None and len(labels) == 2
-    R = int(cfg["rounds"])
+    R_cfg = int(cfg["rounds"])
     aggs = list(cfg["aggregators"])
     primary = cfg.get("primary_aggregator") or ("majority" if binary else "plurality")
     answers, orch = organise(cfg, recs, items)
-    runs = sorted(answers)
+    # a job that stopped early: score the rounds that are complete. R = the furthest round reached; items that did not
+    # reach it (e.g. a later wave) are left out and counted in items_partial (their calls are still in the records).
+    done = {run: len(per[cfg["protocols"][0]]) - 1 for run, per in answers.items()}
+    R = max(done.values()) if done else 0
+    runs = sorted(r for r in answers if done[r] >= R)
     gold = {r: items[r]["gold"] for r in runs}
-    out = {"items": len(runs), "rounds": R, "agents": cfg["agents"]["n"], "protocols": cfg["protocols"], "primary_aggregator": primary,
+    out = {"items": len(runs), "rounds": R, "rounds_planned": R_cfg, "items_partial": len(answers) - len(runs),
+           "agents": cfg["agents"]["n"], "protocols": cfg["protocols"], "primary_aggregator": primary,
            "labels": labels, "positive": pos, "gold_counts": dict(Counter(gold.values())), "per_round": {}, "dynamics": {}, "cost": {}}
+    if not runs:
+        return out
 
     def decisions(p, r, agg):
         name = agg if isinstance(agg, str) else agg["name"]
         if name == "orchestrator":
             key = "initial" if r == 0 else p
-            if r not in (0, R) or (r == 0 and "initial" not in next(iter(orch.values()), {})):
+            # the orchestrator decides after round 0 (if on_initial) and after the LAST PLANNED round only
+            if (r == 0 and "initial" not in next(iter(orch.values()), {})) or (r != 0 and (r != R or R != R_cfg)):
                 return None
             return [decide(agg, None, spec, orch[run].get(key)) for run in runs]
         return [decide(agg, answers[run][p][r], spec) for run in runs]
@@ -255,7 +261,7 @@ def decision_rows(cfg, recs, items):
         it = items[run]
         g = it["gold"]
         for p in cfg["protocols"]:
-            for r in range(R + 1):
+            for r in sorted(answers[run][p]):                  # the rounds this item completed
                 row = answers[run][p][r]
                 labels = {a: (x or {}).get("label") if not (x or {}).get("failed") else None for a, x in zip(agents, row)}
                 dec = {}
@@ -277,8 +283,13 @@ def decision_rows(cfg, recs, items):
 
 def to_markdown(m):
     """A compact human-readable summary of compute()'s output."""
-    L = [f"# Panel run: {m['items']} items, {m['agents']} agents, {m['rounds']} revision round(s)",
-         f"gold: {m['gold_counts']}; primary aggregator: {m['primary_aggregator']}", ""]
+    planned = m.get("rounds_planned", m["rounds"])
+    L = [f"# Panel run: {m['items']} items, {m['agents']} agents, {m['rounds']} revision round(s)"
+         + (f" of {planned} planned (PARTIAL: the job has not finished)" if m["rounds"] < planned else ""),
+         f"gold: {m['gold_counts']}; primary aggregator: {m['primary_aggregator']}"
+         + (f"; {m['items_partial']} item(s) that reached fewer rounds are left out" if m.get("items_partial") else ""), ""]
+    if not m["items"]:
+        return "\n".join(L + ["No item has a complete round 0 yet."])
     for p, rows in m["per_round"].items():
         L += [f"## {p}", "", "| round | single agent | invalid | agreement | unanimous (right/wrong) | " +
               " | ".join(f"{a} acc (cov)" for a in rows[0]["aggregators"]) + " |",

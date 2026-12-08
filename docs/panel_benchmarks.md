@@ -241,6 +241,13 @@ writes the `panel/` files directly into its folder.
 | `panel/metrics.json`, `panel/metrics.md` | the metrics below. `python scripts/panel_report.py <panel folder>` recomputes these and `decisions.jsonl` |
 | `slurm/`, `logs/`, `launch_manifest.json` | job scripts, logs, how and when it was launched |
 
+**Jobs that stop early.** Every reply is written to the records the moment it finishes, and `metrics.json`, `metrics.md` and
+`decisions.jsonl` are rewritten after every round (atomically, so a kill never leaves a broken file). If a 10-round job hits
+its time limit during round 9, the report covers rounds 0–8 and says `PARTIAL` (`rounds` vs `rounds_planned` in
+`metrics.json`). The final orchestrator decision exists only once the last planned round is done. Items that reached fewer rounds than
+the furthest one (e.g. a later `--wave`) are left out of the metrics and counted in `items_partial`, while `decisions.jsonl`
+and `load_run` keep every round each item completed. `launch_panel.py --resume <run folder>` continues from where it stopped.
+
 **Everything is saved by default**, so any analysis can be done after the run without rerunning the model. Each record in
 `records_shard*.jsonl` holds:
 
