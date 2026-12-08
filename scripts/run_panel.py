@@ -30,6 +30,8 @@ def main():
     ap.add_argument("--engine", default="vllm", choices=["vllm", "fake"], help="fake: no model, for CPU tests")
     ap.add_argument("--max-model-len", type=int, default=None)
     ap.add_argument("--max-num-seqs", type=int, default=None)
+    ap.add_argument("--mtp", type=int, default=0, help="speculative decoding with the model's MTP head: tokens proposed per step (0 = off)")
+    ap.add_argument("--mtp-fallback", action="store_true", help="if the engine fails to start with MTP, start it without (logged)")
     ap.add_argument("--no-save-logs", dest="save_logs", action="store_false",
                     help="do NOT store the prompts, the private reasoning and the discarded attempts (stored by default)")
     a = ap.parse_args()
@@ -54,8 +56,27 @@ def main():
     else:
         from steering_agents.llm import Engine
         e = cfg["engine"]
-        eng = Engine(e.get("model", "Qwen/Qwen3.8-27B"), max_model_len=a.max_model_len, effort=e.get("effort", "medium"),
-                     max_tokens=e.get("max_tokens", 12288), max_num_seqs=a.max_num_seqs)
+        mk = lambda mtp: Engine(e.get("model", "Qwen/Qwen3.8-27B"), max_model_len=a.max_model_len, effort=e.get("effort", "medium"),
+                                max_tokens=e.get("max_tokens", 12288), max_num_seqs=a.max_num_seqs, mtp=mtp)
+        mtp_used = a.mtp
+        try:
+            eng = mk(a.mtp)
+        except Exception as ex:
+            if not (a.mtp and a.mtp_fallback):
+                raise
+            print(f"WARNING: engine failed to start with MTP={a.mtp} ({ex!r}); starting WITHOUT speculative decoding", flush=True)
+            mtp_used = 0
+            import gc
+            gc.collect()
+            try:
+                import torch
+                torch.cuda.empty_cache()
+            except Exception:
+                pass
+            eng = mk(0)
+        json.dump({"mtp_requested": a.mtp, "mtp_used": mtp_used, "max_model_len": a.max_model_len, "max_num_seqs": a.max_num_seqs},
+                  open(os.path.join(a.out_dir, "engine.json"), "w"))
+        print(f"engine ready, MTP {mtp_used}", flush=True)
     t0 = time.time()
     from panel_report import report
 

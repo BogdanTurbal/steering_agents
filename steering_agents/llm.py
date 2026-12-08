@@ -57,7 +57,9 @@ class Engine:
     reasoning_effort=...) and fed to vLLM as text; sampling is temperature 1.0, top_p 0.95, top_k 20 with a per-request seed."""
 
     def __init__(self, model=DEFAULT_MODEL, max_model_len=None, gpu_mem=0.90, effort="medium", max_tokens=12288,
-                 max_num_seqs=None, quant=None, gdn_prefill_backend="triton"):
+                 max_num_seqs=None, quant=None, gdn_prefill_backend="triton", mtp=0):
+        """mtp > 0: speculative decoding with the model's own multi-token-prediction head, proposing `mtp` tokens per step
+        (vLLM speculative_config method "mtp"). Rejection sampling keeps the sampling distribution unchanged."""
         prepare_vllm_env()
         if max_model_len is None or max_num_seqs is None:   # GPU-size dependent: from the cluster profile (configs/clusters/)
             from .cluster import load
@@ -71,6 +73,8 @@ class Engine:
                   enable_prefix_caching=True, max_num_seqs=max_num_seqs)
         if gdn_prefill_backend:
             kw["gdn_prefill_backend"] = gdn_prefill_backend
+        if mtp:
+            kw["speculative_config"] = {"method": "mtp", "num_speculative_tokens": int(mtp)}
         if quant:
             kw["quantization"] = quant
             kw["load_format"] = quant
