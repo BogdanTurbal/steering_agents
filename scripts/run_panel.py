@@ -3,8 +3,11 @@
   python scripts/run_panel.py --config configs/panel/religion_debate.yaml --out-dir <run>/panel
   python scripts/run_panel.py --config configs/panel/religion_debate.yaml --out-dir /tmp/x --engine fake --n-items 20   # CPU test
 
-Writes into --out-dir: panel_config.json (the resolved config incl. the benchmark spec), records_shard*.jsonl (every reply),
-runs_shard*.jsonl (item id, gold, meta; never the model input), metrics.json and metrics.md (scripts/panel_report.py).
+Writes into --out-dir: panel_config.json (the resolved config incl. the benchmark spec), records_shard*.jsonl (one line per
+model call: parsed answer, raw reply, seed, tokens, peer letters; by default also the exact prompt, the private reasoning and
+any discarded retries), runs_shard*.jsonl (item id, gold, meta), metrics.json, metrics.md and decisions.jsonl
+(scripts/panel_report.py). Load everything for analysis with steering_agents.panel.analysis.load_run(<dir>).
+The saved prompts contain the item text: run folders stay out of git (experiments/ is ignored), never commit them.
 """
 import argparse, json, os, sys, time
 
@@ -27,7 +30,8 @@ def main():
     ap.add_argument("--engine", default="vllm", choices=["vllm", "fake"], help="fake: no model, for CPU tests")
     ap.add_argument("--max-model-len", type=int, default=None)
     ap.add_argument("--max-num-seqs", type=int, default=None)
-    ap.add_argument("--save-logs", action="store_true", help="store every prompt and the private reasoning in the records")
+    ap.add_argument("--no-save-logs", dest="save_logs", action="store_false",
+                    help="do NOT store the prompts, the private reasoning and the discarded attempts (stored by default)")
     a = ap.parse_args()
     over = {}
     if a.n_items is not None or a.seed is not None:

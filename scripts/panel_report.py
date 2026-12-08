@@ -1,4 +1,4 @@
-"""Metrics of a panel run (all shards): writes metrics.json and metrics.md into the run's panel folder and prints the summary.
+"""Metrics of a panel run (all shards): writes metrics.json, metrics.md and decisions.jsonl into the run's panel folder and prints the summary.
 
   python scripts/panel_report.py <run>/panel [--boot 1000]
 Definitions: steering_agents/panel/metrics.py and docs/panel_benchmarks.md.
@@ -14,6 +14,9 @@ def report(run_dir, n_boot=1000):
     recs, items = M.load_records(run_dir)
     m = M.compute(cfg, recs, items, n_boot=n_boot)
     json.dump(m, open(os.path.join(run_dir, "metrics.json"), "w"), indent=1)
+    with open(os.path.join(run_dir, "decisions.jsonl"), "w") as f:   # per item, protocol and round: labels and decisions
+        for row in M.decision_rows(cfg, recs, items):
+            f.write(json.dumps(row, ensure_ascii=False) + "\n")
     md = M.to_markdown(m)
     open(os.path.join(run_dir, "metrics.md"), "w").write(md)
     print(md)

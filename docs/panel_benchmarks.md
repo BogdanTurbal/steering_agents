@@ -11,11 +11,12 @@ config: agents, prompts, rounds, protocols and aggregators.
 ```
 configs/benchmarks/<name>.yaml     the task: data path, labels, prompts, answer format    (one per dataset)
 configs/panel/<name>.yaml          the experiment: agents, personas, rounds, aggregators   (many per dataset)
-steering_agents/panel/             spec.py (loading, prompts, parsing), app.py (the rounds), aggregate.py, metrics.py, fake.py
+steering_agents/panel/             spec.py (loading, prompts, parsing), app.py (the rounds), aggregate.py, metrics.py, fake.py,
+                                   analysis.py (load a run into pandas tables)
 scripts/run_panel.py               runs one experiment (vLLM, or --engine fake on a CPU)
-scripts/panel_report.py            recomputes metrics.json / metrics.md from a run folder
+scripts/panel_report.py            recomputes metrics.json / metrics.md / decisions.jsonl from a run folder
 scripts/launch_panel.py            submits run_panel.py + panel_report.py as a Slurm job (resumable)
-tests/panel_test.py                CPU tests: aggregators, parsing, prompt safety, fake runs of every benchmark, metrics
+tests/panel_test.py                CPU tests: aggregators, parsing, prompt safety, fake runs of every benchmark, metrics, saved traces
 ```
 
 Benchmarks already wired up (Demian's PR #4, data in `data/demian/`, see `data/demian/README.md`):
@@ -206,7 +207,7 @@ Or, without cluster access, a job request (`jobs/requests/EXAMPLE_panel.yaml.txt
 like the other requests (`docs/collaborator_guide.md`).
 
 A smoke run should show an `invalid` rate near zero and sensible single-agent accuracy before you spend GPU hours on the
-full sample. If many replies are invalid, read them (`--save-logs` stores every prompt and reply) and fix the prompt or
+full sample. If many replies are invalid, read them (every prompt, reply and discarded retry is saved, see section 4) and fix the prompt or
 `max_tokens`.
 
 ## 3. Aggregators
@@ -234,10 +235,48 @@ writes the `panel/` files directly into its folder.
 | File | Content |
 |---|---|
 | `panel/panel_config.json` | the resolved experiment config and benchmark spec (everything needed to reproduce the run) |
-| `panel/runs_shard*.jsonl` | one line per item: id, gold, meta. No `input`, so dataset text is not copied into run folders |
-| `panel/records_shard*.jsonl` | one line per model call: item, round, phase, agent, parsed answer, tokens, attempts |
-| `panel/metrics.json`, `panel/metrics.md` | the metrics below. Recompute with `python scripts/panel_report.py <panel folder>` |
+| `panel/runs_shard*.jsonl` | one line per item: id, gold, meta |
+| `panel/records_shard*.jsonl` | one line per model call (agents and orchestrator), see below |
+| `panel/decisions.jsonl` | one line per item × protocol × round: gold, every agent's label, every aggregator's decision and whether it is right, agreement, unanimity. Round 0 is repeated under each protocol |
+| `panel/metrics.json`, `panel/metrics.md` | the metrics below. `python scripts/panel_report.py <panel folder>` recomputes these and `decisions.jsonl` |
 | `slurm/`, `logs/`, `launch_manifest.json` | job scripts, logs, how and when it was launched |
+
+**Everything is saved by default**, so any analysis can be done after the run without rerunning the model. Each record in
+`records_shard*.jsonl` holds:
+
+| Field | Content |
+|---|---|
+| `run`, `t`, `phase`, `agent` | item, runner step, phase (`initial`, `rev:<protocol>`, `orch:<source>`), `a1..aN` or `orchestrator` |
+| `parsed` | the parsed answer: label, rationale, any other answer field (or `{"failed": true}`) |
+| `answer`, `think` | the raw reply after the reasoning, and the private reasoning |
+| `messages` | the exact system and user prompt the agent got |
+| `info` | `round` (0 = shared round), `protocol`, and in debate `peers`: who was shown as which letter (`{"Agent B": "a3", ...}`, in the order shown). For the orchestrator, `members` (`{"Member A": "a2", ...}`) |
+| `seed`, `attempts`, `discarded` | the sampling seed of the kept reply, the number of attempts, and the unparsable replies that were re-sampled (each with its seed, reply and reasoning) |
+| `n_tokens`, `think_tokens`, `finish`, `time` | generation length, reasoning length, stop reason, wall-clock time |
+
+`--no-save-logs` (in `run_panel.py`) drops `messages`, `think` and `discarded`, for very large runs. With logs, a call takes a
+few kB (the prompt plus the reasoning, which averaged about 280 tokens in our coding runs at medium effort; hard questions
+take more), so a 300-item run of 4,500 calls is in the tens of MB.
+
+The saved prompts contain the item text. Run folders live in `experiments/`, which git ignores. Never commit them, and never
+share RiskGov run folders.
+
+**Loading a run for analysis** (pandas):
+
+```python
+from steering_agents.panel.analysis import load_run
+run = load_run("experiments/religion_debate_20261208_120000/panel")
+calls, dec = run.calls, run.decisions      # also run.items, run.config, run.metrics
+
+# calls: one row per model call. Columns: run, id, gold, round, protocol, agent, label, correct, prev_label (same agent,
+# previous round), rationale, answer, think, system, user, peers, members, seed, attempts, discarded, tokens, meta.*
+rev = calls[calls["round"] > 0]
+rev.assign(changed=rev.label != rev.prev_label).groupby("protocol").changed.mean()    # how often agents change their answer
+
+# decisions: one row per item x protocol x round. Columns: labels.a1.., dec.<aggregator>, correct.<aggregator>, agreement,
+# unanimous, n_correct, meta.*
+dec.groupby(["protocol", "round"])[["correct.majority", "agreement", "unanimous"]].mean()
+```
 
 Metrics are computed per protocol, per round (0 = shared round, 1..R = revision rounds) and per aggregator:
 
@@ -265,7 +304,7 @@ in debate?
 
 - **RiskGov (`mental_health`) has no licence.** Its `data.jsonl` is built locally with
   `python -I data/demian/build_clean.py --topics mental_health` and is git-ignored. Never commit it, and never paste its items
-  into reports or issues. Run folders do not contain item text (see section 4).
+  into reports or issues. Run folders contain the prompts, and so the item text (section 4): keep them out of git too.
 - The prompt sees `input` only. Do not put the answer, or hints at it (source labels, splits), in `input`.
 - Keep a held-out split (`meta.split`) if prompts are tuned on the data. Tune on one split and report on the other, as
   `religion` does with `screen_pool` / `test`.

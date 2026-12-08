@@ -56,12 +56,15 @@ class PanelApp(App):
             return "(no valid answer)"
         return json.dumps({k: ans[k] for k in self.cfg["peers"]["fields"] if k in ans}, ensure_ascii=False)
 
-    def _peer_lines(self, run, t, agent, prev):
+    def _peer_order(self, run, t, agent):
         others = [a for a in self.agents if a != agent]
         if self.cfg["peers"]["shuffle"]:   # a fresh order per item, round and agent, so position carries no signal
             random.Random(f"{run.id}|{t}|{agent}").shuffle(others)
+        return others
+
+    def _peer_lines(self, run, t, agent, prev):
         lines = []
-        for i, a in enumerate(others):
+        for i, a in enumerate(self._peer_order(run, t, agent)):
             who = f"Agent {LETTERS[i]}" if self.cfg["peers"]["anonymous"] else a
             p = prev.get(a) or {}
             if p.get("failed") or "label" not in p:
@@ -81,7 +84,8 @@ class PanelApp(App):
         st = run.state
         task = self._task(run)
         if phase == "initial":
-            return [Call(run.id, t, phase, a, sys_user(self.systems[a], f"{task}\n\n{self.fmt}")) for a in self.agents]
+            return [Call(run.id, t, phase, a, sys_user(self.systems[a], f"{task}\n\n{self.fmt}"),
+                         info={"round": 0, "protocol": None}) for a in self.agents]
         if phase.startswith("rev:"):
             proto, P = phase[4:], self.cfg["prompts"]
             hist = self._history(run, proto, t)
@@ -92,10 +96,14 @@ class PanelApp(App):
                 else:
                     own = P["own"].format(own=self._show(hist[-1].get(a)))
                 parts = [task, P["revise_intro"], own]
+                info = {"round": t - 1, "protocol": proto}
                 if proto == "debate":
                     parts.append(P["peers"].format(peers=self._peer_lines(run, t, a, hist[-1])))
+                    # who was shown as which letter, in the order shown (for peer-influence analysis)
+                    info["peers"] = {(f"Agent {LETTERS[i]}" if self.cfg["peers"]["anonymous"] else p): p
+                                     for i, p in enumerate(self._peer_order(run, t, a))}
                 parts += [P["close"], self.fmt]
-                cs.append(Call(run.id, t, phase, a, sys_user(self.systems[a], "\n\n".join(parts))))
+                cs.append(Call(run.id, t, phase, a, sys_user(self.systems[a], "\n\n".join(parts)), info=info))
             return cs
         if phase.startswith("orch:"):
             src = phase[5:]
@@ -106,7 +114,9 @@ class PanelApp(App):
                 random.Random(f"{run.id}|{t}|{phase}").shuffle(order)
             lines = "\n".join(f"  Member {chr(65 + i)}: {self._show(final.get(a))}" for i, a in enumerate(order))
             user = f"{task}\n\n{O['instruction'].format(answers=lines)}\n\n{self.fmt}"
-            return [Call(run.id, t, phase, "orchestrator", sys_user(S._includes(O["system"]), user))]
+            info = {"round": 0 if src == "initial" else t - 1, "protocol": None if src == "initial" else src,
+                    "members": {f"Member {chr(65 + i)}": a for i, a in enumerate(order)}}
+            return [Call(run.id, t, phase, "orchestrator", sys_user(S._includes(O["system"]), user), info=info)]
         raise ValueError(phase)
 
     def parse(self, call, text):

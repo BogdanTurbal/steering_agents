@@ -243,6 +243,38 @@ def compute(cfg, recs, items, n_boot=1000, seed=0):
     return out
 
 
+def decision_rows(cfg, recs, items):
+    """One row per item x protocol x round (round 0, the shared round, is repeated under each protocol): gold, every agent's
+    label, every aggregator's decision and whether it is right. Written to decisions.jsonl for post-hoc analysis."""
+    spec = cfg["benchmark_spec"]
+    R = int(cfg["rounds"])
+    agents = [f"a{i + 1}" for i in range(cfg["agents"]["n"])]
+    answers, orch = organise(cfg, recs, items)
+    rows = []
+    for run in sorted(answers):
+        it = items[run]
+        g = it["gold"]
+        for p in cfg["protocols"]:
+            for r in range(R + 1):
+                row = answers[run][p][r]
+                labels = {a: (x or {}).get("label") if not (x or {}).get("failed") else None for a, x in zip(agents, row)}
+                dec = {}
+                for agg in cfg["aggregators"]:
+                    name = agg if isinstance(agg, str) else agg["name"]
+                    if name == "orchestrator":
+                        key = "initial" if r == 0 else p
+                        if (r == 0 or r == R) and key in orch[run]:
+                            dec[agg_name(agg)] = decide(agg, None, spec, orch[run][key])
+                    else:
+                        dec[agg_name(agg)] = decide(agg, row, spec)
+                v = _valid_labels(row)
+                rows.append({"run": run, "id": it.get("id"), "gold": g, "meta": it.get("meta", {}), "protocol": p, "round": r,
+                             "labels": labels, "n_valid": len(v), "n_correct": sum(l == g for l in v),
+                             "agreement": _pairwise(row), "unanimous": len(v) == len(agents) and len(set(v)) == 1,
+                             "decisions": dec, "correct": {k: d == g for k, d in dec.items()}})
+    return rows
+
+
 def to_markdown(m):
     """A compact human-readable summary of compute()'s output."""
     L = [f"# Panel run: {m['items']} items, {m['agents']} agents, {m['rounds']} revision round(s)",
