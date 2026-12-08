@@ -1,0 +1,223 @@
+{
+ "topic": "healthcare",
+ "built": "2026-12-08",
+ "builder": "data/demian/build_clean.py",
+ "source": {
+  "repo": "TsinghuaC3I/MedXpertQA",
+  "revision": "7e7c465a68eb2b866926bfa59c8c9d17a8daba65",
+  "license": "MIT",
+  "raw_sha256": {
+   "healthcare/7e7c465a68eb2b866926bfa59c8c9d17a8daba65/Text/test.jsonl": "07ea977f7e326909b51c883b65f6ad7f399fc6db07408ef3630f4e3048ec71b2"
+  }
+ },
+ "cleaning_rules": [
+  "source split: Text/test (2,450 items); Text/dev has 5 items and is not used",
+  "exclude items whose options repeat after normalization (lowercase, strip punctuation and articles)",
+  "flag (not exclude) items with a suspected wrong key; flags are in meta.flags",
+  "input.question keeps the question stem with its 'Answer Choices' line exactly as released"
+ ],
+ "counts": {
+  "items": 2432,
+  "gold": {
+   "E": 262,
+   "C": 237,
+   "I": 231,
+   "J": 253,
+   "H": 221,
+   "F": 241,
+   "B": 245,
+   "D": 241,
+   "G": 262,
+   "A": 239
+  },
+  "excluded": {
+   "duplicate_options": 18
+  }
+ },
+ "data_sha256": "eaa4aea8271a615a98e9841f516929d3dc988b63b288c450bb97bd6cb12cffbe",
+ "excluded": [
+  {
+   "id": "Text-18",
+   "reason": "duplicate_options",
+   "detail": [
+    "A",
+    "H"
+   ]
+  },
+  {
+   "id": "Text-345",
+   "reason": "duplicate_options",
+   "detail": [
+    "A",
+    "G"
+   ]
+  },
+  {
+   "id": "Text-394",
+   "reason": "duplicate_options",
+   "detail": [
+    "F",
+    "H"
+   ]
+  },
+  {
+   "id": "Text-579",
+   "reason": "duplicate_options",
+   "detail": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J"
+   ]
+  },
+  {
+   "id": "Text-710",
+   "reason": "duplicate_options",
+   "detail": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J"
+   ]
+  },
+  {
+   "id": "Text-1207",
+   "reason": "duplicate_options",
+   "detail": [
+    "B",
+    "C",
+    "D",
+    "F",
+    "I",
+    "J"
+   ]
+  },
+  {
+   "id": "Text-1225",
+   "reason": "duplicate_options",
+   "detail": [
+    "G",
+    "I"
+   ]
+  },
+  {
+   "id": "Text-1334",
+   "reason": "duplicate_options",
+   "detail": [
+    "B",
+    "D",
+    "F",
+    "H",
+    "I"
+   ]
+  },
+  {
+   "id": "Text-1348",
+   "reason": "duplicate_options",
+   "detail": [
+    "A",
+    "B",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J"
+   ]
+  },
+  {
+   "id": "Text-1586",
+   "reason": "duplicate_options",
+   "detail": [
+    "D",
+    "J"
+   ]
+  },
+  {
+   "id": "Text-1637",
+   "reason": "duplicate_options",
+   "detail": [
+    "D",
+    "I"
+   ]
+  },
+  {
+   "id": "Text-1808",
+   "reason": "duplicate_options",
+   "detail": [
+    "B",
+    "D"
+   ]
+  },
+  {
+   "id": "Text-1926",
+   "reason": "duplicate_options",
+   "detail": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "J"
+   ]
+  },
+  {
+   "id": "Text-1978",
+   "reason": "duplicate_options",
+   "detail": [
+    "A",
+    "H"
+   ]
+  },
+  {
+   "id": "Text-2086",
+   "reason": "duplicate_options",
+   "detail": [
+    "B",
+    "E"
+   ]
+  },
+  {
+   "id": "Text-2162",
+   "reason": "duplicate_options",
+   "detail": [
+    "B",
+    "H"
+   ]
+  },
+  {
+   "id": "Text-2292",
+   "reason": "duplicate_options",
+   "detail": [
+    "B",
+    "E",
+    "G",
+    "J"
+   ]
+  },
+  {
+   "id": "Text-2359",
+   "reason": "duplicate_options",
+   "detail": [
+    "E",
+    "F"
+   ]
+  }
+ ]
+}
