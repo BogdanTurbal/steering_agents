@@ -37,4 +37,4 @@ class FakePanelEngine:
     def stream(self, batch, probes=None):
         for i, (messages, seed) in enumerate(batch):
             ans = self._reply(messages, seed)
-            yield i, Out(answer=ans, think_tokens=50, n_tokens=80, finish="stop")
+            yield i, Out(answer=ans, think_tokens=50, n_tokens=80, finish="stop", think=f"(fake reasoning, seed {seed})")

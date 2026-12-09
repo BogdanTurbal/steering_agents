@@ -121,3 +121,51 @@ for b in sorted(os.listdir(os.path.join(ROOT, "configs", "benchmarks"))):
     with open(spec_b["data"]) as f:
         n_b = sum(1 for line in f if len(S.render_user(spec_b, json.loads(line)["input"])) > 0)
     print(f"{b}: all {n_b} items render")
+
+# ---- saved traces (default: full logs): prompts, reasoning, seeds, peer letters, discarded retries, decision table, loader
+from steering_agents.panel.analysis import load_run
+import re
+tr = tempfile.mkdtemp()
+subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "run_panel.py"), "--config", os.path.join(ROOT, "configs", "panel", "example_full.yaml"),
+                "--out-dir", tr, "--engine", "fake", "--n-items", "16"], check=True, capture_output=True)
+assert os.path.exists(os.path.join(tr, "decisions.jsonl"))
+run_l = load_run(tr)
+c_l, d_l = run_l.calls, run_l.decisions
+assert (c_l["think"].str.len() > 0).all() and (c_l["user"].str.len() > 0).all() and c_l["seed"].notna().all()
+for row in c_l[c_l.phase == "rev:debate"].itertuples():   # letters in the prompt = the agents recorded in peers
+    prev_l = {x.agent: x.label for x in c_l[(c_l.run == row.run) & (c_l.phase == ("initial" if row.round == 1 else "rev:debate"))
+                                          & (c_l["round"] == row.round - 1)].itertuples()}
+    assert row.prev_label == prev_l[row.agent]
+    for letter, ag in row.peers.items():
+        mm = re.search(rf"{letter}: (\S+?)\.", row.user)
+        assert (mm.group(1) if mm else None) == prev_l[ag] or prev_l[ag] is None, (letter, ag)
+assert c_l[c_l.agent == "orchestrator"]["members"].map(len).eq(5).all()
+assert all(len(r.discarded) == r.attempts - 1 for r in c_l.itertuples())
+acc_l = run_l.metrics["per_round"]["debate"][-1]["aggregators"]["majority"]["acc"]
+assert abs(d_l[(d_l.protocol == "debate") & (d_l["round"] == 3)]["correct.majority"].mean() - acc_l) < 1e-9
+shutil.rmtree(tr)
+print("saved traces + analysis loader ok")
+
+# ---- a job that stops early: metrics cover the complete rounds; refreshed after every round
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+from panel_report import report
+tp = tempfile.mkdtemp()
+out_p = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "run_panel.py"), "--config", os.path.join(ROOT, "configs", "panel", "religion_debate.yaml"),
+                        "--out-dir", tp, "--engine", "fake", "--n-items", "12", "--rounds", "10", "--wave", "6"],
+                       check=True, capture_output=True, text=True).stdout
+assert out_p.count("metrics refreshed after round") == 2 * 11, out_p[-500:]          # 2 waves x rounds 0..10
+recf = os.path.join(tp, "records_shard0of1.jsonl")
+full = [json.loads(l) for l in open(recf)]
+assert json.load(open(os.path.join(tp, "metrics.json")))["rounds"] == 10
+first_wave = sorted({r["run"] for r in full})[:6]   # Runner sorts runs by id, so wave 1 = the first 6 ids
+# simulate a kill in wave 1, round 8 (t = 9): rounds 0..7 complete, round 8 half done; wave 2 never started
+cut = [r for r in full if r["run"] in first_wave and (r["t"] <= 8 or (r["t"] == 9 and r["phase"] == "rev:debate"))]
+with open(recf, "w") as f:
+    f.writelines(json.dumps(r) + "\n" for r in cut)
+mp = report(tp, n_boot=50, quiet=True)
+assert mp["rounds"] == 7 and mp["rounds_planned"] == 10 and mp["items"] == 6, (mp["rounds"], mp["items"])
+assert len(mp["per_round"]["debate"]) == 8 and "PARTIAL" in open(os.path.join(tp, "metrics.md")).read()
+dp = [json.loads(l) for l in open(os.path.join(tp, "decisions.jsonl"))]
+assert max(d["round"] for d in dp) == 7 and len(dp) == 6 * 2 * 8
+shutil.rmtree(tp)
+print("partial runs: metrics cover the complete rounds ok")

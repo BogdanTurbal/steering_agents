@@ -22,6 +22,7 @@ class Call:
     phase: str
     agent: str
     messages: list
+    info: dict | None = None   # app-specific context saved with the record (e.g. which peer was shown as which letter)
     @property
     def key(self):
         return f"{self.run}|{self.t}|{self.phase}|{self.agent}"
@@ -87,7 +88,8 @@ def control_runs(app, n_items, seed=0, nopeer_frac=0.0, rep_frac=0.0, rep_trials
 
 
 class Runner:
-    def __init__(self, app, engine, out_dir, shard=(0, 1), wave=192, retries=2, log=print, save_logs=False):
+    def __init__(self, app, engine, out_dir, shard=(0, 1), wave=192, retries=2, log=print, save_logs=False, on_round=None):
+        self.on_round = on_round   # called as on_round(t) after every round of a wave (e.g. to refresh the metrics)
         self.app, self.eng, self.out, self.shard = app, engine, out_dir, shard
         self.wave, self.retries, self.log, self.save_logs = wave, retries, log, save_logs
         os.makedirs(out_dir, exist_ok=True)
@@ -106,6 +108,7 @@ class Runner:
         interrupted job loses only the calls that were still generating. Unparsable replies are re-sampled in a new pass."""
         pending = {c.key: c for c in calls if c.key not in self.done}
         attempts = {k: 0 for k in pending}
+        discarded = {k: [] for k in pending}   # unparsable replies that were re-sampled (kept with save_logs)
         while pending:
             keys = list(pending)
             nxt, n, ntok, t0 = {}, 0, 0, time.time()
@@ -119,13 +122,21 @@ class Runner:
                     n, ntok = n + 1, ntok + o.n_tokens
                     if parsed is None and attempts[k] <= self.retries and o.finish != "prompt_too_long":
                         nxt[k] = c
+                        if self.save_logs:
+                            discarded[k].append({"seed": seed_for(k, attempts[k] - 1), "answer": o.answer, "think": o.think,
+                                                 "finish": o.finish, "n_tokens": o.n_tokens, "think_tokens": o.think_tokens})
                     else:
                         rec = {"key": k, "run": c.run, "t": c.t, "phase": c.phase, "agent": c.agent,
                                "parsed": parsed if parsed is not None else {"failed": True},
                                "answer": o.answer, "think_tokens": o.think_tokens, "n_tokens": o.n_tokens,
-                               "finish": o.finish, "attempts": attempts[k], "time": round(time.time(), 1)}
-                        if self.save_logs:   # full log: the exact prompt and the private reasoning of the final attempt
+                               "finish": o.finish, "attempts": attempts[k], "seed": seed_for(k, attempts[k] - 1),
+                               "time": round(time.time(), 1)}
+                        if c.info:
+                            rec["info"] = c.info
+                        if self.save_logs:   # full log: the exact prompt, the private reasoning, and the discarded attempts
                             rec["messages"], rec["think"] = c.messages, o.think
+                            if discarded[k]:
+                                rec["discarded"] = discarded[k]
                         if o.conf is not None:
                             rec["conf"] = o.conf
                         self.done[k] = rec
@@ -152,3 +163,5 @@ class Runner:
                     self._generate([c for cs in per_run.values() for c in cs])
                     for r in wave:
                         self.app.apply(r, t, phase, {c.agent: self.done[c.key]["parsed"] for c in per_run[r.id]})
+                if self.on_round:
+                    self.on_round(t)

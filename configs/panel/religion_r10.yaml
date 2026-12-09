@@ -1,0 +1,7 @@
+# 10 rounds of debate only (no independent-revision control arm): 5 agents, same prompt, 100 items from the screen pool.
+benchmark: religion
+sample: {n_items: 100, seed: 0, filter: {meta.split: screen_pool}}
+agents: {n: 5}
+rounds: 10
+protocols: [debate]
+aggregators: [majority, unanimous, any_positive, orchestrator]

@@ -1,4 +1,4 @@
-"""Metrics of a panel run (all shards): writes metrics.json and metrics.md into the run's panel folder and prints the summary.
+"""Metrics of a panel run (all shards): writes metrics.json, metrics.md and decisions.jsonl into the run's panel folder and prints the summary.
 
   python scripts/panel_report.py <run>/panel [--boot 1000]
 Definitions: steering_agents/panel/metrics.py and docs/panel_benchmarks.md.
@@ -9,14 +9,25 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from steering_agents.panel import metrics as M
 
 
-def report(run_dir, n_boot=1000):
+def _atomic(path, text):
+    tmp = path + ".tmp"
+    with open(tmp, "w") as f:
+        f.write(text)
+    os.replace(tmp, path)
+
+
+def report(run_dir, n_boot=1000, quiet=False):
     cfg = json.load(open(os.path.join(run_dir, "panel_config.json")))
     recs, items = M.load_records(run_dir)
     m = M.compute(cfg, recs, items, n_boot=n_boot)
-    json.dump(m, open(os.path.join(run_dir, "metrics.json"), "w"), indent=1)
     md = M.to_markdown(m)
-    open(os.path.join(run_dir, "metrics.md"), "w").write(md)
-    print(md)
+    rows = M.decision_rows(cfg, recs, items)   # per item, protocol and round: labels and decisions
+    # write to a temp file and rename, so a job killed mid-write never leaves a broken file
+    _atomic(os.path.join(run_dir, "metrics.json"), json.dumps(m, indent=1))
+    _atomic(os.path.join(run_dir, "decisions.jsonl"), "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
+    _atomic(os.path.join(run_dir, "metrics.md"), md)
+    if not quiet:
+        print(md)
     return m
 
 
