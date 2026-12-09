@@ -1,0 +1,1 @@
+{"mtp_requested": 2, "mtp_used": 0, "max_model_len": 262144, "max_num_seqs": 600, "max_num_seqs_arg": "600", "memory_plan": null, "vllm_kv_blocks": 625}

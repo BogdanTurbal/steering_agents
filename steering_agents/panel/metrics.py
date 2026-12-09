@@ -17,11 +17,20 @@ from collections import Counter, defaultdict
 from .aggregate import agg_name, decide
 
 
+def _open(f):
+    import gzip
+    return gzip.open(f, "rt") if f.endswith(".gz") else open(f)
+
+
 def load_records(run_dir):
+    """Records and items of a run folder; reads records_shard*.jsonl and their gzipped copies (records_shard*.jsonl.gz,
+    as stored in results/ in git)."""
     import glob, os
     recs, items = [], {}
-    for f in sorted(glob.glob(os.path.join(run_dir, "records_shard*.jsonl"))):
-        for l in open(f):
+    files = sorted(glob.glob(os.path.join(run_dir, "records_shard*.jsonl")))
+    files += [f for f in sorted(glob.glob(os.path.join(run_dir, "records_shard*.jsonl.gz"))) if f[:-3] not in files]
+    for f in files:
+        for l in _open(f):
             try:
                 recs.append(json.loads(l))
             except json.JSONDecodeError:

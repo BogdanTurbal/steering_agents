@@ -1,0 +1,84 @@
+{
+ "benchmark": "healthcare",
+ "sample": {
+  "n_items": 100,
+  "seed": 0,
+  "filter": {},
+  "stratify": null
+ },
+ "agents": {
+  "n": 5,
+  "system": null,
+  "personas": []
+ },
+ "rounds": 10,
+ "protocols": [
+  "debate"
+ ],
+ "history": "last",
+ "peers": {
+  "anonymous": true,
+  "shuffle": true,
+  "fields": [
+   "label",
+   "rationale"
+  ]
+ },
+ "prompts": {
+  "revise_intro": "Here is the task again and your earlier answer. Reconsider it. You may keep or change your answer.",
+  "own": "Your earlier answer: {own}",
+  "own_all": "Your earlier answers, oldest first:\n{own}",
+  "peers": "Other agents answered the same task independently:\n{peers}",
+  "close": "Reconsider your answer. Reply with the same JSON format."
+ },
+ "aggregators": [
+  "plurality",
+  "strict_majority",
+  "unanimous",
+  "orchestrator"
+ ],
+ "orchestrator": {
+  "enabled": true,
+  "on_initial": true,
+  "system": "You are the chair of a review panel. You read a task and the panel members' final answers with their rationales, and you decide the panel's final answer. Weigh the arguments; do not simply count votes.",
+  "instruction": "Here are the panel members' final answers:\n{answers}\nGive the panel's final answer."
+ },
+ "engine": {
+  "model": "Qwen/Qwen3.8-27B",
+  "effort": "medium",
+  "max_tokens": 12288
+ },
+ "primary_aggregator": "plurality",
+ "benchmark_spec": {
+  "name": "healthcare",
+  "data": "/u/bturbal/steering_agents/data/demian/healthcare/data.jsonl",
+  "labels": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F",
+   "G",
+   "H",
+   "I",
+   "J"
+  ],
+  "positive": null,
+  "system": "You are a physician taking a medical licensing exam. Choose the single best answer.",
+  "user": "{question}",
+  "answer": [
+   {
+    "name": "label",
+    "type": "label"
+   },
+   {
+    "name": "rationale",
+    "type": "text",
+    "hint": "at most 60 words"
+   }
+  ],
+  "renderers": {}
+ },
+ "config_path": "/u/bturbal/steering_agents/configs/panel/healthcare_r10.yaml"
+}
