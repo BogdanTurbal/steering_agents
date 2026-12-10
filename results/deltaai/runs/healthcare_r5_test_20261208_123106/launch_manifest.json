@@ -1,0 +1,30 @@
+{
+ "kind": "panel",
+ "run": "/work/hdd/bkba/bturbal/steering_agents/experiments/healthcare_r5_test_20261208_123106",
+ "cluster": "deltaai",
+ "jobs": {
+  "panel": [
+   "3747998"
+  ]
+ },
+ "args": {
+  "config": "/u/bturbal/steering_agents/configs/panel/healthcare_r10.yaml",
+  "name": "healthcare_r5_test",
+  "hours": 2,
+  "n_items": null,
+  "cluster": null,
+  "after": null,
+  "resume": null,
+  "mtp": 2,
+  "wave": null,
+  "max_num_seqs": "600",
+  "rounds": 5,
+  "dry_run": false
+ },
+ "launches": [
+  {
+   "time": "Tue Dec  8 12:31:06 2026",
+   "job": "3747998"
+  }
+ ]
+}

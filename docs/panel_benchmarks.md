@@ -268,6 +268,10 @@ take more), so a 300-item run of 4,500 calls is in the tens of MB.
 The saved prompts contain the item text. Run folders live in `experiments/`, which git ignores. Never commit them, and never
 share RiskGov run folders.
 
+Finished runs worth sharing are copied into git under `results/deltaai/runs/<run>/` with the records gzipped
+(`records_shard*.jsonl.gz`); `load_run` and `panel_report.py` read either form. Never do this for RiskGov
+(`mental_health`) runs: their prompts contain unlicensed data.
+
 **Loading a run for analysis** (pandas):
 
 ```python

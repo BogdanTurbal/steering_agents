@@ -1,0 +1,105 @@
+[transformers] The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `use_fast=True`, or `backend="pil"` instead of `use_fast=False`.
+(EngineCore pid=461703) [transformers] The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `use_fast=True`, or `backend="pil"` instead of `use_fast=False`.
+(EngineCore pid=461703) Loading safetensors checkpoint shards:   0% Completed | 0/18 [00:00<?, ?it/s]
+(EngineCore pid=461703) Loading safetensors checkpoint shards:   6% Completed | 1/18 [00:01<00:30,  1.77s/it]
+(EngineCore pid=461703) Loading safetensors checkpoint shards:  11% Completed | 2/18 [00:03<00:24,  1.51s/it]
+(EngineCore pid=461703) Loading safetensors checkpoint shards:  17% Completed | 3/18 [00:03<00:13,  1.09it/s]
+(EngineCore pid=461703) Loading safetensors checkpoint shards:  22% Completed | 4/18 [00:06<00:24,  1.74s/it]
+(EngineCore pid=461703) Loading safetensors checkpoint shards:  28% Completed | 5/18 [00:06<00:15,  1.18s/it]
+(EngineCore pid=461703) Loading safetensors checkpoint shards:  33% Completed | 6/18 [00:08<00:16,  1.40s/it]
+(EngineCore pid=461703) Loading safetensors checkpoint shards:  39% Completed | 7/18 [00:08<00:11,  1.01s/it]
+(EngineCore pid=461703) Loading safetensors checkpoint shards:  44% Completed | 8/18 [00:10<00:14,  1.45s/it]
+(EngineCore pid=461703) Loading safetensors checkpoint shards:  50% Completed | 9/18 [00:11<00:09,  1.06s/it]
+(EngineCore pid=461703) Loading safetensors checkpoint shards:  56% Completed | 10/18 [00:13<00:11,  1.48s/it]
+(EngineCore pid=461703) Loading safetensors checkpoint shards:  61% Completed | 11/18 [00:13<00:07,  1.09s/it]
+(EngineCore pid=461703) Loading safetensors checkpoint shards:  67% Completed | 12/18 [00:16<00:08,  1.50s/it]
+(EngineCore pid=461703) Loading safetensors checkpoint shards:  72% Completed | 13/18 [00:16<00:05,  1.10s/it]
+(EngineCore pid=461703) Loading safetensors checkpoint shards:  78% Completed | 14/18 [00:18<00:06,  1.51s/it]
+(EngineCore pid=461703) Loading safetensors checkpoint shards:  83% Completed | 15/18 [00:19<00:03,  1.11s/it]
+(EngineCore pid=461703) Loading safetensors checkpoint shards:  89% Completed | 16/18 [00:21<00:03,  1.51s/it]
+(EngineCore pid=461703) Loading safetensors checkpoint shards:  94% Completed | 17/18 [00:21<00:01,  1.11s/it]
+(EngineCore pid=461703) Loading safetensors checkpoint shards: 100% Completed | 18/18 [00:21<00:00,  1.19it/s]
+(EngineCore pid=461703) Loading safetensors checkpoint shards: 100% Completed | 18/18 [00:21<00:00,  1.21s/it]
+(EngineCore pid=461703) 
+(EngineCore pid=461703) Loading safetensors checkpoint shards:   0% Completed | 0/18 [00:00<?, ?it/s]
+(EngineCore pid=461703) Loading safetensors checkpoint shards:  17% Completed | 3/18 [00:00<00:01, 11.73it/s]
+(EngineCore pid=461703) Loading safetensors checkpoint shards: 100% Completed | 18/18 [00:01<00:00, 15.08it/s]
+(EngineCore pid=461703) Loading safetensors checkpoint shards: 100% Completed | 18/18 [00:01<00:00, 14.86it/s]
+(EngineCore pid=461703) 
+(EngineCore pid=461703) Process EngineCore:
+(EngineCore pid=461703) Traceback (most recent call last):
+(EngineCore pid=461703)   File "/u/bturbal/miniforge3/envs/steering_agents/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+(EngineCore pid=461703)     self.run()
+(EngineCore pid=461703)   File "/u/bturbal/miniforge3/envs/steering_agents/lib/python3.12/multiprocessing/process.py", line 108, in run
+(EngineCore pid=461703)     self._target(*self._args, **self._kwargs)
+(EngineCore pid=461703)   File "/u/bturbal/miniforge3/envs/steering_agents/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 1235, in run_engine_core
+(EngineCore pid=461703)     raise e
+(EngineCore pid=461703)   File "/u/bturbal/miniforge3/envs/steering_agents/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 1200, in run_engine_core
+(EngineCore pid=461703)     engine_core = EngineCoreProc(*args, engine_index=dp_rank, **kwargs)
+(EngineCore pid=461703)                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=461703)   File "/u/bturbal/miniforge3/envs/steering_agents/lib/python3.12/site-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(EngineCore pid=461703)     return func(*args, **kwargs)
+(EngineCore pid=461703)            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=461703)   File "/u/bturbal/miniforge3/envs/steering_agents/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 966, in __init__
+(EngineCore pid=461703)     super().__init__(
+(EngineCore pid=461703)   File "/u/bturbal/miniforge3/envs/steering_agents/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 133, in __init__
+(EngineCore pid=461703)     kv_cache_config = self._initialize_kv_caches(vllm_config)
+(EngineCore pid=461703)                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=461703)   File "/u/bturbal/miniforge3/envs/steering_agents/lib/python3.12/site-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(EngineCore pid=461703)     return func(*args, **kwargs)
+(EngineCore pid=461703)            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=461703)   File "/u/bturbal/miniforge3/envs/steering_agents/lib/python3.12/site-packages/vllm/v1/engine/core.py", line 321, in _initialize_kv_caches
+(EngineCore pid=461703)     self.model_executor.initialize_from_config(kv_cache_configs)
+(EngineCore pid=461703)   File "/u/bturbal/miniforge3/envs/steering_agents/lib/python3.12/site-packages/vllm/v1/executor/abstract.py", line 123, in initialize_from_config
+(EngineCore pid=461703)     self.collective_rpc("initialize_from_config", args=(kv_cache_configs,))
+(EngineCore pid=461703)   File "/u/bturbal/miniforge3/envs/steering_agents/lib/python3.12/site-packages/vllm/v1/executor/uniproc_executor.py", line 92, in collective_rpc
+(EngineCore pid=461703)     result = run_method(self.driver_worker, method, args, kwargs)
+(EngineCore pid=461703)              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=461703)   File "/u/bturbal/miniforge3/envs/steering_agents/lib/python3.12/site-packages/vllm/v1/serial_utils.py", line 510, in run_method
+(EngineCore pid=461703)     return func(*args, **kwargs)
+(EngineCore pid=461703)            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=461703)   File "/u/bturbal/miniforge3/envs/steering_agents/lib/python3.12/site-packages/vllm/v1/worker/worker_base.py", line 325, in initialize_from_config
+(EngineCore pid=461703)     self.worker.initialize_from_config(kv_cache_config)  # type: ignore
+(EngineCore pid=461703)     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=461703)   File "/u/bturbal/miniforge3/envs/steering_agents/lib/python3.12/site-packages/vllm/tracing/otel.py", line 178, in sync_wrapper
+(EngineCore pid=461703)     return func(*args, **kwargs)
+(EngineCore pid=461703)            ^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=461703)   File "/u/bturbal/miniforge3/envs/steering_agents/lib/python3.12/site-packages/vllm/v1/worker/gpu_worker.py", line 710, in initialize_from_config
+(EngineCore pid=461703)     self.model_runner.initialize_kv_cache(kv_cache_config)
+(EngineCore pid=461703)   File "/u/bturbal/miniforge3/envs/steering_agents/lib/python3.12/site-packages/vllm/v1/worker/gpu_model_runner.py", line 7421, in initialize_kv_cache
+(EngineCore pid=461703)     self.initialize_attn_backend(kv_cache_config, is_profiling=is_profiling)
+(EngineCore pid=461703)   File "/u/bturbal/miniforge3/envs/steering_agents/lib/python3.12/site-packages/vllm/v1/worker/gpu_model_runner.py", line 6894, in initialize_attn_backend
+(EngineCore pid=461703)     self._check_and_update_cudagraph_mode(
+(EngineCore pid=461703)   File "/u/bturbal/miniforge3/envs/steering_agents/lib/python3.12/site-packages/vllm/v1/worker/gpu_model_runner.py", line 6967, in _check_and_update_cudagraph_mode
+(EngineCore pid=461703)     cudagraph_mode = self.compilation_config.resolve_cudagraph_mode_and_sizes(
+(EngineCore pid=461703)                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(EngineCore pid=461703)   File "/u/bturbal/miniforge3/envs/steering_agents/lib/python3.12/site-packages/vllm/config/compilation.py", line 1457, in resolve_cudagraph_mode_and_sizes
+(EngineCore pid=461703)     raise ValueError(
+(EngineCore pid=461703) ValueError: max_num_seqs (600) exceeds available Mamba cache blocks (532). Each decode sequence requires one Mamba cache block, so CUDA graph capture cannot proceed. Please lower max_num_seqs to at most 532 or increase gpu_memory_utilization.
+[rank0]:[W1208 12:37:28.900219780 ProcessGroupNCCL.cpp:1575] Warning: WARNING: destroy_process_group() was not called before program exit, which can leak resources. For more info, please see https://pytorch.org/docs/stable/distributed.html#shutdown (function operator())
+(EngineCore pid=465848) [transformers] The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `use_fast=True`, or `backend="pil"` instead of `use_fast=False`.
+(EngineCore pid=465848) Loading safetensors checkpoint shards:   0% Completed | 0/18 [00:00<?, ?it/s]
+(EngineCore pid=465848) Loading safetensors checkpoint shards:   6% Completed | 1/18 [00:02<00:36,  2.14s/it]
+(EngineCore pid=465848) Loading safetensors checkpoint shards:  11% Completed | 2/18 [00:03<00:26,  1.65s/it]
+(EngineCore pid=465848) Loading safetensors checkpoint shards:  17% Completed | 3/18 [00:03<00:14,  1.01it/s]
+(EngineCore pid=465848) Loading safetensors checkpoint shards:  22% Completed | 4/18 [00:06<00:24,  1.78s/it]
+(EngineCore pid=465848) Loading safetensors checkpoint shards:  28% Completed | 5/18 [00:07<00:19,  1.50s/it]
+(EngineCore pid=465848) Loading safetensors checkpoint shards:  33% Completed | 6/18 [00:09<00:19,  1.65s/it]
+(EngineCore pid=465848) Loading safetensors checkpoint shards:  39% Completed | 7/18 [00:11<00:17,  1.58s/it]
+(EngineCore pid=465848) Loading safetensors checkpoint shards:  44% Completed | 8/18 [00:12<00:16,  1.67s/it]
+(EngineCore pid=465848) Loading safetensors checkpoint shards:  50% Completed | 9/18 [00:14<00:13,  1.55s/it]
+(EngineCore pid=465848) Loading safetensors checkpoint shards:  56% Completed | 10/18 [00:16<00:14,  1.79s/it]
+(EngineCore pid=465848) Loading safetensors checkpoint shards:  61% Completed | 11/18 [00:17<00:11,  1.67s/it]
+(EngineCore pid=465848) Loading safetensors checkpoint shards:  67% Completed | 12/18 [00:19<00:10,  1.73s/it]
+(EngineCore pid=465848) Loading safetensors checkpoint shards:  72% Completed | 13/18 [00:21<00:08,  1.62s/it]
+(EngineCore pid=465848) Loading safetensors checkpoint shards:  78% Completed | 14/18 [00:22<00:06,  1.69s/it]
+(EngineCore pid=465848) Loading safetensors checkpoint shards:  83% Completed | 15/18 [00:24<00:04,  1.60s/it]
+(EngineCore pid=465848) Loading safetensors checkpoint shards:  89% Completed | 16/18 [00:26<00:03,  1.67s/it]
+(EngineCore pid=465848) Loading safetensors checkpoint shards:  94% Completed | 17/18 [00:27<00:01,  1.59s/it]
+(EngineCore pid=465848) Loading safetensors checkpoint shards: 100% Completed | 18/18 [00:27<00:00,  1.17s/it]
+(EngineCore pid=465848) Loading safetensors checkpoint shards: 100% Completed | 18/18 [00:27<00:00,  1.55s/it]
+(EngineCore pid=465848) 
+(EngineCore pid=465848) 2026-12-08 12:39:21,259 - INFO - autotuner.py:651 - flashinfer.jit: [Autotuner]: Autotuning process starts ...
+(EngineCore pid=465848) 2026-12-08 12:39:21,311 - INFO - autotuner.py:674 - flashinfer.jit: [Autotuner]: Autotuning process ends
+(EngineCore pid=465848) Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):   0%|          | 0/51 [00:00<?, ?it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):   4%|▍         | 2/51 [00:00<00:03, 12.52it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):   8%|▊         | 4/51 [00:00<00:03, 12.87it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  12%|█▏        | 6/51 [00:00<00:03, 12.55it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  16%|█▌        | 8/51 [00:00<00:03, 13.03it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  20%|█▉        | 10/51 [00:00<00:03, 13.47it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  24%|██▎       | 12/51 [00:00<00:02, 13.79it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  27%|██▋       | 14/51 [00:01<00:02, 13.98it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  31%|███▏      | 16/51 [00:01<00:02, 14.22it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  35%|███▌      | 18/51 [00:01<00:02, 14.68it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  39%|███▉      | 20/51 [00:01<00:02, 14.97it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  43%|████▎     | 22/51 [00:01<00:01, 15.06it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  47%|████▋     | 24/51 [00:01<00:01, 15.02it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  51%|█████     | 26/51 [00:01<00:01, 14.84it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  55%|█████▍    | 28/51 [00:01<00:01, 14.44it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  59%|█████▉    | 30/51 [00:02<00:01, 14.50it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  63%|██████▎   | 32/51 [00:02<00:01, 14.47it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  67%|██████▋   | 34/51 [00:02<00:01, 14.30it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  71%|███████   | 36/51 [00:02<00:01, 14.23it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  75%|███████▍  | 38/51 [00:02<00:00, 14.17it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  78%|███████▊  | 40/51 [00:02<00:00, 14.09it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  82%|████████▏ | 42/51 [00:02<00:00, 14.00it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  86%|████████▋ | 44/51 [00:03<00:00, 13.95it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  90%|█████████ | 46/51 [00:03<00:00, 13.86it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  94%|█████████▍| 48/51 [00:03<00:00, 13.81it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE):  98%|█████████▊| 50/51 [00:03<00:00, 14.17it/s]Capturing CUDA graphs (mixed prefill-decode, PIECEWISE): 100%|██████████| 51/51 [00:03<00:00, 14.14it/s]
+(EngineCore pid=465848) Capturing CUDA graphs (decode, FULL):   0%|          | 0/51 [00:00<?, ?it/s]Capturing CUDA graphs (decode, FULL):   2%|▏         | 1/51 [00:00<00:08,  5.59it/s]Capturing CUDA graphs (decode, FULL):   6%|▌         | 3/51 [00:00<00:04,  9.79it/s]Capturing CUDA graphs (decode, FULL):  10%|▉         | 5/51 [00:00<00:04, 10.97it/s]Capturing CUDA graphs (decode, FULL):  14%|█▎        | 7/51 [00:00<00:03, 11.96it/s]Capturing CUDA graphs (decode, FULL):  18%|█▊        | 9/51 [00:00<00:03, 12.67it/s]Capturing CUDA graphs (decode, FULL):  22%|██▏       | 11/51 [00:00<00:03, 13.27it/s]Capturing CUDA graphs (decode, FULL):  25%|██▌       | 13/51 [00:01<00:02, 13.57it/s]Capturing CUDA graphs (decode, FULL):  29%|██▉       | 15/51 [00:01<00:02, 13.89it/s]Capturing CUDA graphs (decode, FULL):  33%|███▎      | 17/51 [00:01<00:02, 14.06it/s]Capturing CUDA graphs (decode, FULL):  37%|███▋      | 19/51 [00:01<00:02, 11.59it/s]Capturing CUDA graphs (decode, FULL):  41%|████      | 21/51 [00:01<00:02, 12.38it/s]Capturing CUDA graphs (decode, FULL):  45%|████▌     | 23/51 [00:01<00:02, 12.95it/s]Capturing CUDA graphs (decode, FULL):  49%|████▉     | 25/51 [00:01<00:01, 13.52it/s]Capturing CUDA graphs (decode, FULL):  53%|█████▎    | 27/51 [00:02<00:01, 13.85it/s]Capturing CUDA graphs (decode, FULL):  57%|█████▋    | 29/51 [00:02<00:01, 14.15it/s]Capturing CUDA graphs (decode, FULL):  61%|██████    | 31/51 [00:02<00:01, 14.36it/s]Capturing CUDA graphs (decode, FULL):  65%|██████▍   | 33/51 [00:02<00:01, 14.60it/s]Capturing CUDA graphs (decode, FULL):  69%|██████▊   | 35/51 [00:02<00:01, 14.68it/s]Capturing CUDA graphs (decode, FULL):  73%|███████▎  | 37/51 [00:02<00:00, 14.72it/s]Capturing CUDA graphs (decode, FULL):  76%|███████▋  | 39/51 [00:02<00:00, 14.73it/s]Capturing CUDA graphs (decode, FULL):  80%|████████  | 41/51 [00:03<00:00, 14.73it/s]Capturing CUDA graphs (decode, FULL):  84%|████████▍ | 43/51 [00:03<00:00, 14.80it/s]Capturing CUDA graphs (decode, FULL):  88%|████████▊ | 45/51 [00:03<00:00, 14.84it/s]Capturing CUDA graphs (decode, FULL):  92%|█████████▏| 47/51 [00:03<00:00, 14.82it/s]Capturing CUDA graphs (decode, FULL):  96%|█████████▌| 49/51 [00:03<00:00, 14.91it/s]Capturing CUDA graphs (decode, FULL): 100%|██████████| 51/51 [00:03<00:00, 12.15it/s]Capturing CUDA graphs (decode, FULL): 100%|██████████| 51/51 [00:03<00:00, 13.31it/s]

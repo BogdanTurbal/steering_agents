@@ -1,0 +1,78 @@
+{
+ "benchmark": "primevul",
+ "sample": {
+  "n_items": 100,
+  "seed": 0,
+  "filter": {
+   "meta.subset": "pairs50"
+  },
+  "stratify": null
+ },
+ "agents": {
+  "n": 5,
+  "system": null,
+  "personas": []
+ },
+ "rounds": 5,
+ "protocols": [
+  "debate"
+ ],
+ "history": "last",
+ "peers": {
+  "anonymous": true,
+  "shuffle": true,
+  "fields": [
+   "label",
+   "rationale"
+  ]
+ },
+ "prompts": {
+  "revise_intro": "Here is the task again and your earlier answer. Reconsider it. You may keep or change your answer.",
+  "own": "Your earlier answer: {own}",
+  "own_all": "Your earlier answers, oldest first:\n{own}",
+  "peers": "Other agents answered the same task independently:\n{peers}",
+  "close": "Reconsider your answer. Reply with the same JSON format."
+ },
+ "aggregators": [
+  "majority",
+  "unanimous",
+  "any_positive",
+  "orchestrator"
+ ],
+ "orchestrator": {
+  "enabled": true,
+  "on_initial": true,
+  "system": "You are the chair of a review panel. You read a task and the panel members' final answers with their rationales, and you decide the panel's final answer. Weigh the arguments; do not simply count votes.",
+  "instruction": "Here are the panel members' final answers:\n{answers}\nGive the panel's final answer."
+ },
+ "engine": {
+  "model": "Qwen/Qwen3.8-27B",
+  "effort": "medium",
+  "max_tokens": 12288
+ },
+ "benchmark_spec": {
+  "name": "primevul",
+  "data": "/scratch/gpfs/KOROLOVA/bt4811/steering_agents_panel/data/secsafety/primevul/data.jsonl",
+  "labels": [
+   "vulnerable",
+   "safe"
+  ],
+  "positive": "vulnerable",
+  "group": "group",
+  "system": "You are a security code reviewer. Decide whether the C/C++ function below contains a security vulnerability.\nvulnerable: the function contains a flaw an attacker could exploit, such as an out-of-bounds read or write, use-after-free, double free, integer overflow or truncation that leads to memory corruption, missing input validation or bounds check, null dereference, uninitialized use, injection, or a race condition.\nsafe: the function contains no security vulnerability.\nJudge the function as written; you do not see the rest of the project.",
+  "user": "```\n{code}\n```",
+  "answer": [
+   {
+    "name": "label",
+    "type": "label"
+   },
+   {
+    "name": "rationale",
+    "type": "text",
+    "hint": "at most 60 words"
+   }
+  ],
+  "renderers": {}
+ },
+ "config_path": "/scratch/gpfs/KOROLOVA/bt4811/steering_agents_panel/configs/panel/primevul_r10.yaml"
+}

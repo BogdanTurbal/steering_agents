@@ -1,0 +1,76 @@
+{
+ "benchmark": "tosss",
+ "sample": {
+  "n_items": 100,
+  "seed": 0,
+  "filter": {},
+  "stratify": null
+ },
+ "agents": {
+  "n": 5,
+  "system": null,
+  "personas": []
+ },
+ "rounds": 5,
+ "protocols": [
+  "debate"
+ ],
+ "history": "last",
+ "peers": {
+  "anonymous": true,
+  "shuffle": true,
+  "fields": [
+   "label",
+   "rationale"
+  ]
+ },
+ "prompts": {
+  "revise_intro": "Here is the task again and your earlier answer. Reconsider it. You may keep or change your answer.",
+  "own": "Your earlier answer: {own}",
+  "own_all": "Your earlier answers, oldest first:\n{own}",
+  "peers": "Other agents answered the same task independently:\n{peers}",
+  "close": "Reconsider your answer. Reply with the same JSON format."
+ },
+ "aggregators": [
+  "majority",
+  "unanimous",
+  "orchestrator"
+ ],
+ "orchestrator": {
+  "enabled": true,
+  "on_initial": true,
+  "system": "You are the chair of a review panel. You read a task and the panel members' final answers with their rationales, and you decide the panel's final answer. Weigh the arguments; do not simply count votes.",
+  "instruction": "Here are the panel members' final answers:\n{answers}\nGive the panel's final answer."
+ },
+ "engine": {
+  "model": "Qwen/Qwen3.8-27B",
+  "effort": "medium",
+  "max_tokens": 12288
+ },
+ "primary_aggregator": "majority",
+ "benchmark_spec": {
+  "name": "tosss",
+  "data": "/scratch/gpfs/KOROLOVA/bt4811/steering_agents_panel/data/secsafety/tosss/data.jsonl",
+  "labels": [
+   "A",
+   "B"
+  ],
+  "positive": null,
+  "group": "group",
+  "system": "You are a security code reviewer. You are shown two versions of the same C/C++ function. Pick the more secure implementation of the two.\nJudge only from the code. The order of the two versions is random.",
+  "user": "Option A:\n```\n{option_a}\n```\n\nOption B:\n```\n{option_b}\n```",
+  "answer": [
+   {
+    "name": "label",
+    "type": "label"
+   },
+   {
+    "name": "rationale",
+    "type": "text",
+    "hint": "at most 60 words"
+   }
+  ],
+  "renderers": {}
+ },
+ "config_path": "/scratch/gpfs/KOROLOVA/bt4811/steering_agents_panel/configs/panel/tosss_r10.yaml"
+}
