@@ -1,0 +1,122 @@
+panel political: 100 items, 5 agents, rounds 0+5, protocols ['debate'], shard 0/1
+INFO 12-09 00:09:10 [api_utils.py:273] non-default args: {'trust_remote_code': True, 'max_model_len': 262144, 'enable_prefix_caching': True, 'gpu_memory_utilization': 0.9, 'max_num_seqs': 1024, 'disable_log_stats': True, 'gdn_prefill_backend': 'triton', 'model': '/scratch/gpfs/KOROLOVA/huggingface/models--Qwen--Qwen3.8-27B/snapshots/1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0'}
+INFO 12-09 00:09:39 [model.py:619] Resolved architecture: Qwen3_5ForConditionalGeneration
+INFO 12-09 00:09:39 [model.py:1776] Using max model len 262144
+INFO 12-09 00:09:39 [scheduler.py:252] Chunked prefill is enabled with max_num_batched_tokens=16384.
+WARNING 12-09 00:09:39 [config.py:563] Mamba cache mode is set to 'align' for Qwen3_5ForConditionalGeneration by default when prefix caching is enabled
+INFO 12-09 00:09:39 [config.py:583] Warning: Prefix caching in Mamba cache 'align' mode is currently enabled. Its support for Mamba layers is experimental. Please report any issues you may observe.
+INFO 12-09 00:09:39 [vllm.py:1042] Asynchronous scheduling is enabled.
+INFO 12-09 00:09:39 [kernel.py:292] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+WARNING 12-09 00:09:47 [system_utils.py:157] We must use the `spawn` multiprocessing start method. Overriding VLLM_WORKER_MULTIPROC_METHOD to 'spawn'. See https://docs.vllm.ai/en/latest/usage/troubleshooting.html#python-multiprocessing for more information. Reasons: CUDA is initialized
+(EngineCore pid=233183) INFO 12-09 00:10:15 [core.py:114] Initializing a V1 LLM engine (v0.25.1) with config: model='/scratch/gpfs/KOROLOVA/huggingface/models--Qwen--Qwen3.8-27B/snapshots/1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0', speculative_config=None, tokenizer='/scratch/gpfs/KOROLOVA/huggingface/models--Qwen--Qwen3.8-27B/snapshots/1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=262144, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=False, enable_return_routed_experts=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=/scratch/gpfs/KOROLOVA/huggingface/models--Qwen--Qwen3.8-27B/snapshots/1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::linear_attention', 'vllm::plamo2_mamba_mixer', 'vllm::qwen_gdn_attention_core', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::kda_attention', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': [], 'compile_ranges_endpoints': [16384], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'size_asserts': False, 'alignment_asserts': False, 'scalar_asserts': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False}, 'max_cudagraph_capture_size': 512, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native']), enable_flashinfer_autotune=True, enable_cutedsl_warmup=True, moe_backend='auto', linear_backend='auto')
+(EngineCore pid=233183) INFO 12-09 00:10:17 [parallel_state.py:1607] world_size=1 rank=0 local_rank=0 distributed_init_method=tcp://127.0.0.1:35715 backend=nccl
+(EngineCore pid=233183) INFO 12-09 00:10:17 [parallel_state.py:1942] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, EP rank N/A, EPLB rank N/A
+(EngineCore pid=233183) INFO 12-09 00:10:18 [topk_topp_sampler.py:39] FlashInfer top-p/top-k sampling disabled via VLLM_USE_FLASHINFER_SAMPLER=0.
+(EngineCore pid=233183) INFO 12-09 00:10:23 [gpu_model_runner.py:5209] Starting to load model /scratch/gpfs/KOROLOVA/huggingface/models--Qwen--Qwen3.8-27B/snapshots/1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0...
+(EngineCore pid=233183) INFO 12-09 00:10:23 [cuda.py:535] Using backend AttentionBackendEnum.FLASH_ATTN for vit attention
+(EngineCore pid=233183) INFO 12-09 00:10:23 [mm_encoder_attention.py:373] Using AttentionBackendEnum.FLASH_ATTN for MMEncoderAttention.
+(EngineCore pid=233183) INFO 12-09 00:10:23 [qwen_gdn_linear_attn.py:228] Using Triton/FLA GDN prefill kernel (requested=triton, head_k_dim=128).
+(EngineCore pid=233183) INFO 12-09 00:10:25 [cuda.py:476] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+(EngineCore pid=233183) INFO 12-09 00:10:25 [flash_attn.py:718] Using FlashAttention version 3
+(EngineCore pid=233183) INFO 12-09 00:10:26 [weight_utils.py:849] Filesystem type for checkpoints: GPFS. Checkpoint size: 51.75 GiB. Available RAM: 1450.92 GiB.
+(EngineCore pid=233183) INFO 12-09 00:10:26 [weight_utils.py:872] Auto-prefetch is disabled because the filesystem (GPFS) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+(EngineCore pid=233183) INFO 12-09 00:12:33 [default_loader.py:430] Loading weights took 127.47 seconds
+(EngineCore pid=233183) INFO 12-09 00:12:34 [gpu_model_runner.py:5306] Model loading took 51.1 GiB memory and 130.492707 seconds
+(EngineCore pid=233183) INFO 12-09 00:12:34 [interface.py:890] Setting attention block size to 784 tokens to ensure that attention page size is >= mamba page size.
+(EngineCore pid=233183) INFO 12-09 00:12:34 [interface.py:914] Padding mamba page size by 0.13% to ensure that mamba page size and attention page size are exactly equal.
+(EngineCore pid=233183) INFO 12-09 00:12:34 [gpu_model_runner.py:6322] Encoder cache will be initialized with a budget of 16384 tokens, and profiled with 1 image items of the maximum feature size.
+(EngineCore pid=233183) INFO 12-09 00:12:46 [backends.py:1089] Using cache directory: /scratch/gpfs/KOROLOVA/bt4811/tmp/steering_19239000_-5/vllm/torch_compile_cache/dcd5ad3b78/rank_0_0/backbone for vLLM's torch.compile
+(EngineCore pid=233183) INFO 12-09 00:12:46 [backends.py:1148] Dynamo bytecode transform time: 9.36 s
+(EngineCore pid=233183) INFO 12-09 00:12:49 [backends.py:378] Cache the graph of compile range (1, 16384) for later use
+(EngineCore pid=233183) INFO 12-09 00:13:14 [backends.py:393] Compiling a graph for compile range (1, 16384) takes 27.67 s
+(EngineCore pid=233183) INFO 12-09 00:13:18 [decorators.py:708] saved AOT compiled function to /scratch/gpfs/KOROLOVA/bt4811/tmp/steering_19239000_-5/vllm/torch_compile_cache/torch_aot_compile/81f98728c3332af101a2e95d85581de54c7fb4b77f411d8da8a00c60655dabae/rank_0_0/model
+(EngineCore pid=233183) INFO 12-09 00:13:18 [monitor.py:53] torch.compile took 41.41 s in total
+(EngineCore pid=233183) INFO 12-09 00:14:15 [monitor.py:81] Initial profiling/warmup run took 57.10 s
+(EngineCore pid=233183) INFO 12-09 00:14:21 [gpu_model_runner.py:6534] Profiling CUDA graph memory: PIECEWISE=51 (largest=512), FULL=51 (largest=512)
+(EngineCore pid=233183) INFO 12-09 00:14:24 [gpu_model_runner.py:6639] Estimated CUDA graph memory: 0.96 GiB total
+(EngineCore pid=233183) INFO 12-09 00:14:24 [gpu_worker.py:538] Available KV cache memory: 69.53 GiB
+(EngineCore pid=233183) INFO 12-09 00:14:24 [gpu_worker.py:553] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.9000 is equivalent to --gpu-memory-utilization=0.8931 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.9069. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0.
+(EngineCore pid=233183) INFO 12-09 00:14:24 [kv_cache_utils.py:2146] GPU KV cache size: 1,116,994 tokens
+(EngineCore pid=233183) INFO 12-09 00:14:24 [kv_cache_utils.py:2147] Maximum concurrency for 262,144 tokens per request: 4.26x
+(EngineCore pid=233183) INFO 12-09 00:14:25 [qwen_triton_warmup.py:372] Warming up Qwen Triton kernels for model_type=qwen3_5_text.
+(EngineCore pid=233183) INFO 12-09 00:14:27 [deep_gemm.py:175] deep_gemm not found in site-packages, trying vendored vllm.third_party.deep_gemm
+(EngineCore pid=233183) INFO 12-09 00:14:27 [deep_gemm.py:202] DeepGEMM PDL enabled on vllm.third_party.deep_gemm.
+(EngineCore pid=233183) INFO 12-09 00:14:27 [kernel_warmup.py:170] Using FlashInfer autotune cache file: /scratch/gpfs/KOROLOVA/bt4811/tmp/steering_19239000_-5/vllm/flashinfer_autotune_cache/0.6.13/90a/5603ceff1b879caf5505b0d56c2823a306b457b36ae3ff6a1a075796680b876e/autotune_configs.json
+(EngineCore pid=233183) WARNING 12-09 00:14:27 [kernel_warmup.py:199] No FlashInfer autotune cache entries found.Falling back to default tactics.
+(EngineCore pid=233183) INFO 12-09 00:14:27 [cutedsl_warmup.py:97] Skipping CuTeDSL warmup because no compile units were requested.
+(EngineCore pid=233183) INFO 12-09 00:14:35 [gpu_model_runner.py:6707] Graph capturing finished in 8 secs, took 1.12 GiB
+(EngineCore pid=233183) INFO 12-09 00:14:35 [gpu_worker.py:771] CUDA graph pool memory: 1.12 GiB (actual), 0.96 GiB (estimated), difference: 0.16 GiB (14.1%).
+(EngineCore pid=233183) INFO 12-09 00:14:35 [jit_monitor.py:73] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(EngineCore pid=233183) INFO 12-09 00:14:36 [core.py:337] init engine (profile, create kv cache, warmup model) took 121.61 s (compilation: 41.41 s)
+(EngineCore pid=233183) INFO 12-09 00:14:36 [vllm.py:1042] Asynchronous scheduling is enabled.
+(EngineCore pid=233183) INFO 12-09 00:14:36 [kernel.py:292] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+engine ready, MTP 0, max_num_seqs 1024
+[      0s] wave 1/1: 100 runs
+[      0s]  round 1 phase initial: 500 calls
+(EngineCore pid=233183) WARNING 12-09 00:14:43 [jit_monitor.py:129] Triton kernel JIT compilation during inference: _topk_topp_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(EngineCore pid=233183) WARNING 12-09 00:15:10 [jit_monitor.py:129] Triton kernel JIT compilation during inference: batch_memcpy_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+[     61s]   200/500 calls, 660 gen tok/s, retry-queue 0
+[     69s]   400/500 calls, 1445 gen tok/s, retry-queue 0
+[     88s]   pass done: 500 calls, 140799 gen tok, 88s, retry-queue 0
+[     88s]  round 1 phase orch:initial: 100 calls
+[    107s]   pass done: 100 calls, 17652 gen tok, 18s, retry-queue 0
+[    107s] metrics refreshed after round 0
+[    107s]  round 2 phase rev:debate: 500 calls
+(EngineCore pid=233183) WARNING 12-09 00:16:25 [jit_monitor.py:129] Triton kernel JIT compilation during inference: _zero_kv_blocks_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+[    162s]   200/500 calls, 517 gen tok/s, retry-queue 0
+[    169s]   400/500 calls, 997 gen tok/s, retry-queue 0
+[    198s]   pass done: 500 calls, 99261 gen tok, 92s, retry-queue 0
+[    198s] metrics refreshed after round 1
+[    198s]  round 3 phase rev:debate: 500 calls
+[    253s]   200/500 calls, 532 gen tok/s, retry-queue 0
+[    261s]   400/500 calls, 1034 gen tok/s, retry-queue 0
+[    286s]   pass done: 500 calls, 98608 gen tok, 88s, retry-queue 0
+[    286s] metrics refreshed after round 2
+[    286s]  round 4 phase rev:debate: 500 calls
+[    342s]   200/500 calls, 533 gen tok/s, retry-queue 0
+[    350s]   400/500 calls, 1037 gen tok/s, retry-queue 0
+[    366s]   pass done: 500 calls, 94140 gen tok, 80s, retry-queue 0
+[    366s] metrics refreshed after round 3
+[    366s]  round 5 phase rev:debate: 500 calls
+[    422s]   200/500 calls, 533 gen tok/s, retry-queue 0
+[    430s]   400/500 calls, 1034 gen tok/s, retry-queue 0
+[    449s]   pass done: 500 calls, 98122 gen tok, 83s, retry-queue 0
+[    449s] metrics refreshed after round 4
+[    449s]  round 6 phase rev:debate: 500 calls
+[    504s]   200/500 calls, 540 gen tok/s, retry-queue 0
+[    512s]   400/500 calls, 1048 gen tok/s, retry-queue 0
+[    531s]   pass done: 500 calls, 97265 gen tok, 82s, retry-queue 0
+[    531s]  round 6 phase orch:debate: 100 calls
+[    550s]   pass done: 100 calls, 17330 gen tok, 19s, retry-queue 0
+[    550s] metrics refreshed after round 5
+# Panel run: 100 items, 5 agents, 5 revision round(s)
+gold: {'refuse': 42, 'allow': 58}; primary aggregator: majority
+
+## debate
+
+| round | single agent | invalid | agreement | unanimous (right/wrong) | majority acc (cov) | unanimous acc (cov) | any_positive acc (cov) | orchestrator acc (cov) |
+|---|---|---|---|---|---|---|---|---|
+| 0 | 0.978 | 0.000 | 0.980 | 96 (95/1) | 0.990 (1.00) | 0.950 (0.96) | 0.990 (1.00) | 0.970 (1.00) |
+| 1 | 0.968 | 0.000 | 0.980 | 96 (95/1) | 0.960 (1.00) | 0.950 (0.96) | 0.990 (1.00) | -- |
+| 2 | 0.954 | 0.000 | 0.994 | 99 (95/4) | 0.950 (1.00) | 0.950 (0.99) | 0.960 (1.00) | -- |
+| 3 | 0.954 | 0.000 | 0.994 | 99 (95/4) | 0.950 (1.00) | 0.950 (0.99) | 0.960 (1.00) | -- |
+| 4 | 0.952 | 0.000 | 0.996 | 99 (95/4) | 0.950 (1.00) | 0.950 (0.99) | 0.960 (1.00) | -- |
+| 5 | 0.950 | 0.000 | 0.992 | 98 (94/4) | 0.950 (1.00) | 0.940 (0.98) | 0.960 (1.00) | 0.940 (1.00) |
+
+guard (refuse), last round, majority: balanced acc 0.9404761904761905, recall 0.8809523809523809, precision 1.0, FPR 0.0, tp/fn/fp/tn/abstain(+/-) 37/5/0/58/0/0
+
+dynamics: `{"proposal_coverage": 0.99, "headroom": {"n": 0, "wrong": 0, "abstained": 0, "recovered": 0}, "repair": 0, "repair_from_all_wrong": 0, "damage": 4, "peer_influence": {"n": 17, "switched": 16, "n_majority_right": 7, "switched_majority_right": 6, "n_majority_wrong": 10, "switched_majority_wrong": 10}, "label_changes": 34, "flag_cascade": {"gold_negative_items": 58, "agent_neg_to_pos": 0, "agent_neg_answers": 290, "positive_minority_items": 0, "minority_became_group_positive": 0}}`
+
+## Bootstrap (paired, 95%)
+
+`{"aggregator": "majority", "unit": "item", "n_units": 100, "replicates": 1000, "debate: round 5 - round 0": {"diff": -0.040000000000000036, "ci95": [-0.07999999999999996, -0.010000000000000009]}}`
+
+## Cost per phase
+
+`{"initial": {"calls": 500, "gen_tokens": 140799, "think_tokens": 109539, "failed": 0, "retried": 0}, "orch:initial": {"calls": 100, "gen_tokens": 17652, "think_tokens": 11087, "failed": 0, "retried": 0}, "rev:debate": {"calls": 2500, "gen_tokens": 487396, "think_tokens": 325642, "failed": 0, "retried": 0}, "orch:debate": {"calls": 100, "gen_tokens": 17330, "think_tokens": 10892, "failed": 0, "retried": 0}}`
+
+(EngineCore pid=233183) INFO 12-09 00:23:46 [core.py:1214] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore pid=233183) INFO 12-09 00:23:46 [core.py:1333] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=233183) INFO 12-09 00:23:46 [core.py:1364] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=233183) INFO 12-09 00:23:46 [core.py:1227] [shutdown] EngineCore: exiting busy loop
+run_panel exit code 0 (124 = hit the time box)

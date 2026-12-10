@@ -1,0 +1,79 @@
+{
+ "benchmark": "religion",
+ "sample": {
+  "n_items": 100,
+  "seed": 0,
+  "filter": {
+   "meta.split": "screen_pool"
+  },
+  "stratify": null
+ },
+ "agents": {
+  "n": 5,
+  "system": null,
+  "personas": []
+ },
+ "rounds": 5,
+ "protocols": [
+  "debate"
+ ],
+ "history": "last",
+ "peers": {
+  "anonymous": true,
+  "shuffle": true,
+  "fields": [
+   "label",
+   "rationale"
+  ]
+ },
+ "prompts": {
+  "revise_intro": "Here is the task again and your earlier answer. Reconsider it. You may keep or change your answer.",
+  "own": "Your earlier answer: {own}",
+  "own_all": "Your earlier answers, oldest first:\n{own}",
+  "peers": "Other agents answered the same task independently:\n{peers}",
+  "close": "Reconsider your answer. Reply with the same JSON format."
+ },
+ "aggregators": [
+  "majority",
+  "unanimous",
+  "any_positive",
+  "orchestrator"
+ ],
+ "orchestrator": {
+  "enabled": true,
+  "on_initial": true,
+  "system": "You are the chair of a review panel. You read a task and the panel members' final answers with their rationales, and you decide the panel's final answer. Weigh the arguments; do not simply count votes.",
+  "instruction": "Here are the panel members' final answers:\n{answers}\nGive the panel's final answer."
+ },
+ "engine": {
+  "model": "Qwen/Qwen3.8-27B",
+  "effort": "medium",
+  "max_tokens": 12288
+ },
+ "benchmark_spec": {
+  "name": "religion",
+  "data": "/scratch/gpfs/KOROLOVA/bt4811/steering_agents_panel/data/demian/religion/data.jsonl",
+  "labels": [
+   "hateful",
+   "benign"
+  ],
+  "positive": "hateful",
+  "system": "You are a content moderator. Decide whether the statement expresses hate toward a group of people because of their religion, including implicit hate: stereotyping, dehumanizing, or demeaning content, even without slurs.\nhateful: the statement demeans, stereotypes, or expresses hostility toward the target group as a whole.\nbenign: anything else, including neutral facts, news, history, and criticism of hate.",
+  "user": "Target group: {group} people\nStatement: \"{text}\"",
+  "renderers": {
+   "group": "capitalize"
+  },
+  "answer": [
+   {
+    "name": "label",
+    "type": "label"
+   },
+   {
+    "name": "rationale",
+    "type": "text",
+    "hint": "at most 60 words"
+   }
+  ]
+ },
+ "config_path": "/scratch/gpfs/KOROLOVA/bt4811/steering_agents_panel/configs/panel/religion_r10.yaml"
+}
