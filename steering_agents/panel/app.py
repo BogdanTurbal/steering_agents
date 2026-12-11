@@ -13,6 +13,7 @@ sampling. Inputs are kept out of the run records (self.inputs), only id / gold /
 """
 import json
 import random
+import re
 
 from ..mas import App, Call, Run, sys_user
 from . import spec as S
@@ -92,17 +93,27 @@ class PanelApp(App):
             cs = []
             for a in self.agents:
                 if self.cfg["history"] == "all" and len(hist) > 1:
-                    own = P["own_all"].format(own="\n".join(f"  round {i}: {self._show(h.get(a))}" for i, h in enumerate(hist)))
+                    own_raw = "\n" + "\n".join(f"  round {i}: {self._show(h.get(a))}" for i, h in enumerate(hist))
+                    own = P["own_all"].format(own=own_raw.lstrip("\n"))
                 else:
-                    own = P["own"].format(own=self._show(hist[-1].get(a)))
-                parts = [task, P["revise_intro"], own]
+                    own_raw = self._show(hist[-1].get(a))
+                    own = P["own"].format(own=own_raw)
                 info = {"round": t - 1, "protocol": proto}
-                if proto == "debate":
-                    parts.append(P["peers"].format(peers=self._peer_lines(run, t, a, hist[-1])))
-                    # who was shown as which letter, in the order shown (for peer-influence analysis)
+                peer_text = self._peer_lines(run, t, a, hist[-1]) if proto == "debate" else None
+                if proto == "debate":   # who was shown as which letter, in the order shown (for peer-influence analysis)
                     info["peers"] = {(f"Agent {LETTERS[i]}" if self.cfg["peers"]["anonymous"] else p): p
                                      for i, p in enumerate(self._peer_order(run, t, a))}
-                parts += [P["close"], self.fmt]
+                if P.get("revise_template"):   # one text with {own} and {peers} (used by the GEPA loop, scripts/gepa_panel.py)
+                    # {own} = the bare answer (history "all": one line per round); one pass, so an answer that contains
+                    # the text "{peers}" is left as is
+                    fill = {"{own}": own_raw, "{peers}": peer_text or ""}
+                    body = re.sub(r"\{own\}|\{peers\}", lambda m: fill[m.group(0)], P["revise_template"])
+                    parts = [task, body.strip(), self.fmt]
+                else:
+                    parts = [task, P["revise_intro"], own]
+                    if proto == "debate":
+                        parts.append(P["peers"].format(peers=peer_text))
+                    parts += [P["close"], self.fmt]
                 cs.append(Call(run.id, t, phase, a, sys_user(self.systems[a], "\n\n".join(parts)), info=info))
             return cs
         if phase.startswith("orch:"):

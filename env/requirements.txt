@@ -12,6 +12,9 @@ scipy
 scikit-learn
 pyyaml
 huggingface_hub[cli]
+# GEPA prompt optimization (scripts/gepa_panel.py): the optimizer and the OpenAI client (reflection, judge, dry run)
+gepa==0.1.4
+openai>=3.66
 # data preparation (only to rebuild data/)
 pymupdf
 pyarrow

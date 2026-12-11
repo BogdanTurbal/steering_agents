@@ -1,0 +1,9 @@
+# The 2026-12-09 TOSSS run: 5 agents, 5 debate rounds, 100 items (seed 0).
+# Base config of configs/gepa/tosss.yaml: its sample is the TEST set that tuning never touches.
+benchmark: tosss
+sample: {n_items: 100, seed: 0}
+agents: {n: 5}
+rounds: 5
+protocols: [debate]
+aggregators: [majority, unanimous, orchestrator]
+primary_aggregator: majority

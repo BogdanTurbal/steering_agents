@@ -27,7 +27,12 @@ def main():
     ap.add_argument("--agents", type=int, default=None, help="override agents.n (only without personas)")
     ap.add_argument("--shard", default="0/1")
     ap.add_argument("--wave", type=int, default=1000)
-    ap.add_argument("--engine", default="vllm", choices=["vllm", "fake"], help="fake: no model, for CPU tests")
+    ap.add_argument("--engine", default="vllm", choices=["vllm", "openai", "fake"],
+                    help="vllm: Qwen in-process; openai: an OpenAI model via the API ($OPENAI_API_KEY; GEPA dry run and transfer "
+                         "check); fake: no model, for CPU tests")
+    ap.add_argument("--openai-model", default="gpt-6-luna", help="--engine openai: model name")
+    ap.add_argument("--openai-effort", default="low", help="--engine openai: reasoning_effort")
+    ap.add_argument("--openai-concurrency", type=int, default=32)
     ap.add_argument("--max-model-len", type=int, default=None)
     ap.add_argument("--max-num-seqs", default=None, help="an integer, or 'auto': from the GPU's memory and the measured prompt "
                     "length plus --expected-gen tokens (steering_agents/vllm_memory.py)")
@@ -55,6 +60,12 @@ def main():
     if a.engine == "fake":
         from steering_agents.panel.fake import FakePanelEngine
         eng = FakePanelEngine(cfg["benchmark_spec"])
+    elif a.engine == "openai":
+        from steering_agents.llm_openai import OpenAIEngine
+        eng = OpenAIEngine(a.openai_model, reasoning_effort=a.openai_effort, max_tokens=cfg["engine"].get("max_tokens", 12288),
+                           concurrency=a.openai_concurrency)
+        json.dump({"engine": "openai", "model": a.openai_model, "reasoning_effort": a.openai_effort},
+                  open(os.path.join(a.out_dir, "engine.json"), "w"))
     else:
         from steering_agents.llm import Engine, resolve_model
         e = cfg["engine"]
@@ -108,7 +119,8 @@ def main():
 
     Runner(app, eng, a.out_dir, shard=(i, n), wave=a.wave, save_logs=a.save_logs, on_round=refresh,
            log=lambda m: print(f"[{time.time() - t0:7.0f}s] {m}", flush=True)).run(runs)
-    json.dump({"seconds": time.time() - t0, "args": vars(a)}, open(os.path.join(a.out_dir, f"done_shard{i}of{n}.json"), "w"))
+    json.dump({"seconds": time.time() - t0, "args": vars(a), "usage": getattr(eng, "usage", None)},
+              open(os.path.join(a.out_dir, f"done_shard{i}of{n}.json"), "w"))
     if n == 1:
         report(a.out_dir)   # final report with the full bootstrap
 
