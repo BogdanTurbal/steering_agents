@@ -24,6 +24,9 @@ unanimous, any_positive, mean, orchestrator) gives the panel's answer, scored ag
 (healthcare, religion, political, mental_health). Adding a dataset needs a `data.jsonl` and a YAML spec, no code:
 `docs/panel_benchmarks.md`.
 
+Prompt tuning with GEPA (system prompt on a single agent, then the debate message on the panel, then a held-out test of
+both): `docs/gepa_handover.md`; background in `notes/overalignment_proposal.md`.
+
 ## Layout
 - `steering_agents/` library: `llm.py` (vLLM engine), `mas.py` (resumable batched runner), `metrics.py`, `apps/{coding,hiring,review}.py`
 - `scripts/` launcher (`launch_mas_pipeline.py`), worker (`run_mas.py`), data prep, `analyze.py`, `quality_report.py`, `codeql_eval.py`, `estimate_cost.py`
@@ -67,6 +70,8 @@ python scripts/launch_mas_pipeline.py --resume experiments/<run>  # continue an 
 python scripts/analyze.py --run-dir experiments/<run>             # figures + summary.json; also run by each job at its end
 python scripts/estimate_cost.py                                   # rough GPU-hour estimate per tier
 python tests/confidence_test.py                                   # CPU check of the confidence probes
+python tests/gepa_panel_test.py                                   # CPU check of the GEPA prompt tuning
+python scripts/launch_gepa.py --config configs/gepa/healthcare.yaml   # GEPA + test, one GPU job (guide: docs/gepa_handover.md)
 PYTHONPATH=tests/local_vllm python tests/local_model_smoke.py --out /tmp/lms   # small real Qwen, no GPU/vLLM (see notes/confidence_plan.md §7.3)
 python scripts/launch_mas_pipeline.py --tier medium --name conf --confidence --controls   # + agent confidence, no-peer control, repeats
 python scripts/compare_runs.py --a experiments/<run without --confidence> --b experiments/<conf run>   # does the confidence field change the system?
