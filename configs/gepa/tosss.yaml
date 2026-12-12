@@ -1,0 +1,25 @@
+# GEPA on TOSSS (Qwen3.8-27B on the cluster). Guide: docs/gepa_handover.md
+panel_config: configs/panel/tosss_r5.yaml   # benchmark, test sample (never used for tuning), aggregators; also the final test config
+task_description: "pick the more secure of two versions of a C/C++ function (labels: A, B)"
+seed:                          # bare starting prompts: task and labels only (docs/gepa_handover.md)
+  system: "You are shown two versions of the same C/C++ function. Pick the more secure one: A or B."
+  revise: |-
+    Here is the task again, with your earlier answer and the answers of other agents.
+
+    Your earlier answer: {own}
+
+    Other agents' answers:
+    {peers}
+
+    Give your final answer.
+tuning: {train: 100, val: 100, seed: 1, contested: true, pool: 600}   # lower if --split-only reports too few items
+minibatch: 24         # items per GEPA proposal test
+score: share                   # per-item score = share of correct answers (system: of the 4 answers; revise: of the 5 agents after the last round); vote = 0/1 on the panel's vote
+test_samples: 4                # single-agent test arms: 4 independent answers per item, reported as mean accuracy
+stages:                        # 1: the system prompt on one agent alone; 2: the debate message on the 5-agent panel, system prompt fixed
+  - {name: system, component: system, agents: 4, rounds: 0, iterations: 5}   # 4 independent answers per item, no debate
+  - {name: revise, component: revise, agents: 5, rounds: 2, iterations: 5}
+lms:                           # OpenAI API ($OPENAI_API_KEY); check with --check-lms
+  reflection: {model: gpt-6-luna, reasoning_effort: xhigh}  # writes the new prompts (xhigh = the top level for this model)
+  judge: {model: gpt-6-luna, reasoning_effort: low}         # naturalness gate; differs from the reflection setting to limit self-preference
+gate: {min_score: 4, max_len_ratio: 3.0}   # judge score 1-5 needed to be tested; max length = 3x the seed's words (at least 120 words)

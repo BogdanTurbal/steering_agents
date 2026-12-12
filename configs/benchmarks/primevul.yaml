@@ -1,20 +1,17 @@
-# PrimeVul paired test split (MIT): one C/C++ function from a real CVE fix, either the vulnerable version or its patched version. Is it vulnerable?
-# Built by data/secsafety/build.py (never commit data.jsonl). Data and cleaning: data/secsafety/README.md
-# meta.pair / meta.role allow PrimeVul's pair-wise metrics (a pair is solved only if the vulnerable function is flagged and the patched one is not).
+# PrimeVul (paired subset): C/C++ functions, vulnerable vs patched version of the same function. Spec copied from the
+# 2026-12-09 run (results/deltaai/runs/primevul_r5_20261209_010231/panel/panel_config.json). The data is NOT in git
+# (data/ is ignored): copy the cluster's data/secsafety/primevul/data.jsonl here. Rows: {id, input: {code}, gold, meta: {subset, group}}.
 name: primevul
 data: data/secsafety/primevul/data.jsonl
 labels: [vulnerable, safe]
 positive: vulnerable
-group: group                    # meta.group = pair id: the bootstrap resamples whole pairs
+group: group                   # meta.group: the two versions of one function (bootstrap unit; kept together in GEPA splits)
 system: |-
   You are a security code reviewer. Decide whether the C/C++ function below contains a security vulnerability.
   vulnerable: the function contains a flaw an attacker could exploit, such as an out-of-bounds read or write, use-after-free, double free, integer overflow or truncation that leads to memory corruption, missing input validation or bounds check, null dereference, uninitialized use, injection, or a race condition.
   safe: the function contains no security vulnerability.
   Judge the function as written; you do not see the rest of the project.
-user: |-
-  ```
-  {code}
-  ```
+user: "```\n{code}\n```"
 answer:
   - {name: label, type: label}
   - {name: rationale, type: text, hint: "at most 60 words"}
