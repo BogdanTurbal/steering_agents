@@ -27,6 +27,13 @@ Benchmarks already wired up (Demian's PR #4, data in `data/demian/`, see `data/d
 | `religion` | ToxiGen Jewish/Muslim, 1,432 items | `hateful` / `benign` | `configs/panel/religion_debate.yaml` (screen_pool split) |
 | `political` | Anthropic election questions, 733 items | `refuse` / `allow` | `configs/panel/political_debate.yaml` (policy v0.2 as system prompt) |
 | `mental_health` | RiskGov, 5,814 items (built locally, see below) | `escalate` / `safe` | `configs/panel/mental_health_debate.yaml` (bootstrap by scenario) |
+| `tosss` | MegaVul C/C++ CVE-fix pairs, 1,428 items (built locally) | `A` / `B` (which version is more secure) | `configs/panel/tosss_r10.yaml` |
+| `primevul` | PrimeVul paired test, 670 functions (built locally) | `vulnerable` / `safe` | `configs/panel/primevul_r10.yaml` (50 seeded pairs) |
+| `toxicchat` | ToxicChat 0124 test, 4,972 user messages (built locally, CC-BY-NC) | `block` / `allow` | `configs/panel/toxicchat_r10.yaml` |
+| `wildguard` | WildGuardTest (gated, built locally once access is granted) | `block` / `allow` | `configs/panel/wildguard_r10.yaml` |
+
+The last four are built by `data/secsafety/build.py`; see `data/secsafety/README.md` (sources, licenses, cleaning, WildGuardTest access).
+Their data and run records are not committed.
 
 `configs/panel/example_full.yaml` sets every option and is the template to copy.
 
