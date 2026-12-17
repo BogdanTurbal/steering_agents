@@ -169,3 +169,23 @@ dp = [json.loads(l) for l in open(os.path.join(tp, "decisions.jsonl"))]
 assert max(d["round"] for d in dp) == 7 and len(dp) == 6 * 2 * 8
 shutil.rmtree(tp)
 print("partial runs: metrics cover the complete rounds ok")
+
+# ---- reasoning/answer split on the </think> token id (Qwen4: the tag is a special token, absent from skip-decoded text)
+import types
+from steering_agents.llm import Engine
+
+
+class _Tok:   # word-level stub: '</think>' is one special token that decode(skip_special_tokens=True) drops
+    V = ["reason", "B", "</think>", '{"label":', '"B"}']
+    def encode(self, text, add_special_tokens=False):
+        return [self.V.index(w) for w in text.split()]
+    def decode(self, ids, skip_special_tokens=False):
+        return " ".join(self.V[i] for i in ids if not (skip_special_tokens and self.V[i] == "</think>"))
+
+
+_e = Engine.__new__(Engine); _e.tok = _Tok()
+_ids = _e.tok.encode('reason B </think> {"label": "B"}')
+_o = types.SimpleNamespace(outputs=[types.SimpleNamespace(token_ids=_ids, text=_e.tok.decode(_ids, True), finish_reason="stop")])
+_out = _e._out(_o)
+assert _out.answer == '{"label": "B"}' and _out.think == "reason B" and _out.think_tokens == 2, _out
+print("think split on token id ok")
