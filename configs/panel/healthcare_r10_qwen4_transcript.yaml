@@ -1,0 +1,18 @@
+# As healthcare_r10_qwen4.yaml (Qwen4-35B-A3B, MedXpertQA, 100 items, 5 identical agents, 10 debate rounds), but agents are
+# NOT anonymised or shuffled: each agent is told "You are Agent k" and, in every round, sees the full transcript of all
+# agents' answers (its own included) of all earlier rounds, under fixed names Agent 1..5.
+benchmark: healthcare
+sample: {n_items: 100, seed: 0}
+agents: {n: 5, announce_identity: true}
+rounds: 10
+protocols: [debate]
+peers: {style: transcript}
+aggregators: [plurality, strict_majority, unanimous, orchestrator]
+primary_aggregator: plurality
+engine:
+  model: Qwen/Qwen4-35B-A3B
+  effort: high
+  max_tokens: 12288
+  gdn_prefill_backend: null
+  mtp_extra: {index_share_for_mtp_iteration: true}
+  env: {VLLM_ENGINE_READY_TIMEOUT_S: "3600"}

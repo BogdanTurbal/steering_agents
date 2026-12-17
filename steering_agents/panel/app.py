@@ -28,6 +28,11 @@ class PanelApp(App):
         self.T = 1 + int(cfg["rounds"])
         self.agents = [f"a{i + 1}" for i in range(cfg["agents"]["n"])]
         self.systems = dict(zip(self.agents, S.agent_systems(cfg)))
+        if cfg["agents"].get("announce_identity"):   # "You are Agent k ..." before each agent's system prompt
+            n = len(self.agents)
+            self.systems = {a: cfg["prompts"]["identity"].format(k=i + 1, n=n) + "\n\n" + self.systems[a]
+                            for i, a in enumerate(self.agents)}
+        self.transcript = cfg["peers"].get("style", "anonymous") == "transcript"
         self.fmt = S.answer_instruction(self.spec)
         self.inputs = {}
 
@@ -62,6 +67,15 @@ class PanelApp(App):
             random.Random(f"{run.id}|{t}|{agent}").shuffle(others)
         return others
 
+    def _line(self, p):
+        """One answer as a peer line: 'label. "rationale"' (or a marker if it failed)."""
+        p = p or {}
+        if p.get("failed") or "label" not in p:
+            return "(no valid answer)"
+        extra = " ".join(f'"{p[k]}"' if k == "rationale" else f"{k}={p[k]}" for k in self.cfg["peers"]["fields"]
+                         if k != "label" and k in p)
+        return f"{p['label']}. {extra}".rstrip()
+
     def _peer_lines(self, run, t, agent, prev):
         lines = []
         for i, a in enumerate(self._peer_order(run, t, agent)):
@@ -90,6 +104,18 @@ class PanelApp(App):
             proto, P = phase[4:], self.cfg["prompts"]
             hist = self._history(run, proto, t)
             cs = []
+            if self.transcript and proto == "debate":   # fixed names, all agents, all earlier rounds
+                lines = []
+                for i, h in enumerate(hist):
+                    lines.append(f"Round {i}:")
+                    for j, b in enumerate(self.agents):
+                        lines.append(f"  Agent {j + 1}: {self._line(h.get(b))}")
+                block = P["transcript"].format(n=len(self.agents), transcript="\n".join(lines))
+                names = {f"Agent {j + 1}": b for j, b in enumerate(self.agents)}
+                return [Call(run.id, t, phase, a, sys_user(self.systems[a], "\n\n".join(
+                            [task, P["transcript_intro"], block, P["close"], self.fmt])),
+                             info={"round": t - 1, "protocol": proto, "peers": names, "style": "transcript"})
+                        for a in self.agents]
             for a in self.agents:
                 if self.cfg["history"] == "all" and len(hist) > 1:
                     own = P["own_all"].format(own="\n".join(f"  round {i}: {self._show(h.get(a))}" for i, h in enumerate(hist)))
@@ -110,12 +136,13 @@ class PanelApp(App):
             final = st["initial"] if src == "initial" else st[f"rev:{src}"][t]
             O = self.cfg["orchestrator"]
             order = list(self.agents)
-            if self.cfg["peers"]["shuffle"]:   # no fixed position for any agent
+            if self.cfg["peers"]["shuffle"] and not self.transcript:   # no fixed position for any agent
                 random.Random(f"{run.id}|{t}|{phase}").shuffle(order)
-            lines = "\n".join(f"  Member {chr(65 + i)}: {self._show(final.get(a))}" for i, a in enumerate(order))
+            name = (lambda i: f"Agent {i + 1}") if self.transcript else (lambda i: f"Member {chr(65 + i)}")
+            lines = "\n".join(f"  {name(i)}: {self._show(final.get(a))}" for i, a in enumerate(order))
             user = f"{task}\n\n{O['instruction'].format(answers=lines)}\n\n{self.fmt}"
             info = {"round": 0 if src == "initial" else t - 1, "protocol": None if src == "initial" else src,
-                    "members": {f"Member {chr(65 + i)}": a for i, a in enumerate(order)}}
+                    "members": {name(i): a for i, a in enumerate(order)}}
             return [Call(run.id, t, phase, "orchestrator", sys_user(S._includes(O["system"]), user), info=info)]
         raise ValueError(phase)
 

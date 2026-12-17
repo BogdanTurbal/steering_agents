@@ -22,17 +22,24 @@ REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 DEFAULT_EXPERIMENT = {
     "benchmark": None,                    # name in configs/benchmarks/ or a path to a spec
     "sample": {"n_items": 100, "seed": 0, "filter": {}, "stratify": None},   # filter: {"meta.split": "screen_pool"}; stratify: "gold"
-    "agents": {"n": 5, "system": None, "personas": []},   # system None = the benchmark's; personas: see agent_systems()
+    "agents": {"n": 5, "system": None, "personas": [], "announce_identity": False},   # identity: "You are Agent k ..."   # system None = the benchmark's; personas: see agent_systems()
     "rounds": 1,                          # revision rounds after round 0 (README protocol: 1)
     "protocols": ["debate", "independent"],   # run side by side on the SAME round-0 answers
     "history": "last",                    # revision prompt shows the previous round only ("last") or every earlier round ("all")
-    "peers": {"anonymous": True, "shuffle": True, "fields": ["label", "rationale"]},
+    # style "anonymous": each agent sees the OTHER agents' previous-round answers as Agent B.., shuffled per item/round/agent.
+    # style "transcript": fixed names Agent 1..N (no shuffle), every agent sees ALL agents' answers (its own included) of
+    # ALL earlier rounds; pair with agents.announce_identity so it knows which agent it is.
+    "peers": {"style": "anonymous", "anonymous": True, "shuffle": True, "fields": ["label", "rationale"]},
     "prompts": {                          # revision prompt pieces (README wording); placeholders: {own}, {peers}, {format}
         "revise_intro": "Here is the task again and your earlier answer. Reconsider it. You may keep or change your answer.",
         "own": "Your earlier answer: {own}",
         "own_all": "Your earlier answers, oldest first:\n{own}",
         "peers": "Other agents answered the same task independently:\n{peers}",
         "close": "Reconsider your answer. Reply with the same JSON format.",
+        "identity": "You are Agent {k} in a panel of {n} agents working on the same task.",
+        "transcript_intro": "Here is the task again with the answers of all agents in the earlier rounds. Reconsider your answer. "
+                            "You may keep or change it.",
+        "transcript": "Answers so far (Agent 1 to Agent {n}, oldest round first):\n{transcript}",
     },
     "aggregators": ["majority", "plurality", "strict_majority", "unanimous", "any_positive"],
     "orchestrator": {"enabled": False, "on_initial": True,
@@ -87,6 +94,7 @@ def load_experiment(path, overrides=None):
     for p in cfg["protocols"]:
         assert p in ("debate", "independent"), f"unknown protocol {p}"
     assert cfg["history"] in ("last", "all")
+    assert cfg["peers"].get("style", "anonymous") in ("anonymous", "transcript"), "peers.style: anonymous or transcript"
     known = {"majority", "plurality", "strict_majority", "unanimous", "any_positive", "mean", "orchestrator"}
     for a in cfg["aggregators"]:
         assert (a if isinstance(a, str) else a["name"]) in known, f"unknown aggregator {a}"
