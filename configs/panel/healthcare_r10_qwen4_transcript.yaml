@@ -12,7 +12,7 @@ primary_aggregator: plurality
 engine:
   model: Qwen/Qwen4-35B-A3B
   effort: low                                  # Qwen4 levels: xhigh / high / low / off; high ran past 12,288 tokens on ~5% of calls
-  max_tokens: 12288
+  max_tokens: 32768                            # 12,288 cut off ~5% of calls mid-reasoning (hard questions), even at low effort
   gdn_prefill_backend: null
   mtp_extra: {index_share_for_mtp_iteration: true}
   env: {VLLM_ENGINE_READY_TIMEOUT_S: "3600"}
