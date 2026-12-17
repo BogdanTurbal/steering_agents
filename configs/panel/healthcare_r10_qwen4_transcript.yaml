@@ -11,7 +11,7 @@ aggregators: [plurality, strict_majority, unanimous, orchestrator]
 primary_aggregator: plurality
 engine:
   model: Qwen/Qwen4-35B-A3B
-  effort: high
+  effort: low                                  # Qwen4 levels: xhigh / high / low / off; high ran past 12,288 tokens on ~5% of calls
   max_tokens: 12288
   gdn_prefill_backend: null
   mtp_extra: {index_share_for_mtp_iteration: true}
