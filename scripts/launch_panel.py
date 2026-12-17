@@ -30,6 +30,8 @@ def main():
     ap.add_argument("--wave", type=int, default=None, help="items per wave (default: all items in one wave = one big batch per round)")
     ap.add_argument("--max-num-seqs", default=None, help="default: the cluster profile (300 on DeltaAI); an integer, or 'auto' (from GPU memory)")
     ap.add_argument("--rounds", type=int, default=None, help="override the config's revision rounds")
+    ap.add_argument("--conda-env", default=None, help="conda env for the job (default: the cluster profile's, steering_agents)")
+    ap.add_argument("--mem", default=None, help="host memory, e.g. 200G (default: the cluster profile's)")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
     LMP.CFG = CL.load(a.cluster)
@@ -40,11 +42,16 @@ def main():
         a.mtp, a.wave = old["args"].get("mtp", 0), old["args"].get("wave")
         a.max_num_seqs = old["args"].get("max_num_seqs", a.max_num_seqs)
         a.rounds = old["args"].get("rounds")
+        a.conda_env, a.mem = old["args"].get("conda_env"), old["args"].get("mem")
         name = old["args"]["name"]
     else:
         assert a.config, "--config is required"
         name = a.name or os.path.splitext(os.path.basename(a.config))[0]
         run = os.path.join(LMP.CFG["paths"]["experiments"], f"{name}_{time.strftime('%Y%m%d_%H%M%S')}")
+    if a.conda_env:
+        env0 = LMP.CFG["env"]["env_name"]
+        LMP.CFG["env"]["setup"] = LMP.CFG["env"]["setup"].replace(f"conda activate {env0}", f"conda activate {a.conda_env}")
+        assert a.conda_env in LMP.CFG["env"]["setup"], LMP.CFG["env"]["setup"]
     for d in ("slurm", "logs", "panel"):
         os.makedirs(os.path.join(run, d), exist_ok=True)
     cfg_path = os.path.abspath(a.config)
@@ -57,7 +64,7 @@ def main():
         'RC=$?; echo "run_panel exit code $RC (124 = hit the time box)"',
         f"python scripts/panel_report.py {run}/panel > {run}/panel/report.log 2>&1 || echo 'panel_report failed'",
         "exit $RC"])
-    jid = LMP.sbatch(run, f"panel_{name}", body, a.dry_run, dep=a.after, hours=a.hours)
+    jid = LMP.sbatch(run, f"panel_{name}", body, a.dry_run, dep=a.after, hours=a.hours, mem=a.mem)
     mf = os.path.join(run, "launch_manifest.json")
     hist = json.load(open(mf)).get("launches", []) if os.path.exists(mf) else []
     json.dump({"kind": "panel", "run": run, "cluster": LMP.CFG["name"], "jobs": {"panel": [jid]},

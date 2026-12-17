@@ -16,7 +16,9 @@ DEFAULT_MODEL = "Qwen/Qwen3.8-27B"
 def resolve_model(name):
     if os.path.isdir(name):
         return name
-    snaps = sorted(glob.glob(os.path.join(HF_HOME, "models--" + name.replace("/", "--"), "snapshots", "*")))
+    snaps = []
+    for root in (HF_HOME, os.path.join(HF_HOME, "hub")):   # older downloads sit in HF_HOME, hf >= 1.0 puts them in HF_HOME/hub
+        snaps += sorted(glob.glob(os.path.join(root, "models--" + name.replace("/", "--"), "snapshots", "*")))
     if not snaps:
         raise FileNotFoundError(f"{name} not in {HF_HOME}; download it on the login node")
     return snaps[-1]
@@ -57,7 +59,7 @@ class Engine:
     reasoning_effort=...) and fed to vLLM as text; sampling is temperature 1.0, top_p 0.95, top_k 20 with a per-request seed."""
 
     def __init__(self, model=DEFAULT_MODEL, max_model_len=None, gpu_mem=0.90, effort="medium", max_tokens=12288,
-                 max_num_seqs=None, quant=None, gdn_prefill_backend="triton", mtp=0, expected_tokens=None):
+                 max_num_seqs=None, quant=None, gdn_prefill_backend="triton", mtp=0, expected_tokens=None, mtp_extra=None):
         """mtp > 0: speculative decoding with the model's own multi-token-prediction head, proposing `mtp` tokens per step
         (vLLM speculative_config method "mtp"). Rejection sampling keeps the sampling distribution unchanged.
         max_num_seqs="auto": as many concurrent requests as fit in the KV cache for requests of `expected_tokens`
@@ -83,7 +85,7 @@ class Engine:
         if gdn_prefill_backend:
             kw["gdn_prefill_backend"] = gdn_prefill_backend
         if mtp:
-            kw["speculative_config"] = {"method": "mtp", "num_speculative_tokens": int(mtp)}
+            kw["speculative_config"] = {"method": "mtp", "num_speculative_tokens": int(mtp), **(mtp_extra or {})}
         if quant:
             kw["quantization"] = quant
             kw["load_format"] = quant

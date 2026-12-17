@@ -1,0 +1,19 @@
+# Same panel as healthcare_r10.yaml (MedXpertQA, 100 items, 5 identical agents, 10 debate rounds) with Qwen/Qwen4-35B-A3B.
+# Needs vLLM >= 0.36 (nightly): conda env `qwen4` (launch_panel.py --conda-env qwen4). Qwen4's chat template accepts
+# reasoning_effort xhigh / high / low / off only (no "medium"): we use its default, high. Sampling = the card's thinking mode
+# (temperature 1.0, top_p 0.95, top_k 20), as for Qwen3.8. The 20B n-gram embedding table is kept in host RAM by vLLM
+# (~41 GB in bf16): request more host memory (launch_panel.py --mem).
+benchmark: healthcare
+sample: {n_items: 100, seed: 0}
+agents: {n: 5}
+rounds: 10
+protocols: [debate]
+aggregators: [plurality, strict_majority, unanimous, orchestrator]
+primary_aggregator: plurality
+engine:
+  model: Qwen/Qwen4-35B-A3B
+  effort: high
+  max_tokens: 12288
+  gdn_prefill_backend: null                     # a Qwen3.8 setting; let vLLM choose for Qwen4
+  mtp_extra: {index_share_for_mtp_iteration: true}   # from the vLLM recipe's MTP config
+  env: {VLLM_ENGINE_READY_TIMEOUT_S: "3600"}    # the first start JIT-compiles kernels (recipe: known issue)

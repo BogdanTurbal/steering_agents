@@ -17,6 +17,29 @@ from steering_agents.panel import spec as S
 from steering_agents.panel.app import PanelApp
 
 
+def _allowed_seqs():
+    """The 'lower max_num_seqs to at most N' number from vLLM's last start error, read from this process's stderr file."""
+    import re
+    try:
+        path = os.readlink("/proc/self/fd/2")
+        with open(path, errors="replace") as f:
+            f.seek(max(0, os.path.getsize(path) - 200_000))
+            hits = re.findall(r"max_num_seqs to at most (\d+)", f.read())
+        return int(hits[-1]) if hits else None
+    except Exception:
+        return None
+
+
+def _free_gpu():
+    import gc
+    gc.collect()
+    try:
+        import torch
+        torch.cuda.empty_cache()
+    except Exception:
+        pass
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", required=True, help="experiment config (configs/panel/*.yaml)")
@@ -56,8 +79,10 @@ def main():
         from steering_agents.panel.fake import FakePanelEngine
         eng = FakePanelEngine(cfg["benchmark_spec"])
     else:
-        from steering_agents.llm import Engine, resolve_model
         e = cfg["engine"]
+        for k, v in (e.get("env") or {}).items():   # model-specific environment (e.g. VLLM_ENGINE_READY_TIMEOUT_S)
+            os.environ[k] = str(v)
+        from steering_agents.llm import Engine, resolve_model
         mns, expected = a.max_num_seqs, None
         if mns == "auto":   # measure the prompts: round-0 prompts + room for the peers' answers shown in revision rounds
             from transformers import AutoTokenizer
@@ -72,26 +97,38 @@ def main():
                   f"+ generation {a.expected_gen} = {expected}", flush=True)
         elif mns is not None:
             mns = int(mns)
-        mk = lambda mtp: Engine(e.get("model", "Qwen/Qwen3.8-27B"), max_model_len=a.max_model_len, effort=e.get("effort", "medium"),
-                                max_tokens=e.get("max_tokens", 12288), max_num_seqs=mns, mtp=mtp, expected_tokens=expected)
-        mtp_used = a.mtp
-        try:
-            eng = mk(a.mtp)
-        except Exception as ex:
-            if not (a.mtp and a.mtp_fallback):
-                raise
-            print(f"WARNING: engine failed to start with MTP={a.mtp} ({ex!r}); starting WITHOUT speculative decoding", flush=True)
-            mtp_used = 0
-            import gc
-            gc.collect()
-            try:
-                import torch
-                torch.cuda.empty_cache()
-            except Exception:
-                pass
-            eng = mk(0)
-        json.dump({"mtp_requested": a.mtp, "mtp_used": mtp_used, "max_model_len": a.max_model_len, "max_num_seqs": eng.max_num_seqs,
-                   "max_num_seqs_arg": a.max_num_seqs, "memory_plan": eng.mem_plan, "vllm_kv_blocks": eng.num_gpu_blocks},
+        mk = lambda mtp, seqs: Engine(e.get("model", "Qwen/Qwen3.8-27B"), max_model_len=a.max_model_len,
+                                      effort=e.get("effort", "medium"), max_tokens=e.get("max_tokens", 12288), max_num_seqs=seqs,
+                                      mtp=mtp, expected_tokens=expected, mtp_extra=e.get("mtp_extra"),
+                                      gdn_prefill_backend=e.get("gdn_prefill_backend", "triton"))
+        # MTP ladder: the requested value, then 2, then none (with --mtp-fallback). If vLLM refuses max_num_seqs for lack of
+        # cache memory, its error (in this job's stderr log) names the allowed maximum: retry once with it.
+        ladder = [a.mtp] + ([x for x in (2, 0) if x < a.mtp] if a.mtp_fallback else [])
+        attempts, eng, mtp_used = [], None, None
+        for mtp in ladder:
+            seqs = mns
+            for _ in range(2):
+                try:
+                    eng = mk(mtp, seqs)
+                    mtp_used = mtp
+                    break
+                except Exception as ex:
+                    allowed = _allowed_seqs()
+                    attempts.append({"mtp": mtp, "max_num_seqs": seqs, "error": repr(ex)[:300], "vllm_allows": allowed})
+                    print(f"WARNING: engine failed to start with MTP={mtp}, max_num_seqs={seqs}: {ex!r}"
+                          + (f"; vLLM allows at most {allowed} sequences" if allowed else ""), flush=True)
+                    _free_gpu()
+                    if allowed and (seqs is None or seqs == "auto" or allowed < int(seqs)):
+                        seqs = allowed
+                        continue
+                    break
+            if eng is not None:
+                break
+        if eng is None:
+            raise SystemExit(f"engine failed to start: {attempts}")
+        json.dump({"model": e.get("model"), "effort": e.get("effort"), "mtp_requested": a.mtp, "mtp_used": mtp_used,
+                   "max_model_len": a.max_model_len, "max_num_seqs": eng.max_num_seqs, "max_num_seqs_arg": a.max_num_seqs,
+                   "memory_plan": eng.mem_plan, "vllm_kv_blocks": eng.num_gpu_blocks, "failed_attempts": attempts},
                   open(os.path.join(a.out_dir, "engine.json"), "w"))
         print(f"engine ready, MTP {mtp_used}, max_num_seqs {eng.max_num_seqs}", flush=True)
     t0 = time.time()
