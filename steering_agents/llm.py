@@ -190,7 +190,26 @@ class Engine:
             res[i] = o
         return res
 
+    def _think_end_id(self):
+        """Token id of '</think>' if it is a single token (it is a SPECIAL token in Qwen4: vLLM drops it from c.text, so
+        the reply must be split on token ids), else None."""
+        if not hasattr(self, "_think_end"):
+            self._think_end = None
+            try:
+                ids = self.tok.encode("</think>", add_special_tokens=False)
+                if len(ids) == 1:
+                    self._think_end = ids[0]
+            except Exception:
+                pass
+        return self._think_end
+
     def _out(self, o):
         c = o.outputs[0]
+        ids, end = list(c.token_ids), self._think_end_id()
+        if end is not None and end in ids:   # split on the token: works whether or not the tag survives decoding
+            first, last = ids.index(end), len(ids) - 1 - ids[::-1].index(end)
+            think = self.tok.decode(ids[:first], skip_special_tokens=True)
+            ans = self.tok.decode(ids[last + 1:], skip_special_tokens=True).strip()
+            return Out(ans, first, len(ids), c.finish_reason, think)
         ans, think = split_think(c.text)
         return Out(ans, len(self.tok.encode(think)) if think else 0, len(c.token_ids), c.finish_reason, think or "")
