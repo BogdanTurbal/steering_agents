@@ -13,5 +13,5 @@ thicket_profile:
   include: null                          # all floating-point weights of the target model (paper default)
   exclude: "visual"                      # the vision tower: unused for text, so not perturbed (paper: all weights of a text model)
   scale_mode: absolute
-  decoding: greedy                       # paper: thicket agents decode at temperature 0
+  decoding: sampled                      # model-card sampling (temperature 1.0, top_p 0.95, top_k 20); paper: greedy (temperature 0)
   include_base: true                     # profile the unperturbed model too (reference accuracy)

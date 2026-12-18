@@ -33,6 +33,7 @@ def main():
     ap.add_argument("--conda-env", default=None, help="conda env for the job (default: the cluster profile's, steering_agents)")
     ap.add_argument("--mem", default=None, help="host memory, e.g. 200G (default: the cluster profile's)")
     ap.add_argument("--thicket-profile", default=None, help="thicket configs: profile directory from launch_thicket_profile.py")
+    ap.add_argument("--after-any", action="store_true", help="start after the --after jobs END (any state), e.g. profiling shards that may hit their time box")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
     LMP.CFG = CL.load(a.cluster)
@@ -66,7 +67,8 @@ def main():
         'RC=$?; echo "run_panel exit code $RC (124 = hit the time box)"',
         f"python scripts/panel_report.py {run}/panel > {run}/panel/report.log 2>&1 || echo 'panel_report failed'",
         "exit $RC"])
-    jid = LMP.sbatch(run, f"panel_{name}", body, a.dry_run, dep=a.after, hours=a.hours, mem=a.mem)
+    jid = LMP.sbatch(run, f"panel_{name}", body, a.dry_run, dep=a.after, hours=a.hours, mem=a.mem,
+                     kind="afterany" if a.after_any else "afterok")
     mf = os.path.join(run, "launch_manifest.json")
     hist = json.load(open(mf)).get("launches", []) if os.path.exists(mf) else []
     json.dump({"kind": "panel", "run": run, "cluster": LMP.CFG["name"], "jobs": {"panel": [jid]},

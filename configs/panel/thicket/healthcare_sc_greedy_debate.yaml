@@ -2,7 +2,7 @@
 # Profile from scripts/launch_thicket_profile.py; pass it with launch_panel.py --thicket-profile <run>/profile.
 agents:
   n: 4
-  thicket: {method: sc_greedy, k: 4, decoding: greedy}   # agents decode greedily (paper); judge = base model
+  thicket: {method: sc_greedy, k: 4, decoding: sampled}   # agents use model-card sampling (paper: greedy); judge = base model
 benchmark: healthcare
 sample: {n_items: 100, seed: 0}
 rounds: 5                                # paper: K = 4 agents, T = 5 rounds; Table 1 reads round 3, other tables round 5
@@ -19,7 +19,7 @@ primary_aggregator: vote_then_judge
 # tie-break judge (paper: the UNPERTURBED base model, deterministic, sees the final candidates; used only on ties)
 orchestrator:
   on_initial: false
-  sampling: {temperature: 0.0}
+  sampling: null                         # model-card sampling (paper: greedy judge)
   system: "You are a physician taking a medical licensing exam. Choose the single best answer."
   instruction: "The candidate answers below are tied. Review them and verify which answer is best supported. In the rationale, write a short verification note explaining the decisive evidence.\n{answers}"
 engine: {model: Qwen/Qwen3.8-27B, effort: medium, max_tokens: 12288}

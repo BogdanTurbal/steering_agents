@@ -213,7 +213,7 @@ _pt2 = Perturber(_m, include=r"^0\.")                  # include / exclude filte
 assert {n for n, _ in _pt2.params} == {"0.weight", "0.bias"}
 print("thicket perturber ok")
 
-from steering_agents.mas import Runner
+from steering_agents.mas import Runner, Call
 from steering_agents.panel.fake import FakePanelEngine
 from steering_agents.panel.thicket_select import select
 _pool = [{"candidate_id": f"c{i}", "seed": 1000 + i, "sigma": 0.001, "score": 0.3 + 0.01 * i,
@@ -221,7 +221,8 @@ _pool = [{"candidate_id": f"c{i}", "seed": 1000 + i, "sigma": 0.001, "score": 0.
                           for j in range(30)]} for i in range(10)]
 _soc = select(_pool, "ac_greedy", 3)
 _cfg = S.load_experiment(os.path.join(ROOT, "configs", "panel", "thicket", "healthcare_ac_greedy_debate.yaml"),
-                         {"sample": {"n_items": 6}, "rounds": 2, "agents": {"n": 3, "thicket": {"members": _soc["members"]}}})
+                         {"sample": {"n_items": 6}, "rounds": 2, "orchestrator": {"sampling": {"temperature": 0.0}},
+                          "agents": {"n": 3, "thicket": {"members": _soc["members"], "decoding": "greedy"}}})
 
 
 class _RecEngine(FakePanelEngine):   # records the sampling each request got, per active weights
@@ -240,7 +241,12 @@ Runner(_app, _eng, _td, wave=100, log=lambda m: None).run(_app.runs(6, 1, 0))
 _seeds = [m["seed"] for m in _soc["members"]]
 _agents_seen = [s for s in _eng.switches if s is not None]
 assert [k[0] for k in _agents_seen] == _seeds * 3, _eng.switches          # 3 agent phases (initial + 2 rounds), one switch per agent
-assert all(s[2] == {"temperature": 0.0} for s in _eng.seen)                # thicket agents greedy, judge greedy (config)
+assert all(s[2] == {"temperature": 0.0} for s in _eng.seen)                # greedy agents and judge when configured
+_cfg_s = S.load_experiment(os.path.join(ROOT, "configs", "panel", "thicket", "healthcare_ac_greedy_debate.yaml"),
+                           {"agents": {"n": 3, "thicket": {"members": _soc["members"]}}})
+_app_s = PanelApp(_cfg_s)
+assert _app_s.sampling(Call("x", 1, "initial", "a1", [])) is None          # shipped configs: model-card sampling
+assert _app_s.sampling(Call("x", 6, "orch:debate", "orchestrator", [])) is None
 assert _eng.seen[-1][0] is None and _eng.seen[-1][1] == 6                   # judge: base model, one call per item
 _recs = [json.loads(l) for l in open(os.path.join(_td, "records_shard0of1.jsonl"))]
 assert all((r["agent_model"] is None) == (r["agent"] == "orchestrator") for r in _recs)

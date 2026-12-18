@@ -18,7 +18,7 @@ primary_aggregator: vote_then_judge
 # tie-break judge (paper: the UNPERTURBED base model, deterministic, sees the final candidates; used only on ties)
 orchestrator:
   on_initial: false
-  sampling: {temperature: 0.0}
+  sampling: null                         # model-card sampling (paper: greedy judge)
   system: "You are a physician taking a medical licensing exam. Choose the single best answer."
   instruction: "The candidate answers below are tied. Review them and verify which answer is best supported. In the rationale, write a short verification note explaining the decisive evidence.\n{answers}"
 engine: {model: Qwen/Qwen3.8-27B, effort: medium, max_tokens: 12288}
