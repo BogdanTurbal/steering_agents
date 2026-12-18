@@ -1,0 +1,25 @@
+# AC-Greedy Debate (paper method, uses labels): answer-coverage greedy society of 4 thicket agents.
+# Profile from scripts/launch_thicket_profile.py; pass it with launch_panel.py --thicket-profile <run>/profile.
+agents:
+  n: 4
+  thicket: {method: ac_greedy, k: 4, decoding: greedy}   # agents decode greedily (paper); judge = base model
+benchmark: healthcare
+sample: {n_items: 100, seed: 0}
+rounds: 5                                # paper: K = 4 agents, T = 5 rounds; Table 1 reads round 3, other tables round 5
+protocols: [debate]
+history: last
+# the paper's "verify" debate prompt; peers named Peer 1..3 in fixed order (no shuffle, no letters)
+peers: {style: anonymous, shuffle: false, label: "Peer {i}", fields: [label, rationale]}
+prompts:
+  revise_intro: "Here is the question again and your previous answer."
+  peers: "Other assistants answered the same question:\n{peers}"
+  close: "Verify your previous answer against the peer answers above. In the rationale, write a short verification note that identifies the single most important agreement or disagreement that affects correctness. Then give your final answer in the same required format."
+aggregators: [plurality, vote_then_judge, unanimous]
+primary_aggregator: vote_then_judge
+# tie-break judge (paper: the UNPERTURBED base model, deterministic, sees the final candidates; used only on ties)
+orchestrator:
+  on_initial: false
+  sampling: {temperature: 0.0}
+  system: "You are a physician taking a medical licensing exam. Choose the single best answer."
+  instruction: "The candidate answers below are tied. Review them and verify which answer is best supported. In the rationale, write a short verification note explaining the decisive evidence.\n{answers}"
+engine: {model: Qwen/Qwen3.8-27B, effort: medium, max_tokens: 12288}

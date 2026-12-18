@@ -1,0 +1,17 @@
+# Neural-thicket profiling (Zhao et al. 2026, "When Debate Helps"; docs/thicket.md) on healthcare (MedXpertQA), Qwen3.8-27B.
+# The test sample below is the SAME 100 items as the panel runs (seed 0); construction questions are drawn from the rest.
+benchmark: healthcare
+sample: {n_items: 100, seed: 0}          # the test items: excluded from the construction split
+agents: {n: 1}
+engine: {model: Qwen/Qwen3.8-27B, effort: medium, max_tokens: 12288}
+thicket_profile:
+  n_construction: 200                    # paper: 200 training questions (MMLU-Redux: 40 per subject)
+  construction_seed: 1
+  sigmas: [0.0005, 0.001, 0.002]         # paper's three retained scales (absolute noise std)
+  counts_per_sigma: [16, 16, 16]         # 48 candidates (paper: 500 for Qwen3-4B, 300 for OLMo-3-7B; see docs for cost)
+  global_seed: 42
+  include: null                          # all floating-point weights of the target model (paper default)
+  exclude: "visual"                      # the vision tower: unused for text, so not perturbed (paper: all weights of a text model)
+  scale_mode: absolute
+  decoding: greedy                       # paper: thicket agents decode at temperature 0
+  include_base: true                     # profile the unperturbed model too (reference accuracy)

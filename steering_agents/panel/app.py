@@ -33,8 +33,33 @@ class PanelApp(App):
             self.systems = {a: cfg["prompts"]["identity"].format(k=i + 1, n=n) + "\n\n" + self.systems[a]
                             for i, a in enumerate(self.agents)}
         self.transcript = cfg["peers"].get("style", "anonymous") == "transcript"
+        th = cfg["agents"].get("thicket")
+        self.members = None
+        if th:   # neural-thicket agents: a_k runs on society member k's weights (run_panel resolves the society first)
+            self.members = th.get("members") or json.load(open(th["society"]))["members"]
+            assert len(self.members) >= len(self.agents), f"society has {len(self.members)} members for {len(self.agents)} agents"
+            self.members = self.members[:len(self.agents)]
+            self.decoding = th.get("decoding", "greedy")
+        else:   # the Runner groups calls by model only when agent_model is set
+            self.agent_model = None
         self.fmt = S.answer_instruction(self.spec)
         self.inputs = {}
+
+    # ------------------------------------------------------------ models and sampling per call (Runner hooks)
+    def agent_model(self, call):
+        """The weights a call runs on: {"seed", "sigma"} for a thicket agent, None = the base model (also orchestrator)."""
+        if self.members is None or call.agent == "orchestrator":
+            return None
+        m = self.members[self.agents.index(call.agent)]
+        return {"seed": int(m["seed"]), "sigma": float(m["sigma"])}
+
+    def sampling(self, call):
+        """Per-request sampling override (None = the engine default, the model card's thinking-mode setting)."""
+        if call.agent == "orchestrator":
+            return self.cfg["orchestrator"].get("sampling")
+        if self.members is not None and self.decoding == "greedy":
+            return {"temperature": 0.0}
+        return self.cfg["agents"].get("sampling")
 
     # ------------------------------------------------------------ runs and phases
     def runs(self, n_items, n_trials, seed=0):
@@ -67,6 +92,12 @@ class PanelApp(App):
             random.Random(f"{run.id}|{t}|{agent}").shuffle(others)
         return others
 
+    def _peer_name(self, i, a):
+        lab = self.cfg["peers"].get("label")
+        if lab:
+            return lab.format(i=i + 1, letter=LETTERS[i])
+        return f"Agent {LETTERS[i]}" if self.cfg["peers"]["anonymous"] else a
+
     def _line(self, p):
         """One answer as a peer line: 'label. "rationale"' (or a marker if it failed)."""
         p = p or {}
@@ -79,7 +110,7 @@ class PanelApp(App):
     def _peer_lines(self, run, t, agent, prev):
         lines = []
         for i, a in enumerate(self._peer_order(run, t, agent)):
-            who = f"Agent {LETTERS[i]}" if self.cfg["peers"]["anonymous"] else a
+            who = self._peer_name(i, a)
             p = prev.get(a) or {}
             if p.get("failed") or "label" not in p:
                 lines.append(f"  {who}: (no valid answer)")
@@ -126,8 +157,7 @@ class PanelApp(App):
                 if proto == "debate":
                     parts.append(P["peers"].format(peers=self._peer_lines(run, t, a, hist[-1])))
                     # who was shown as which letter, in the order shown (for peer-influence analysis)
-                    info["peers"] = {(f"Agent {LETTERS[i]}" if self.cfg["peers"]["anonymous"] else p): p
-                                     for i, p in enumerate(self._peer_order(run, t, a))}
+                    info["peers"] = {self._peer_name(i, p): p for i, p in enumerate(self._peer_order(run, t, a))}
                 parts += [P["close"], self.fmt]
                 cs.append(Call(run.id, t, phase, a, sys_user(self.systems[a], "\n\n".join(parts)), info=info))
             return cs

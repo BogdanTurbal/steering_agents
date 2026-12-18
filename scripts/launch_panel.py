@@ -32,6 +32,7 @@ def main():
     ap.add_argument("--rounds", type=int, default=None, help="override the config's revision rounds")
     ap.add_argument("--conda-env", default=None, help="conda env for the job (default: the cluster profile's, steering_agents)")
     ap.add_argument("--mem", default=None, help="host memory, e.g. 200G (default: the cluster profile's)")
+    ap.add_argument("--thicket-profile", default=None, help="thicket configs: profile directory from launch_thicket_profile.py")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
     LMP.CFG = CL.load(a.cluster)
@@ -43,6 +44,7 @@ def main():
         a.max_num_seqs = old["args"].get("max_num_seqs", a.max_num_seqs)
         a.rounds = old["args"].get("rounds")
         a.conda_env, a.mem = old["args"].get("conda_env"), old["args"].get("mem")
+        a.thicket_profile = old["args"].get("thicket_profile")
         name = old["args"]["name"]
     else:
         assert a.config, "--config is required"
@@ -60,7 +62,7 @@ def main():
     body = "\n".join([
         f"timeout -s TERM {run_min}m python scripts/run_panel.py --config {cfg_path} --out-dir {run}/panel "
         f"--max-model-len {v['max_model_len']} --max-num-seqs {a.max_num_seqs or v['max_num_seqs']}" + (f" --n-items {a.n_items}" if a.n_items else "")
-        + (f" --mtp {a.mtp} --mtp-fallback" if a.mtp else "") + (f" --wave {a.wave}" if a.wave else "") + (f" --rounds {a.rounds}" if a.rounds else ""),
+        + (f" --mtp {a.mtp} --mtp-fallback" if a.mtp else "") + (f" --wave {a.wave}" if a.wave else "") + (f" --rounds {a.rounds}" if a.rounds else "") + (f" --thicket-profile {os.path.abspath(a.thicket_profile)}" if a.thicket_profile else ""),
         'RC=$?; echo "run_panel exit code $RC (124 = hit the time box)"',
         f"python scripts/panel_report.py {run}/panel > {run}/panel/report.log 2>&1 || echo 'panel_report failed'",
         "exit $RC"])

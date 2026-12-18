@@ -57,6 +57,7 @@ def main():
     ap.add_argument("--expected-gen", type=int, default=2500, help="expected generated tokens per call (reasoning + answer), for auto")
     ap.add_argument("--mtp", type=int, default=0, help="speculative decoding with the model's MTP head: tokens proposed per step (0 = off)")
     ap.add_argument("--mtp-fallback", action="store_true", help="if the engine fails to start with MTP, start it without (logged)")
+    ap.add_argument("--thicket-profile", default=None, help="thicket configs: the profile directory (overrides agents.thicket.profile)")
     ap.add_argument("--no-save-logs", dest="save_logs", action="store_false",
                     help="do NOT store the prompts, the private reasoning and the discarded attempts (stored by default)")
     a = ap.parse_args()
@@ -69,6 +70,23 @@ def main():
         over["agents"] = {"n": a.agents}
     cfg = S.load_experiment(a.config, over)
     os.makedirs(a.out_dir, exist_ok=True)
+    th = cfg["agents"].get("thicket")
+    if th:   # neural-thicket agents: choose the society from the profile now (deterministic) and keep it with the run
+        from steering_agents.panel.thicket_select import load_profiles, select
+        if a.thicket_profile:
+            th["profile"] = a.thicket_profile
+        if not th.get("society") and not th.get("members"):
+            assert th.get("profile") and os.path.exists(th["profile"]), f"thicket profile not found: {th.get('profile')}"
+            soc = select(load_profiles(th["profile"]), th.get("method", "ac_greedy"), int(th.get("k", cfg["agents"]["n"])),
+                         int(th.get("selection_seed", 42)))
+            json.dump(soc, open(os.path.join(a.out_dir, "society.json"), "w"), indent=1)
+            th["members"] = soc["members"]
+            print(f"thicket society: {soc['method']} K={soc['k']} from {soc['pool_size']} candidates, construction proposal hit "
+                  f"{soc['construction_proposal_hit']:.3f}, members {[m['candidate_id'] for m in soc['members']]}", flush=True)
+        meta = os.path.join(th["profile"], "profile_meta.json") if th.get("profile") and os.path.isdir(th["profile"]) else None
+        prof = json.load(open(meta))["thicket_profile"] if meta and os.path.exists(meta) else {}
+        th["perturb"] = {k: th.get(k, prof.get(k)) for k in ("include", "exclude", "scale_mode")}   # same as in profiling
+        cfg["agents"]["n"] = len(th["members"]) if th.get("members") else cfg["agents"]["n"]
     json.dump(dict(cfg, config_path=os.path.abspath(a.config)), open(os.path.join(a.out_dir, "panel_config.json"), "w"), indent=1)
     app = PanelApp(cfg)
     runs = app.runs(cfg["sample"]["n_items"], 1, cfg["sample"]["seed"])
@@ -100,7 +118,8 @@ def main():
         mk = lambda mtp, seqs: Engine(e.get("model", "Qwen/Qwen3.8-27B"), max_model_len=a.max_model_len,
                                       effort=e.get("effort", "medium"), max_tokens=e.get("max_tokens", 12288), max_num_seqs=seqs,
                                       mtp=mtp, expected_tokens=expected, mtp_extra=e.get("mtp_extra"),
-                                      gdn_prefill_backend=e.get("gdn_prefill_backend", "triton"))
+                                      gdn_prefill_backend=e.get("gdn_prefill_backend", "triton"),
+                                      thicket=(th or {}).get("perturb") if th else None)
         # MTP ladder: the requested value, then 2, then none (with --mtp-fallback). If vLLM refuses max_num_seqs for lack of
         # cache memory, its error (in this job's stderr log) names the allowed maximum: retry once with it.
         ladder = [a.mtp] + ([x for x in (2, 0) if x < a.mtp] if a.mtp_fallback else [])

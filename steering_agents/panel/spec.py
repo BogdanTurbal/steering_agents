@@ -22,14 +22,20 @@ REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 DEFAULT_EXPERIMENT = {
     "benchmark": None,                    # name in configs/benchmarks/ or a path to a spec
     "sample": {"n_items": 100, "seed": 0, "filter": {}, "stratify": None},   # filter: {"meta.split": "screen_pool"}; stratify: "gold"
-    "agents": {"n": 5, "system": None, "personas": [], "announce_identity": False},   # identity: "You are Agent k ..."   # system None = the benchmark's; personas: see agent_systems()
+    "agents": {"n": 5, "system": None, "personas": [], "announce_identity": False,   # identity: "You are Agent k ..."
+               "sampling": None,    # per-request sampling override for the agents, e.g. {temperature: 0.7, top_p: 0.95}
+               # neural-thicket agents (docs/thicket.md): agent a_k runs on the weights of society member k.
+               # {profile: <profile dir or .jsonl>, method: ac_greedy|sc_greedy|top_accuracy|random, k: 4, decoding: greedy|sampled}
+               # or {society: <society.json>} (members already selected)
+               "thicket": None},   # system None = the benchmark's; personas: see agent_systems()
     "rounds": 1,                          # revision rounds after round 0 (README protocol: 1)
     "protocols": ["debate", "independent"],   # run side by side on the SAME round-0 answers
     "history": "last",                    # revision prompt shows the previous round only ("last") or every earlier round ("all")
     # style "anonymous": each agent sees the OTHER agents' previous-round answers as Agent B.., shuffled per item/round/agent.
     # style "transcript": fixed names Agent 1..N (no shuffle), every agent sees ALL agents' answers (its own included) of
     # ALL earlier rounds; pair with agents.announce_identity so it knows which agent it is.
-    "peers": {"style": "anonymous", "anonymous": True, "shuffle": True, "fields": ["label", "rationale"]},
+    # label: how a peer is named in the prompt, {i} = 1-based position shown, {letter} = B, C, ... (default "Agent {letter}")
+    "peers": {"style": "anonymous", "anonymous": True, "shuffle": True, "fields": ["label", "rationale"], "label": None},
     "prompts": {                          # revision prompt pieces (README wording); placeholders: {own}, {peers}, {format}
         "revise_intro": "Here is the task again and your earlier answer. Reconsider it. You may keep or change your answer.",
         "own": "Your earlier answer: {own}",
@@ -42,7 +48,7 @@ DEFAULT_EXPERIMENT = {
         "transcript": "Answers so far (Agent 1 to Agent {n}, oldest round first):\n{transcript}",
     },
     "aggregators": ["majority", "plurality", "strict_majority", "unanimous", "any_positive"],
-    "orchestrator": {"enabled": False, "on_initial": True,
+    "orchestrator": {"enabled": False, "on_initial": True, "sampling": None,   # sampling: e.g. {temperature: 0.0} for a greedy judge
                      "system": "You are the chair of a review panel. You read a task and the panel members' final answers with their "
                                "rationales, and you decide the panel's final answer. Weigh the arguments; do not simply count votes.",
                      "instruction": "Here are the panel members' final answers:\n{answers}\nGive the panel's final answer."},
@@ -95,10 +101,10 @@ def load_experiment(path, overrides=None):
         assert p in ("debate", "independent"), f"unknown protocol {p}"
     assert cfg["history"] in ("last", "all")
     assert cfg["peers"].get("style", "anonymous") in ("anonymous", "transcript"), "peers.style: anonymous or transcript"
-    known = {"majority", "plurality", "strict_majority", "unanimous", "any_positive", "mean", "orchestrator"}
+    known = {"majority", "plurality", "strict_majority", "unanimous", "any_positive", "mean", "orchestrator", "vote_then_judge"}
     for a in cfg["aggregators"]:
         assert (a if isinstance(a, str) else a["name"]) in known, f"unknown aggregator {a}"
-    if "orchestrator" in [a if isinstance(a, str) else a["name"] for a in cfg["aggregators"]]:
+    if {"orchestrator", "vote_then_judge"} & {a if isinstance(a, str) else a["name"] for a in cfg["aggregators"]}:
         cfg["orchestrator"]["enabled"] = True
     n = cfg["agents"]["n"]
     assert len(cfg["agents"]["personas"]) in (0, n), f"agents.personas needs {n} entries (one per agent) or none"

@@ -129,12 +129,13 @@ def compute(cfg, recs, items, n_boot=1000, seed=0):
 
     def decisions(p, r, agg):
         name = agg if isinstance(agg, str) else agg["name"]
-        if name == "orchestrator":
+        if name in ("orchestrator", "vote_then_judge"):
             key = "initial" if r == 0 else p
             # the orchestrator decides after round 0 (if on_initial) and after the LAST PLANNED round only
-            if (r == 0 and "initial" not in next(iter(orch.values()), {})) or (r != 0 and (r != R or R != R_cfg)):
-                return None
-            return [decide(agg, None, spec, orch[run].get(key)) for run in runs]
+            have = not ((r == 0 and "initial" not in next(iter(orch.values()), {})) or (r != 0 and (r != R or R != R_cfg)))
+            if name == "orchestrator":
+                return [decide(agg, None, spec, orch[run].get(key)) for run in runs] if have else None
+            return [decide(agg, answers[run][p][r], spec, orch[run].get(key) if have else None) for run in runs]
         return [decide(agg, answers[run][p][r], spec) for run in runs]
 
     G = [gold[r] for r in runs]
@@ -276,10 +277,13 @@ def decision_rows(cfg, recs, items):
                 dec = {}
                 for agg in cfg["aggregators"]:
                     name = agg if isinstance(agg, str) else agg["name"]
-                    if name == "orchestrator":
+                    if name in ("orchestrator", "vote_then_judge"):
                         key = "initial" if r == 0 else p
-                        if (r == 0 or r == R) and key in orch[run]:
-                            dec[agg_name(agg)] = decide(agg, None, spec, orch[run][key])
+                        o_ = orch[run].get(key) if (r == 0 or r == R) else None
+                        if name == "vote_then_judge":
+                            dec[agg_name(agg)] = decide(agg, row, spec, o_)
+                        elif o_ is not None:
+                            dec[agg_name(agg)] = decide(agg, None, spec, o_)
                     else:
                         dec[agg_name(agg)] = decide(agg, row, spec)
                 v = _valid_labels(row)
