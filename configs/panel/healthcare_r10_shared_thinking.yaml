@@ -1,0 +1,11 @@
+# As healthcare_r10.yaml (Qwen3.8-27B, MedXpertQA, 100 items, 5 identical agents, 10 debate rounds, anonymous shuffled
+# peers), but the private reasoning is SHARED: in every revision round each agent sees each peer's full previous-round
+# reasoning (the text before </think>) below that peer's answer, and its own previous reasoning below its own answer.
+benchmark: healthcare
+sample: {n_items: 100, seed: 0}
+agents: {n: 5}
+rounds: 10
+protocols: [debate]
+peers: {think: {own: true, max_chars: null}}   # null = full reasoning, no cut-off
+aggregators: [plurality, strict_majority, unanimous, orchestrator]
+primary_aggregator: plurality

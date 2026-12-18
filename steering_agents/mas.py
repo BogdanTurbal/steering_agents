@@ -170,6 +170,14 @@ class Runner:
             self.log(f"  pass done: {n} calls, {ntok} gen tok, {time.time() - t0:.0f}s, retry-queue {len(nxt)}")
             pending = nxt
 
+    def _result(self, key):
+        """The parsed answer handed to app.apply. Apps that show agents' reasoning to each other (needs_think) also get the
+        private reasoning, as "_think" (from the record: saved with save_logs, which they require)."""
+        rec = self.done[key]
+        if getattr(self.app, "needs_think", False) and not rec["parsed"].get("failed"):
+            return {**rec["parsed"], "_think": rec.get("think", "")}
+        return rec["parsed"]
+
     def run(self, runs):
         assert len({r.id for r in runs}) == len(runs), "duplicate run ids"
         runs = sorted(runs, key=lambda r: r.id)[self.shard[0]::self.shard[1]]
@@ -185,6 +193,6 @@ class Runner:
                     self.log(f" round {t} phase {phase}: {sum(map(len, per_run.values()))} calls")
                     self._generate([c for cs in per_run.values() for c in cs])
                     for r in wave:
-                        self.app.apply(r, t, phase, {c.agent: self.done[c.key]["parsed"] for c in per_run[r.id]})
+                        self.app.apply(r, t, phase, {c.agent: self._result(c.key) for c in per_run[r.id]})
                 if self.on_round:
                     self.on_round(t)

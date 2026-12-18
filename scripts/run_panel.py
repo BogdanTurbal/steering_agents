@@ -70,6 +70,8 @@ def main():
         over["agents"] = {"n": a.agents}
     cfg = S.load_experiment(a.config, over)
     os.makedirs(a.out_dir, exist_ok=True)
+    if cfg["peers"].get("think") and not a.save_logs:
+        raise SystemExit("peers.think shares the agents' reasoning, which is only kept with save logs on: drop --no-save-logs")
     th = cfg["agents"].get("thicket")
     if th:   # neural-thicket agents: choose the society from the profile now (deterministic) and keep it with the run
         from steering_agents.panel.thicket_select import load_profiles, select

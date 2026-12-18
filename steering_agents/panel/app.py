@@ -42,6 +42,8 @@ class PanelApp(App):
             self.decoding = th.get("decoding", "greedy")
         else:   # the Runner groups calls by model only when agent_model is set
             self.agent_model = None
+        self.think = cfg["peers"].get("think") or None   # share private reasoning in revision prompts
+        self.needs_think = bool(self.think)
         self.fmt = S.answer_instruction(self.spec)
         self.inputs = {}
 
@@ -107,6 +109,13 @@ class PanelApp(App):
                          if k != "label" and k in p)
         return f"{p['label']}. {extra}".rstrip()
 
+    def _think_text(self, ans):
+        t = ((ans or {}).get("_think") or "").strip()
+        cap = self.think.get("max_chars") if isinstance(self.think, dict) else None
+        if cap and len(t) > cap:
+            t = ("[...] " + t[-cap:]) if (self.think.get("keep", "last") == "last") else (t[:cap] + " [...]")
+        return t or "(no reasoning)"
+
     def _peer_lines(self, run, t, agent, prev):
         lines = []
         for i, a in enumerate(self._peer_order(run, t, agent)):
@@ -118,6 +127,8 @@ class PanelApp(App):
                 extra = " ".join(f'"{p[k]}"' if k == "rationale" else f"{k}={p[k]}" for k in self.cfg["peers"]["fields"]
                                  if k != "label" and k in p)
                 lines.append(f"  {who}: {p['label']}. {extra}".rstrip())
+                if self.think:
+                    lines.append(self.cfg["prompts"]["think_peer"].format(who=who, think=self._think_text(p)))
         return "\n".join(lines)
 
     def _history(self, run, proto, t):
@@ -152,6 +163,8 @@ class PanelApp(App):
                     own = P["own_all"].format(own="\n".join(f"  round {i}: {self._show(h.get(a))}" for i, h in enumerate(hist)))
                 else:
                     own = P["own"].format(own=self._show(hist[-1].get(a)))
+                if self.think and (not isinstance(self.think, dict) or self.think.get("own", True)):
+                    own += "\n" + P["think_own"].format(think=self._think_text(hist[-1].get(a)))
                 parts = [task, P["revise_intro"], own]
                 info = {"round": t - 1, "protocol": proto}
                 if proto == "debate":

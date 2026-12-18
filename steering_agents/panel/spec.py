@@ -35,7 +35,11 @@ DEFAULT_EXPERIMENT = {
     # style "transcript": fixed names Agent 1..N (no shuffle), every agent sees ALL agents' answers (its own included) of
     # ALL earlier rounds; pair with agents.announce_identity so it knows which agent it is.
     # label: how a peer is named in the prompt, {i} = 1-based position shown, {letter} = B, C, ... (default "Agent {letter}")
-    "peers": {"style": "anonymous", "anonymous": True, "shuffle": True, "fields": ["label", "rationale"], "label": None},
+    # think: share the agents' private reasoning (the text before </think>) in revision prompts. None = never (default).
+    #        {own: true, max_chars: null, keep: last}: each peer's reasoning (and the agent's own, if own) below its answer,
+    #        cut to max_chars keeping the last (or first) part; null = the full reasoning.
+    "peers": {"style": "anonymous", "anonymous": True, "shuffle": True, "fields": ["label", "rationale"], "label": None,
+              "think": None},
     "prompts": {                          # revision prompt pieces (README wording); placeholders: {own}, {peers}, {format}
         "revise_intro": "Here is the task again and your earlier answer. Reconsider it. You may keep or change your answer.",
         "own": "Your earlier answer: {own}",
@@ -43,6 +47,8 @@ DEFAULT_EXPERIMENT = {
         "peers": "Other agents answered the same task independently:\n{peers}",
         "close": "Reconsider your answer. Reply with the same JSON format.",
         "identity": "You are Agent {k} in a panel of {n} agents working on the same task.",
+        "think_peer": "  {who}'s reasoning:\n  <<<\n{think}\n  >>>",
+        "think_own": "Your earlier reasoning:\n<<<\n{think}\n>>>",
         "transcript_intro": "Here is the task again with the answers of all agents in the earlier rounds. Reconsider your answer. "
                             "You may keep or change it.",
         "transcript": "Answers so far (Agent 1 to Agent {n}, oldest round first):\n{transcript}",
