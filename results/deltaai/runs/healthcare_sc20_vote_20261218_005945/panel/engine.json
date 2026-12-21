@@ -1,0 +1,1 @@
+{"model": "Qwen/Qwen3.8-27B", "effort": "medium", "mtp_requested": 2, "mtp_used": 2, "max_model_len": 262144, "max_num_seqs": 512, "max_num_seqs_arg": "512", "memory_plan": null, "vllm_kv_blocks": 544, "failed_attempts": []}

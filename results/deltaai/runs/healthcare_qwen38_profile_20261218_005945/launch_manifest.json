@@ -1,0 +1,26 @@
+{
+ "kind": "thicket_profile",
+ "run": "/work/hdd/bkba/bturbal/steering_agents/experiments/healthcare_qwen38_profile_20261218_005945",
+ "cluster": "deltaai",
+ "jobs": {
+  "profile": [
+   "3808917",
+   "3808918",
+   "3808919",
+   "3808920"
+  ]
+ },
+ "args": {
+  "config": "/u/bturbal/steering_agents/configs/thicket/healthcare_qwen38_profile.yaml",
+  "name": "healthcare_qwen38_profile",
+  "shards": 4,
+  "hours": 2,
+  "mtp": 0,
+  "max_num_seqs": null,
+  "conda_env": null,
+  "mem": "200G",
+  "cluster": null,
+  "resume": null,
+  "dry_run": false
+ }
+}

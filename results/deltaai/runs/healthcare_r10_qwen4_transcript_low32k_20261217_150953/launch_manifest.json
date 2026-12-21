@@ -1,0 +1,32 @@
+{
+ "kind": "panel",
+ "run": "/work/hdd/bkba/bturbal/steering_agents/experiments/healthcare_r10_qwen4_transcript_low32k_20261217_150953",
+ "cluster": "deltaai",
+ "jobs": {
+  "panel": [
+   "3805071"
+  ]
+ },
+ "args": {
+  "config": "/u/bturbal/steering_agents/configs/panel/healthcare_r10_qwen4_transcript.yaml",
+  "name": "healthcare_r10_qwen4_transcript_low32k",
+  "hours": 2,
+  "n_items": null,
+  "cluster": null,
+  "after": null,
+  "resume": null,
+  "mtp": 3,
+  "wave": null,
+  "max_num_seqs": "512",
+  "rounds": null,
+  "conda_env": "qwen4",
+  "mem": "200G",
+  "dry_run": false
+ },
+ "launches": [
+  {
+   "time": "Thu Dec 17 15:09:53 2026",
+   "job": "3805071"
+  }
+ ]
+}

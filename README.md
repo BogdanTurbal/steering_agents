@@ -23,6 +23,8 @@ N agents answer a benchmark item, revise over R rounds (debate vs independent), 
 unanimous, any_positive, mean, orchestrator) gives the panel's answer, scored against gold. Datasets in `data/demian/`
 (healthcare, religion, political, mental_health). Adding a dataset needs a `data.jsonl` and a YAML spec, no code:
 `docs/panel_benchmarks.md`.
+Status of the healthcare experiments, results in git and what is still to run (with commands for any cluster):
+`docs/UNFINISHED_EXPERIMENTS.md`. Neural-thicket replication of Zhao et al. 2026: `docs/thicket.md`.
 
 ## Layout
 - `steering_agents/` library: `llm.py` (vLLM engine), `mas.py` (resumable batched runner), `metrics.py`, `apps/{coding,hiring,review}.py`
