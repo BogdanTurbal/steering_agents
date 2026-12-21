@@ -23,7 +23,7 @@ def main():
     ap.add_argument("--mtp", type=int, default=0)
     ap.add_argument("--max-num-seqs", default=None)
     ap.add_argument("--conda-env", default=None)
-    ap.add_argument("--mem", default="200G", help="host memory: the weight snapshot lives in CPU RAM (~55-75 GB)")
+    ap.add_argument("--mem", default="110G", help="host memory: the weight snapshot lives in CPU RAM (Qwen3.8 profiling peaked at 86 GiB); 110G fits a quarter-node slot")
     ap.add_argument("--cluster", default=None)
     ap.add_argument("--resume", default=None)
     ap.add_argument("--dry-run", action="store_true")

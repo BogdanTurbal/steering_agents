@@ -35,14 +35,14 @@ python scripts/thicket_select.py --profile <run>/profile --summary --k 4
 # 3. the paper's comparison, on the same 100 test questions as our other healthcare runs
 P=<run>/profile
 python scripts/launch_panel.py --config configs/panel/thicket/healthcare_vanilla_debate.yaml   --hours 2
-python scripts/launch_panel.py --config configs/panel/thicket/healthcare_top_accuracy_debate.yaml --hours 2 --thicket-profile $P --mem 200G
-python scripts/launch_panel.py --config configs/panel/thicket/healthcare_ac_greedy_debate.yaml  --hours 2 --thicket-profile $P --mem 200G
-python scripts/launch_panel.py --config configs/panel/thicket/healthcare_sc_greedy_debate.yaml  --hours 2 --thicket-profile $P --mem 200G
+python scripts/launch_panel.py --config configs/panel/thicket/healthcare_top_accuracy_debate.yaml --hours 2 --thicket-profile $P --mem 110G
+python scripts/launch_panel.py --config configs/panel/thicket/healthcare_ac_greedy_debate.yaml  --hours 2 --thicket-profile $P --mem 110G
+python scripts/launch_panel.py --config configs/panel/thicket/healthcare_sc_greedy_debate.yaml  --hours 2 --thicket-profile $P --mem 110G
 python scripts/launch_panel.py --config configs/panel/thicket/healthcare_sc20_vote.yaml        --hours 1
-python scripts/launch_panel.py --config configs/panel/thicket/healthcare_thicket_vote20.yaml   --hours 2 --thicket-profile $P --mem 200G
+python scripts/launch_panel.py --config configs/panel/thicket/healthcare_thicket_vote20.yaml   --hours 2 --thicket-profile $P --mem 110G
 ```
 
-Thicket jobs need about 200 GB of host memory (`--mem 200G`): the original weights are kept in CPU RAM to restore them
+Thicket jobs need about 200 GB of host memory (`--mem 110G`): the original weights are kept in CPU RAM to restore them
 exactly (about 55 GB for Qwen3.8-27B).
 
 ## Methods and baselines (paper Table 1)
