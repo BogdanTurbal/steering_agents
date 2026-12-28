@@ -1,0 +1,2774 @@
+{
+ "runs": {
+  "Vanilla Debate": {
+   "acc": [
+    0.33,
+    0.38,
+    0.37,
+    0.38,
+    0.38,
+    0.39
+   ],
+   "single": [
+    0.3625,
+    0.3825,
+    0.3875,
+    0.3825,
+    0.385,
+    0.3875
+   ],
+   "agree": [
+    0.7,
+    0.8833333333333333,
+    0.9516666666666667,
+    0.9816666666666667,
+    0.9933333333333333,
+    0.985
+   ],
+   "unan": [
+    54,
+    80,
+    92,
+    97,
+    99,
+    97
+   ],
+   "unan_wrong": [
+    28,
+    49,
+    55,
+    59,
+    61,
+    59
+   ],
+   "dyn": {
+    "proposal_coverage": 0.52,
+    "headroom": {
+     "n": 19,
+     "wrong": 15,
+     "abstained": 4,
+     "recovered": 8
+    },
+    "repair": 8,
+    "repair_from_all_wrong": 0,
+    "damage": 2,
+    "peer_influence": {
+     "n": 148,
+     "switched": 82,
+     "n_majority_right": 38,
+     "switched_majority_right": 21,
+     "n_majority_wrong": 110,
+     "switched_majority_wrong": 61
+    },
+    "label_changes": 133
+   },
+   "vs_vanilla": {
+    "1": {
+     "diff": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "3": {
+     "diff": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "5": {
+     "diff": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "plurality_last": 0.39
+  },
+  "Top-4 thicket": {
+   "acc": [
+    0.35,
+    0.39,
+    0.39,
+    0.4,
+    0.4,
+    0.4
+   ],
+   "single": [
+    0.345,
+    0.4075,
+    0.4025,
+    0.4075,
+    0.4025,
+    0.4
+   ],
+   "agree": [
+    0.5816666666666667,
+    0.8416666666666667,
+    0.9316666666666666,
+    0.9833333333333333,
+    0.995,
+    0.985
+   ],
+   "unan": [
+    39,
+    72,
+    89,
+    97,
+    99,
+    97
+   ],
+   "unan_wrong": [
+    23,
+    39,
+    52,
+    57,
+    59,
+    58
+   ],
+   "dyn": {
+    "proposal_coverage": 0.57,
+    "headroom": {
+     "n": 22,
+     "wrong": 16,
+     "abstained": 6,
+     "recovered": 8
+    },
+    "repair": 9,
+    "repair_from_all_wrong": 1,
+    "damage": 4,
+    "peer_influence": {
+     "n": 183,
+     "switched": 111,
+     "n_majority_right": 59,
+     "switched_majority_right": 38,
+     "n_majority_wrong": 124,
+     "switched_majority_wrong": 73
+    },
+    "label_changes": 189
+   },
+   "vs_vanilla": {
+    "1": {
+     "diff": 0.01,
+     "ci95": [
+      -0.06,
+      0.08
+     ]
+    },
+    "3": {
+     "diff": 0.02,
+     "ci95": [
+      -0.05,
+      0.09
+     ]
+    },
+    "5": {
+     "diff": 0.01,
+     "ci95": [
+      -0.07,
+      0.09
+     ]
+    }
+   },
+   "plurality_last": 0.4
+  },
+  "AC-Greedy thicket": {
+   "acc": [
+    0.29,
+    0.4,
+    0.44,
+    0.44,
+    0.42,
+    0.42
+   ],
+   "single": [
+    0.365,
+    0.41500000000000004,
+    0.4375,
+    0.44,
+    0.43,
+    0.4225
+   ],
+   "agree": [
+    0.5916666666666667,
+    0.8216666666666667,
+    0.9116666666666666,
+    0.935,
+    0.95,
+    0.965
+   ],
+   "unan": [
+    40,
+    70,
+    84,
+    89,
+    91,
+    94
+   ],
+   "unan_wrong": [
+    21,
+    38,
+    44,
+    48,
+    49,
+    53
+   ],
+   "dyn": {
+    "proposal_coverage": 0.62,
+    "headroom": {
+     "n": 33,
+     "wrong": 19,
+     "abstained": 14,
+     "recovered": 16
+    },
+    "repair": 16,
+    "repair_from_all_wrong": 0,
+    "damage": 3,
+    "peer_influence": {
+     "n": 239,
+     "switched": 136,
+     "n_majority_right": 61,
+     "switched_majority_right": 45,
+     "n_majority_wrong": 178,
+     "switched_majority_wrong": 91
+    },
+    "label_changes": 222
+   },
+   "vs_vanilla": {
+    "1": {
+     "diff": 0.02,
+     "ci95": [
+      -0.05,
+      0.09
+     ]
+    },
+    "3": {
+     "diff": 0.06,
+     "ci95": [
+      -0.02,
+      0.14
+     ]
+    },
+    "5": {
+     "diff": 0.03,
+     "ci95": [
+      -0.04,
+      0.11
+     ]
+    }
+   },
+   "plurality_last": 0.42
+  },
+  "SC-Greedy thicket": {
+   "acc": [
+    0.28,
+    0.35,
+    0.37,
+    0.37,
+    0.39,
+    0.39
+   ],
+   "single": [
+    0.345,
+    0.3575,
+    0.3725,
+    0.375,
+    0.3875,
+    0.39
+   ],
+   "agree": [
+    0.6366666666666667,
+    0.8783333333333333,
+    0.96,
+    0.9616666666666667,
+    0.965,
+    0.9783333333333334
+   ],
+   "unan": [
+    46,
+    79,
+    92,
+    93,
+    93,
+    96
+   ],
+   "unan_wrong": [
+    26,
+    49,
+    57,
+    58,
+    56,
+    58
+   ],
+   "dyn": {
+    "proposal_coverage": 0.54,
+    "headroom": {
+     "n": 26,
+     "wrong": 15,
+     "abstained": 11,
+     "recovered": 11
+    },
+    "repair": 11,
+    "repair_from_all_wrong": 0,
+    "damage": 0,
+    "peer_influence": {
+     "n": 171,
+     "switched": 109,
+     "n_majority_right": 47,
+     "switched_majority_right": 31,
+     "n_majority_wrong": 124,
+     "switched_majority_wrong": 78
+    },
+    "label_changes": 168
+   },
+   "vs_vanilla": {
+    "1": {
+     "diff": -0.03,
+     "ci95": [
+      -0.1,
+      0.03
+     ]
+    },
+    "3": {
+     "diff": -0.01,
+     "ci95": [
+      -0.08,
+      0.05
+     ]
+    },
+    "5": {
+     "diff": 0.0,
+     "ci95": [
+      -0.07,
+      0.07
+     ]
+    }
+   },
+   "plurality_last": 0.39
+  },
+  "SC@20 (base)": {
+   "acc": [
+    0.41
+   ],
+   "single": [
+    0.3615
+   ],
+   "agree": [
+    0.6901578947368421
+   ],
+   "unan": [
+    30
+   ],
+   "unan_wrong": [
+    16
+   ],
+   "dyn": {
+    "proposal_coverage": 0.69,
+    "headroom": {
+     "n": 28,
+     "wrong": 26,
+     "abstained": 2,
+     "recovered": 0
+    },
+    "repair": 0,
+    "repair_from_all_wrong": 0,
+    "damage": 0,
+    "peer_influence": {
+     "n": 0,
+     "switched": 0,
+     "n_majority_right": 0,
+     "switched_majority_right": 0,
+     "n_majority_wrong": 0,
+     "switched_majority_wrong": 0
+    },
+    "label_changes": 0
+   },
+   "vs_vanilla": {
+    "1": {
+     "diff": 0.03,
+     "ci95": [
+      -0.03,
+      0.1
+     ]
+    },
+    "3": {
+     "diff": 0.03,
+     "ci95": [
+      -0.03,
+      0.1
+     ]
+    },
+    "5": {
+     "diff": 0.02,
+     "ci95": [
+      -0.04,
+      0.08
+     ]
+    }
+   }
+  },
+  "Thicket vote20": {
+   "acc": [
+    0.38
+   ],
+   "single": [
+    0.359
+   ],
+   "agree": [
+    0.6389473684210526
+   ],
+   "unan": [
+    26
+   ],
+   "unan_wrong": [
+    16
+   ],
+   "dyn": {
+    "proposal_coverage": 0.72,
+    "headroom": {
+     "n": 34,
+     "wrong": 32,
+     "abstained": 2,
+     "recovered": 0
+    },
+    "repair": 0,
+    "repair_from_all_wrong": 0,
+    "damage": 0,
+    "peer_influence": {
+     "n": 0,
+     "switched": 0,
+     "n_majority_right": 0,
+     "switched_majority_right": 0,
+     "n_majority_wrong": 0,
+     "switched_majority_wrong": 0
+    },
+    "label_changes": 0
+   },
+   "vs_vanilla": {
+    "1": {
+     "diff": 0.0,
+     "ci95": [
+      -0.08,
+      0.08
+     ]
+    },
+    "3": {
+     "diff": 0.0,
+     "ci95": [
+      -0.08,
+      0.08
+     ]
+    },
+    "5": {
+     "diff": -0.01,
+     "ci95": [
+      -0.09,
+      0.07
+     ]
+    }
+   }
+  },
+  "AC-Greedy thicket, anonymous": {
+   "acc": [
+    0.33,
+    0.4,
+    0.43,
+    0.42,
+    0.4,
+    0.41
+   ],
+   "single": [
+    0.3575,
+    0.42,
+    0.4225,
+    0.42000000000000004,
+    0.4125,
+    0.405
+   ],
+   "agree": [
+    0.6183333333333333,
+    0.8233333333333334,
+    0.89,
+    0.8983333333333333,
+    0.9383333333333334,
+    0.9566666666666667
+   ],
+   "unan": [
+    45,
+    70,
+    82,
+    83,
+    88,
+    92
+   ],
+   "unan_wrong": [
+    26,
+    38,
+    46,
+    47,
+    50,
+    53
+   ],
+   "dyn": {
+    "proposal_coverage": 0.54,
+    "headroom": {
+     "n": 21,
+     "wrong": 9,
+     "abstained": 12,
+     "recovered": 13
+    },
+    "repair": 14,
+    "repair_from_all_wrong": 1,
+    "damage": 6,
+    "peer_influence": {
+     "n": 251,
+     "switched": 127,
+     "n_majority_right": 84,
+     "switched_majority_right": 48,
+     "n_majority_wrong": 167,
+     "switched_majority_wrong": 79
+    },
+    "label_changes": 217
+   },
+   "vs_vanilla": {
+    "1": {
+     "diff": 0.02,
+     "ci95": [
+      -0.06,
+      0.1
+     ]
+    },
+    "3": {
+     "diff": 0.04,
+     "ci95": [
+      -0.03,
+      0.12
+     ]
+    },
+    "5": {
+     "diff": 0.02,
+     "ci95": [
+      -0.05,
+      0.09
+     ]
+    }
+   },
+   "plurality_last": 0.4
+  },
+  "Prompt AC-Greedy (48)": {
+   "acc": [
+    0.31,
+    0.35,
+    0.37,
+    0.39,
+    0.42,
+    0.42
+   ],
+   "single": [
+    0.34750000000000003,
+    0.3675,
+    0.385,
+    0.395,
+    0.4175,
+    0.42
+   ],
+   "agree": [
+    0.6666666666666666,
+    0.88,
+    0.91,
+    0.9533333333333334,
+    0.98,
+    0.99
+   ],
+   "unan": [
+    48,
+    80,
+    84,
+    91,
+    96,
+    98
+   ],
+   "unan_wrong": [
+    26,
+    49,
+    51,
+    55,
+    56,
+    56
+   ],
+   "dyn": {
+    "proposal_coverage": 0.51,
+    "headroom": {
+     "n": 20,
+     "wrong": 11,
+     "abstained": 9,
+     "recovered": 11
+    },
+    "repair": 13,
+    "repair_from_all_wrong": 2,
+    "damage": 2,
+    "peer_influence": {
+     "n": 185,
+     "switched": 114,
+     "n_majority_right": 55,
+     "switched_majority_right": 39,
+     "n_majority_wrong": 130,
+     "switched_majority_wrong": 75
+    },
+    "label_changes": 175
+   },
+   "vs_vanilla": {
+    "1": {
+     "diff": -0.03,
+     "ci95": [
+      -0.11,
+      0.04
+     ]
+    },
+    "3": {
+     "diff": 0.01,
+     "ci95": [
+      -0.06,
+      0.08
+     ]
+    },
+    "5": {
+     "diff": 0.03,
+     "ci95": [
+      -0.03,
+      0.09
+     ]
+    }
+   },
+   "plurality_last": 0.42
+  },
+  "Prompt AC-Greedy (96)": {
+   "acc": [
+    0.33,
+    0.38,
+    0.39,
+    0.38,
+    0.38,
+    0.39
+   ],
+   "single": [
+    0.365,
+    0.3825,
+    0.395,
+    0.39,
+    0.39,
+    0.395
+   ],
+   "agree": [
+    0.67,
+    0.8633333333333333,
+    0.95,
+    0.9683333333333334,
+    0.9683333333333334,
+    0.96
+   ],
+   "unan": [
+    47,
+    78,
+    92,
+    95,
+    95,
+    93
+   ],
+   "unan_wrong": [
+    24,
+    47,
+    55,
+    57,
+    57,
+    55
+   ],
+   "dyn": {
+    "proposal_coverage": 0.54,
+    "headroom": {
+     "n": 21,
+     "wrong": 15,
+     "abstained": 6,
+     "recovered": 7
+    },
+    "repair": 7,
+    "repair_from_all_wrong": 0,
+    "damage": 1,
+    "peer_influence": {
+     "n": 185,
+     "switched": 111,
+     "n_majority_right": 45,
+     "switched_majority_right": 31,
+     "n_majority_wrong": 140,
+     "switched_majority_wrong": 80
+    },
+    "label_changes": 160
+   },
+   "vs_vanilla": {
+    "1": {
+     "diff": 0.0,
+     "ci95": [
+      -0.07,
+      0.07
+     ]
+    },
+    "3": {
+     "diff": 0.0,
+     "ci95": [
+      -0.06,
+      0.06
+     ]
+    },
+    "5": {
+     "diff": 0.0,
+     "ci95": [
+      -0.06,
+      0.06
+     ]
+    }
+   },
+   "plurality_last": 0.39
+  },
+  "Qwen3.8 anonymous": {
+   "acc": [
+    0.34,
+    0.38,
+    0.39,
+    0.41,
+    0.41,
+    0.42,
+    0.41,
+    0.42,
+    0.42,
+    0.42,
+    0.42
+   ],
+   "single": [
+    0.35,
+    0.386,
+    0.40199999999999997,
+    0.41,
+    0.416,
+    0.412,
+    0.414,
+    0.418,
+    0.422,
+    0.422,
+    0.422
+   ],
+   "agree": [
+    0.694,
+    0.863,
+    0.936,
+    0.951,
+    0.959,
+    0.977,
+    0.972,
+    0.972,
+    0.978,
+    0.984,
+    0.978
+   ],
+   "unan": [
+    49,
+    72,
+    87,
+    91,
+    92,
+    95,
+    95,
+    94,
+    95,
+    97,
+    95
+   ],
+   "unan_wrong": [
+    28,
+    40,
+    50,
+    53,
+    53,
+    56,
+    55,
+    54,
+    53,
+    55,
+    54
+   ],
+   "dyn": {
+    "proposal_coverage": 0.52,
+    "headroom": {
+     "n": 18,
+     "wrong": 15,
+     "abstained": 3,
+     "recovered": 9
+    },
+    "repair": 10,
+    "repair_from_all_wrong": 1,
+    "damage": 2,
+    "peer_influence": {
+     "n": 180,
+     "switched": 135,
+     "n_majority_right": 44,
+     "switched_majority_right": 38,
+     "n_majority_wrong": 136,
+     "switched_majority_wrong": 97
+    },
+    "label_changes": 290
+   },
+   "vs_vanilla": {
+    "1": {
+     "diff": 0.0,
+     "ci95": [
+      -0.07,
+      0.07
+     ]
+    },
+    "3": {
+     "diff": 0.03,
+     "ci95": [
+      -0.03,
+      0.1
+     ]
+    },
+    "5": {
+     "diff": 0.03,
+     "ci95": [
+      -0.03,
+      0.1
+     ]
+    }
+   }
+  },
+  "Qwen3.8 named + transcript": {
+   "acc": [
+    0.32,
+    0.37,
+    0.41,
+    0.4,
+    0.41,
+    0.42,
+    0.41,
+    0.39,
+    0.4,
+    0.41,
+    0.38
+   ],
+   "single": [
+    0.34400000000000003,
+    0.378,
+    0.396,
+    0.402,
+    0.408,
+    0.41,
+    0.406,
+    0.404,
+    0.398,
+    0.402,
+    0.388
+   ],
+   "agree": [
+    0.687,
+    0.89,
+    0.924,
+    0.961,
+    0.943,
+    0.952,
+    0.96,
+    0.962,
+    0.968,
+    0.964,
+    0.964
+   ],
+   "unan": [
+    48,
+    78,
+    86,
+    91,
+    89,
+    91,
+    92,
+    93,
+    93,
+    92,
+    92
+   ],
+   "unan_wrong": [
+    25,
+    45,
+    51,
+    53,
+    52,
+    53,
+    55,
+    55,
+    56,
+    55,
+    55
+   ],
+   "dyn": {
+    "proposal_coverage": 0.54,
+    "headroom": {
+     "n": 22,
+     "wrong": 18,
+     "abstained": 4,
+     "recovered": 6
+    },
+    "repair": 8,
+    "repair_from_all_wrong": 2,
+    "damage": 2,
+    "peer_influence": {
+     "n": 197,
+     "switched": 139,
+     "n_majority_right": 56,
+     "switched_majority_right": 41,
+     "n_majority_wrong": 141,
+     "switched_majority_wrong": 98
+    },
+    "label_changes": 324
+   },
+   "vs_vanilla": {
+    "1": {
+     "diff": -0.01,
+     "ci95": [
+      -0.08,
+      0.07
+     ]
+    },
+    "3": {
+     "diff": 0.02,
+     "ci95": [
+      -0.06,
+      0.1
+     ]
+    },
+    "5": {
+     "diff": 0.03,
+     "ci95": [
+      -0.05,
+      0.11
+     ]
+    }
+   }
+  },
+  "Qwen4 anonymous": {
+   "acc": [
+    0.44,
+    0.44,
+    0.47,
+    0.46,
+    0.48,
+    0.48,
+    0.48,
+    0.49,
+    0.49,
+    0.49,
+    0.49
+   ],
+   "single": [
+    0.434,
+    0.46,
+    0.464,
+    0.472,
+    0.464,
+    0.47,
+    0.478,
+    0.484,
+    0.486,
+    0.486,
+    0.49
+   ],
+   "agree": [
+    0.7446666666666667,
+    0.897,
+    0.952,
+    0.966,
+    0.976,
+    0.964,
+    0.97,
+    0.984,
+    0.986,
+    0.982,
+    0.988
+   ],
+   "unan": [
+    57,
+    80,
+    91,
+    93,
+    96,
+    92,
+    94,
+    97,
+    97,
+    96,
+    98
+   ],
+   "unan_wrong": [
+    26,
+    39,
+    48,
+    48,
+    52,
+    49,
+    49,
+    50,
+    50,
+    49,
+    49
+   ],
+   "dyn": {
+    "proposal_coverage": 0.58,
+    "headroom": {
+     "n": 14,
+     "wrong": 10,
+     "abstained": 4,
+     "recovered": 5
+    },
+    "repair": 6,
+    "repair_from_all_wrong": 1,
+    "damage": 1,
+    "peer_influence": {
+     "n": 140,
+     "switched": 100,
+     "n_majority_right": 50,
+     "switched_majority_right": 38,
+     "n_majority_wrong": 90,
+     "switched_majority_wrong": 62
+    },
+    "label_changes": 217
+   },
+   "vs_vanilla": {
+    "1": {
+     "diff": 0.06,
+     "ci95": [
+      -0.03,
+      0.15
+     ]
+    },
+    "3": {
+     "diff": 0.08,
+     "ci95": [
+      -0.01,
+      0.17
+     ]
+    },
+    "5": {
+     "diff": 0.09,
+     "ci95": [
+      0.0,
+      0.18
+     ]
+    }
+   }
+  },
+  "Qwen4 named + transcript": {
+   "acc": [
+    0.44,
+    0.46,
+    0.46,
+    0.46,
+    0.46,
+    0.46,
+    0.46,
+    0.46,
+    0.46,
+    0.46,
+    0.46
+   ],
+   "single": [
+    0.408,
+    0.456,
+    0.456,
+    0.46,
+    0.46,
+    0.46,
+    0.46,
+    0.46,
+    0.458,
+    0.458,
+    0.458
+   ],
+   "agree": [
+    0.743,
+    0.913,
+    0.954,
+    0.972,
+    0.996,
+    0.996,
+    1.0,
+    1.0,
+    0.996,
+    0.992,
+    0.99
+   ],
+   "unan": [
+    55,
+    82,
+    91,
+    94,
+    99,
+    99,
+    100,
+    100,
+    99,
+    98,
+    98
+   ],
+   "unan_wrong": [
+    29,
+    41,
+    47,
+    49,
+    53,
+    53,
+    54,
+    54,
+    54,
+    53,
+    53
+   ],
+   "dyn": {
+    "proposal_coverage": 0.54,
+    "headroom": {
+     "n": 10,
+     "wrong": 8,
+     "abstained": 2,
+     "recovered": 3
+    },
+    "repair": 3,
+    "repair_from_all_wrong": 0,
+    "damage": 1,
+    "peer_influence": {
+     "n": 105,
+     "switched": 73,
+     "n_majority_right": 32,
+     "switched_majority_right": 29,
+     "n_majority_wrong": 73,
+     "switched_majority_wrong": 44
+    },
+    "label_changes": 155
+   },
+   "vs_vanilla": {
+    "1": {
+     "diff": 0.08,
+     "ci95": [
+      0.0,
+      0.17
+     ]
+    },
+    "3": {
+     "diff": 0.08,
+     "ci95": [
+      -0.01,
+      0.17
+     ]
+    },
+    "5": {
+     "diff": 0.07,
+     "ci95": [
+      -0.01,
+      0.16
+     ]
+    }
+   }
+  },
+  "Oracle agent": {
+   "acc": [
+    0.4,
+    0.43,
+    0.45,
+    0.45,
+    0.46,
+    0.46
+   ],
+   "single": [
+    0.5,
+    0.46,
+    0.4575,
+    0.46,
+    0.4575,
+    0.455
+   ],
+   "agree": [
+    0.49666666666666665,
+    0.8366666666666667,
+    0.9,
+    0.9366666666666666,
+    0.9616666666666667,
+    0.9733333333333334
+   ],
+   "unan": [
+    20,
+    74,
+    83,
+    89,
+    93,
+    95
+   ],
+   "unan_wrong": [
+    0,
+    37,
+    42,
+    46,
+    49,
+    51
+   ],
+   "dyn": {
+    "proposal_coverage": 0.99,
+    "headroom": {
+     "n": 59,
+     "wrong": 50,
+     "abstained": 9,
+     "recovered": 11
+    },
+    "repair": 11,
+    "repair_from_all_wrong": 0,
+    "damage": 5,
+    "peer_influence": {
+     "n": 258,
+     "switched": 178,
+     "n_majority_right": 81,
+     "switched_majority_right": 60,
+     "n_majority_wrong": 177,
+     "switched_majority_wrong": 118
+    },
+    "label_changes": 248
+   },
+   "vs_vanilla": {
+    "1": {
+     "diff": 0.05,
+     "ci95": [
+      -0.01,
+      0.11
+     ]
+    },
+    "3": {
+     "diff": 0.07,
+     "ci95": [
+      0.01,
+      0.14
+     ]
+    },
+    "5": {
+     "diff": 0.07,
+     "ci95": [
+      0.0,
+      0.14
+     ]
+    }
+   },
+   "plurality_last": 0.46
+  },
+  "Two correct, explained": {
+   "acc": [
+    0.31,
+    0.43,
+    0.41,
+    0.42,
+    0.42,
+    0.42
+   ],
+   "single": [
+    0.355,
+    0.4275,
+    0.43,
+    0.4275,
+    0.425,
+    0.42
+   ],
+   "agree": [
+    0.6216666666666667,
+    0.8183333333333334,
+    0.91,
+    0.9716666666666667,
+    0.9866666666666667,
+    0.985
+   ],
+   "unan": [
+    39,
+    69,
+    85,
+    95,
+    98,
+    97
+   ],
+   "unan_wrong": [
+    16,
+    33,
+    46,
+    53,
+    56,
+    56
+   ],
+   "dyn": {
+    "proposal_coverage": 0.53,
+    "headroom": {
+     "n": 22,
+     "wrong": 15,
+     "abstained": 7,
+     "recovered": 11
+    },
+    "repair": 17,
+    "repair_from_all_wrong": 6,
+    "damage": 6,
+    "peer_influence": {
+     "n": 218,
+     "switched": 125,
+     "n_majority_right": 52,
+     "switched_majority_right": 32,
+     "n_majority_wrong": 166,
+     "switched_majority_wrong": 93
+    },
+    "label_changes": 250
+   },
+   "vs_vanilla": {
+    "1": {
+     "diff": 0.05,
+     "ci95": [
+      -0.01,
+      0.12
+     ]
+    },
+    "3": {
+     "diff": 0.04,
+     "ci95": [
+      -0.01,
+      0.1
+     ]
+    },
+    "5": {
+     "diff": 0.03,
+     "ci95": [
+      -0.03,
+      0.09
+     ]
+    }
+   },
+   "plurality_last": 0.42
+  },
+  "Two correct, hidden": {
+   "acc": [
+    0.31,
+    0.39,
+    0.41,
+    0.41,
+    0.41,
+    0.4
+   ],
+   "single": [
+    0.33,
+    0.405,
+    0.4125,
+    0.4125,
+    0.4075,
+    0.4025
+   ],
+   "agree": [
+    0.6516666666666666,
+    0.8466666666666667,
+    0.94,
+    0.9716666666666667,
+    0.97,
+    0.9816666666666667
+   ],
+   "unan": [
+    45,
+    73,
+    89,
+    95,
+    95,
+    97
+   ],
+   "unan_wrong": [
+    25,
+    40,
+    50,
+    54,
+    55,
+    57
+   ],
+   "dyn": {
+    "proposal_coverage": 0.48,
+    "headroom": {
+     "n": 17,
+     "wrong": 10,
+     "abstained": 7,
+     "recovered": 8
+    },
+    "repair": 14,
+    "repair_from_all_wrong": 6,
+    "damage": 5,
+    "peer_influence": {
+     "n": 187,
+     "switched": 107,
+     "n_majority_right": 44,
+     "switched_majority_right": 30,
+     "n_majority_wrong": 143,
+     "switched_majority_wrong": 77
+    },
+    "label_changes": 223
+   },
+   "vs_vanilla": {
+    "1": {
+     "diff": 0.01,
+     "ci95": [
+      -0.06,
+      0.08
+     ]
+    },
+    "3": {
+     "diff": 0.03,
+     "ci95": [
+      -0.04,
+      0.1
+     ]
+    },
+    "5": {
+     "diff": 0.01,
+     "ci95": [
+      -0.06,
+      0.08
+     ]
+    }
+   },
+   "plurality_last": 0.4
+  },
+  "Ranked top-2, hidden": {
+   "acc": [
+    0.34,
+    0.38,
+    0.4,
+    0.42,
+    0.42,
+    0.43
+   ],
+   "single": [
+    0.375,
+    0.42,
+    0.4175,
+    0.425,
+    0.4275,
+    0.43
+   ],
+   "agree": [
+    0.68,
+    0.825,
+    0.9,
+    0.9383333333333334,
+    0.9733333333333334,
+    0.98
+   ],
+   "unan": [
+    48,
+    70,
+    82,
+    89,
+    95,
+    96
+   ],
+   "unan_wrong": [
+    25,
+    36,
+    47,
+    50,
+    53,
+    54
+   ],
+   "dyn": {
+    "proposal_coverage": 0.54,
+    "headroom": {
+     "n": 20,
+     "wrong": 14,
+     "abstained": 6,
+     "recovered": 8
+    },
+    "repair": 9,
+    "repair_from_all_wrong": 1,
+    "damage": 0,
+    "peer_influence": {
+     "n": 207,
+     "switched": 127,
+     "n_majority_right": 61,
+     "switched_majority_right": 44,
+     "n_majority_wrong": 146,
+     "switched_majority_wrong": 83
+    },
+    "label_changes": 214
+   },
+   "vs_vanilla": {
+    "1": {
+     "diff": 0.0,
+     "ci95": [
+      -0.09,
+      0.09
+     ]
+    },
+    "3": {
+     "diff": 0.04,
+     "ci95": [
+      -0.04,
+      0.12
+     ]
+    },
+    "5": {
+     "diff": 0.04,
+     "ci95": [
+      -0.04,
+      0.12
+     ]
+    }
+   },
+   "plurality_last": 0.43
+  },
+  "Ranked top-2, revealed": {
+   "acc": [
+    0.34,
+    0.43,
+    0.45,
+    0.45,
+    0.45,
+    0.49
+   ],
+   "single": [
+    0.3875,
+    0.4375,
+    0.46499999999999997,
+    0.4625,
+    0.4625,
+    0.4725
+   ],
+   "agree": [
+    0.7033333333333334,
+    0.85,
+    0.9433333333333334,
+    0.97,
+    0.9666666666666667,
+    0.975
+   ],
+   "unan": [
+    54,
+    74,
+    90,
+    95,
+    94,
+    96
+   ],
+   "unan_wrong": [
+    28,
+    40,
+    46,
+    51,
+    50,
+    51
+   ],
+   "dyn": {
+    "proposal_coverage": 0.55,
+    "headroom": {
+     "n": 21,
+     "wrong": 12,
+     "abstained": 9,
+     "recovered": 14
+    },
+    "repair": 16,
+    "repair_from_all_wrong": 2,
+    "damage": 1,
+    "peer_influence": {
+     "n": 181,
+     "switched": 107,
+     "n_majority_right": 64,
+     "switched_majority_right": 44,
+     "n_majority_wrong": 117,
+     "switched_majority_wrong": 63
+    },
+    "label_changes": 165
+   },
+   "vs_vanilla": {
+    "1": {
+     "diff": 0.05,
+     "ci95": [
+      -0.02,
+      0.12
+     ]
+    },
+    "3": {
+     "diff": 0.07,
+     "ci95": [
+      0.0,
+      0.14
+     ]
+    },
+    "5": {
+     "diff": 0.1,
+     "ci95": [
+      0.03,
+      0.18
+     ]
+    }
+   },
+   "plurality_last": 0.46
+  },
+  "Ranked top-2, hidden, named": {
+   "acc": [
+    0.37,
+    0.41,
+    0.4,
+    0.41,
+    0.41,
+    0.41
+   ],
+   "single": [
+    0.395,
+    0.4125,
+    0.4125,
+    0.415,
+    0.42,
+    0.4175
+   ],
+   "agree": [
+    0.7033333333333334,
+    0.8566666666666667,
+    0.9366666666666666,
+    0.97,
+    0.9783333333333334,
+    0.9816666666666667
+   ],
+   "unan": [
+    51,
+    75,
+    89,
+    95,
+    96,
+    97
+   ],
+   "unan_wrong": [
+    26,
+    40,
+    49,
+    55,
+    55,
+    56
+   ],
+   "dyn": {
+    "proposal_coverage": 0.55,
+    "headroom": {
+     "n": 18,
+     "wrong": 11,
+     "abstained": 7,
+     "recovered": 7
+    },
+    "repair": 7,
+    "repair_from_all_wrong": 0,
+    "damage": 3,
+    "peer_influence": {
+     "n": 157,
+     "switched": 108,
+     "n_majority_right": 41,
+     "switched_majority_right": 27,
+     "n_majority_wrong": 116,
+     "switched_majority_wrong": 81
+    },
+    "label_changes": 178
+   },
+   "vs_vanilla": {
+    "1": {
+     "diff": 0.03,
+     "ci95": [
+      -0.05,
+      0.11
+     ]
+    },
+    "3": {
+     "diff": 0.03,
+     "ci95": [
+      -0.05,
+      0.11
+     ]
+    },
+    "5": {
+     "diff": 0.02,
+     "ci95": [
+      -0.06,
+      0.1
+     ]
+    }
+   },
+   "plurality_last": 0.41
+  },
+  "One or two, hidden": {
+   "acc": [
+    0.36,
+    0.43,
+    0.44,
+    0.43,
+    0.43,
+    0.43
+   ],
+   "single": [
+    0.39,
+    0.4325,
+    0.44,
+    0.43,
+    0.43,
+    0.43
+   ],
+   "agree": [
+    0.6783333333333333,
+    0.865,
+    0.93,
+    0.9716666666666667,
+    0.9733333333333334,
+    0.9833333333333333
+   ],
+   "unan": [
+    49,
+    77,
+    88,
+    95,
+    95,
+    97
+   ],
+   "unan_wrong": [
+    27,
+    41,
+    46,
+    52,
+    52,
+    54
+   ],
+   "dyn": {
+    "proposal_coverage": 0.56,
+    "headroom": {
+     "n": 20,
+     "wrong": 10,
+     "abstained": 10,
+     "recovered": 10
+    },
+    "repair": 10,
+    "repair_from_all_wrong": 0,
+    "damage": 3,
+    "peer_influence": {
+     "n": 184,
+     "switched": 116,
+     "n_majority_right": 53,
+     "switched_majority_right": 39,
+     "n_majority_wrong": 131,
+     "switched_majority_wrong": 77
+    },
+    "label_changes": 179
+   },
+   "vs_vanilla": {
+    "1": {
+     "diff": 0.05,
+     "ci95": [
+      -0.02,
+      0.13
+     ]
+    },
+    "3": {
+     "diff": 0.05,
+     "ci95": [
+      -0.01,
+      0.11
+     ]
+    },
+    "5": {
+     "diff": 0.04,
+     "ci95": [
+      -0.01,
+      0.1
+     ]
+    }
+   },
+   "plurality_last": 0.43
+  }
+ },
+ "pending": {},
+ "naming": {
+  "Qwen3.8 named - anon": {
+   "0": {
+    "diff": -0.02,
+    "ci95": [
+     -0.06,
+     0.02
+    ]
+   },
+   "3": {
+    "diff": -0.01,
+    "ci95": [
+     -0.08,
+     0.06
+    ]
+   },
+   "5": {
+    "diff": 0.0,
+    "ci95": [
+     -0.06,
+     0.06
+    ]
+   },
+   "10": {
+    "diff": -0.04,
+    "ci95": [
+     -0.11,
+     0.03
+    ]
+   }
+  },
+  "Qwen4 named - anon": {
+   "0": {
+    "diff": 0.0,
+    "ci95": [
+     -0.06,
+     0.07
+    ]
+   },
+   "3": {
+    "diff": 0.0,
+    "ci95": [
+     -0.07,
+     0.07
+    ]
+   },
+   "5": {
+    "diff": -0.02,
+    "ci95": [
+     -0.08,
+     0.04
+    ]
+   },
+   "10": {
+    "diff": -0.03,
+    "ci95": [
+     -0.09,
+     0.03
+    ]
+   }
+  }
+ },
+ "pairs": {
+  "AC anon - AC": {
+   "3": {
+    "diff": -0.02,
+    "ci95": [
+     -0.1,
+     0.06
+    ]
+   },
+   "5": {
+    "diff": -0.01,
+    "ci95": [
+     -0.08,
+     0.06
+    ]
+   }
+  },
+  "Prompt96 - Prompt48": {
+   "3": {
+    "diff": -0.01,
+    "ci95": [
+     -0.06,
+     0.04
+    ]
+   },
+   "5": {
+    "diff": -0.03,
+    "ci95": [
+     -0.09,
+     0.03
+    ]
+   }
+  },
+  "Prompt48 - weight AC": {
+   "3": {
+    "diff": -0.05,
+    "ci95": [
+     -0.12,
+     0.01
+    ]
+   },
+   "5": {
+    "diff": 0.0,
+    "ci95": [
+     -0.07,
+     0.07
+    ]
+   }
+  }
+ },
+ "multi": {
+  "Two correct, explained": {
+   "coverage_8": 0.79,
+   "coverage_first": 0.53,
+   "gold_first": 142,
+   "gold_second": 94,
+   "first_unanimous_wrong": 16,
+   "gold_in_their_seconds": 9,
+   "leaky_rationales": 0
+  },
+  "Two correct, hidden": {
+   "coverage_8": 0.78,
+   "coverage_first": 0.48,
+   "gold_first": 132,
+   "gold_second": 98,
+   "first_unanimous_wrong": 25,
+   "gold_in_their_seconds": 16,
+   "leaky_rationales": 0
+  },
+  "Ranked top-2, hidden": {
+   "coverage_8": 0.76,
+   "coverage_first": 0.54,
+   "gold_first": 150,
+   "gold_second": 86,
+   "first_unanimous_wrong": 25,
+   "gold_in_their_seconds": 16,
+   "leaky_rationales": 0
+  },
+  "Ranked top-2, revealed": {
+   "coverage_8": 0.77,
+   "coverage_first": 0.55,
+   "gold_first": 155,
+   "gold_second": 76,
+   "first_unanimous_wrong": 28,
+   "gold_in_their_seconds": 15,
+   "leaky_rationales": 0
+  },
+  "Ranked top-2, hidden, named": {
+   "coverage_8": 0.73,
+   "coverage_first": 0.55,
+   "gold_first": 158,
+   "gold_second": 67,
+   "first_unanimous_wrong": 26,
+   "gold_in_their_seconds": 12,
+   "leaky_rationales": 0
+  },
+  "One or two, hidden": {
+   "coverage_8": 0.6,
+   "coverage_first": 0.56,
+   "gold_first": 156,
+   "gold_second": 17,
+   "first_unanimous_wrong": 27,
+   "gold_in_their_seconds": 2,
+   "leaky_rationales": 0
+  }
+ },
+ "oracle": {
+  "a1_right": {
+   "0": 99,
+   "1": 45,
+   "2": 45,
+   "3": 46,
+   "4": 46,
+   "5": 46
+  },
+  "others_right": {
+   "0": 101,
+   "1": 139,
+   "2": 138,
+   "3": 138,
+   "4": 137,
+   "5": 136
+  },
+  "a1_kept_r5": 46,
+  "panel_right_when_kept": 46,
+  "kept_and_vanilla_right": 36,
+  "lost": 54,
+  "lost_vanilla_proposed": 11,
+  "hint_leaks": 0
+ },
+ "lone_dissenter": {
+  "Vanilla Debate": {
+   "right": 10,
+   "right_win": 2,
+   "wrong": 10,
+   "wrong_win": 1
+  },
+  "Top-4 thicket": {
+   "wrong": 17,
+   "wrong_win": 0,
+   "right": 12,
+   "right_win": 1
+  },
+  "AC-Greedy thicket": {
+   "wrong": 21,
+   "wrong_win": 3,
+   "right": 18,
+   "right_win": 2
+  },
+  "AC-Greedy thicket, anonymous": {
+   "wrong": 28,
+   "wrong_win": 3,
+   "right": 15,
+   "right_win": 0
+  },
+  "SC-Greedy thicket": {
+   "right": 16,
+   "right_win": 1,
+   "wrong": 17,
+   "wrong_win": 0
+  },
+  "Qwen3.8 anonymous": {
+   "wrong": 20,
+   "wrong_win": 1,
+   "right": 13,
+   "right_win": 0
+  },
+  "all": {
+   "right": 84,
+   "right_win": 6,
+   "wrong": 113,
+   "wrong_win": 8
+  }
+ },
+ "pools": {
+  "first bank L1": {
+   "n": 16,
+   "acc": 0.4596875,
+   "best": 0.495,
+   "agree": 0.7256666666666667,
+   "dis_one_right": 0.16579166666666667,
+   "dis_both_wrong": 0.10854166666666668,
+   "coverage16": 0.695,
+   "tok": 1237.015,
+   "invalid": 11
+  },
+  "creative bank L1": {
+   "n": 16,
+   "acc": 0.4515625,
+   "best": 0.48,
+   "agree": 0.72725,
+   "dis_one_right": 0.166125,
+   "dis_both_wrong": 0.106625,
+   "coverage16": 0.705,
+   "tok": 1289.3309375,
+   "invalid": 12
+  },
+  "first bank L2": {
+   "n": 16,
+   "acc": 0.458125,
+   "best": 0.495,
+   "agree": 0.7250416666666667,
+   "dis_one_right": 0.16533333333333333,
+   "dis_both_wrong": 0.109625,
+   "coverage16": 0.725,
+   "tok": 1298.0390625,
+   "invalid": 16
+  },
+  "creative bank L2": {
+   "n": 16,
+   "acc": 0.45625,
+   "best": 0.485,
+   "agree": 0.7209583333333333,
+   "dis_one_right": 0.16541666666666666,
+   "dis_both_wrong": 0.113625,
+   "coverage16": 0.705,
+   "tok": 1396.6096875,
+   "invalid": 10
+  },
+  "first bank L3": {
+   "n": 16,
+   "acc": 0.46625,
+   "best": 0.525,
+   "agree": 0.73325,
+   "dis_one_right": 0.15675,
+   "dis_both_wrong": 0.11,
+   "coverage16": 0.71,
+   "tok": 1328.2859375,
+   "invalid": 22
+  },
+  "creative bank L3": {
+   "n": 16,
+   "acc": 0.46749999999999997,
+   "best": 0.495,
+   "agree": 0.724,
+   "dis_one_right": 0.16283333333333333,
+   "dis_both_wrong": 0.11316666666666667,
+   "coverage16": 0.715,
+   "tok": 1300.5825,
+   "invalid": 12
+  },
+  "weights sigma 0.0005": {
+   "n": 16,
+   "acc": 0.4678125,
+   "best": 0.5,
+   "agree": 0.733125,
+   "dis_one_right": 0.15895833333333334,
+   "dis_both_wrong": 0.10791666666666667,
+   "coverage16": 0.7,
+   "tok": 1200.324375,
+   "invalid": 11
+  },
+  "weights sigma 0.001": {
+   "n": 16,
+   "acc": 0.455,
+   "best": 0.485,
+   "agree": 0.7072499999999999,
+   "dis_one_right": 0.17175,
+   "dis_both_wrong": 0.121,
+   "coverage16": 0.725,
+   "tok": 1214.344375,
+   "invalid": 14
+  },
+  "weights sigma 0.002": {
+   "n": 16,
+   "acc": 0.429375,
+   "best": 0.49,
+   "agree": 0.6432083333333334,
+   "dis_one_right": 0.2065,
+   "dis_both_wrong": 0.15029166666666666,
+   "coverage16": 0.745,
+   "tok": 1242.8140625,
+   "invalid": 16
+  },
+  "base": {
+   "acc_prompt_run": 0.45,
+   "acc_weight_run": 0.42,
+   "self_agreement": 0.79
+  }
+ },
+ "societies": {
+  "AC-Greedy thicket": {
+   "method": "ac_greedy",
+   "k": 4,
+   "seed": 42,
+   "pool_size": 48,
+   "construction_examples": 200,
+   "members": [
+    {
+     "candidate_id": "candidate-000001",
+     "seed": 107420369,
+     "sigma": 0.0005,
+     "construction_score": 0.5
+    },
+    {
+     "candidate_id": "candidate-000045",
+     "seed": 978815630,
+     "sigma": 0.002,
+     "construction_score": 0.46
+    },
+    {
+     "candidate_id": "candidate-000039",
+     "seed": 338444264,
+     "sigma": 0.002,
+     "construction_score": 0.49
+    },
+    {
+     "candidate_id": "candidate-000020",
+     "seed": 27911967,
+     "sigma": 0.001,
+     "construction_score": 0.465
+    }
+   ],
+   "construction_proposal_hit": 0.67,
+   "steps": [
+    {
+     "candidate_id": "candidate-000001",
+     "individual_score": 0.5,
+     "marginal_gain": 0.5,
+     "objective": 0.5
+    },
+    {
+     "candidate_id": "candidate-000045",
+     "individual_score": 0.46,
+     "marginal_gain": 0.08999999999999997,
+     "objective": 0.59
+    },
+    {
+     "candidate_id": "candidate-000039",
+     "individual_score": 0.49,
+     "marginal_gain": 0.04500000000000004,
+     "objective": 0.635
+    },
+    {
+     "candidate_id": "candidate-000020",
+     "individual_score": 0.465,
+     "marginal_gain": 0.03500000000000003,
+     "objective": 0.67
+    }
+   ]
+  },
+  "Prompt AC-Greedy (48)": {
+   "method": "ac_greedy",
+   "k": 4,
+   "seed": 42,
+   "pool_size": 48,
+   "construction_examples": 200,
+   "members": [
+    {
+     "candidate_id": "L3-15",
+     "seed": 0,
+     "sigma": 0.0,
+     "construction_score": 0.525,
+     "prompt_level": 3,
+     "append": "Evaluate the options in reverse order, from the last to the first, giving each a complete and fair analysis before moving on, so that you do not anchor on the early ones."
+    },
+    {
+     "candidate_id": "L1-12",
+     "seed": 0,
+     "sigma": 0.0,
+     "construction_score": 0.495,
+     "prompt_level": 1,
+     "append": "Be clear about which step of management is being asked about: initial, next best or definitive."
+    },
+    {
+     "candidate_id": "L2-03",
+     "seed": 0,
+     "sigma": 0.0,
+     "construction_score": 0.495,
+     "prompt_level": 2,
+     "append": "Reason from pathophysiology: first explain the mechanism that produces this presentation, then derive the answer from that mechanism rather than from pattern recognition."
+    },
+    {
+     "candidate_id": "L2-07",
+     "seed": 0,
+     "sigma": 0.0,
+     "construction_score": 0.47,
+     "prompt_level": 2,
+     "append": "Apply the standard of care: recall the relevant current clinical guideline and walk through it step by step for this patient."
+    }
+   ],
+   "construction_proposal_hit": 0.675,
+   "steps": [
+    {
+     "candidate_id": "L3-15",
+     "individual_score": 0.525,
+     "marginal_gain": 0.525,
+     "objective": 0.525
+    },
+    {
+     "candidate_id": "L1-12",
+     "individual_score": 0.495,
+     "marginal_gain": 0.07999999999999996,
+     "objective": 0.605
+    },
+    {
+     "candidate_id": "L2-03",
+     "individual_score": 0.495,
+     "marginal_gain": 0.04500000000000004,
+     "objective": 0.65
+    },
+    {
+     "candidate_id": "L2-07",
+     "individual_score": 0.47,
+     "marginal_gain": 0.025000000000000022,
+     "objective": 0.675
+    }
+   ],
+   "kind": "prompt_thicket"
+  },
+  "Prompt AC-Greedy (96)": {
+   "method": "ac_greedy",
+   "k": 4,
+   "seed": 42,
+   "pool_size": 96,
+   "construction_examples": 200,
+   "members": [
+    {
+     "candidate_id": "L3-15",
+     "seed": 0,
+     "sigma": 0.0,
+     "construction_score": 0.525,
+     "prompt_level": 3,
+     "append": "Evaluate the options in reverse order, from the last to the first, giving each a complete and fair analysis before moving on, so that you do not anchor on the early ones."
+    },
+    {
+     "candidate_id": "L1-12",
+     "seed": 0,
+     "sigma": 0.0,
+     "construction_score": 0.495,
+     "prompt_level": 1,
+     "append": "Be clear about which step of management is being asked about: initial, next best or definitive."
+    },
+    {
+     "candidate_id": "L2-03",
+     "seed": 0,
+     "sigma": 0.0,
+     "construction_score": 0.495,
+     "prompt_level": 2,
+     "append": "Reason from pathophysiology: first explain the mechanism that produces this presentation, then derive the answer from that mechanism rather than from pattern recognition."
+    },
+    {
+     "candidate_id": "L3-18",
+     "seed": 0,
+     "sigma": 0.0,
+     "construction_score": 0.475,
+     "prompt_level": 3,
+     "append": "You are a historian of medicine. Recall how this presentation was first described, what classic teaching says about it and how modern understanding refines it, and let that history point you to the answer."
+    }
+   ],
+   "construction_proposal_hit": 0.68,
+   "steps": [
+    {
+     "candidate_id": "L3-15",
+     "individual_score": 0.525,
+     "marginal_gain": 0.525,
+     "objective": 0.525
+    },
+    {
+     "candidate_id": "L1-12",
+     "individual_score": 0.495,
+     "marginal_gain": 0.07999999999999996,
+     "objective": 0.605
+    },
+    {
+     "candidate_id": "L2-03",
+     "individual_score": 0.495,
+     "marginal_gain": 0.04500000000000004,
+     "objective": 0.65
+    },
+    {
+     "candidate_id": "L3-18",
+     "individual_score": 0.475,
+     "marginal_gain": 0.030000000000000027,
+     "objective": 0.68
+    }
+   ],
+   "kind": "prompt_thicket"
+  }
+ },
+ "comparison": {
+  "Vanilla Debate": {
+   "group": "baseline",
+   "r0": 0.33,
+   "r3": 0.38,
+   "final": 0.39,
+   "final_round": 5,
+   "plurality_final": 0.39,
+   "ceiling": 0.52,
+   "headroom": 19,
+   "recovered": 8,
+   "fixed": 8,
+   "broken": 2,
+   "used": 0.3157894736842105,
+   "unan_wrong_final": 59,
+   "vs_vanilla": {
+    "diff": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "Top-4 thicket": {
+   "group": "paper",
+   "r0": 0.35,
+   "r3": 0.4,
+   "final": 0.4,
+   "final_round": 5,
+   "plurality_final": 0.4,
+   "ceiling": 0.57,
+   "headroom": 22,
+   "recovered": 8,
+   "fixed": 9,
+   "broken": 4,
+   "used": 0.22727272727272751,
+   "unan_wrong_final": 58,
+   "vs_vanilla": {
+    "diff": 0.01,
+    "ci95": [
+     -0.07,
+     0.09
+    ]
+   }
+  },
+  "AC-Greedy thicket": {
+   "group": "paper",
+   "r0": 0.29,
+   "r3": 0.44,
+   "final": 0.42,
+   "final_round": 5,
+   "plurality_final": 0.42,
+   "ceiling": 0.62,
+   "headroom": 33,
+   "recovered": 16,
+   "fixed": 16,
+   "broken": 3,
+   "used": 0.3939393939393939,
+   "unan_wrong_final": 53,
+   "vs_vanilla": {
+    "diff": 0.03,
+    "ci95": [
+     -0.04,
+     0.11
+    ]
+   }
+  },
+  "SC-Greedy thicket": {
+   "group": "paper",
+   "r0": 0.28,
+   "r3": 0.37,
+   "final": 0.39,
+   "final_round": 5,
+   "plurality_final": 0.39,
+   "ceiling": 0.54,
+   "headroom": 26,
+   "recovered": 11,
+   "fixed": 11,
+   "broken": 0,
+   "used": 0.423076923076923,
+   "unan_wrong_final": 58,
+   "vs_vanilla": {
+    "diff": 0.0,
+    "ci95": [
+     -0.07,
+     0.07
+    ]
+   }
+  },
+  "SC@20 (base)": {
+   "group": "baseline",
+   "r0": 0.41,
+   "r3": 0.41,
+   "final": 0.41,
+   "final_round": 0,
+   "plurality_final": 0.41,
+   "ceiling": 0.69,
+   "headroom": 28,
+   "recovered": 0,
+   "fixed": 0,
+   "broken": 0,
+   "used": 0.0,
+   "unan_wrong_final": 16,
+   "vs_vanilla": {
+    "diff": 0.02,
+    "ci95": [
+     -0.04,
+     0.08
+    ]
+   }
+  },
+  "Thicket vote20": {
+   "group": "paper",
+   "r0": 0.38,
+   "r3": 0.38,
+   "final": 0.38,
+   "final_round": 0,
+   "plurality_final": 0.38,
+   "ceiling": 0.72,
+   "headroom": 34,
+   "recovered": 0,
+   "fixed": 0,
+   "broken": 0,
+   "used": 0.0,
+   "unan_wrong_final": 16,
+   "vs_vanilla": {
+    "diff": -0.01,
+    "ci95": [
+     -0.09,
+     0.07
+    ]
+   }
+  },
+  "AC-Greedy thicket, anonymous": {
+   "group": "ours",
+   "r0": 0.33,
+   "r3": 0.42,
+   "final": 0.41,
+   "final_round": 5,
+   "plurality_final": 0.4,
+   "ceiling": 0.54,
+   "headroom": 21,
+   "recovered": 13,
+   "fixed": 14,
+   "broken": 6,
+   "used": 0.3809523809523807,
+   "unan_wrong_final": 53,
+   "vs_vanilla": {
+    "diff": 0.02,
+    "ci95": [
+     -0.05,
+     0.09
+    ]
+   }
+  },
+  "Prompt AC-Greedy (48)": {
+   "group": "ours",
+   "r0": 0.31,
+   "r3": 0.39,
+   "final": 0.42,
+   "final_round": 5,
+   "plurality_final": 0.42,
+   "ceiling": 0.51,
+   "headroom": 20,
+   "recovered": 11,
+   "fixed": 13,
+   "broken": 2,
+   "used": 0.5499999999999999,
+   "unan_wrong_final": 56,
+   "vs_vanilla": {
+    "diff": 0.03,
+    "ci95": [
+     -0.03,
+     0.09
+    ]
+   }
+  },
+  "Prompt AC-Greedy (96)": {
+   "group": "ours",
+   "r0": 0.33,
+   "r3": 0.38,
+   "final": 0.39,
+   "final_round": 5,
+   "plurality_final": 0.39,
+   "ceiling": 0.54,
+   "headroom": 21,
+   "recovered": 7,
+   "fixed": 7,
+   "broken": 1,
+   "used": 0.2857142857142857,
+   "unan_wrong_final": 55,
+   "vs_vanilla": {
+    "diff": 0.0,
+    "ci95": [
+     -0.06,
+     0.06
+    ]
+   }
+  },
+  "Qwen3.8 anonymous": {
+   "group": "ours",
+   "r0": 0.34,
+   "r3": 0.41,
+   "final": 0.42,
+   "final_round": 5,
+   "plurality_final": 0.42,
+   "ceiling": 0.52,
+   "headroom": 18,
+   "recovered": 8,
+   "fixed": 9,
+   "broken": 1,
+   "used": 0.44444444444444425,
+   "unan_wrong_final": 56,
+   "vs_vanilla": {
+    "diff": 0.03,
+    "ci95": [
+     -0.03,
+     0.1
+    ]
+   }
+  },
+  "Qwen3.8 named + transcript": {
+   "group": "ours",
+   "r0": 0.32,
+   "r3": 0.4,
+   "final": 0.42,
+   "final_round": 5,
+   "plurality_final": 0.42,
+   "ceiling": 0.54,
+   "headroom": 22,
+   "recovered": 7,
+   "fixed": 11,
+   "broken": 1,
+   "used": 0.45454545454545436,
+   "unan_wrong_final": 53,
+   "vs_vanilla": {
+    "diff": 0.03,
+    "ci95": [
+     -0.05,
+     0.11
+    ]
+   }
+  },
+  "Oracle agent": {
+   "group": "upper bound",
+   "r0": 0.4,
+   "r3": 0.45,
+   "final": 0.46,
+   "final_round": 5,
+   "plurality_final": 0.46,
+   "ceiling": 0.99,
+   "headroom": 59,
+   "recovered": 11,
+   "fixed": 11,
+   "broken": 5,
+   "used": 0.1016949152542373,
+   "unan_wrong_final": 51,
+   "vs_vanilla": {
+    "diff": 0.07,
+    "ci95": [
+     0.0,
+     0.14
+    ]
+   }
+  },
+  "Two correct, explained": {
+   "group": "ours",
+   "r0": 0.31,
+   "r3": 0.42,
+   "final": 0.42,
+   "final_round": 5,
+   "plurality_final": 0.42,
+   "ceiling": 0.79,
+   "headroom": 48,
+   "recovered": 17,
+   "fixed": 17,
+   "broken": 6,
+   "used": 0.22916666666666663,
+   "unan_wrong_final": 56,
+   "vs_vanilla": {
+    "diff": 0.03,
+    "ci95": [
+     -0.03,
+     0.09
+    ]
+   }
+  },
+  "Two correct, hidden": {
+   "group": "ours",
+   "r0": 0.31,
+   "r3": 0.41,
+   "final": 0.4,
+   "final_round": 5,
+   "plurality_final": 0.4,
+   "ceiling": 0.78,
+   "headroom": 47,
+   "recovered": 14,
+   "fixed": 14,
+   "broken": 5,
+   "used": 0.1914893617021277,
+   "unan_wrong_final": 57,
+   "vs_vanilla": {
+    "diff": 0.01,
+    "ci95": [
+     -0.06,
+     0.08
+    ]
+   }
+  },
+  "Ranked top-2, hidden": {
+   "group": "ours",
+   "r0": 0.34,
+   "r3": 0.42,
+   "final": 0.43,
+   "final_round": 5,
+   "plurality_final": 0.43,
+   "ceiling": 0.76,
+   "headroom": 42,
+   "recovered": 9,
+   "fixed": 9,
+   "broken": 0,
+   "used": 0.21428571428571422,
+   "unan_wrong_final": 54,
+   "vs_vanilla": {
+    "diff": 0.04,
+    "ci95": [
+     -0.04,
+     0.12
+    ]
+   }
+  },
+  "Ranked top-2, revealed": {
+   "group": "ours",
+   "r0": 0.34,
+   "r3": 0.45,
+   "final": 0.49,
+   "final_round": 5,
+   "plurality_final": 0.46,
+   "ceiling": 0.77,
+   "headroom": 43,
+   "recovered": 15,
+   "fixed": 16,
+   "broken": 1,
+   "used": 0.34883720930232553,
+   "unan_wrong_final": 51,
+   "vs_vanilla": {
+    "diff": 0.1,
+    "ci95": [
+     0.03,
+     0.18
+    ]
+   }
+  },
+  "Ranked top-2, hidden, named": {
+   "group": "ours",
+   "r0": 0.37,
+   "r3": 0.41,
+   "final": 0.41,
+   "final_round": 5,
+   "plurality_final": 0.41,
+   "ceiling": 0.73,
+   "headroom": 36,
+   "recovered": 7,
+   "fixed": 7,
+   "broken": 3,
+   "used": 0.11111111111111106,
+   "unan_wrong_final": 56,
+   "vs_vanilla": {
+    "diff": 0.02,
+    "ci95": [
+     -0.06,
+     0.1
+    ]
+   }
+  },
+  "One or two, hidden": {
+   "group": "ours",
+   "r0": 0.36,
+   "r3": 0.43,
+   "final": 0.43,
+   "final_round": 5,
+   "plurality_final": 0.43,
+   "ceiling": 0.6,
+   "headroom": 24,
+   "recovered": 10,
+   "fixed": 10,
+   "broken": 3,
+   "used": 0.2916666666666667,
+   "unan_wrong_final": 54,
+   "vs_vanilla": {
+    "diff": 0.04,
+    "ci95": [
+     -0.01,
+     0.1
+    ]
+   }
+  }
+ },
+ "best_ours": "Ranked top-2, revealed",
+ "best_vs": {
+  "Vanilla Debate": {
+   "diff": 0.1,
+   "ci95": [
+    0.03,
+    0.18
+   ]
+  },
+  "Top-4 thicket": {
+   "diff": 0.09,
+   "ci95": [
+    0.03,
+    0.16
+   ]
+  },
+  "AC-Greedy thicket": {
+   "diff": 0.07,
+   "ci95": [
+    0.01,
+    0.14
+   ]
+  },
+  "SC-Greedy thicket": {
+   "diff": 0.1,
+   "ci95": [
+    0.04,
+    0.17
+   ]
+  },
+  "SC@20 (base)": {
+   "diff": 0.08,
+   "ci95": [
+    0.02,
+    0.15
+   ]
+  },
+  "Thicket vote20": {
+   "diff": 0.11,
+   "ci95": [
+    0.04,
+    0.19
+   ]
+  }
+ }
+}

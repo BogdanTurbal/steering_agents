@@ -1,0 +1,618 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx,booktabs,amsmath,float,xcolor,caption,array,url,hyperref}
+\def\UrlBreaks{\do\_\do\/\do\,}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black}
+\graphicspath{{healthcare_panel/}}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+
+\title{Healthcare (MedXpertQA) panels: weight and prompt thickets, anonymous vs.\ named agents, and pushing the right answer onto the table}
+\author{steering\_agents project}
+\date{December 21, 2026}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+Multi-agent debate experiments on the same 100 MedXpertQA text questions (10 options, A--J), mostly with Qwen3.8-27B.
+(1) \textbf{Weight thicket} (replication of ``When Debate Helps''): 4-agent debates whose agents are weight-perturbed copies
+picked by Top-4, AC-Greedy or SC-Greedy selection, against Vanilla Debate and two 20-voter baselines. All end at
+0.38--0.42; AC-Greedy is the only selection that raises the round-0 ceiling (0.62 vs.\ 0.52) and recovers twice as many
+questions, but no difference from Vanilla is significant at $n=100$.
+(2) \textbf{Prompt thicket}: the same selection over 48 and then 96 system-prompt strategies at three levels of influence.
+Prompts change how long the model thinks, not what it answers (pairwise agreement $\approx 0.72$ at every level), and the
+selected society's coverage does not transfer to the test questions; it ends where Vanilla does.
+(3) \textbf{Anonymous vs.\ named agents} (Qwen3.8 and Qwen4, 10 rounds): naming the agents with a full transcript never
+helps (Qwen3.8: 0.38 vs.\ 0.42 at round 10; Qwen4: 0.46 vs.\ 0.49); only Qwen4 locks into unanimity early.
+(4) \textbf{Pushing the right answer onto the table}: asking every agent for two answers raises the round-0 ceiling from
+52\% to 73--79\%, and an agent secretly told the answer raises it to 99\%. When the extra answers are shown as anonymous
+votes, final accuracy only reaches 0.40--0.43 (oracle: 0.46); a lone right dissenter wins the panel no more often than a
+lone wrong one (7\% vs.\ 7\%). The exception is the honest, structured version: each agent gives its most likely and next
+most probable answer, and round 1 shows every agent's ranked pair. It reaches 0.49 at round 5, the best Qwen3.8 result here
+and the only one clearly above Vanilla Debate ($+0.10$, 95\% CI $[+0.03, +0.18]$); a single run that needs confirming.
+Letting agents choose between one and two answers gives a second answer only 18\% of the time and ends at 0.43.
+\end{abstract}
+
+\section{Common setup}
+\textbf{Data.} MedXpertQA Text, 100 test questions drawn with seed 0 (\texttt{sample: \{n\_items: 100, seed: 0\}}).
+All runs use exactly the same questions and gold labels; this was checked.
+\textbf{Protocol.} In round 0 every agent answers independently. In each later debate round, every agent sees the question,
+its own previous answer and the peers' answers (label and rationale), and answers again. Answers are a single letter plus a
+rationale. Unparsable replies are re-sampled.
+\textbf{Sampling.} Every agent in every run, base or perturbed, uses the model card's thinking-mode sampling
+(temperature 1.0, top-$p$ 0.95, top-$k$ 20), medium thinking effort and 12{,}288 generated tokens (Qwen3.8). This is a
+deliberate choice: it is the decoding the model is meant to be used with (greedy decoding makes thinking models loop), and
+it keeps every comparison on equal footing. The paper decodes thicket agents greedily, so our weight-thicket results
+measure what weight perturbation adds \emph{on top of} sampling diversity.
+\textbf{Metrics.} \emph{Panel accuracy} is the accuracy of the aggregated answer, where a tie counts as no answer.
+\emph{Ceiling} (proposal coverage) is the share of questions where at least one agent gave the right answer in round 0.
+\emph{Recovered} means the right answer was proposed in round 0, the round-0 vote missed it, and the final vote has it.
+\emph{Fixed}/\emph{broken} are questions whose vote went from wrong to right, or from right to wrong, between round 0 and
+the last round. \emph{Switch rate}: among agents whose answer differs from their peers' majority, the share that adopt the
+majority answer in the next round, split by whether that majority is right.
+All differences between runs are paired over the same questions, with 95\% bootstrap intervals (5{,}000 resamples). With
+100 questions these intervals are about $\pm 0.07$--$0.09$ wide.
+
+\section{Weight thicket: replication of ``When Debate Helps'' (Qwen3.8-27B)}
+\textbf{Agents.} A \emph{thicket} candidate is the base model with Gaussian noise added to its weights (absolute $\sigma \in
+\{0.0005, 0.001, 0.002\}$, 16 seeds each). All 48 candidates and the base model were scored on 200 separate construction
+questions that do not overlap the test set (\texttt{healthcare\_qwen38\_profile\_20261218\_005945}). The paper profiles
+300--500 candidates; our pool is 6--10 times smaller. From it, four societies were chosen:
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{Top-4} / \textbf{vote20}: the 4 / 20 candidates with the highest construction accuracy.
+\item \textbf{AC-Greedy} (uses the construction labels): greedily add the candidate that most increases the share of
+construction questions that at least one member answers correctly.
+\item \textbf{SC-Greedy} (label-free): a candidate's score on a question is the share of the pool giving the same answer;
+greedily maximise the mean over questions of the best member's score.
+\end{itemize}
+\textbf{Runs.} Vanilla Debate uses 4 base-model copies that differ only in sampling seed. The thicket debates use the
+same configuration except for the agents' weights: the paper's ``verify'' prompt, peers named Peer 1--3 in a fixed order,
+5 debate rounds, and a vote-then-judge readout where the unperturbed base model breaks ties after the last round. SC@20 takes
+20 samples of the base model and thicket vote20 one sample from each of the 20 vote20 agents; both use a plurality vote with
+no debate. The AC-Greedy debate was also run in the \emph{anonymous} format (peers as Agent B--D, shuffled per question,
+round and agent). The two baselines ran on DeltaAI GH200s with MTP speculative decoding (2 tokens); the rest ran on Della
+A100s without MTP.
+
+\begin{table}[H]
+\centering\small
+\caption{Weight thicket. Accuracy is vote-then-judge for the debates and plurality for the 20-voter methods. The paper reads
+round 3 for its Table 1 and round 5 for its other tables. $\Delta$ is the paired difference to Vanilla Debate at the same
+round (20-voter methods: their only round), with 95\% CI.}
+\label{tab:thicket}
+\resizebox{\linewidth}{!}{\begin{tabular}{lcccccc}
+\toprule
+Method & Round 0 & Round 3 & Round 5 & $\Delta$ round 3 & $\Delta$ round 5 & Ceiling \\
+\midrule
+Vanilla Debate    & 0.33 & 0.38 & 0.39 & ---                      & ---                      & 0.52 \\
+Top-4 thicket     & 0.35 & 0.40 & 0.40 & $+0.02$ [$-0.05,+0.09$] & $+0.01$ [$-0.07,+0.09$] & 0.57 \\
+AC-Greedy thicket & 0.29 & \textbf{0.44} & \textbf{0.42} & $+0.06$ [$-0.02,+0.14$] & $+0.03$ [$-0.04,+0.11$] & 0.62 \\
+SC-Greedy thicket & 0.28 & 0.37 & 0.39 & $-0.01$ [$-0.08,+0.05$] & $\phantom{+}0.00$ [$-0.07,+0.07$] & 0.54 \\
+AC-Greedy thicket, anonymous & 0.33 & 0.42 & 0.41 & $+0.04$ [$-0.03,+0.12$] & $+0.02$ [$-0.05,+0.09$] & 0.54 \\
+\midrule
+SC@20 (base)      & 0.41 & ---  & ---  & $+0.03$ [$-0.03,+0.10$] & $+0.02$ [$-0.04,+0.08$] & 0.69 \\
+Thicket vote20    & 0.38 & ---  & ---  & $\phantom{+}0.00$ [$-0.08,+0.08$] & $-0.01$ [$-0.09,+0.07$] & 0.72 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\linewidth]{fig_thicket_rounds.pdf}
+\caption{Panel accuracy per debate round, with the two 20-voter methods as reference lines. Round 0 is low for the
+debates because 4-agent ties count as no answer and the judge only runs after the last round: 6--17 questions are tied
+in round 0.}
+\label{fig:thicket-rounds}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\caption{Debate dynamics, round 0 to round 5. Agreement is the mean pairwise agreement among agents in round 0.
+Unanimous wrong is the number of questions on which all agents agree on a wrong answer in round 5.}
+\label{tab:thicket-dyn}
+\resizebox{\linewidth}{!}{\begin{tabular}{lcccccccc}
+\toprule
+Method & Single agent & Agreement & Headroom & Recovered & Fixed & Broken & Unanimous wrong & Switch rate right / wrong \\
+\midrule
+Vanilla Debate    & 0.36 & 0.70 & 19 & 8  & 8  & 2 & 59 & 55\% / 55\% \\
+Top-4 thicket     & 0.35 & 0.58 & 22 & 8  & 9  & 4 & 58 & 64\% / 59\% \\
+AC-Greedy thicket & 0.37 & 0.59 & 33 & 16 & 16 & 3 & 53 & 74\% / 51\% \\
+SC-Greedy thicket & 0.35 & 0.64 & 26 & 11 & 11 & 0 & 58 & 66\% / 63\% \\
+AC-Greedy thicket, anonymous & 0.36 & 0.62 & 21 & 13 & 14 & 6 & 53 & 57\% / 47\% \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\textbf{Findings.}
+\begin{enumerate}\setlength\itemsep{2pt}
+\item \textbf{All methods end in the same place.} Final accuracy is 0.38--0.42, and every paired difference to Vanilla
+Debate includes 0.
+\item \textbf{AC-Greedy is the only selection rule that behaves as the paper describes.} It has the highest round-0 ceiling
+of the debates (0.62 vs.\ 0.52) and the lowest agreement. Debate then recovers 16 of its 33 headroom questions, twice
+Vanilla's 8. It peaks at 0.44 in rounds 2--3 and then loses 2 points as wrong majorities absorb the dissenters.
+\item \textbf{Top-4 and SC-Greedy add little over Vanilla.} SC-Greedy's label-free objective rewards agreeing with the pool's
+majority: its first member alone reaches 0.73 of the final 0.77, and members 2--4 add $+0.034$, $+0.005$ and $+0.0006$, so its
+society is close to four similar models.
+\item \textbf{The peer format does not matter for AC-Greedy.} The anonymous run ends 1 point lower ($-0.01$ [$-0.08$,
+$+0.06$] at round 5). Its round 0 differs from the original even though the agents and questions are the same: only 46 of
+100 questions got the same four answers, because sampling is not reproduced exactly across runs. Differences of a few
+points between any two runs are within this sampling variation.
+\end{enumerate}
+
+\textbf{Why noisy weights help a little despite lowering accuracy.} Weight noise flattens the model's answer distribution
+on questions it is confident about, whether it is right or wrong. On the 28 questions where Vanilla's four agents were
+unanimously wrong at round 0, perturbed agents give the right answer about 1.7 times as often as base samples (5.4--6.2\%
+vs.\ 3.4--3.6\% of answers); on the 26 unanimously right ones, they also drift away from the right answer more often. Most
+of the extra disagreement at $\sigma = 0.002$ is useless: pairs of candidates disagree 9 points more often than at $\sigma =
+0.0005$, but 4 of those points are pairs where both are wrong, and the remaining gain is cancelled by lower individual
+accuracy (Table~\ref{tab:pools}).
+
+\section{Prompt thicket: diversity from system prompts instead of weights}
+\textbf{Idea.} Keep the base weights and make agents differ by a reasoning strategy appended to the system prompt. Every
+candidate keeps the base prompt (``You are a physician taking a medical licensing exam. Choose the single best answer.'')
+and adds one strategy. Because all agents share one model, a whole round runs as one batch.
+\textbf{Prompt banks} (\path{configs/prompt_thicket/}). Three levels of intended influence on the model's thinking, 16
+strategies per level in each bank:
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{Level 1}, light: one-sentence habits (``Make sure your answer fits the time course described'').
+\item \textbf{Level 2}, a procedure (``Work by elimination: for each option, state one concrete reason it could be wrong\ldots'').
+\item \textbf{Level 3}, a strong lens: a role plus a prescribed way of working (``You are a clinical pharmacologist\ldots'').
+\end{itemize}
+The first bank (48 prompts) was followed by a \emph{creative} bank of 48 more (e.g.\ a pre-mortem, a detective's ledger of
+clues, a finding-swap test; a mystery-novel detective, an engineer doing failure analysis, the examiner who wrote the
+question). Each bank was profiled exactly like the weight pool: the same 200 construction questions, one sampled answer per
+candidate.
+
+\begin{table}[H]
+\centering\small
+\caption{Candidate pools on the 200 construction questions (16 candidates per row). Agreement: mean pairwise agreement of
+answers. Disagreement split: share of question-pairs where exactly one of the two is right, or both are wrong with different
+answers. Coverage: share of questions some of the 16 got right. For reference, the base prompt scored 0.45 and 0.42 in the
+two profiling runs and agreed with itself on 0.79 of questions.}
+\label{tab:pools}
+\resizebox{\linewidth}{!}{\begin{tabular}{lcccccccc}
+\toprule
+Pool & Accuracy & Best & Agreement & One right & Both wrong & Coverage (16) & Tokens / answer & Unparsable \\
+\midrule
+Prompts, first bank, level 1    & 0.460 & 0.495 & 0.726 & 0.166 & 0.109 & 0.695 & 1{,}237 & 11 \\
+Prompts, first bank, level 2    & 0.458 & 0.495 & 0.725 & 0.165 & 0.110 & 0.725 & 1{,}298 & 16 \\
+Prompts, first bank, level 3    & 0.466 & 0.525 & 0.733 & 0.157 & 0.110 & 0.710 & 1{,}328 & 22 \\
+Prompts, creative bank, level 1 & 0.452 & 0.480 & 0.727 & 0.166 & 0.107 & 0.705 & 1{,}289 & 12 \\
+Prompts, creative bank, level 2 & 0.456 & 0.485 & 0.721 & 0.165 & 0.114 & 0.705 & 1{,}397 & 10 \\
+Prompts, creative bank, level 3 & 0.467 & 0.495 & 0.724 & 0.163 & 0.113 & 0.715 & 1{,}301 & 12 \\
+\midrule
+Weights, $\sigma = 0.0005$ & 0.468 & 0.500 & 0.733 & 0.159 & 0.108 & 0.700 & 1{,}200 & 11 \\
+Weights, $\sigma = 0.001$  & 0.455 & 0.485 & 0.707 & 0.172 & 0.121 & 0.725 & 1{,}214 & 14 \\
+Weights, $\sigma = 0.002$  & 0.429 & 0.490 & 0.643 & 0.207 & 0.150 & 0.745 & 1{,}243 & 16 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\textbf{Societies.} AC-Greedy over the prompts picked one strategy per step, with the same construction coverage as the
+weight society:
+\begin{itemize}\setlength\itemsep{1pt}
+\item 48 prompts (coverage 0.675): L3-15 ``evaluate the options in reverse order'' (0.525), L1-12 ``be clear about which step
+of management is asked'' (0.495), L2-03 ``reason from pathophysiology'' (0.495), L2-07 ``apply the standard of care'' (0.47).
+\item 96 prompts (coverage 0.68): the same first three, then L3-18 ``historian of medicine'' (creative bank) instead of L2-07.
+\item Weights, for comparison (coverage 0.67): candidates \#1 ($\sigma = 0.0005$), \#45 and \#39 ($\sigma = 0.002$), \#20
+($\sigma = 0.001$).
+\end{itemize}
+
+\begin{table}[H]
+\centering\small
+\caption{Prompt societies against the weight society. All use the verify prompt, Peer 1--3 in a fixed order, 5 rounds and
+vote-then-judge. $\Delta$ to Vanilla Debate, paired, 95\% CI. Construction coverage is measured on the 200 selection
+questions, ceiling on the 100 test questions.}
+\label{tab:prompt}
+\resizebox{\linewidth}{!}{\begin{tabular}{lccccccc}
+\toprule
+Society & Round 0 & Round 3 & Round 5 & $\Delta$ round 3 & $\Delta$ round 5 & Construction coverage & Test ceiling \\
+\midrule
+Vanilla Debate (4 base copies) & 0.33 & 0.38 & 0.39 & --- & --- & --- & 0.52 \\
+Weight AC-Greedy               & 0.29 & 0.44 & 0.42 & $+0.06$ [$-0.02,+0.14$] & $+0.03$ [$-0.04,+0.11$] & 0.67 & 0.62 \\
+Prompt AC-Greedy, 48 prompts   & 0.31 & 0.39 & 0.42 & $+0.01$ [$-0.06,+0.08$] & $+0.03$ [$-0.03,+0.09$] & 0.675 & 0.51 \\
+Prompt AC-Greedy, 96 prompts   & 0.33 & 0.38 & 0.39 & $\phantom{+}0.00$ [$-0.06,+0.06$] & $\phantom{+}0.00$ [$-0.06,+0.06$] & 0.68 & 0.54 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\linewidth]{fig_prompt_rounds.pdf}
+\caption{Weight and prompt societies per round, with Vanilla Debate as the dashed reference. The 96-prompt society matches
+Vanilla in every round except round 2.}
+\label{fig:prompt-rounds}
+\end{figure}
+
+\textbf{Findings.}
+\begin{enumerate}\setlength\itemsep{2pt}
+\item \textbf{Prompts change how much the model thinks, not what it answers.} Answer length varies with the prompt
+(1{,}237--1{,}397 tokens; in the first bank, level 3 is 7\% longer than level 1 and gives twice as many unparsable replies),
+but agreement between candidates is 0.72--0.73 at every level in both banks. Prompts add a little diversity beyond resampling (0.72 vs.\ 0.79 self-agreement of the base prompt),
+about as much as the smallest weight noise; only $\sigma = 0.002$ is clearly more diverse (0.64).
+\item \textbf{The creative bank is no more diverse than the first.} Its agreement (0.72--0.73), coverage and accuracy match
+the first bank level by level.
+\item \textbf{Prompt-society coverage does not transfer.} On the selection questions the prompt and weight societies tie
+(0.675 vs.\ 0.67). On the test questions the prompt society covers no more than four base copies (0.51 and 0.54 vs.\ 0.52),
+while the weight society keeps its advantage (0.62). With prompt diversity close to resampling noise, the complementarity
+AC-Greedy finds among prompts on 200 questions is mostly chance.
+\item \textbf{A bigger pool does not help.} The 96-prompt society shares three of four members with the 48-prompt one and
+ends 3 points lower ($-0.03$ [$-0.09$, $+0.03$]). With more candidates, greedy selection has more chances to pick prompts
+that only looked complementary by chance.
+\end{enumerate}
+
+\section{Anonymous vs.\ named agents}
+\textbf{Runs.} Two pairs of 10-round debates, 5 base-model agents each, scored by plurality vote. Within each pair the runs
+differ only in how agents see each other:
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{Anonymous} (\path{configs/panel/healthcare_r10.yaml}, \path{healthcare_r10_qwen4.yaml}): peers appear as Agent
+B--E, shuffled independently for each question, round and agent; each agent sees only the previous round's answers.
+\item \textbf{Named + transcript} (\path{healthcare_r10_transcript.yaml}, \path{healthcare_r10_qwen4_transcript.yaml}): every
+agent is told ``You are Agent $k$'' and, in every round, sees the full transcript of all agents' answers, its own included,
+from all earlier rounds, under fixed names Agent 1--5.
+\end{itemize}
+Qwen3.8-27B uses medium effort and 12{,}288 tokens; Qwen4-35B-A3B uses low effort and 32k tokens. The named Qwen3.8 run is
+new (Della A100, 2026-12-20/21); the other three ran on DeltaAI.
+
+\begin{table}[H]
+\centering\small
+\caption{Panel accuracy (plurality). $\Delta$ is named minus anonymous for the same model, paired, with 95\% CI; only-A /
+only-N count the questions only the anonymous, or only the named, panel gets right.}
+\label{tab:naming}
+\resizebox{\linewidth}{!}{\begin{tabular}{c cccc cccc}
+\toprule
+ & \multicolumn{4}{c}{Qwen3.8-27B} & \multicolumn{4}{c}{Qwen4-35B-A3B} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+Round & Anonymous & Named & $\Delta$ & Only-A / only-N & Anonymous & Named & $\Delta$ & Only-A / only-N \\
+\midrule
+0  & 0.34 & 0.32 & $-0.02$ [$-0.06,+0.02$] & 3 / 1 & 0.44 & 0.44 & $\phantom{+}0.00$ [$-0.06,+0.07$] & 5 / 5 \\
+3  & 0.41 & 0.40 & $-0.01$ [$-0.08,+0.06$] & 7 / 6 & 0.46 & 0.46 & $\phantom{+}0.00$ [$-0.07,+0.07$] & 6 / 6 \\
+5  & 0.42 & 0.42 & $\phantom{+}0.00$ [$-0.06,+0.06$] & 5 / 5 & 0.48 & 0.46 & $-0.02$ [$-0.08,+0.04$] & 6 / 4 \\
+10 & 0.42 & 0.38 & $-0.04$ [$-0.11,+0.03$] & 8 / 4 & 0.49 & 0.46 & $-0.03$ [$-0.09,+0.03$] & 7 / 4 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\linewidth]{fig_naming_rounds.pdf}
+\caption{Anonymous vs.\ named agents. Left: panel accuracy per round. Right: questions on which the 5 agents do not all
+agree. The named Qwen4 panel is fully unanimous in rounds 6--7 and its accuracy does not move after round 1; the named
+Qwen3.8 panel never locks in and drifts down after round 5.}
+\label{fig:naming}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\caption{Debate dynamics, round 0 to round 10.}
+\label{tab:naming-dyn}
+\resizebox{\linewidth}{!}{\begin{tabular}{lccccccc}
+\toprule
+Panel & Single agent r0 / r10 & Ceiling & Headroom & Recovered & Fixed & Broken & Switch rate right / wrong \\
+\midrule
+Qwen3.8 anonymous          & 0.35 / 0.42 & 0.52 & 18 & 9 & 10 & 2 & 86\% / 71\% \\
+Qwen3.8 named + transcript & 0.34 / 0.39 & 0.54 & 22 & 6 & 8  & 2 & 73\% / 70\% \\
+Qwen4 anonymous            & 0.43 / 0.49 & 0.58 & 14 & 5 & 6  & 1 & 76\% / 69\% \\
+Qwen4 named + transcript   & 0.41 / 0.46 & 0.54 & 10 & 3 & 3  & 1 & 91\% / 60\% \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\textbf{Findings.}
+\begin{enumerate}\setlength\itemsep{2pt}
+\item \textbf{Naming never helps.} For both models the named panel matches the anonymous one up to round 3--5 and ends 3--4
+points lower at round 10. Neither difference is significant on its own, but they point the same way.
+\item \textbf{The early lock-in is specific to Qwen4.} The named Qwen4 panel is fully unanimous by round 6 and its accuracy
+does not move after round 1. The named Qwen3.8 panel never locks in: 7--11 questions stay split from round 3 on, against 3--9
+for the anonymous one, and its accuracy drifts from 0.42 at round 5 to 0.38 at round 10.
+\item \textbf{The selective switching seen with named Qwen4 does not carry over.} Named Qwen4 agents follow a right majority
+91\% of the time and a wrong one 60\%; named Qwen3.8 agents follow both at similar rates (73\% vs.\ 70\%), slightly less
+selectively than anonymous Qwen3.8 agents (86\% vs.\ 71\%).
+\end{enumerate}
+
+\textbf{Caveats.} The named runs change three things at once: the identity line, fixed unshuffled names, and the full
+transcript instead of the last round only. Round 0 also differs slightly, because ``You are Agent $k$'' changes the first
+prompt. A related Qwen3.8 run that shows agents their peers' private reasoning (\texttt{healthcare\_r10\_shared\_thinking})
+also ended lower than its anonymous baseline (0.38 vs.\ 0.42).
+
+\section{Pushing the right answer onto the table}
+The thicket results suggest that debate gains come from \emph{recoverable headroom}: questions where some agent proposes the
+right answer but the vote misses it. This section asks how far the round-0 ceiling can be pushed, and how much of it the
+debate turns into accuracy. All runs are Vanilla Debate (4 base-model agents, verify prompt, Peer 1--3, 5 rounds,
+vote-then-judge, same sampling) with only the changes listed.
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{Oracle agent} (upper bound). In round 0 only, agent 1's prompt ends with: ``Hidden information, visible only to
+you: the ground-truth answer to this question is \{gold\}. Still work through the question and give your answer and
+explanation in the usual format. Do not mention this information; justify the answer on its medical merits.'' The other
+agents and the judge never see it; from round 1 agent 1 is an ordinary agent.
+\item \textbf{Two correct, explained.} Round 0: ``this question has exactly TWO correct answers\ldots{} always give exactly
+two different options, never one and never zero''; each agent returns two labels, each with its own rationale. Round 1: all 8
+candidates are shown as Candidate 1--8, with ``four assistants were each told that this question has two correct
+answers\ldots'' and ``In fact, this question has exactly ONE correct answer.'' Rounds 2--5 are normal.
+\item \textbf{Two correct, hidden.} The same round 0, but round 1 shows the 8 candidates as 8 ordinary peers' answers
+(``Other assistants answered the same question'', Peer 1--8, shuffled per question and agent) with the usual verify
+instruction. Agents cannot tell which answers were forced second choices, or which two are their own.
+\item \textbf{Ranked top-2, hidden.} Round 0 asks honestly for ``the answer you consider most likely to be correct, and the
+next most probable answer'', each with its own rationale; round 1 is hidden as above.
+\item \textbf{Ranked top-2, revealed}. As ranked top-2, hidden, but round 1 explains round 0 (``every assistant, including
+you, gave the answer it considered most likely and its next most probable answer'') and shows each agent's pair grouped and
+labelled: ``Your answers: most likely \ldots; next most probable \ldots'' and the same for Peer 1--3.
+\item \textbf{Ranked top-2, hidden, named}. As ranked top-2, hidden, but every agent is told ``You are Agent $k$ in a panel of
+4 agents'' and sees its peers under their real fixed names (Agent 1--4) in rounds 2--5.
+\item \textbf{One or two, hidden}. As ranked top-2, hidden, but round 0 says the question ``has either one or two
+correct answers'' and each agent gives one, or two ranked, as it sees fit; round 1 pools the 4--8 answers given.
+\end{itemize}
+The revealed, named and one-or-two variants ran on 2 A100s each (50 questions per GPU) and were finished by a resume after
+the 1-hour job limit;
+answers are saved as they finish, so this changes nothing in the results.
+
+\begin{table}[H]
+\centering\small
+\caption{Pushing the ceiling. Accuracy is vote-then-judge; for the two-answer runs, round 0 uses each agent's first answer.
+$\Delta$ to Vanilla Debate at the same round, paired, 95\% CI. Ceiling: the right answer is among all round-0 answers (8
+candidates for the two-answer runs).}
+\label{tab:coverage}
+\resizebox{\linewidth}{!}{\begin{tabular}{lcccccccc}
+\toprule
+Run & Round 0 & Round 1 & Round 3 & Round 5 & $\Delta$ round 3 & $\Delta$ round 5 & Ceiling & Fixed / broken \\
+\midrule
+Vanilla Debate          & 0.33 & 0.38 & 0.38 & 0.39 & --- & --- & 0.52 & 8 / 2 \\
+Oracle agent            & 0.40 & 0.43 & 0.45 & \textbf{0.46} & $+0.07$ [$+0.01,+0.14$] & $+0.07$ [$\phantom{+}0.00,+0.14$] & 0.99 & 11 / 5 \\
+Two correct, explained  & 0.31 & 0.43 & 0.42 & 0.42 & $+0.04$ [$-0.01,+0.10$] & $+0.03$ [$-0.03,+0.09$] & 0.79 & 17 / 6 \\
+Two correct, hidden     & 0.31 & 0.39 & 0.41 & 0.40 & $+0.03$ [$-0.04,+0.10$] & $+0.01$ [$-0.06,+0.08$] & 0.78 & 14 / 5 \\
+Ranked top-2, hidden    & 0.34 & 0.38 & 0.42 & 0.43 & $+0.04$ [$-0.04,+0.12$] & $+0.04$ [$-0.04,+0.12$] & 0.76 & 9 / 0 \\
+Ranked top-2, revealed  & 0.34 & 0.43 & 0.45 & \textbf{0.49} & $+0.07$ [$\phantom{+}0.00,+0.14$] & $\mathbf{+0.10}$ [$+0.03,+0.18$] & 0.77 & 16 / 1 \\
+Ranked top-2, hidden, named & 0.37 & 0.41 & 0.41 & 0.41 & $+0.03$ [$-0.05,+0.11$] & $+0.02$ [$-0.06,+0.10$] & 0.73 & 7 / 3 \\
+One or two, hidden      & 0.36 & 0.43 & 0.43 & 0.43 & $+0.05$ [$-0.01,+0.11$] & $+0.04$ [$-0.01,+0.10$] & 0.60 & 10 / 3 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\linewidth]{fig_coverage_rounds.pdf}
+\caption{Accuracy per round for the oracle and two-answer runs, with Vanilla Debate as the dashed reference. Ranked top-2,
+revealed matches the oracle run in rounds 1--3 (the lines overlap) and ends above it. ``Two correct, hidden'' (0.40 at round
+5) is omitted for readability; it is in Table~\ref{tab:coverage}.}
+\label{fig:coverage-rounds}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\caption{What the two-answer round 0 puts on the table (400 agent replies per run). ``First answers unanimous wrong'':
+questions where all four first answers are the same wrong option. Runs with the same round-0 prompt (the two
+``two correct'' runs; the three ranked runs, up to the identity line of the named one) differ here only by sampling.}
+\label{tab:multi}
+\resizebox{\linewidth}{!}{\begin{tabular}{lcccccc}
+\toprule
+Run & Coverage, all 8 answers & Coverage, first answers & Right answer given first & \ldots{} given second & First answers unanimous wrong & \ldots{} right answer among their seconds \\
+\midrule
+Two correct, explained & 0.79 & 0.53 & 142 & 94 & 16 & 9 \\
+Two correct, hidden    & 0.78 & 0.48 & 132 & 98 & 25 & 16 \\
+Ranked top-2, hidden   & 0.76 & 0.54 & 150 & 86 & 25 & 16 \\
+Ranked top-2, revealed & 0.77 & 0.55 & 155 & 76 & 28 & 15 \\
+Ranked top-2, hidden, named & 0.73 & 0.55 & 158 & 67 & 26 & 12 \\
+One or two, hidden ($k$ = 1 or 2) & 0.60 & 0.56 & 156 & 17 & 27 & 2 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\textbf{Findings.}
+\begin{enumerate}\setlength\itemsep{2pt}
+\item \textbf{One informed agent moves the panel by 7 points, at most.} The oracle agent answered correctly on 99 of 100
+questions in round 0. After seeing its peers in round 1, it gave up the right answer on 54 questions and never returned to
+it. Where it held on (46 questions), the panel ended right on all 46, but Vanilla also gets 36 of those right. On the 54 it
+gave up, Vanilla's four agents had proposed the right answer on only 11: on questions the model finds hard, the informed
+agent is talked out of the answer rather than persuading the others. Its rationales never mentioned the hint.
+\item \textbf{Asking for two answers raises the ceiling by 24--27 points.} The right answer is among the 8 round-0
+candidates on 76--79\% of questions, against 52\% for Vanilla's four answers; it is an agent's \emph{second} answer in 86--98
+of 400 replies. When all four first answers agree on a wrong option, the right answer is among their second answers on 9--16
+of 16--25 questions: the model often ranks the right answer just below its wrong choice.
+\item \textbf{Shown as anonymous votes, the extra answers are mostly wasted.} With the second answers mixed in as
+ordinary peers' votes (the hidden variants) or after a false ``two correct answers'' claim, final accuracy rises only 1--4
+points over Vanilla. The explained ``two correct'' variant gives a strong round 1 (0.43) and the most fixes (17), but also
+6 broken questions; ranked top-2, hidden is the safest (9 fixed, none broken). No rationale leaked the round-0 framing.
+\item \textbf{Showing the ranking honestly works best.} Ranked top-2, revealed differs from ranked top-2, hidden only in
+round 1, yet it is ahead from round 1 on (0.43, 0.45, 0.45, 0.45, 0.49) and ends 6 points higher ($+0.06$ [$0.00$, $+0.12$]);
+against Vanilla it gains $+0.10$ [$+0.03$, $+0.18$], the only interval in this study that clearly excludes 0. It fixes 16
+questions and breaks 1, and its single agents reach 0.47 at round 5 (Vanilla 0.39, ranked hidden 0.43). Part of the last
+step comes from the tie-break judge, which resolved 3 tied questions correctly: the plurality vote alone gives 0.46 at round
+5 ($+0.07$ [$0.00$, $+0.15$] against Vanilla). Our reading: when agents see ``Peer 2: most likely D; next most probable A'',
+they can treat a runner-up as a runner-up, and notice when one option is several peers' second choice; mixed into the vote
+as eight equal answers, the same information is noise. This is one run on 100 questions and needs confirming.
+\item \textbf{Naming does not help here either.} Ranked top-2, hidden, named ends at 0.41, 2 points below the anonymous
+version ($-0.02$ [$-0.08$, $+0.03$]), with 7 fixed and 3 broken.
+\item \textbf{Given the choice, the model rarely offers a second answer.} Told the question may have one or two correct
+answers, agents gave a single answer in 326 of 400 replies (82\%), so the ceiling is only 0.60. When they did give two, the
+questions were hard ones and the second answer was right almost as often as the first (17 vs.\ 20 of 74), but on the 27
+questions where all first answers agreed on a wrong option, a second answer recovered the right one only twice. The run
+ends at 0.43 ($+0.04$ [$-0.01$, $+0.10$]), like ranked top-2, hidden: forcing a runner-up is what brings the right answer
+onto the table.
+\end{enumerate}
+
+\textbf{The bottleneck: a right minority of one is no more persuasive than a wrong one.} Across six debate runs, in every
+round where three agents agreed, one disagreed, and one of the two answers was correct, we checked whether the panel's
+plurality moved to the lone dissenter in the next round:
+
+\begin{table}[H]
+\centering\small
+\caption{Lone dissenter: rounds with a 3--1 split where either the dissenter or the majority is right; ``wins'' = the
+next round's plurality is the dissenter's answer.}
+\label{tab:lone}
+\begin{tabular}{lcc}
+\toprule
+Run & Lone \textbf{right} dissenter wins & Lone \textbf{wrong} dissenter wins \\
+\midrule
+Vanilla Debate               & 2 / 10 & 1 / 10 \\
+Top-4 thicket                & 1 / 12 & 0 / 17 \\
+AC-Greedy thicket            & 2 / 18 & 3 / 21 \\
+AC-Greedy thicket, anonymous & 0 / 15 & 3 / 28 \\
+SC-Greedy thicket            & 1 / 16 & 0 / 17 \\
+Qwen3.8 anonymous (5 agents) & 0 / 13 & 1 / 20 \\
+\midrule
+All                          & 6 / 84 (7\%) & 8 / 113 (7\%) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Debate gives no advantage to a correct minority answer. Adding candidates, by weight noise, prompts, forced second answers or
+even an oracle, is therefore hard to convert into accuracy with the standard protocol: the readout, not the supply of
+candidates, is what limits it. The revealed ranked variant is the one setting where it worked, and it changed what agents
+see, not how many candidates there are.
+
+\section{Summary across all debates}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\linewidth]{fig_thicket_headroom.pdf}
+\caption{Where each method starts (round-0 vote), where it ends (round-5 vote) and its ceiling (the right answer is among
+the round-0 answers; all 8 candidates for the two-answer runs). The gap between the orange dot and the green diamond is the
+headroom the debate leaves unused. Dotted lines separate the 4-agent societies, the 20-voter methods and the
+coverage-pushing runs.}
+\label{fig:headroom}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\linewidth]{fig_conformity.pdf}
+\caption{Switch rates: among agents that disagree with their peers' majority, the share that adopt it in the next round,
+when the majority is right (blue) and when it is wrong (orange). $n$ is the number of such dissent events.}
+\label{fig:conformity}
+\end{figure}
+
+Across the Qwen3.8 settings, the ceiling ranges from 0.51 to 0.99 while final accuracy stays between 0.38 and 0.49. Debate improves
+the vote by 2--15 points over round 0, mainly by breaking round-0 ties and pulling dissenters to the majority. Agents adopt a
+wrong majority almost as readily as a right one (47--71\% vs.\ 55--91\%), and a lone right dissenter wins as rarely as a lone
+wrong one. More diversity helps only as far as the readout can use it; the best result came from giving the agents structured,
+honest information about each other's second choices.
+
+\section{Comparison of all experiments}
+All Qwen3.8 runs on the same 100 questions, side by side. To compare recoverability on one footing, the ceiling here counts
+\emph{every} round-0 answer (both answers of every agent in the two-answer runs), \emph{headroom} is the number of questions
+where the right answer was proposed at round 0 but the round-0 vote missed it, \emph{recovered} is how many of those the
+round-5 vote gets right, and \emph{headroom used} is the net gain divided by the room there was:
+(round-5 accuracy $-$ round-0 accuracy) / (ceiling $-$ round-0 accuracy).
+
+\begin{table}[H]
+\centering\small
+\caption{Every run. Accuracy is vote-then-judge for the 4-agent debates and plurality for the 20-voter methods and the 5-agent
+10-round panels ($\dagger$, read at round 5). $\Delta$: round-5 accuracy minus Vanilla Debate's, paired, 95\% CI.
+Unanimous wrong: questions on which all agents agree on a wrong answer at round 5.}
+\label{tab:all}
+\resizebox{\linewidth}{!}{\begin{tabular}{lcccccccccc}
+\toprule
+Run & Round 0 & Round 3 & \textbf{Round 5} & $\Delta$ vs.\ Vanilla & Ceiling & Headroom & Recovered & Fixed / broken & Unanimous wrong & Headroom used \\
+\midrule
+\multicolumn{11}{l}{\emph{Baselines}} \\
+Vanilla Debate (4 base copies)  & 0.33 & 0.38 & 0.39 & ---                                & 0.52 & 19 & 8  & 8 / 2  & 59 & 0.32 \\
+SC@20 (20 samples, no debate)   & 0.41 & ---  & 0.41 & $+0.02$ [$-0.04,+0.08$]            & 0.69 & 28 & 0  & 0 / 0  & 16 & 0.00 \\
+\midrule
+\multicolumn{11}{l}{\emph{The paper's methods (weight thicket)}} \\
+AC-Greedy thicket               & 0.29 & 0.44 & 0.42 & $+0.03$ [$-0.04,+0.11$]            & 0.62 & 33 & 16 & 16 / 3 & 53 & 0.39 \\
+Top-4 thicket                   & 0.35 & 0.40 & 0.40 & $+0.01$ [$-0.07,+0.09$]            & 0.57 & 22 & 8  & 9 / 4  & 58 & 0.23 \\
+SC-Greedy thicket               & 0.28 & 0.37 & 0.39 & $\phantom{+}0.00$ [$-0.07,+0.07$]  & 0.54 & 26 & 11 & 11 / 0 & 58 & 0.42 \\
+Thicket vote20 (no debate)      & 0.38 & ---  & 0.38 & $-0.01$ [$-0.09,+0.07$]            & 0.72 & 34 & 0  & 0 / 0  & 16 & 0.00 \\
+\midrule
+\multicolumn{11}{l}{\emph{Our variants}} \\
+\textbf{Ranked top-2, revealed} & 0.34 & 0.45 & \textbf{0.49} & $\mathbf{+0.10}$ [$+0.03,+0.18$] & 0.77 & 43 & 15 & 16 / 1 & 51 & 0.35 \\
+Ranked top-2, hidden            & 0.34 & 0.42 & 0.43 & $+0.04$ [$-0.04,+0.12$]            & 0.76 & 42 & 9  & 9 / 0  & 54 & 0.21 \\
+One or two, hidden              & 0.36 & 0.43 & 0.43 & $+0.04$ [$-0.01,+0.10$]            & 0.60 & 24 & 10 & 10 / 3 & 54 & 0.29 \\
+Two correct, explained          & 0.31 & 0.42 & 0.42 & $+0.03$ [$-0.03,+0.09$]            & 0.79 & 48 & 17 & 17 / 6 & 56 & 0.23 \\
+Prompt AC-Greedy, 48 prompts    & 0.31 & 0.39 & 0.42 & $+0.03$ [$-0.03,+0.09$]            & 0.51 & 20 & 11 & 13 / 2 & 56 & 0.55 \\
+Qwen3.8 anonymous$^\dagger$     & 0.34 & 0.41 & 0.42 & $+0.03$ [$-0.03,+0.10$]            & 0.52 & 18 & 8  & 9 / 1  & 56 & 0.44 \\
+Qwen3.8 named + transcript$^\dagger$ & 0.32 & 0.40 & 0.42 & $+0.03$ [$-0.05,+0.11$]       & 0.54 & 22 & 7  & 11 / 1 & 53 & 0.45 \\
+Ranked top-2, hidden, named     & 0.37 & 0.41 & 0.41 & $+0.02$ [$-0.06,+0.10$]            & 0.73 & 36 & 7  & 7 / 3  & 56 & 0.11 \\
+AC-Greedy thicket, anonymous    & 0.33 & 0.42 & 0.41 & $+0.02$ [$-0.05,+0.09$]            & 0.54 & 21 & 13 & 14 / 6 & 53 & 0.38 \\
+Two correct, hidden             & 0.31 & 0.41 & 0.40 & $+0.01$ [$-0.06,+0.08$]            & 0.78 & 47 & 14 & 14 / 5 & 57 & 0.19 \\
+Prompt AC-Greedy, 96 prompts    & 0.33 & 0.38 & 0.39 & $\phantom{+}0.00$ [$-0.06,+0.06$]  & 0.54 & 21 & 7  & 7 / 1  & 55 & 0.29 \\
+\midrule
+\multicolumn{11}{l}{\emph{Upper bound}} \\
+Oracle agent (agent 1 told the answer) & 0.40 & 0.45 & 0.46 & $+0.07$ [$\phantom{+}0.00,+0.14$] & 0.99 & 59 & 11 & 11 / 5 & 51 & 0.10 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\linewidth]{fig_forest.pdf}
+\caption{Every run against Vanilla Debate at round 5 (paired over the same 100 questions, 95\% CI), with its final accuracy
+on the right. Colours mark the baseline, the paper's methods, our variants and the oracle upper bound.}
+\label{fig:forest}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\caption{Our best run, ranked top-2 revealed, head to head with every baseline and paper method at round 5 (paired, 95\% CI).
+The plurality column removes the tie-break judge from both sides (for the 20-voter methods both columns use their plurality
+vote).}
+\label{tab:best}
+\begin{tabular}{lcc}
+\toprule
+Ranked top-2, revealed minus \ldots & Vote-then-judge & Plurality only \\
+\midrule
+Vanilla Debate     & $+0.10$ [$+0.03,+0.18$] & $+0.07$ [$\phantom{+}0.00,+0.15$] \\
+SC@20 (base)       & $+0.08$ [$+0.02,+0.15$] & $+0.05$ [$-0.02,+0.12$] \\
+AC-Greedy thicket  & $+0.07$ [$+0.01,+0.14$] & $+0.04$ [$-0.02,+0.10$] \\
+Top-4 thicket      & $+0.09$ [$+0.03,+0.16$] & $+0.06$ [$\phantom{+}0.00,+0.12$] \\
+SC-Greedy thicket  & $+0.10$ [$+0.04,+0.17$] & $+0.07$ [$+0.01,+0.14$] \\
+Thicket vote20     & $+0.11$ [$+0.04,+0.19$] & $+0.08$ [$+0.01,+0.16$] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Findings.}
+\begin{enumerate}\setlength\itemsep{2pt}
+\item \textbf{Best of ours against the best competitors.} Ranked top-2, revealed (0.49) beats every baseline and paper method
+with the main readout, by $+0.07$ to $+0.11$, and every interval excludes 0. The strongest competitors are the paper's
+AC-Greedy thicket (0.42 at round 5, 0.44 at round 3) and plain SC@20 (0.41). Without the tie-break judge the margins shrink
+by 3 points and the intervals against these two include 0 ($+0.04$ and $+0.05$).
+\item \textbf{The best run was picked after the fact.} It is the best of about a dozen variants tried on the same 100
+questions, so its margin is likely somewhat inflated; the comparison needs a fresh run with new seeds, ideally on new
+questions, before it is a result.
+\item \textbf{Recoverability: a high ceiling is easy, using it is not.} The two-answer runs and the oracle put the right
+answer on the table for 73--99\% of questions, giving 36--59 questions of headroom, but recover only 7--17 of them; the
+oracle uses 10\% of its room, the hidden two-answer runs about 20\%. Low-ceiling runs use a larger share (Prompt AC-Greedy
+48: 55\%; SC-Greedy: 42\%) because the few right minority answers they have are easier to win. Ranked top-2, revealed is
+the only high-ceiling run that uses a third of its room (15 of 43 recovered, 1 broken).
+\item \textbf{Every debate ends with about half the questions unanimously wrong} (51--59), whatever the agents, prompts or
+candidates; only the 20-voter methods, which never debate, avoid it (16). Raising the ceiling barely moves this floor: the
+lowest values among the debates are the revealed variant's and the oracle's (51 each).
+\item \textbf{Ranking of approaches by final accuracy:} structured ranked candidates (0.49) $>$ an oracle agent (0.46) $>$
+hidden ranked or two-answer candidates (0.40--0.43) $\approx$ the paper's AC-Greedy (0.42) $\approx$ prompt societies, naming
+and anonymity variants (0.39--0.42) $\approx$ SC@20 and the other paper methods (0.38--0.41) $\approx$ Vanilla (0.39).
+\end{enumerate}
+
+\textbf{Possible next steps.}
+(o) \textbf{Confirm ranked top-2, revealed}: rerun it with new seeds and on more questions; it is the only candidate for a
+real gain so far.
+(i) \textbf{A verification readout}, tested offline on the saved two-answer candidates (79\% ceiling): judge each distinct
+candidate in its own call, without votes or peers, and pick the best-supported answer. If this beats the debate's 0.42, it
+attacks the bottleneck directly.
+(ii) \textbf{More test questions} (300--500) for the few comparisons that matter (Vanilla, weight AC-Greedy, ranked top-2),
+since $n=100$ cannot resolve gains of 3--6 points; the new questions must exclude the 200 construction questions.
+
+
+\section*{Reproducibility}
+\small\raggedright
+Figures and the numbers in this report are produced by \path{report/healthcare_panel/make_figures.py} (run from the repo
+root), which also writes \path{numbers.json}. Runs (DeltaAI and Della) are in
+\path{results/deltaai/runs/}, with gzipped records:
+\begin{itemize}\setlength\itemsep{0pt}
+\item Weight thicket, Della A100: \path{healthcare_{top_accuracy,ac_greedy,sc_greedy}_debate_20261220_201210},
+\path{healthcare_thicket_vote20_20261220_201210} (jobs 20258667--70, resumed as 20273515--17),
+\path{healthcare_ac_greedy_debate_anon_20261220_231441} (20278161). Profile: \path{results/deltaai/runs/healthcare_qwen38_profile_20261218_005945/profile}.
+\item Prompt thicket, Della A100: profiles \path{healthcare_qwen38_prompt_profile_20261220_233654} (20280492--95) and
+\path{healthcare_qwen38_prompt_profile_creative_20261221_013450} (20286325--28); debates
+\path{healthcare_prompt_ac_greedy_debate_20261220_233658} (20280496) and \path{healthcare_prompt96_ac_greedy_debate_20261221_013457} (20286330).
+Banks: \path{configs/prompt_thicket/healthcare_prompt_bank.yaml}, \path{healthcare_prompt_bank_creative.yaml}.
+\item Baselines, DeltaAI: \path{healthcare_vanilla_debate_20261218_005947}, \path{healthcare_sc20_vote_20261218_005945}.
+\item Anonymous vs.\ named: \path{healthcare_r10_int_20261208_150328}, \path{healthcare_r10_qwen4_low32k_20261217_150953},
+\path{healthcare_r10_qwen4_transcript_low32k_20261217_150953} (DeltaAI); \path{healthcare_r10_transcript_20261220_231347}
+(Della, jobs 20278101 and 20288190).
+\item Pushing the ceiling, Della A100: \path{healthcare_oracle1_vanilla_debate_20261221_020341} (20288000),
+\path{healthcare_two_answer_vanilla_debate_20261221_021044} (20288176), \path{healthcare_two_answer_hidden_vanilla_debate_20261221_021605}
+(20288314), \path{healthcare_ranked_two_hidden_vanilla_debate_20261221_021752} (20288376),
+\path{healthcare_ranked_two_revealed_vanilla_debate_20261221_122154} (20320128, resumed as 20321545),
+\path{healthcare_ranked_two_hidden_named_vanilla_debate_20261221_122154} (20320129, resumed as 20321546),
+\path{healthcare_one_or_two_hidden_vanilla_debate_20261221_124213} (20321229, resumed as 20323330), 2 A100s each.
+\end{itemize}
+\end{document}
