@@ -87,6 +87,41 @@ def control_runs(app, n_items, seed=0, nopeer_frac=0.0, rep_frac=0.0, rep_trials
     return out
 
 
+def _repair_jsonl_tail(path):
+    """Ensure an existing JSONL file ends cleanly on a valid JSON record + newline before appending.
+
+    If a previous job was killed mid-write leaving a torn trailing line, truncate back to the last complete valid
+    newline so newly appended records are never concatenated onto a corrupt fragment.
+    """
+    if not os.path.exists(path):
+        return
+    with open(path, "rb+") as f:
+        data = f.read()
+        if not data:
+            return
+        if data.endswith(b"\n"):
+            # Check whether the final line before the newline is valid JSON
+            idx = data.rfind(b"\n", 0, len(data) - 1)
+            last = data[idx + 1:-1]
+            try:
+                json.loads(last.decode("utf-8"))
+                return
+            except Exception:
+                f.seek(idx + 1 if idx >= 0 else 0)
+                f.truncate()
+                return
+        # File does not end with a newline: either a valid unterminated JSON line or a torn fragment
+        idx = data.rfind(b"\n")
+        last = data[idx + 1:]
+        try:
+            json.loads(last.decode("utf-8"))
+            f.seek(0, os.SEEK_END)
+            f.write(b"\n")
+        except Exception:
+            f.seek(idx + 1 if idx >= 0 else 0)
+            f.truncate()
+
+
 class Runner:
     def __init__(self, app, engine, out_dir, shard=(0, 1), wave=192, retries=2, log=print, save_logs=False, on_round=None):
         self.on_round = on_round   # called as on_round(t) after every round of a wave (e.g. to refresh the metrics)
@@ -94,12 +129,15 @@ class Runner:
         self.wave, self.retries, self.log, self.save_logs = wave, retries, log, save_logs
         os.makedirs(out_dir, exist_ok=True)
         self.rec_path = os.path.join(out_dir, f"records_shard{shard[0]}of{shard[1]}.jsonl")
+        _repair_jsonl_tail(self.rec_path)
         self.done = {}
         if os.path.exists(self.rec_path):
             for ln in open(self.rec_path):
+                if not ln.strip():
+                    continue
                 try:
                     r = json.loads(ln)
-                except json.JSONDecodeError:   # torn last line after a kill
+                except json.JSONDecodeError:   # skip malformed interior line
                     continue
                 self.done[r["key"]] = r
 
@@ -194,5 +232,23 @@ class Runner:
                     self._generate([c for cs in per_run.values() for c in cs])
                     for r in wave:
                         self.app.apply(r, t, phase, {c.agent: self._result(c.key) for c in per_run[r.id]})
+                        if hasattr(self.app, "synthetic_records"):
+                            extras = self.app.synthetic_records(r, t, phase) or []
+                            if extras:
+                                to_write = []
+                                for rec in extras:
+                                    prev = self.done.get(rec["key"])
+                                    if prev is None:
+                                        self.done[rec["key"]] = rec
+                                        to_write.append(rec)
+                                    elif prev.get("parsed") != rec.get("parsed"):
+                                        raise RuntimeError(
+                                            f"non-deterministic replay for {rec['key']}: "
+                                            f"cached {prev.get('parsed')!r} != recomputed {rec.get('parsed')!r}"
+                                        )
+                                if to_write:
+                                    with open(self.rec_path, "a", buffering=1) as f:
+                                        for rec in to_write:
+                                            f.write(json.dumps(rec) + "\n")
                 if self.on_round:
                     self.on_round(t)

@@ -11,6 +11,7 @@ Aggregators (name in the experiment config, or {"name": ..., options}):
   orchestrator     the orchestrator agent's label (from its own call)
   vote_then_judge  plurality; on a tie (or no valid vote) the orchestrator's label, i.e. the orchestrator acts as a tie-break
                    judge (the readout of Zhao et al. 2026). Where no orchestrator call exists for the round: plurality only
+  protocol         a protocol plugin's native decision (from `dec:<proto>`), falling back to `vote_then_judge` when absent
 """
 from collections import Counter
 
@@ -19,9 +20,17 @@ def _valid(answers):
     return [a["label"] for a in answers if a and not a.get("failed") and "label" in a]
 
 
-def decide(agg, answers, spec, orch=None):
+def decide(agg, answers, spec, orch=None, proto_dec=None, expect_native=False):
     name = agg if isinstance(agg, str) else agg["name"]
     opts = {} if isinstance(agg, str) else agg
+    if name == "protocol":
+        if proto_dec is not None:
+            if proto_dec.get("failed") or "label" not in proto_dec:
+                return None
+            return proto_dec["label"]
+        if expect_native:
+            return None
+        return decide("vote_then_judge", answers, spec, orch)
     if name == "orchestrator":
         return orch.get("label") if orch and not orch.get("failed") else None
     if name == "vote_then_judge":
