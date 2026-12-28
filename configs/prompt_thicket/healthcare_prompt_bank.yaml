@@ -1,0 +1,62 @@
+# Prompt thicket for healthcare (MedXpertQA): candidate agents that differ by their SYSTEM PROMPT instead of their weights.
+# Every candidate keeps the benchmark's base system prompt ("You are a physician taking a medical licensing exam. Choose the
+# single best answer.") and appends one reasoning strategy below it. The base model itself (no addition) is candidate "base".
+#
+# Three levels of increasing influence on how the model thinks; 16 strategies per level. All of them are meant to be useful
+# ways to reason about a hard medical question; they differ in how far they move the model from its default reasoning.
+#   level 1  light habits: one sentence, a check or an attention cue; the default reasoning stays as it is.
+#   level 2  a named procedure: a concrete reasoning method the model is asked to follow (2-3 sentences).
+#   level 3  a strong lens: a role or perspective plus a prescribed, distinctive way of working through every question.
+# The answer format (JSON label + rationale) comes from the user prompt and is not touched here.
+levels:
+  1:
+    - "Before choosing, restate in one sentence what the question is actually asking."
+    - "Pay close attention to the patient's age, sex and the timeline of the presentation; they often narrow the answer."
+    - "Read every answer option once before settling on one."
+    - "Watch for qualifiers in the question such as EXCEPT, most likely, first, best initial or most appropriate next step."
+    - "Before you finalize, check that your answer is consistent with every key finding in the case."
+    - "If two options seem close, look for the detail in the case that separates them."
+    - "Give abnormal laboratory values and vital signs careful attention; they usually matter."
+    - "Prefer the answer supported by the most specific finding over one supported only by general features."
+    - "Before finalizing, ask yourself whether an expert examiner would agree that your answer is the single best one."
+    - "Consider how common each candidate diagnosis is for a patient like this one."
+    - "Double-check the units and reference ranges of any numbers you rely on."
+    - "Be clear about which step of management is being asked about: initial, next best or definitive."
+    - "Make sure your answer fits the time course described: acute, subacute or chronic."
+    - "When unsure, first eliminate the options that are clearly wrong."
+    - "Keep your reasoning focused on the decisive clue rather than on every detail."
+    - "Verify that the option you choose answers exactly the question asked, not a related question."
+  2:
+    - "Use a differential diagnosis: before looking at the options, list the three most plausible explanations, rank them by how well they fit, then match the top one to an option."
+    - "Work by elimination: for each option, state one concrete reason it could be wrong, then choose the option whose objection is weakest."
+    - "Reason from pathophysiology: first explain the mechanism that produces this presentation, then derive the answer from that mechanism rather than from pattern recognition."
+    - "Find the pivot: identify the single most discriminating finding in the case and reason outward from it."
+    - "Predict, then match: decide what the answer should be before reading the options, then pick the closest option; if none fits, revisit your prediction."
+    - "Localize first: decide which organ, structure or pathway is involved before deciding what the process is."
+    - "Apply the standard of care: recall the relevant current clinical guideline and walk through it step by step for this patient."
+    - "Think in probabilities: estimate how likely the leading candidates are before the findings, then update with each finding in turn."
+    - "Use two passes: first answer quickly by intuition, then deliberately try to falsify that answer; change it only if you find a concrete contradiction."
+    - "Build a timeline: put the events of the case in order and ask which process explains that sequence."
+    - "For management questions, weigh benefit, harm and contraindications for this specific patient before choosing."
+    - "Consider the examiner's intent: identify the concept being tested and which options are distractors designed to catch a common mistake."
+    - "Summarize the case by category (history, examination, laboratory, imaging) in one line each before deciding."
+    - "Once you are down to two options, list the findings that favor each and choose by the weight of evidence."
+    - "Rule out the dangerous first: consider the can't-miss conditions before the common ones."
+    - "Always ask whether a medication, toxin or medical intervention could explain the presentation before settling on another cause."
+  3:
+    - "You are a skeptical attending who assumes the most obvious answer is a deliberate distractor. Build the strongest case against the first answer that comes to mind, and keep it only if it survives that attack."
+    - "You are a basic scientist. Reason from molecular and cellular mechanisms, derive every clinical feature from first principles, and choose the answer that the mechanism makes necessary."
+    - "You are an emergency physician. Think first about what would harm this patient soonest; rank the time-critical diagnoses and interventions above everything else and let that ranking guide your answer."
+    - "You are a pathologist. Picture the tissue, cells and laboratory findings that underlie the case, as a biopsy or autopsy would show them, and reason from that picture to the answer."
+    - "You are a clinical pharmacologist. Analyze every case through drugs: mechanisms, adverse effects, interactions and dosing; consider iatrogenic and toxic causes before any other."
+    - "You are an epidemiologist. Reason in base rates and likelihood ratios: give each option a rough numerical probability, update it with the findings, and choose the option with the highest final probability."
+    - "You are a medical educator writing the answer key. For every option, explain why a student might choose it and why it is right or wrong; the option you can defend best is your answer."
+    - "Reason backward from the options: for each one, imagine the complete patient it would imply, compare that patient with the one described, and choose the closest match."
+    - "Hold an internal debate: let two expert colleagues each argue for a different option as convincingly as they can, then act as the judge and decide who made the better case."
+    - "Examiners often test classic presentations of uncommon conditions. Actively search the case for a pathognomonic or textbook-defining finding and let it drive your answer when you find one."
+    - "Be a minimalist. Ignore distracting details, pick out the two or three findings a textbook would list as defining, and decide from those alone."
+    - "Think like a systems physiologist. Trace the causal chain of the main abnormality across organ systems, step by step, and choose the answer at the end of that chain."
+    - "You are a surgeon. Think anatomically and procedurally: structures, blood supply, innervation, operative risks and complications, and let anatomy decide the answer."
+    - "Accept no unexplained finding. An option qualifies only if it accounts for every finding in the case; any finding it cannot explain disqualifies it."
+    - "Evaluate the options in reverse order, from the last to the first, giving each a complete and fair analysis before moving on, so that you do not anchor on the early ones."
+    - "Present the case at morning rounds: write a short summary in your own words, then your assessment and plan; the answer is whatever your plan says."

@@ -97,7 +97,7 @@ class PanelApp(App):
     def _peer_name(self, i, a):
         lab = self.cfg["peers"].get("label")
         if lab:
-            return lab.format(i=i + 1, letter=LETTERS[i])
+            return lab.format(i=i + 1, letter=LETTERS[i], n=self.agents.index(a) + 1)   # {n}: the agent's fixed number
         return f"Agent {LETTERS[i]}" if self.cfg["peers"]["anonymous"] else a
 
     def _line(self, p):
@@ -140,12 +140,51 @@ class PanelApp(App):
         st = run.state
         task = self._task(run)
         if phase == "initial":
-            return [Call(run.id, t, phase, a, sys_user(self.systems[a], f"{task}\n\n{self.fmt}"),
-                         info={"round": 0, "protocol": None}) for a in self.agents]
+            orc = self.cfg["agents"].get("oracle") or {}
+            told = set(orc.get("agents") or [])
+
+            mi = self.cfg.get("multi_initial")
+
+            def user(a):   # oracle agents get the gold label as hidden information, round 0 only
+                u = f"{task}\n\n{mi['instruction']}\n\n{self._multi_fmt()}" if mi else f"{task}\n\n{self.fmt}"
+                return u + "\n\n" + orc["text"].format(gold=run.item["gold"]) if a in told else u
+            return [Call(run.id, t, phase, a, sys_user(self.systems[a], user(a)),
+                         info={"round": 0, "protocol": None, **({"oracle": True} if a in told else {})})
+                    for a in self.agents]
         if phase.startswith("rev:"):
             proto, P = phase[4:], self.cfg["prompts"]
             hist = self._history(run, proto, t)
             cs = []
+            mi = self.cfg.get("multi_initial")
+            if mi and t == 2 and proto == "debate" and mi.get("reveal") == "grouped":   # round 1, structure revealed
+                rank = mi.get("rank_names", ["most likely", "next most probable"])
+
+                def pair(x):
+                    xs = (x or {}).get("answers") or []
+                    return "; ".join(f"{rank[j] if j < len(rank) else f'answer {j + 1}'}: {self._line(y)}" for j, y in enumerate(xs)) \
+                        or "(no valid answer)"
+                out = []
+                for a in self.agents:
+                    lines = [f"  {mi.get('own_label', 'Your answers')}: {pair(hist[-1].get(a))}"]
+                    lines += [f"  {self._peer_name(i, b)}: {pair(hist[-1].get(b))}" for i, b in enumerate(self._peer_order(run, t, a))]
+                    out.append(Call(run.id, t, phase, a, sys_user(self.systems[a], "\n\n".join(
+                        [task, mi["round1_intro"], "\n".join(lines), mi["round1_close"], self.fmt])),
+                        info={"round": t - 1, "protocol": proto, "peers": {self._peer_name(i, p): p for i, p in
+                                                                          enumerate(self._peer_order(run, t, a))}}))
+                return out
+            if mi and t == 2 and proto == "debate":   # round 1 after a multi-answer round 0: all N*k candidates, one answer
+                cands = [(a, x) for a in self.agents for x in ((hist[-1].get(a) or {}).get("answers") or [])]
+                out = []
+                for a in self.agents:
+                    order = list(cands)
+                    if mi.get("shuffle", self.cfg["peers"]["shuffle"]):   # shuffle: hide which candidates came in pairs
+                        random.Random(f"{run.id}|{t}|{a}|multi").shuffle(order)
+                    lab = mi.get("candidate", "Candidate {i}")
+                    block = "\n".join(f"  {lab.format(i=i + 1)}: {self._line(x)}" for i, (_, x) in enumerate(order))
+                    out.append(Call(run.id, t, phase, a, sys_user(self.systems[a], "\n\n".join(
+                        [task, mi["round1_intro"], block, mi["round1_close"], self.fmt])),
+                        info={"round": t - 1, "protocol": proto, "multi_candidates": [[b, x["label"]] for b, x in order]}))
+                return out
             if self.transcript and proto == "debate":   # fixed names, all agents, all earlier rounds
                 lines = []
                 for i, h in enumerate(hist):
@@ -189,7 +228,39 @@ class PanelApp(App):
             return [Call(run.id, t, phase, "orchestrator", sys_user(S._includes(O["system"]), user), info=info)]
         raise ValueError(phase)
 
+    def _multi_fmt(self):
+        mi = self.cfg["multi_initial"]
+        k, k_min = int(mi.get("k", 2)), int(mi.get("k_min", mi.get("k", 2)))
+        lab = f'"label": "<one of {", ".join(self.spec["labels"])}>"'
+        one = "{" + lab + ', "rationale": "<at most 40 words>"}'
+        if k_min < k:   # a variable number of answers: show the longest form and say how many entries are allowed
+            return ('Reply with JSON only: {"answers": [' + ", ".join([one] * k) + "]}, with " +
+                    (f"{k_min} to {k}" if k - k_min > 1 else f"{k_min} or {k}") +
+                    " entries (one per answer you give), ordered from most to least likely")
+        return 'Reply with JSON only: {"answers": [' + ", ".join([one] * k) + "]}"
+
     def parse(self, call, text):
+        mi = self.cfg.get("multi_initial")
+        if mi and call.phase == "initial" and call.agent != "orchestrator":   # exactly k DIFFERENT valid labels, else re-sample
+            from ..jsonio import extract_json
+            obj = extract_json(text or "")
+            items = obj.get("answers") if isinstance(obj, dict) else None
+            if not isinstance(items, list):
+                return None
+            ans, seen = [], set()
+            for x in items:
+                if not isinstance(x, dict):
+                    continue
+                lab = S._norm_label(x.get("label"), self.spec["labels"])
+                rat = x.get("rationale")
+                if lab and lab not in seen:
+                    seen.add(lab)
+                    ans.append({"label": lab, "rationale": rat.strip() if isinstance(rat, str) else ""})
+            k, k_min = int(mi.get("k", 2)), int(mi.get("k_min", mi.get("k", 2)))
+            if len(ans) < k_min:
+                return None
+            ans = ans[:k]
+            return {"label": ans[0]["label"], "rationale": ans[0]["rationale"], "answers": ans}
         return S.parse_answer(self.spec, text)
 
     def apply(self, run, t, phase, results):

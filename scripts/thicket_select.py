@@ -19,16 +19,18 @@ def main():
     ap.add_argument("--summary", action="store_true")
     a = ap.parse_args()
     rows = load_profiles(a.profile, include_base=True)
-    base = [r for r in rows if float(r["sigma"]) == 0]
-    pool = [r for r in rows if float(r["sigma"]) > 0]
+    isb = lambda r: r.get("is_base", float(r["sigma"]) == 0)
+    base = [r for r in rows if isb(r)]
+    pool = [r for r in rows if not isb(r)]
+    grp = "prompt_level" if "prompt_level" in pool[0] else "sigma"   # prompt thicket: group by level
     if a.summary or not a.out:
         print(f"pool: {len(pool)} candidates on {len(pool[0]['predictions'])} construction items")
         if base:
             print(f"base model (sigma 0): acc {base[0]['score']:.3f}")
-        for s in sorted({float(r['sigma']) for r in pool}):
-            sc = [r["score"] for r in pool if float(r["sigma"]) == s]
+        for s in sorted({float(r[grp]) for r in pool}):
+            sc = [r["score"] for r in pool if float(r[grp]) == s]
             above = sum(x > base[0]["score"] for x in sc) if base else "-"
-            print(f"  sigma {s:g}: {len(sc)} seeds, mean {st.mean(sc):.3f}, best {max(sc):.3f}, above base {above}/{len(sc)}")
+            print(f"  {grp} {s:g}: {len(sc)} candidates, mean {st.mean(sc):.3f}, best {max(sc):.3f}, above base {above}/{len(sc)}")
         for m in ("top_accuracy", "ac_greedy", "sc_greedy"):
             if a.k <= len(pool):
                 s = select(pool, m, a.k, a.seed)

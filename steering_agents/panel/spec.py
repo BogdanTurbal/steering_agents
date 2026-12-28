@@ -27,7 +27,17 @@ DEFAULT_EXPERIMENT = {
                # neural-thicket agents (docs/thicket.md): agent a_k runs on the weights of society member k.
                # {profile: <profile dir or .jsonl>, method: ac_greedy|sc_greedy|top_accuracy|random, k: 4, decoding: greedy|sampled}
                # or {society: <society.json>} (members already selected)
-               "thicket": None},   # system None = the benchmark's; personas: see agent_systems()
+               "thicket": None,
+               # prompt-thicket agents: same weights, agent a_k gets society member k's system-prompt addition (its persona).
+               # {profile: <prompt profile dir>, method: ac_greedy|sc_greedy|top_accuracy|random, k: 4, expect_candidates: 48}
+               "prompt_thicket": None,
+               # upper-bound probe: {agents: [a1], text: "... {gold} ..."} appends text (with the gold label) to those agents'
+               # ROUND-0 user prompt only; later rounds and the other agents never see it
+               "oracle": None},   # system None = the benchmark's; personas: see agent_systems()
+    # multi-answer round 0: {k: 2, instruction, round1_intro, round1_close, candidate: "Candidate {i}"}. Round 0 asks every agent
+    # for k DIFFERENT answers (JSON {"answers": [{label, rationale}, ...]}); round 1 shows all N*k candidates (no own/peer
+    # split) and asks for one final answer; later rounds are the normal protocol. Round-0 metrics use each agent's first answer.
+    "multi_initial": None,
     "rounds": 1,                          # revision rounds after round 0 (README protocol: 1)
     "protocols": ["debate", "independent"],   # run side by side on the SAME round-0 answers
     "history": "last",                    # revision prompt shows the previous round only ("last") or every earlier round ("all")

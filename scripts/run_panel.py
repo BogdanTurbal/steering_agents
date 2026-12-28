@@ -75,6 +75,7 @@ def main():
     th = cfg["agents"].get("thicket")
     if th:   # neural-thicket agents: choose the society from the profile now (deterministic) and keep it with the run
         from steering_agents.panel.thicket_select import load_profiles, select
+        from steering_agents.panel.spec import REPO
         if a.thicket_profile:
             th["profile"] = a.thicket_profile
         if not th.get("society") and not th.get("members"):
@@ -89,6 +90,21 @@ def main():
         prof = json.load(open(meta))["thicket_profile"] if meta and os.path.exists(meta) else {}
         th["perturb"] = {k: th.get(k, prof.get(k)) for k in ("include", "exclude", "scale_mode")}   # same as in profiling
         cfg["agents"]["n"] = len(th["members"]) if th.get("members") else cfg["agents"]["n"]
+    pt = cfg["agents"].get("prompt_thicket")
+    if pt:   # prompt-thicket agents: choose the society of system prompts from the prompt profile (deterministic)
+        from steering_agents.panel.thicket_select import load_profiles, select
+        from steering_agents.panel.spec import REPO
+        prof = pt["profile"] if isinstance(pt["profile"], list) else [pt["profile"]]
+        rows = load_profiles([p if os.path.isabs(p) else os.path.join(REPO, p) for p in prof])   # relative = to the repo root
+        if pt.get("expect_candidates"):
+            assert len(rows) == int(pt["expect_candidates"]), f"prompt profile has {len(rows)} candidates, expected {pt['expect_candidates']}"
+        soc = select(rows, pt.get("method", "ac_greedy"), int(pt.get("k", cfg["agents"]["n"])), int(pt.get("selection_seed", 42)))
+        soc["kind"] = "prompt_thicket"
+        json.dump(soc, open(os.path.join(a.out_dir, "society.json"), "w"), indent=1)
+        cfg["agents"]["n"] = len(soc["members"])
+        cfg["agents"]["personas"] = [m["append"] for m in soc["members"]]
+        print(f"prompt society: {soc['method']} K={soc['k']} from {soc['pool_size']} prompts, construction proposal hit "
+              f"{soc['construction_proposal_hit']:.3f}, members {[m['candidate_id'] for m in soc['members']]}", flush=True)
     json.dump(dict(cfg, config_path=os.path.abspath(a.config)), open(os.path.join(a.out_dir, "panel_config.json"), "w"), indent=1)
     app = PanelApp(cfg)
     runs = app.runs(cfg["sample"]["n_items"], 1, cfg["sample"]["seed"])

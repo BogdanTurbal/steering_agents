@@ -20,6 +20,8 @@ from collections import Counter
 
 
 def profile_files(path):
+    if isinstance(path, (list, tuple)):   # several profiles of one pool (same construction items), e.g. two prompt banks
+        return [f for x in path for f in profile_files(x)]
     return [path] if os.path.isfile(path) else sorted(glob.glob(os.path.join(path, "**", "profile*.jsonl"), recursive=True))
 
 
@@ -34,7 +36,7 @@ def load_profiles(path, include_base=False):
                 continue
             rows[r["candidate_id"]] = r
     if not include_base:
-        rows = {k: v for k, v in rows.items() if float(v["sigma"]) > 0}
+        rows = {k: v for k, v in rows.items() if not v.get("is_base", float(v["sigma"]) == 0)}   # prompt candidates: sigma 0, not base
     if not rows:
         raise ValueError(f"no candidate profiles under {path}")
     ids = None
@@ -117,5 +119,6 @@ def select(rows, method, k, seed=42):
     hit = sum(any(corr[r["candidate_id"]][e] for r in chosen) for e in examples) / len(examples)
     return {"method": method, "k": k, "seed": seed, "pool_size": len(rows), "construction_examples": len(examples),
             "members": [{"candidate_id": r["candidate_id"], "seed": int(r["seed"]), "sigma": float(r["sigma"]),
-                         "construction_score": r["score"]} for r in chosen],
+                         "construction_score": r["score"],
+                         **({"prompt_level": r["prompt_level"], "append": r["append"]} if "append" in r else {})} for r in chosen],
             "construction_proposal_hit": hit, "steps": steps}

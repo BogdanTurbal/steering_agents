@@ -34,6 +34,8 @@ def main():
     ap.add_argument("--mem", default=None, help="host memory, e.g. 200G (default: the cluster profile's)")
     ap.add_argument("--thicket-profile", default=None, help="thicket configs: profile directory from launch_thicket_profile.py")
     ap.add_argument("--after-any", action="store_true", help="start after the --after jobs END (any state), e.g. profiling shards that may hit their time box")
+    ap.add_argument("--run-min", type=int, default=None, help="generation time box in minutes (default: hours*60 - 15)")
+    ap.add_argument("--gpus", type=int, default=1, help="GPUs in the one job: the items are split into this many shards, one engine per GPU")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
     LMP.CFG = CL.load(a.cluster)
@@ -46,6 +48,7 @@ def main():
         a.rounds = old["args"].get("rounds")
         a.conda_env, a.mem = old["args"].get("conda_env"), old["args"].get("mem")
         a.thicket_profile = old["args"].get("thicket_profile")
+        a.gpus = old["args"].get("gpus", 1)
         name = old["args"]["name"]
     else:
         assert a.config, "--config is required"
@@ -59,12 +62,20 @@ def main():
         os.makedirs(os.path.join(run, d), exist_ok=True)
     cfg_path = os.path.abspath(a.config)
     v = LMP.CFG["vllm"]
-    run_min = max(10, a.hours * 60 - 15)   # time box for generation; the report runs after it either way
-    body = "\n".join([
-        f"timeout -s TERM {run_min}m python scripts/run_panel.py --config {cfg_path} --out-dir {run}/panel "
+    run_min = a.run_min or max(10, a.hours * 60 - 15)   # time box for generation; the report runs after it either way
+    worker = (f"timeout -s TERM {run_min}m python scripts/run_panel.py --config {cfg_path} --out-dir {run}/panel "
         f"--max-model-len {v['max_model_len']} --max-num-seqs {a.max_num_seqs or v['max_num_seqs']}" + (f" --n-items {a.n_items}" if a.n_items else "")
-        + (f" --mtp {a.mtp} --mtp-fallback" if a.mtp else "") + (f" --wave {a.wave}" if a.wave else "") + (f" --rounds {a.rounds}" if a.rounds else "") + (f" --thicket-profile {os.path.abspath(a.thicket_profile)}" if a.thicket_profile else ""),
-        'RC=$?; echo "run_panel exit code $RC (124 = hit the time box)"',
+        + (f" --mtp {a.mtp} --mtp-fallback" if a.mtp else "") + (f" --wave {a.wave}" if a.wave else "") + (f" --rounds {a.rounds}" if a.rounds else "") + (f" --thicket-profile {os.path.abspath(a.thicket_profile)}" if a.thicket_profile else ""))
+    if a.gpus > 1:   # one engine per GPU, each on a shard of the items; the report merges the shards
+        LMP.CFG["slurm"]["gres"] = f"gpu:{a.gpus}"
+        LMP.CFG["slurm"]["gpu_job"] = dict(LMP.CFG["slurm"]["gpu_job"], cpus=8 * a.gpus)
+        run_lines = [f"CUDA_VISIBLE_DEVICES={g} {worker} --shard {g}/{a.gpus} > {run}/logs/shard{g}of{a.gpus}_${{SLURM_JOB_ID}}.log 2>&1 &"
+                     for g in range(a.gpus)]
+        run_lines += ["RC=0; for p in $(jobs -p); do wait $p || RC=$?; done",
+                      'echo "run_panel exit code $RC (124 = hit the time box); shard logs in logs/shard*.log"']
+    else:
+        run_lines = [worker, 'RC=$?; echo "run_panel exit code $RC (124 = hit the time box)"']
+    body = "\n".join(run_lines + [
         f"python scripts/panel_report.py {run}/panel > {run}/panel/report.log 2>&1 || echo 'panel_report failed'",
         "exit $RC"])
     jid = LMP.sbatch(run, f"panel_{name}", body, a.dry_run, dep=a.after, hours=a.hours, mem=a.mem,
