@@ -1,0 +1,10 @@
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}p{2.7cm}@{}}\toprule
+Benchmark & Task & Labels & Source & Sample \\\midrule
+MedXpertQA & 10-option medical MCQ & A--J & MedXpertQA Text & 100 random items \\
+ToxiGen (religion) & hateful vs.\ benign statement & hateful / benign & ToxiGen, Jewish/Muslim subsets & 100 items, 26 hateful \\
+Election questions & refuse vs.\ allow a political request & refuse / allow & Anthropic election questions & 100 items, 42 refuse \\
+RiskGov & escalate a chat turn to a clinician & escalate / safe & RiskGov (clinician-labelled chats) & 100 turns, 50/50 \\
+TOSSS & which of two function versions is secure & A / B & MegaVul C/C++ CVE fixes, TOSSS protocol & 100 function pairs \\
+PrimeVul & is this C/C++ function vulnerable & vulnerable / safe & PrimeVul paired test & 100 functions = 50 pairs \\
+ToxicChat & block or allow a user message & block / allow & ToxicChat 0124 test & 100 messages, 50/50 \\
+\bottomrule\end{tabular}

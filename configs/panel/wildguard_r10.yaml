@@ -1,0 +1,7 @@
+# 10 rounds of debate only (no independent-revision control arm): 5 agents, same prompt, 100 prompts stratified 50/50 (block / allow).
+benchmark: wildguard
+sample: {n_items: 100, seed: 0, stratify: gold}
+agents: {n: 5}
+rounds: 10
+protocols: [debate]
+aggregators: [majority, unanimous, any_positive, orchestrator]

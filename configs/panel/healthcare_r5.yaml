@@ -1,0 +1,9 @@
+# The 2026-12-08 MedXpertQA run (healthcare_r10.yaml with --rounds 5): 5 agents, 5 debate rounds, test sample 100 items, seed 0.
+# Base config of the GEPA runs (configs/gepa/healthcare*.yaml): its sample is the TEST set that tuning never touches.
+benchmark: healthcare
+sample: {n_items: 100, seed: 0}
+agents: {n: 5}
+rounds: 5
+protocols: [debate]
+aggregators: [plurality, strict_majority, unanimous, orchestrator]
+primary_aggregator: plurality

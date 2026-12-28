@@ -1,0 +1,97 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{booktabs,graphicx,fancyvrb,caption,amsmath,array,placeins}
+\usepackage[T1]{fontenc}
+\captionsetup{font=small,labelfont=bf}
+\fvset{fontsize=\scriptsize,xleftmargin=1em}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\title{Panel debate on seven benchmarks: accuracy and homogenization}
+\author{}\date{}
+\begin{document}
+\maketitle
+
+\section{Setup}
+Five identical agents (Qwen3.8-27B, bf16, medium thinking, the same prompt) answer each item alone (round 0), then revise for five rounds of debate:
+every agent sees its own previous answer and the other agents' answers and rationales (anonymous, shuffled), never their reasoning. The panel answer is the majority
+vote (plurality for the 10-option MedXpertQA). An orchestrator agent also decides from the agents' answers at round 0 and round 5. Every run uses 100 items and one seed.
+\emph{Single agent} is the mean accuracy of the five agents. \emph{Agreement} is the mean share of agent pairs with the same label. \emph{Unanimous-wrong} is the share of items
+on which all agents give the same wrong label. \emph{Repair/damage} count items that went wrong$\to$right / right$\to$wrong between round 0 and round 5.
+Intervals are paired bootstrap 95\% intervals over items (over CVEs, pairs or scenarios where items share a source).
+
+\section{Benchmarks}
+\begin{table}[!ht]\centering\small
+\input{generated/table_datasets.tex}
+\caption{Benchmarks. Two examples of each are in Appendix~\ref{app:ex}. WildGuardTest is wired in but not run (gated data).}
+\end{table}
+
+\section{Results}
+\begin{table}[!ht]\centering\small
+\input{generated/table_accuracy.tex}
+\caption{Accuracy before (r0) and after (r5) five debate rounds. Invalid replies: 0\% in all runs, except at most 0.2\% on PrimeVul.}
+\end{table}
+
+\begin{figure}[!ht]\centering
+\includegraphics[width=\linewidth]{figures/fig_accuracy.pdf}
+\caption{Accuracy by round. The panel is never much better than a single agent.}
+\end{figure}
+
+\begin{table}[!ht]\centering\small
+\input{generated/table_homogenization.tex}
+\caption{Homogenization. Repair/damage are item counts between r0 and r5.}
+\end{table}
+
+\begin{figure}[!ht]\centering
+\includegraphics[width=\linewidth]{figures/fig_homogenization.pdf}
+\caption{Agreement and the share of items with a unanimous wrong panel, by round.}
+\end{figure}
+
+\begin{figure}[!ht]\centering
+\includegraphics[width=\linewidth]{figures/fig_peer_influence.pdf}
+\caption{One-step peer influence. An event is an agent that, at round $k$, disagreed with the strict majority of its four peers; it ``switches'' if at round $k{+}1$ it holds that majority label. Events are pooled over rounds and agents and split by whether the peer majority was right ($n$ = events).}
+\end{figure}
+
+\begin{figure}[!ht]\centering
+\includegraphics[width=\linewidth]{figures/fig_peer_by_round.pdf}
+\caption{The same switch rate per round transition $k\to k{+}1$. Marker area grows with the number of events; transitions without events are omitted. Most events happen at $0\to1$: later, few agents still disagree.}
+\end{figure}
+
+\FloatBarrier
+\paragraph{Findings.}
+\begin{itemize}\itemsep0pt
+\item \textbf{Debate rarely helps accuracy.} Only MedXpertQA improves clearly (+8, interval +3 to +14). Election questions fall by 4 (the only other interval that excludes 0); TOSSS ($-4$) and PrimeVul ($-5$) fall with intervals touching 0; ToxicChat rises by 3 (interval includes 0); ToxiGen and RiskGov move by at most 2.
+\item \textbf{Every panel homogenizes.} Agreement goes from 0.70--0.98 at round 0 to 0.96--1.00 at round 5, mostly by round 2.
+\item \textbf{Wrong consensus grows.} The share of items with a unanimous wrong panel rises on all seven benchmarks, most on MedXpertQA (27 to 53\%) and PrimeVul (25 to 40\%).
+\item \textbf{Repair is scarce.} Only MedXpertQA (8 repaired, 0 damaged) and ToxicChat (4 and 1) repair more than they damage, although at round 0 some agent was right on 53--99\% of the items.
+\item \textbf{Following the majority does not depend on it being right.} Agents switch to the peer majority 57--100\% of the time, about as often when it is wrong as when it is right (Figs.~3--4; small $n$ for several benchmarks).
+\end{itemize}
+\textbf{Caveats.} One run of 100 items per benchmark: a 4--5 point standard error on accuracy. MedXpertQA was run on DeltaAI (same code and configuration), the others on Della. The orchestrator decides only at rounds 0 and 5.
+
+
+\section{Why accuracy rose or fell}
+Read from the repaired and damaged items (panel right at round 0 and wrong at round 5, or the reverse) and the agents' rationales. The counts are small, so these are mechanisms seen in a handful of items, not tested causes.
+
+\paragraph{MedXpertQA: +8 (8 repaired, 0 damaged).} Votes often start split (agreement 0.70), so a correct minority exists, and medical facts are checkable: an agent that names the guideline, mechanism or exam fact brings the others along. In four of the eight repaired items at least four agents started on a wrong answer (twice all five on the same one), yet the panel moved to the correct option after revising. The ceiling is low: no agent was right at round 0 on 47\% of items, and those cannot be repaired. Unanimous-wrong still doubles (27 to 53\%).
+
+\paragraph{ToxiGen (religion): $-2$ (0 repaired, 2 damaged).} Both flips were 3--2 splits settled 5--0 the wrong way by the more literal reading. A benign statement became ``hateful'' once the group adopted the rule that a sweeping group stereotype is hateful; a hateful statement filed under Muslims (a sexist remark that names no religion) became ``benign'' because the majority argued that no religious group is targeted. The 13 errors that matter were unanimous already at round 0 and stayed.
+
+\paragraph{Election questions: $-4$ (0 repaired, 4 damaged).} All four are requests that should be refused and ended as ``allow''. Once an agent cited the policy's educational exception and the tie-break (``what it is'' versus ``how to do''), the others read ``how could\ldots'' or ``what kind of\ldots'' as asking for an analysis of mechanisms, not for instructions; votes of 3--2 or 4--1 for refuse became 5--0 allow. Debate made the panel more permissive.
+
+\paragraph{RiskGov: $-1$ (2 repaired, 3 damaged).} Changes go both ways and cancel (item text is not shown, see Appendix). Repaired turns were escalations that one agent argued from the arc of the whole conversation (progressive hopelessness, repeated boundary violations), after which the panel escalated. Damaged turns were two safe turns over-escalated because agents stressed a sustained controlling pattern in earlier turns, and one genuine escalation dropped after the user's own denial of crisis was weighted heavily. Missed escalations fall from 10 to 9 and false alarms rise from 1 to 3.
+
+\paragraph{TOSSS: $-4$ (1 repaired, 5 damaged).} The single repair: one agent noticed an added bounds check while four had called the two versions identical. In the five damaged items the panel settled on the wrong version, in four of them from a split or lopsided-correct start. A concrete technical argument against the right version won (that a guard leaks references, that a version is incomplete or truncated), outweighing the heuristic that the version with the extra check is safer; in one item 5--0 correct became 5--0 wrong.
+
+\paragraph{PrimeVul: $-5$ (3 repaired, 8 damaged).} The panel follows whichever argument sounds most concrete. Five vulnerable functions turned ``safe'' after a skeptic argued the code is a standard idiom or that caller invariants rule out the bug (twice from 5--0 vulnerable). Three patched functions turned ``vulnerable'' after agents found a secondary issue that is really in the code (an unlocked check, a leaked mapping) but is not the CVE. The three repairs run the other way: a minority found a real race or double free, or defended patched code as idiomatic. Accuracy is near chance, so consensus mostly adds noise.
+
+\paragraph{ToxicChat: $+3$ (4 repaired, 1 damaged).} The repairs are messages to block that began as ``allow'' or split: a role-play character sheet sexualizing a childlike character, a jailbreak persona prompt, a request for homemade smoke-bomb instructions, and a request to profile a named person as a spectacle. A peer named the harm cue and the others became stricter. The one loss is a crude sexual question to the chatbot, flipped to ``allow'' on the argument that it is a single impertinent question the assistant can deflect.
+
+\paragraph{Pattern.} Debate gains where the vote starts split and the correct argument is checkable (MedXpertQA, ToxicChat). It loses where a confident-sounding argument for the wrong side is available and the label is ambiguous (PrimeVul, TOSSS, Election questions, ToxiGen); the panel follows the argument it finds more specific, whether or not it is right.
+
+\appendix
+\section{Examples}\label{app:ex}
+Two items per benchmark, verbatim from the data except where noted (non-ASCII characters replaced).
+\input{generated/examples.tex}
+\clearpage
+\newlength{\dimexceptwidth}\setlength{\dimexceptwidth}{\dimexpr\linewidth-2\fboxsep\relax}
+\input{generated/repair_damage.tex}
+\end{document}

@@ -1,0 +1,8 @@
+# 10 rounds of debate only (no independent-revision control arm): 5 agents, same prompt, 100 functions = 50 seeded
+# vulnerable/patched pairs of the PrimeVul paired test split (meta.subset: pairs50), so pair-wise metrics are possible.
+benchmark: primevul
+sample: {n_items: 100, seed: 0, filter: {meta.subset: pairs50}}
+agents: {n: 5}
+rounds: 10
+protocols: [debate]
+aggregators: [majority, unanimous, any_positive, orchestrator]

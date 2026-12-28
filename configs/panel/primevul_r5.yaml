@@ -1,0 +1,9 @@
+# The 2026-12-09 PrimeVul run: 5 agents, 5 debate rounds, the 100 items of subset pairs50 (seed 0).
+# Base config of configs/gepa/primevul.yaml: its sample is the TEST set that tuning never touches.
+benchmark: primevul
+sample: {n_items: 100, seed: 0, filter: {meta.subset: pairs50}}
+agents: {n: 5}
+rounds: 5
+protocols: [debate]
+aggregators: [majority, unanimous, any_positive, orchestrator]
+primary_aggregator: majority

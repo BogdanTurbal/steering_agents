@@ -1,0 +1,30 @@
+{
+ "kind": "panel",
+ "run": "/scratch/gpfs/KOROLOVA/bt4811/steering_agents_panel/experiments/toxicchat_r5_20261209_010231",
+ "cluster": "della",
+ "jobs": {
+  "panel": [
+   "19241137"
+  ]
+ },
+ "args": {
+  "config": "/scratch/gpfs/KOROLOVA/bt4811/steering_agents_panel/configs/panel/toxicchat_r10.yaml",
+  "name": "toxicchat_r5",
+  "hours": 1,
+  "n_items": null,
+  "cluster": null,
+  "after": null,
+  "resume": null,
+  "mtp": 2,
+  "wave": null,
+  "max_num_seqs": "1024",
+  "rounds": 5,
+  "dry_run": false
+ },
+ "launches": [
+  {
+   "time": "Wed Dec  9 01:02:31 2026",
+   "job": "19241137"
+  }
+ ]
+}

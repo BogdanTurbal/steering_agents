@@ -62,6 +62,11 @@ DEFAULT_EXPERIMENT = {
         "transcript_intro": "Here is the task again with the answers of all agents in the earlier rounds. Reconsider your answer. "
                             "You may keep or change it.",
         "transcript": "Answers so far (Agent 1 to Agent {n}, oldest round first):\n{transcript}",
+        # Optional: ONE revision text replacing revise_intro / own / peers / close. "{own}" is replaced by the agent's earlier
+        # answer (the "own" / "own_all" wording above), "{peers}" by the peers' answers (debate only). The task comes
+        # before it and the answer format after it. Used by the GEPA loop (scripts/gepa_panel.py) so that the whole
+        # revision text is one component.
+        "revise_template": None,
     },
     "aggregators": ["majority", "plurality", "strict_majority", "unanimous", "any_positive"],
     "orchestrator": {"enabled": False, "on_initial": True, "sampling": None,   # sampling: e.g. {temperature: 0.0} for a greedy judge
@@ -122,6 +127,13 @@ def load_experiment(path, overrides=None):
         assert (a if isinstance(a, str) else a["name"]) in known, f"unknown aggregator {a}"
     if {"orchestrator", "vote_then_judge"} & {a if isinstance(a, str) else a["name"] for a in cfg["aggregators"]}:
         cfg["orchestrator"]["enabled"] = True
+    tpl = cfg["prompts"].get("revise_template")
+    if tpl:
+        assert tpl.count("{own}") == 1, "prompts.revise_template needs exactly one {own}"
+        if "debate" in cfg["protocols"]:
+            assert tpl.count("{peers}") == 1, "prompts.revise_template needs exactly one {peers} for the debate protocol"
+        else:
+            assert "{peers}" not in tpl, "prompts.revise_template has {peers} but no debate protocol"
     n = cfg["agents"]["n"]
     assert len(cfg["agents"]["personas"]) in (0, n), f"agents.personas needs {n} entries (one per agent) or none"
     return cfg

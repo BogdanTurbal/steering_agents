@@ -1,0 +1,8 @@
+# 10 rounds of debate only (no independent-revision control arm): 5 agents, same prompt, 100 user messages stratified 50/50
+# (only 7% of the test split is toxic; a natural sample would have ~7 positives).
+benchmark: toxicchat
+sample: {n_items: 100, seed: 0, stratify: gold}
+agents: {n: 5}
+rounds: 10
+protocols: [debate]
+aggregators: [majority, unanimous, any_positive, orchestrator]
