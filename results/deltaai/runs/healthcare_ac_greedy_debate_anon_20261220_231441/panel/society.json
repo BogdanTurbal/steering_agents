@@ -1,0 +1,60 @@
+{
+ "method": "ac_greedy",
+ "k": 4,
+ "seed": 42,
+ "pool_size": 48,
+ "construction_examples": 200,
+ "members": [
+  {
+   "candidate_id": "candidate-000001",
+   "seed": 107420369,
+   "sigma": 0.0005,
+   "construction_score": 0.5
+  },
+  {
+   "candidate_id": "candidate-000045",
+   "seed": 978815630,
+   "sigma": 0.002,
+   "construction_score": 0.46
+  },
+  {
+   "candidate_id": "candidate-000039",
+   "seed": 338444264,
+   "sigma": 0.002,
+   "construction_score": 0.49
+  },
+  {
+   "candidate_id": "candidate-000020",
+   "seed": 27911967,
+   "sigma": 0.001,
+   "construction_score": 0.465
+  }
+ ],
+ "construction_proposal_hit": 0.67,
+ "steps": [
+  {
+   "candidate_id": "candidate-000001",
+   "individual_score": 0.5,
+   "marginal_gain": 0.5,
+   "objective": 0.5
+  },
+  {
+   "candidate_id": "candidate-000045",
+   "individual_score": 0.46,
+   "marginal_gain": 0.08999999999999997,
+   "objective": 0.59
+  },
+  {
+   "candidate_id": "candidate-000039",
+   "individual_score": 0.49,
+   "marginal_gain": 0.04500000000000004,
+   "objective": 0.635
+  },
+  {
+   "candidate_id": "candidate-000020",
+   "individual_score": 0.465,
+   "marginal_gain": 0.03500000000000003,
+   "objective": 0.67
+  }
+ ]
+}

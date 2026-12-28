@@ -1,0 +1,40 @@
+{
+ "kind": "panel",
+ "run": "/scratch/gpfs/KOROLOVA/bt4811/steering_agents_thicket/experiments/healthcare_one_or_two_hidden_vanilla_debate_20261221_124213",
+ "cluster": "della_a100",
+ "jobs": {
+  "panel": [
+   "20323330"
+  ]
+ },
+ "args": {
+  "config": "/scratch/gpfs/KOROLOVA/bt4811/steering_agents_thicket/configs/panel/thicket/healthcare_one_or_two_hidden_vanilla_debate.yaml",
+  "name": "healthcare_one_or_two_hidden_vanilla_debate",
+  "hours": 1,
+  "n_items": null,
+  "cluster": "della_a100",
+  "after": "20321229",
+  "resume": "experiments/healthcare_one_or_two_hidden_vanilla_debate_20261221_124213",
+  "mtp": 0,
+  "wave": null,
+  "max_num_seqs": null,
+  "rounds": null,
+  "conda_env": null,
+  "mem": "160G",
+  "thicket_profile": null,
+  "after_any": true,
+  "run_min": 40,
+  "gpus": 2,
+  "dry_run": false
+ },
+ "launches": [
+  {
+   "time": "Mon Dec 21 12:42:13 2026",
+   "job": "20321229"
+  },
+  {
+   "time": "Mon Dec 21 13:17:30 2026",
+   "job": "20323330"
+  }
+ ]
+}

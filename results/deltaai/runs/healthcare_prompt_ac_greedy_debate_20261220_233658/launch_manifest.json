@@ -1,0 +1,34 @@
+{
+ "kind": "panel",
+ "run": "/scratch/gpfs/KOROLOVA/bt4811/steering_agents_thicket/experiments/healthcare_prompt_ac_greedy_debate_20261220_233658",
+ "cluster": "della_a100",
+ "jobs": {
+  "panel": [
+   "20280496"
+  ]
+ },
+ "args": {
+  "config": "/scratch/gpfs/KOROLOVA/bt4811/steering_agents_thicket/configs/panel/thicket/healthcare_prompt_ac_greedy_debate.yaml",
+  "name": "healthcare_prompt_ac_greedy_debate",
+  "hours": 3,
+  "n_items": null,
+  "cluster": "della_a100",
+  "after": "20280492:20280493:20280494:20280495",
+  "resume": null,
+  "mtp": 0,
+  "wave": null,
+  "max_num_seqs": null,
+  "rounds": null,
+  "conda_env": null,
+  "mem": null,
+  "thicket_profile": null,
+  "after_any": true,
+  "dry_run": false
+ },
+ "launches": [
+  {
+   "time": "Sun Dec 20 23:36:58 2026",
+   "job": "20280496"
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "kind": "panel",
+ "run": "/scratch/gpfs/KOROLOVA/bt4811/steering_agents_thicket/experiments/healthcare_ranked_two_hidden_vanilla_debate_20261221_021752",
+ "cluster": "della_a100",
+ "jobs": {
+  "panel": [
+   "20288376"
+  ]
+ },
+ "args": {
+  "config": "/scratch/gpfs/KOROLOVA/bt4811/steering_agents_thicket/configs/panel/thicket/healthcare_ranked_two_hidden_vanilla_debate.yaml",
+  "name": "healthcare_ranked_two_hidden_vanilla_debate",
+  "hours": 3,
+  "n_items": null,
+  "cluster": "della_a100",
+  "after": null,
+  "resume": null,
+  "mtp": 0,
+  "wave": null,
+  "max_num_seqs": null,
+  "rounds": null,
+  "conda_env": null,
+  "mem": null,
+  "thicket_profile": null,
+  "after_any": false,
+  "dry_run": false
+ },
+ "launches": [
+  {
+   "time": "Mon Dec 21 02:17:52 2026",
+   "job": "20288376"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "kind": "panel",
+ "run": "/scratch/gpfs/KOROLOVA/bt4811/steering_agents_thicket/experiments/healthcare_sc_greedy_debate_20261220_201210",
+ "cluster": "della_a100",
+ "jobs": {
+  "panel": [
+   "20258669"
+  ]
+ },
+ "args": {
+  "config": "/scratch/gpfs/KOROLOVA/bt4811/steering_agents_thicket/configs/panel/thicket/healthcare_sc_greedy_debate.yaml",
+  "name": "healthcare_sc_greedy_debate",
+  "hours": 2,
+  "n_items": null,
+  "cluster": "della_a100",
+  "after": null,
+  "resume": "experiments/healthcare_sc_greedy_debate_20261220_201210",
+  "mtp": 0,
+  "wave": null,
+  "max_num_seqs": null,
+  "rounds": null,
+  "conda_env": null,
+  "mem": "110G",
+  "thicket_profile": "results/deltaai/runs/healthcare_qwen38_profile_20261218_005945/profile",
+  "after_any": false,
+  "dry_run": false
+ },
+ "launches": [
+  {
+   "time": "Sun Dec 20 20:12:10 2026",
+   "job": "20258361"
+  },
+  {
+   "time": "Sun Dec 20 20:16:00 2026",
+   "job": "20258669"
+  }
+ ]
+}
