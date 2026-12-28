@@ -166,10 +166,10 @@ class FakePanelEngine:
         subset = self._allowed_subset(user)
         pool = subset if subset is not None else self.spec["labels"]
         label = rng.choice(pool)
-        peers = re.findall(r"(?:Agent [A-Z0-9]+|Peer \d+): ([^.\n]+)\.", user)
+        peers = re.findall(r"(?:Agent [A-Z0-9]+|Peer \d+): (?:[^:.\n]+:\s*)?([^.\n]+)\.", user)
         if peers and rng.random() < self.conform:
             cand = Counter(p.strip() for p in peers).most_common(1)[0][0]
-            if subset is None or cand in subset:
+            if cand in pool:
                 label = cand
         out = {"label": label}
         for f in self.spec["answer"]:
