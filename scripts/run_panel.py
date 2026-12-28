@@ -101,6 +101,8 @@ def _seed_round0(src_path, out_dir, shard, runs, agents, cfg, *, needs_think=Fal
                 if not parsed.get("failed"):
                     if parsed.get("label") not in valid_labels:
                         raise SystemExit(f"--seed-r0: invalid label {parsed.get('label')!r} for benchmark {spec['name']}")
+                    if parsed.get("rationale") is not None and not isinstance(parsed.get("rationale"), str):
+                        raise SystemExit(f"--seed-r0: {canon_key} has non-string rationale {type(parsed.get('rationale')).__name__}")
                     if mi:
                         ans = parsed.get("answers")
                         k, k_min = int(mi.get("k", 2)), int(mi.get("k_min", mi.get("k", 2)))
@@ -111,6 +113,10 @@ def _seed_round0(src_path, out_dir, shard, runs, agents, cfg, *, needs_think=Fal
                             lab = entry.get("label") if isinstance(entry, dict) else None
                             if lab not in valid_labels or lab in seen_l:
                                 raise SystemExit(f"--seed-r0: {canon_key} has invalid or duplicate secondary label {lab!r}")
+                            if entry.get("rationale") is not None and not isinstance(entry.get("rationale"), str):
+                                raise SystemExit(
+                                    f"--seed-r0: {canon_key} has non-string secondary rationale {type(entry.get('rationale')).__name__}"
+                                )
                             seen_l.add(lab)
                         if ans[0]["label"] != parsed.get("label"):
                             raise SystemExit(f"--seed-r0: {canon_key} top-level label {parsed.get('label')!r} != answers[0] {ans[0]['label']!r}")

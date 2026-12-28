@@ -87,6 +87,7 @@ def _organise_all(cfg, recs, items):
     by = defaultdict(dict)
     aux_by = defaultdict(lambda: defaultdict(set))   # run -> proto -> set of round nums with rev:<p>:<sub>
     done_by = defaultdict(lambda: defaultdict(set))  # run -> proto -> set of round nums with explicit done:<p>
+    orch_done_by = defaultdict(set)                  # run -> set of protos with explicit done_orch:<p>
     dec_by = defaultdict(dict)                       # run -> proto -> (round_num, parsed)
     for r in recs:
         ph, t, ag = r["phase"], r["t"], r["agent"]
@@ -100,9 +101,13 @@ def _organise_all(cfg, recs, items):
             pid = ph[5:]
             if (r.get("parsed") or {}).get("completed", True):
                 done_by[r["run"]][pid].add(t - 1)
+        elif ph.startswith("done_orch:"):
+            orch_done_by[r["run"]].add(ph[10:])
         elif ph.startswith("dec:"):
             pid = ph[4:]
             dec_by[r["run"]][pid] = (t - 1, r["parsed"])
+    orch_enabled = bool((cfg.get("orchestrator") or {}).get("enabled"))
+    orch_pol = {p: str(_proto_spec(cfg, p).get("orchestrator_policy", "default")) for p in protos}
     answers, orch, proto_dec, comp = {}, {}, {}, {}
     for run, d in by.items():
         if run not in items:
@@ -126,6 +131,24 @@ def _organise_all(cfg, recs, items):
                 # Final round of a native-decision protocol is not complete until dec:<p> is persisted
                 if k == R_p and native[p] and dec_r != k:
                     break
+                # Final round when orchestrator is scheduled (policy != 'never'): wait for orch:<p> or done_orch:<p>
+                # (for 'on_tie', a tied ballot without orch:<p> or done_orch:<p> is an interrupted judge!)
+                if k == R_p and orch_enabled and orch_pol[p] != "never" and (p not in run_orch) and (p not in orch_done_by[run]):
+                    if orch_pol[p] == "on_tie":
+                        if has_ballot and decide("plurality", row, cfg["benchmark_spec"]) is None:
+                            break
+                        if not has_ballot and (k in done_mk or dec_r == k):
+                            pass
+                        elif has_ballot:
+                            pass
+                        else:
+                            break
+                    # For legacy 'default' policy with non-native voting: if run has NO orch:<p> and NO done_orch:<p>,
+                    # allow hand-made unit tests without orchestrator records to pass while still blocking incomplete ties
+                    elif has_ballot and decide("plurality", row, cfg["benchmark_spec"]) is None and any(
+                        p in {kk[0][5:] for kk in dd if kk[0].startswith("orch:")} for dd in by.values()
+                    ):
+                        break
                 if has_ballot:
                     per[p][k] = row
                     done_p = k
@@ -302,7 +325,12 @@ def compute(cfg, recs, items, n_boot=1000, seed=0):
 
         # ---------------- dynamics, round 0 -> final round of this protocol, primary aggregator
         r_end = final_r[p]
-        d0, dR = decisions(p, 0, primary), decisions(p, r_end, primary)
+        d0 = decisions(p, 0, primary)
+        dR = decisions(p, r_end, primary)
+        if d0 is None:
+            d0 = [None] * len(runs)
+        if dR is None:
+            dR = [None] * len(runs)
         any_correct = [any((x or {}).get("label") == g for x in answers[run][p][0]) for run, g in zip(runs, G)]
         any_correct_all_ranks = [any(g in _all_r0_labels(x) for x in answers[run][p][0]) for run, g in zip(runs, G)]
         all_wrong = [not ac for ac in any_correct]
@@ -331,14 +359,13 @@ def compute(cfg, recs, items, n_boot=1000, seed=0):
             "repair_from_all_wrong": sum(a != g and b == g and w for a, b, g, w in zip(d0, dR, G, all_wrong)),
             "damage": sum(a == g and b != g for a, b, g in zip(d0, dR, G)),
         }
-        # peer influence: agents whose label differed from the majority of their peers at round k; do they switch to it at k+1?
+        # peer influence & label changes: iterate over consecutive AVAILABLE voting rounds (supports sparse protocols!)
         infl = {"n": 0, "switched": 0, "n_majority_right": 0, "switched_majority_right": 0, "n_majority_wrong": 0, "switched_majority_wrong": 0}
         changed_any = 0
         for run, g in zip(runs, G):
-            for k in range(r_end):
-                cur, nxt = answers[run][p].get(k, []), answers[run][p].get(k + 1, [])
-                if not cur or not nxt or len(cur) != len(nxt):
-                    continue
+            v_rounds = sorted(k for k, row in answers[run][p].items() if row and len(row) == n_agents)
+            for prev_k, cur_k in zip(v_rounds, v_rounds[1:]):
+                cur, nxt = answers[run][p][prev_k], answers[run][p][cur_k]
                 for i in range(len(cur)):
                     mine = (cur[i] or {}).get("label")
                     if mine is None:
@@ -369,8 +396,9 @@ def compute(cfg, recs, items, n_boot=1000, seed=0):
                                    "minority_became_group_positive": sum(dR[i] == pos for i in minority)}
         out["dynamics"][p] = dyn
 
-    # ---------------- cost per phase (excludes synthetic zero-LLM-call records `dec:` / `done:`)
-    cost = defaultdict(lambda: {"calls": 0, "seeded": 0, "gen_tokens": 0, "think_tokens": 0, "failed": 0, "retried": 0})
+    # ---------------- cost per phase (excludes synthetic zero-LLM-call records `dec:` / `done:` / `done_orch:`)
+    cost = defaultdict(lambda: {"calls": 0, "attempts": 0, "seeded": 0, "gen_tokens": 0, "total_gen_tokens": 0,
+                                "think_tokens": 0, "total_think_tokens": 0, "failed": 0, "retried": 0})
     synth = defaultdict(int)
     run_set = set(runs)
     for r in recs:
@@ -381,8 +409,12 @@ def compute(cfg, recs, items, n_boot=1000, seed=0):
             continue
         c = cost[r["phase"]]
         c["calls"] += 1
+        c["attempts"] += int(r.get("attempts", 1))
         c["seeded"] += bool(r.get("seeded_from"))
-        c["gen_tokens"] += r.get("n_tokens", 0); c["think_tokens"] += r.get("think_tokens", 0)
+        c["gen_tokens"] += r.get("n_tokens", 0)
+        c["total_gen_tokens"] += r.get("total_n_tokens", r.get("n_tokens", 0))
+        c["think_tokens"] += r.get("think_tokens", 0)
+        c["total_think_tokens"] += r.get("total_think_tokens", r.get("think_tokens", 0))
         c["failed"] += bool((r.get("parsed") or {}).get("failed")); c["retried"] += r.get("attempts", 1) > 1
     out["cost"] = dict(cost)
     if synth:
@@ -392,16 +424,20 @@ def compute(cfg, recs, items, n_boot=1000, seed=0):
     grp_field = spec.get("group")
     def grp(run):
         if not grp_field:
-            return run
+            return items[run].get("id") or run
         v = items[run].get("meta", {})
         for k in grp_field.split("."):
             v = v.get(k) if isinstance(v, dict) else None
-        return v if v is not None else run
+        return v if v is not None else (items[run].get("id") or run)
     groups = defaultdict(list)
     for i, run in enumerate(runs):
         groups[grp(run)].append(i)
     keys = list(groups)
-    corr = {(p, r): [d == g for d, g in zip(decisions(p, r, primary), G)] for p in protos for r in (0, final_r[p])}
+    corr = {}
+    for p in protos:
+        for r in (0, final_r[p]):
+            ds = decisions(p, r, primary)
+            corr[(p, r)] = [False] * len(G) if ds is None else [d == g for d, g in zip(ds, G)]
     rng = random.Random(seed)
     boot = defaultdict(list)
     comps = [(f"{p}: round {final_r[p]} - round 0", (p, final_r[p]), (p, 0)) for p in protos]

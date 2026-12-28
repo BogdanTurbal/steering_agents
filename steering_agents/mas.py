@@ -165,6 +165,8 @@ class Runner:
         interrupted job loses only the calls that were still generating. Unparsable replies are re-sampled in a new pass."""
         pending = {c.key: c for c in calls if c.key not in self.done}
         attempts = {k: 0 for k in pending}
+        tot_toks = {k: 0 for k in pending}
+        tot_think = {k: 0 for k in pending}
         discarded = {k: [] for k in pending}   # unparsable replies that were re-sampled (kept with save_logs)
         while pending:
             keys = list(pending)
@@ -176,8 +178,13 @@ class Runner:
             with open(self.rec_path, "a", buffering=1) as f:
                 for i, o in self.eng.stream(batch, probes if any(probes) else None, **kw):
                     k, c = keys[i], pending[keys[i]]
-                    parsed = self.app.parse(c, o.answer) if o.answer else None
+                    try:
+                        parsed = self.app.parse(c, o.answer) if o.answer else None
+                    except (ValueError, TypeError, RecursionError):
+                        parsed = None
                     attempts[k] += 1
+                    tot_toks[k] += o.n_tokens
+                    tot_think[k] += o.think_tokens
                     n, ntok = n + 1, ntok + o.n_tokens
                     if parsed is None and attempts[k] <= self.retries and o.finish != "prompt_too_long":
                         nxt[k] = c
@@ -188,6 +195,7 @@ class Runner:
                         rec = {"key": k, "run": c.run, "t": c.t, "phase": c.phase, "agent": c.agent,
                                "parsed": parsed if parsed is not None else {"failed": True},
                                "answer": o.answer, "think_tokens": o.think_tokens, "n_tokens": o.n_tokens,
+                               "total_think_tokens": tot_think[k], "total_n_tokens": tot_toks[k],
                                "finish": o.finish, "attempts": attempts[k], "seed": seed_for(k, attempts[k] - 1),
                                "time": round(time.time(), 1)}
                         if c.info:

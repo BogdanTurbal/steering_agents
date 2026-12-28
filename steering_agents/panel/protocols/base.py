@@ -63,20 +63,22 @@ def normalize_r0(raw_r0: dict[str, dict], spec: dict, include_think: bool = Fals
                     continue
                 seen.add(lab)
                 extra = {k: item[k] for k in allowed_extra if k in item}
+                rat_raw = item.get("rationale")
                 cands.append({
                     "label": lab,
                     "rank": len(cands) + 1,
-                    "rationale": (item.get("rationale") or "").strip(),
+                    "rationale": rat_raw.strip() if isinstance(rat_raw, str) else "",
                     "extra": extra,
                 })
         elif "label" in ans and ans["label"] is not None:
             lab = S._norm_label(ans.get("label"), labels) if labels else ans.get("label")
             if lab is not None:
                 extra = {k: ans[k] for k in allowed_extra if k in ans}
+                rat_raw = ans.get("rationale")
                 cands.append({
                     "label": lab,
                     "rank": 1,
-                    "rationale": (ans.get("rationale") or "").strip(),
+                    "rationale": rat_raw.strip() if isinstance(rat_raw, str) else "",
                     "extra": extra,
                 })
         if not cands:
@@ -140,6 +142,8 @@ class Protocol(ABC):
     """Abstract base class for pluggable Round 1+ communication protocols."""
     type_name: str = ""
     needs_think: bool = False
+    default_orchestrator_policy: str = "default"
+    may_require_orchestrator: bool = False
 
     def __init__(self, proto_id: str, params: dict[str, Any] | None = None):
         self.id = proto_id
@@ -172,7 +176,7 @@ class Protocol(ABC):
         'on_tie':  run `orch:<id>` only when final-round votes have no strict plurality winner.
         'always':  run `orch:<id>` whenever cfg['orchestrator']['enabled'].
         """
-        return str(self.params.get("orchestrator_policy", "default"))
+        return str(self.params.get("orchestrator_policy", self.default_orchestrator_policy))
 
     def init_state(self, run_id: str, r0: dict[str, dict], cfg: dict) -> dict:
         """Initialize deterministic per-run state from normalized Round 0."""
@@ -219,6 +223,14 @@ class Protocol(ABC):
 
     def readout_view(self, state: dict, history: list[dict], ctx: RoundCtx) -> str | None:
         """Optional custom text passed into orchestrator `{answers}` for `orch:<id>` (None = default member list)."""
+        return None
+
+    def readout_task(self, state: dict, history: list[dict], ctx: RoundCtx) -> str | None:
+        """Optional custom task text for `orch:<id>` (e.g. finalist-only subset via render_subset; None = full ctx.task)."""
+        return None
+
+    def readout_fmt(self, state: dict, history: list[dict], ctx: RoundCtx) -> str | None:
+        """Optional custom JSON format instruction for `orch:<id>` (e.g. restricted finalists; None = ctx.fmt)."""
         return None
 
     def est_extra_tokens(self, n_agents: int, k_r0: int, r: int) -> int:

@@ -134,15 +134,22 @@ def load_experiment(path, overrides=None):
     for a in agg_names:
         if a not in known:
             raise ValueError(f"unknown aggregator {a!r}")
+    valid_policies = {"default", "always", "never", "on_tie"}
     proto_objs = []
     for s in proto_specs:
         proto = build_protocol(s)
         proto.validate(cfg)
         s["rounds"] = proto.n_rounds(cfg)
         s["has_native_decision"] = proto.has_native_decision
-        s["orchestrator_policy"] = proto.params.get("orchestrator_policy", "default")
+        eff_policy = str(proto.params.get("orchestrator_policy", getattr(proto, "default_orchestrator_policy", "default")))
+        if eff_policy not in valid_policies:
+            raise ValueError(f"protocol {s['id']!r}: unknown orchestrator_policy {eff_policy!r} (allowed: {sorted(valid_policies)})")
+        s["orchestrator_policy"] = eff_policy
         proto_objs.append(proto)
-    needs_orch_for_proto = "protocol" in agg_names and any(not p.has_native_decision for p in proto_objs)
+    needs_orch_for_proto = "protocol" in agg_names and any(
+        (not p.has_native_decision) or getattr(p, "may_require_orchestrator", False)
+        for p in proto_objs
+    )
     if ({"orchestrator", "vote_then_judge"} & agg_names) or needs_orch_for_proto:
         cfg["orchestrator"]["enabled"] = True
     has_debate = any(s["type"] == "debate" for s in proto_specs)
@@ -274,7 +281,7 @@ def agent_systems(cfg):
 
 # ---------------------------------------------------------------- answers
 def _norm_label(x, labels):
-    if x is None:
+    if x is None or isinstance(x, (list, dict, tuple, set, bool)):
         return None
     s = str(x).strip()
     s = re.sub(r"^[\(\[\s\"']+|[\)\]\.\s\"':]+$", "", s)

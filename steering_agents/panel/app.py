@@ -137,7 +137,8 @@ class PanelApp(App):
     def _proto_schedules_orch(self, proto):
         if not self.cfg["orchestrator"]["enabled"]:
             return False
-        return str(proto.params.get("orchestrator_policy", "default")) != "never"
+        eff = str(proto.params.get("orchestrator_policy", getattr(proto, "default_orchestrator_policy", "default")))
+        return eff != "never"
 
     def phases(self, t):
         orch = self.cfg["orchestrator"]["enabled"]
@@ -265,6 +266,8 @@ class PanelApp(App):
             src = phase[5:]
             O = self.cfg["orchestrator"]
             custom_view = None
+            custom_task = None
+            custom_fmt = None
             peers_cfg = self.cfg["peers"]
             if src != "initial" and src in self.protocol_objs:
                 if not self._should_run_orch(run, src, t):
@@ -272,10 +275,14 @@ class PanelApp(App):
                 proto = self.protocol_objs[src]
                 ctx = self._ctx(run, src, t)
                 custom_view = proto.readout_view(ctx.state, ctx.history, ctx)
+                custom_task = proto.readout_task(ctx.state, ctx.history, ctx)
+                custom_fmt = proto.readout_fmt(ctx.state, ctx.history, ctx)
                 if isinstance(proto.params.get("peers"), dict):
                     peers_cfg = {**self.cfg["peers"], **proto.params["peers"]}
             if custom_view is not None:
-                user = f"{task}\n\n{O['instruction'].format(answers=custom_view)}\n\n{self.fmt}"
+                use_task = custom_task if custom_task is not None else task
+                use_fmt = custom_fmt if custom_fmt is not None else self.fmt
+                user = f"{use_task}\n\n{O['instruction'].format(answers=custom_view)}\n\n{use_fmt}"
                 info = {"round": t - 1, "protocol": src, "custom_readout_view": True}
                 return [Call(run.id, t, phase, "orchestrator", sys_user(S._includes(O["system"]), user), info=info)]
             final = st["initial"] if src == "initial" else (st.get(f"rev:{src}") or {}).get(t)
@@ -416,6 +423,25 @@ class PanelApp(App):
                         "info": {"round": r, "protocol": pid, "synthetic": True},
                     })
             if self._is_final_phase_for(t, phase, pid, proto):
+                # If orch:<pid> was scheduled and conditionally skipped (e.g. on_tie with plurality winner),
+                # emit an explicit orch-completion marker so metrics can distinguish skipped vs. interrupted judge!
+                if phase == f"orch:{pid}" and f"orch:{pid}" not in run.state:
+                    out.append({
+                        "key": f"{run.id}|{t}|done_orch:{pid}|protocol",
+                        "run": run.id,
+                        "t": t,
+                        "phase": f"done_orch:{pid}",
+                        "agent": "protocol",
+                        "parsed": {"round": nr, "orch_skipped": True},
+                        "answer": None,
+                        "think_tokens": 0,
+                        "n_tokens": 0,
+                        "finish": "protocol",
+                        "attempts": 0,
+                        "seed": 0,
+                        "time": round(time.time(), 1),
+                        "info": {"round": nr, "protocol": pid, "synthetic": True},
+                    })
                 ctx = self._ctx(run, pid, nr + 1)
                 orch_for_proto = _sanitize_single(run.state.get(f"orch:{pid}"), proto.requires_think(self.cfg))
                 dec = proto.decide(ctx.state, ctx.history, orch_for_proto, ctx)
