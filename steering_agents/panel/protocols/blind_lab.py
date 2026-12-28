@@ -15,10 +15,13 @@ from .base import Protocol, RoundCtx, max_r0_k, unique_candidates
 from .helpers import (
     dedup_rationales,
     jaccard_tokens,
+    parse_label_in,
     render_stem,
+    restricted_answer_fmt,
     safe_json,
     seeded_rng,
     short_text,
+    tied_leaders,
 )
 from .registry import register
 
@@ -34,7 +37,14 @@ _THIS_PATIENT_RE = re.compile(r"\b(?:this|the)\s+patient\b|\bthe\s+vignette\b|\b
 
 _VALID_CONF = frozenset({"high", "medium", "low"})
 _DISAGREE_NOTE = "LAB DISAGREES — evaluate both independent answers carefully"
-_NUM_UNIT_RE = re.compile(r"\b\d+(?:\.\d+)?(?:\s*(?:mg|g|kg|ml|l|meq|mmol|mmhg|%|h|hr|hrs|hours|days|weeks|months|years))?\b", re.IGNORECASE)
+_NUM_UNIT_RE = re.compile(
+    r"\b(\d+(?:\.\d+)?)\s*(mg|mcg|ug|g|kg|ml|l|meq|mmol|mmhg|%|x\s*uln|uln|h|hr|hrs|hours|days|weeks|months|years)?\b",
+    re.IGNORECASE,
+)
+_UNIT_NORM = {
+    "h": "hours", "hr": "hours", "hrs": "hours", "hours": "hours",
+    "ug": "mcg", "mcg": "mcg", "x uln": "uln", "uln": "uln",
+}
 _DIRECTION_WORDS = frozenset({"gain", "loss", "increase", "increases", "increased", "decrease", "decreases", "decreased",
                               "higher", "lower", "elevated", "reduced", "high", "low", "positive", "negative", "not", "no"})
 
@@ -113,18 +123,35 @@ def _polarity_sign(text: str) -> int:
     return 0
 
 
-def _check_lab_disagreement(answers: list[dict], jaccard_thresh: float = 0.25) -> tuple[bool, str, float | None, list[str]]:
-    """Determine whether independent blind lab answers diverge by Jaccard, numeric values, confidence, or polarity.
+def _unit_value_map(text: str) -> dict[str, set[str]]:
+    """Map normalized unit -> set of numeric values mentioned with that unit (ignores unitless bare numbers)."""
+    out: dict[str, set[str]] = {}
+    for val, raw_unit in _NUM_UNIT_RE.findall(text.lower()):
+        if not raw_unit:
+            continue
+        u = " ".join(raw_unit.split())
+        u = _UNIT_NORM.get(u, u)
+        out.setdefault(u, set()).add(val)
+    return out
 
+
+def _check_lab_disagreement(answers: list[dict], jaccard_thresh: float = 0.25) -> tuple[bool, str, float | None, list[str]]:
+    """Determine whether independent blind lab answers genuinely conflict on numeric values or polarity.
+
+    Paraphrases with low lexical overlap or one answer giving an additional detail/time-window (subset of numbers)
+    are NOT flagged as `disagreed` (which would mislead voters); low overlap or confidence divergence without a
+    direct conflict is recorded as `indeterminate`.
     Returns (disagreed, status, min_jaccard, reasons) where status in {'agreed','disagreed','indeterminate','insufficient'}.
     """
     if len(answers) < 2:
         return False, "insufficient", None, []
-    reasons: list[str] = []
+    conflict_reasons: list[str] = []
+    indet_reasons: list[str] = []
     min_j: float | None = None
 
     confs = {a.get("confidence", "medium") for a in answers}
-    conf_div = ("high" in confs and "low" in confs)
+    if "high" in confs and "low" in confs:
+        indet_reasons.append("confidence_divergence")
 
     for i in range(len(answers)):
         for j in range(i + 1, len(answers)):
@@ -132,37 +159,41 @@ def _check_lab_disagreement(answers: list[dict], jaccard_thresh: float = 0.25) -
             t2 = answers[j].get("answer", "")
             jac = jaccard_tokens(t1, t2)
             min_j = jac if min_j is None else min(min_j, jac)
-            if jac < jaccard_thresh and "low_jaccard" not in reasons:
-                reasons.append("low_jaccard")
+            if jac < jaccard_thresh and "low_jaccard" not in indet_reasons:
+                indet_reasons.append("low_jaccard")
 
-            # Catch conflicting numeric doses/thresholds (e.g. "10 mg" vs "100 mg")
-            n1 = set(_NUM_UNIT_RE.findall(t1.lower()))
-            n2 = set(_NUM_UNIT_RE.findall(t2.lower()))
-            if n1 and n2 and n1 != n2 and "numeric_mismatch" not in reasons:
-                reasons.append("numeric_mismatch")
+            # Catch conflicting numeric values on the SAME unit (e.g. "10 mg" vs "100 mg"),
+            # without false-flagging when one answer adds an extra number/unit (e.g. "3x ULN" vs "3x ULN in 4-8 hours").
+            m1, m2 = _unit_value_map(t1), _unit_value_map(t2)
+            for unit in set(m1) & set(m2):
+                v1, v2 = m1[unit], m2[unit]
+                if not (v1 <= v2 or v2 <= v1) and "numeric_mismatch" not in conflict_reasons:
+                    conflict_reasons.append("numeric_mismatch")
 
             p1, p2 = _polarity_sign(t1), _polarity_sign(t2)
-            if p1 != 0 and p2 != 0 and p1 != p2 and "polarity_divergence" not in reasons:
-                reasons.append("polarity_divergence")
+            if p1 != 0 and p2 != 0 and p1 != p2 and "polarity_divergence" not in conflict_reasons:
+                conflict_reasons.append("polarity_divergence")
 
             u1, d1 = bool(_UP_RE.search(t1)), bool(_DOWN_RE.search(t1))
             u2, d2 = bool(_UP_RE.search(t2)), bool(_DOWN_RE.search(t2))
             if ((u1 and not d1 and d2 and not u2) or (d1 and not u1 and u2 and not d2)):
-                if "polarity_divergence" not in reasons:
-                    reasons.append("polarity_divergence")
+                if "polarity_divergence" not in conflict_reasons:
+                    conflict_reasons.append("polarity_divergence")
 
             if jac >= 0.35 and not (_CONTRAST_RE.search(t1) or _CONTRAST_RE.search(t2)):
                 n_neg1, n_neg2 = bool(_NEG_RE.search(t1)), bool(_NEG_RE.search(t2))
-                if n_neg1 != n_neg2 and "polarity_divergence" not in reasons:
-                    reasons.append("polarity_divergence")
+                if n_neg1 != n_neg2 and "polarity_divergence" not in conflict_reasons:
+                    conflict_reasons.append("polarity_divergence")
 
-    if reasons:
+    if conflict_reasons:
         status = "disagreed"
-    elif conf_div:
-        reasons.append("confidence_divergence")
+        reasons = conflict_reasons + [r for r in indet_reasons if r not in conflict_reasons]
+    elif indet_reasons:
         status = "indeterminate"
+        reasons = indet_reasons
     else:
         status = "agreed"
+        reasons = []
     return (status == "disagreed"), status, (round(min_j, 4) if min_j is not None else None), reasons
 
 
@@ -541,12 +572,26 @@ class BlindLabProtocol(Protocol):
             else:
                 rat = f' "{v["rationale"]}"' if v.get("rationale") else ""
                 vote_lines.append(f"  Member {chr(65 + i)}: {v['label']}.{rat}")
+        tied = tied_leaders(history, 3)
+        tie_line = f"\n\nTied leading options from final ballots (choose one): {', '.join(tied)}" if len(tied) > 1 else ""
         return (
             "Independent Blind Lab Reports:\n"
-            f"{lab_block}\n\n"
+            f"{lab_block}{tie_line}\n\n"
             "Final Panel Ballots:\n"
             + "\n".join(vote_lines)
         )
+
+    def readout_fmt(self, state: dict, history: list[dict], ctx: RoundCtx) -> str | None:
+        tied = tied_leaders(history, 3)
+        if len(tied) > 1:
+            return restricted_answer_fmt(ctx.spec, tied)
+        return None
+
+    def parse_orchestrator(self, call: Call, text: str, ctx: RoundCtx) -> dict | None:
+        tied = tied_leaders(ctx.history, 3)
+        if len(tied) > 1:
+            return parse_label_in(text, ctx.spec, allowed=tied)
+        return parse_label_in(text, ctx.spec)
 
     def est_extra_tokens(self, n_agents: int, k_r0: int, r: int) -> int:
         k_pool = min(n_agents * max(1, int(k_r0 or 1)), 10)

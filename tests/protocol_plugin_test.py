@@ -444,9 +444,17 @@ try:
         "key": "r1#t0|1|initial|a1", "run": "r1#t0", "t": 1, "phase": "initial", "agent": "a1",
         "parsed": {"label": "A", "rationale": "x", "answers": [{"label": "B", "rationale": "1"}, {"label": "C", "rationale": "2"}]},
     }) + "\n")
+    # Missing panel_config.json is rejected unless force_seed=True
     try:
         _seed_round0(bad_src, td_mm, (0, 1), [type("R", (), {"id": "r1#t0"})()], ["a1"],
                      {"benchmark_spec": sp_hc, "multi_initial": {"k": 2}})
+        raise SystemExit("missing panel_config.json was not rejected")
+    except SystemExit as e:
+        assert "panel_config.json not found" in str(e), e
+    # Even with force_seed=True, mismatched top-level label vs answers[0] is rejected
+    try:
+        _seed_round0(bad_src, td_mm, (0, 1), [type("R", (), {"id": "r1#t0"})()], ["a1"],
+                     {"benchmark_spec": sp_hc, "multi_initial": {"k": 2}}, force_seed=True)
         raise SystemExit("mismatched label != answers[0] was not rejected")
     except SystemExit as e:
         assert "top-level label" in str(e), e

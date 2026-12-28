@@ -40,11 +40,12 @@ def _free_gpu():
         pass
 
 
-def _seed_round0(src_path, out_dir, shard, runs, agents, cfg, *, needs_think=False, save_logs=True, allow_partial=False):
+def _seed_round0(src_path, out_dir, shard, runs, agents, cfg, *, needs_think=False, save_logs=True,
+                 allow_partial=False, force_seed=False):
     """Strictly validate and pre-populate `phase == 'initial'` records from a prior run into records_shard*.jsonl.
 
-    Validates benchmark/agent/multi_initial compatibility, every primary and secondary label, full shard coverage
-    (unless allow_partial=True), required reasoning logs, and absence of conflicting destination R0 records.
+    Validates benchmark/agent/engine/prompt/multi_initial compatibility, every primary and secondary label, full shard
+    coverage (unless allow_partial=True), required reasoning logs, and absence of conflicting destination R0 records.
     """
     import glob, gzip
     from steering_agents.mas import _repair_jsonl_tail
@@ -67,6 +68,19 @@ def _seed_round0(src_path, out_dir, shard, runs, agents, cfg, *, needs_think=Fal
             tk, tkm = int(mi.get("k", 2)), int(mi.get("k_min", mi.get("k", 2)))
             if (sk, skm) != (tk, tkm):
                 raise SystemExit(f"--seed-r0: multi_initial (k, k_min) mismatch (source={(sk, skm)}, target={(tk, tkm)})")
+        if not force_seed:
+            se, te = (sc.get("engine") or {}), (cfg.get("engine") or {})
+            for ek in ("model", "effort"):
+                if se.get(ek) != te.get(ek):
+                    raise SystemExit(f"--seed-r0: engine.{ek} mismatch (source={se.get(ek)!r}, target={te.get(ek)!r}; pass --force-seed-r0 to override)")
+            sa, ta = (sc.get("agents") or {}), (cfg.get("agents") or {})
+            for ak in ("system", "personas", "announce_identity", "sampling", "oracle", "thicket", "prompt_thicket"):
+                if sa.get(ak) != ta.get(ak):
+                    raise SystemExit(f"--seed-r0: agents.{ak} mismatch between source and target configs (pass --force-seed-r0 to override)")
+            if mi and sc["multi_initial"].get("instruction") != mi.get("instruction"):
+                raise SystemExit("--seed-r0: multi_initial.instruction mismatch between source and target configs (pass --force-seed-r0 to override)")
+    elif not force_seed:
+        raise SystemExit(f"--seed-r0: source panel_config.json not found at {src_cfg_path} (pass --force-seed-r0 to seed without config verification)")
     if os.path.isdir(src_path):
         files = sorted(glob.glob(os.path.join(src_path, "records_shard*.jsonl")))
         files += [f for f in sorted(glob.glob(os.path.join(src_path, "records_shard*.jsonl.gz"))) if f[:-3] not in files]
@@ -188,6 +202,7 @@ def main():
     ap.add_argument("--thicket-profile", default=None, help="thicket configs: the profile directory (overrides agents.thicket.profile)")
     ap.add_argument("--seed-r0", default=None, help="path to a prior run dir or records_shard*.jsonl[.gz] to reuse cached Round-0 answers")
     ap.add_argument("--allow-partial-seed-r0", action="store_true", help="allow --seed-r0 when source lacks some Round-0 records (generate missing)")
+    ap.add_argument("--force-seed-r0", action="store_true", help="allow --seed-r0 even if source panel_config.json is missing or differs in engine/agents/instruction")
     ap.add_argument("--no-save-logs", dest="save_logs", action="store_false",
                     help="do NOT store the prompts, the private reasoning and the discarded attempts (stored by default)")
     a = ap.parse_args()
@@ -245,7 +260,8 @@ def main():
     i, n = map(int, a.shard.split("/"))
     if a.seed_r0:
         _seed_round0(a.seed_r0, a.out_dir, (i, n), runs, app.agents, cfg,
-                     needs_think=app.needs_think, save_logs=a.save_logs, allow_partial=a.allow_partial_seed_r0)
+                     needs_think=app.needs_think, save_logs=a.save_logs, allow_partial=a.allow_partial_seed_r0,
+                     force_seed=a.force_seed_r0)
     print(f"panel {cfg['benchmark_spec']['name']}: {len(runs)} items, {cfg['agents']['n']} agents, rounds 0+{cfg['rounds']}, "
           f"protocols {cfg['protocols']}, shard {i}/{n}", flush=True)
     if a.engine == "fake":

@@ -15,11 +15,11 @@ _CHOICES_SPLIT_RE = re.compile(r"\n\s*Answer Choices\s*:", re.IGNORECASE)
 
 # Explicit comparative / rank-leakage clauses seen in Qwen3.8 Ranked-Top-2 R0 rationales
 _RANK_CLAUSE_PATTERNS = [
-    re.compile(r",?\s*(?:thus\s+|therefore\s+)?making\s+it\s+(?:the\s+)?(?:less\s+likely|less\s+probable|second[- ]best|second|next\s+most\s+probable|runner[- ]up)\b[^.;]*", re.IGNORECASE),
+    re.compile(r",?\s*(?:thus\s+|therefore\s+)?making\s+it\s+(?:the\s+)?(?:less\s+likely|less\s+probable|second[- ]best|second|next\s+most\s+probable|runner[- ]up|most\s+likely|best\s+answer|top\s+choice)\b[^.;]*", re.IGNORECASE),
     re.compile(r",?\s*(?:though|although|however|but)\s+(?:it\s+is\s+)?(?:less\s+likely|less\s+probable|my\s+second|a\s+second|the\s+second)\b[^.;]*", re.IGNORECASE),
-    re.compile(r"\b(?:is|as)\s+(?:my|the|a)?\s*(?:second[- ]best|second|next\s+most\s+probable|runner[- ]up)\s+(?:choice|option|answer|candidate)\b[^.;]*", re.IGNORECASE),
+    re.compile(r"\b(?:is|as)\s+(?:my|the|a)?\s*(?:second[- ]best|second|next\s+most\s+probable|runner[- ]up|most\s+likely|top|best)\s+(?:choice|option|answer|candidate)\b[^.;]*", re.IGNORECASE),
     re.compile(r"\bless\s+(?:likely|probable)\s+than\b[^.;]*", re.IGNORECASE),
-    re.compile(r"\b(?:second|2nd)\s+(?:choice|most\s+likely|most\s+probable)\b[^.;]*", re.IGNORECASE),
+    re.compile(r"\b(?:second|2nd|first|1st)\s+(?:choice|most\s+likely|most\s+probable)\b[^.;]*", re.IGNORECASE),
 ]
 
 
@@ -273,3 +273,17 @@ def restricted_answer_fmt(spec: dict, allowed: list[str]) -> str:
         else:
             parts.append(f'"{f["name"]}": "<{f.get("hint", "text")}>"')
     return "Reply with JSON only: {" + ", ".join(parts) + "}"
+
+
+def tied_leaders(history: list[dict], final_round: int) -> list[str]:
+    """Return sorted labels tied for first place in `history[final_round]` (empty if no valid votes)."""
+    final_votes = history[final_round] if len(history) > final_round else {}
+    vals = [
+        v["label"] for v in (final_votes or {}).values()
+        if isinstance(v, dict) and not v.get("failed") and v.get("label")
+    ]
+    if not vals:
+        return []
+    c = Counter(vals).most_common()
+    top = c[0][1]
+    return sorted(lab for lab, cnt in c if cnt == top)

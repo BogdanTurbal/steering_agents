@@ -14,11 +14,14 @@ from .helpers import (
     dedup_rationales,
     norm_label,
     option_text,
+    parse_label_in,
     r0_leader,
     r0_rank_scores,
+    restricted_answer_fmt,
     safe_json,
     seeded_rng,
     short_text,
+    tied_leaders,
 )
 from .registry import register
 
@@ -49,18 +52,28 @@ def _format_inquest_reports(reports: list[dict], target: str, run_id: str, *seed
     return "\n".join(lines)
 
 
-def _format_comparisons(comparisons: list[dict], run_id: str, *seed_parts) -> str:
-    """Format anonymized, shuffled comparative evaluations of the two inquests."""
+def _format_comparisons(
+    comparisons: list[dict],
+    leader: str | None,
+    rival: str | None,
+    run_id: str,
+    *seed_parts,
+) -> str:
+    """Format anonymized, shuffled comparative evaluations using neutral option letters (no leader/rival jargon)."""
     if not comparisons:
         return "(No comparative analyses were submitted.)"
     items = list(comparisons)
     seeded_rng(run_id, "mm_cmp_fmt", *seed_parts).shuffle(items)
     lines = []
     for i, cmp_rep in enumerate(items, 1):
-        lines.append(
-            f"  Review {i} (better grounded: {cmp_rep['better_grounded_inquest']}): "
-            f"{cmp_rep['analysis']}"
-        )
+        verdict = cmp_rep.get("better_grounded_inquest")
+        if verdict == "leader_flawed" and leader:
+            v_txt = f"the inquest finding flaws in ({leader}) is better grounded"
+        elif verdict == "rival_flawed" and rival:
+            v_txt = f"the inquest finding flaws in ({rival}) is better grounded"
+        else:
+            v_txt = "neither inquest is decisively stronger"
+        lines.append(f"  Review {i} ({v_txt}): {cmp_rep['analysis']}")
     return "\n".join(lines)
 
 
@@ -226,10 +239,12 @@ class MMConferenceProtocol(Protocol):
                 ])
                 if comparisons:
                     parts.append("Comparative Grounding Reviews (anonymized, shuffled):")
-                    parts.append(_format_comparisons(comparisons, ctx.run_id, "vote", a))
+                    parts.append(_format_comparisons(comparisons, leader, rival, ctx.run_id, "vote", a))
+                pair_names = [leader, rival]
+                seeded_rng(ctx.run_id, "vote_names", a).shuffle(pair_names)
                 parts.append(
                     f"Weighing the actual case facts against both inquests, cast your private final vote for "
-                    f"{leader}, {rival}, or any other option raised if better supported."
+                    f"{pair_names[0]}, {pair_names[1]}, or any other option raised if better supported."
                 )
             else:
                 parts.append(_format_inquest_reports(leader_reports, leader, ctx.run_id, "vote", a, "L"))
@@ -359,16 +374,25 @@ class MMConferenceProtocol(Protocol):
         if leader is None:
             return None
         rival = state.get("rival")
-        parts = [
-            f"M&M Conference Summary (Leader: {leader}" + (f", Rival: {rival}" if rival else "") + "):",
+        opts = [leader] + ([rival] if rival else [])
+        seeded_rng(ctx.run_id, "mm_readout_opts").shuffle(opts)
+        parts = [f"M&M Conference Summary (Options examined: {', '.join(opts)}):"]
+        blocks = [
             _format_inquest_reports(state.get("leader_reports") or [], leader, ctx.run_id, "readout", "L"),
         ]
         if rival is not None:
-            parts.append(_format_inquest_reports(state.get("rival_reports") or [], rival, ctx.run_id, "readout", "R"))
+            blocks.append(_format_inquest_reports(state.get("rival_reports") or [], rival, ctx.run_id, "readout", "R"))
+            seeded_rng(ctx.run_id, "mm_readout_blocks").shuffle(blocks)
+        parts.extend(blocks)
+        if rival is not None:
             comparisons = state.get("comparisons") or []
             if comparisons:
                 parts.append("Comparative Grounding Reviews:")
-                parts.append(_format_comparisons(comparisons, ctx.run_id, "readout"))
+                parts.append(_format_comparisons(comparisons, leader, rival, ctx.run_id, "readout"))
+
+        tied = tied_leaders(history, 4)
+        if len(tied) > 1:
+            parts.append(f"Tied leading options from final ballots (choose one): {', '.join(tied)}")
 
         final_votes = history[4] if len(history) > 4 else {}
         order = list(ctx.agents)
@@ -383,6 +407,18 @@ class MMConferenceProtocol(Protocol):
                 vote_lines.append(f"  Member {chr(65 + i)}: {v['label']}.{rat}")
         parts.append("\n".join(vote_lines))
         return "\n\n".join(parts)
+
+    def readout_fmt(self, state: dict, history: list[dict], ctx: RoundCtx) -> str | None:
+        tied = tied_leaders(history, 4)
+        if len(tied) > 1:
+            return restricted_answer_fmt(ctx.spec, tied)
+        return None
+
+    def parse_orchestrator(self, call: Call, text: str, ctx: RoundCtx) -> dict | None:
+        tied = tied_leaders(ctx.history, 4)
+        if len(tied) > 1:
+            return parse_label_in(text, ctx.spec, allowed=tied)
+        return parse_label_in(text, ctx.spec)
 
     def est_extra_tokens(self, n_agents: int, k_r0: int, r: int) -> int:
         k_pool = min(n_agents * max(1, int(k_r0 or 1)), 10)

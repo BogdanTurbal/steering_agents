@@ -180,7 +180,7 @@ class Runner:
                     k, c = keys[i], pending[keys[i]]
                     try:
                         parsed = self.app.parse(c, o.answer) if o.answer else None
-                    except (ValueError, TypeError, RecursionError):
+                    except (ValueError, TypeError, RecursionError, KeyError, AttributeError, OverflowError):
                         parsed = None
                     attempts[k] += 1
                     tot_toks[k] += o.n_tokens

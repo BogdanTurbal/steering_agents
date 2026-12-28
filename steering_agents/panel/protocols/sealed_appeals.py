@@ -118,6 +118,9 @@ class SealedAppealsProtocol(Protocol):
     def n_rounds(self, cfg: dict) -> int:
         return 5
 
+    def requires_think(self, cfg: dict) -> bool:
+        return DebateProtocol(self.id, {}).requires_think(cfg)
+
     def orchestrator_policy(self, state: dict, history: list[dict], cfg: dict) -> str:
         return "never"
 

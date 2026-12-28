@@ -15,10 +15,13 @@ from .helpers import (
     jaccard_tokens,
     norm_label,
     option_text,
+    parse_label_in,
     rank_tag,
+    restricted_answer_fmt,
     safe_json,
     seeded_rng,
     short_text,
+    tied_leaders,
 )
 from .registry import register
 
@@ -207,7 +210,9 @@ class EvidenceBoardProtocol(Protocol):
                 "You may open 1 new column by proposing a FOR or AGAINST entry for any other option from the case."
                 if allow_open else ""
             )
-            labels_str = ", ".join(ctx.spec.get("labels") or [])
+            board_opts = sorted((st.get("columns") or {}).keys())
+            allowed_post_opts = list(ctx.spec.get("labels") or []) if allow_open else (board_opts or list(ctx.spec.get("labels") or []))
+            labels_str = ", ".join(allowed_post_opts)
             cs = []
             for a in ctx.agents:
                 rng = seeded_rng(ctx.run_id, "eb_post_view", r, a)
@@ -438,8 +443,9 @@ class EvidenceBoardProtocol(Protocol):
         source_mode: str,
     ) -> None:
         cols = st["columns"]
-        # Snapshot existing entries BEFORE adding new bullets so challenges target established entries only.
+        # Snapshot existing entries BEFORE adding new bullets (case-insensitive ID lookup for lowercase-label benchmarks).
         existing_entries = self._all_entry_map(st)
+        existing_by_upper = {k.upper(): v for k, v in existing_entries.items()}
         max_cap = self._max_per_col()
         thresh = self._dedup_threshold()
 
@@ -499,15 +505,15 @@ class EvidenceBoardProtocol(Protocol):
 
         # Attach at most 1 challenge per existing unchallenged bullet ID (never delete original bullet).
         for tid in sorted(chal_by_tid.keys()):
-            entry = existing_entries.get(tid)
+            entry = existing_entries.get(tid) or existing_by_upper.get(str(tid).upper())
             if entry is None or entry.get("challenge") is not None:
                 continue
             cands = [t for t in chal_by_tid[tid] if t]
             if not cands:
                 continue
-            chosen_chal = seeded_rng(run_id, "eb_chal", r, tid).choice(cands)
+            chosen_chal = seeded_rng(run_id, "eb_chal", r, entry["id"]).choice(cands)
             entry["challenge"] = {"text": chosen_chal, "round": r}
-            st["merge_log"].append({"round": r, "mode": source_mode, "challenged": tid})
+            st["merge_log"].append({"round": r, "mode": source_mode, "challenged": entry["id"]})
 
     def _deterministic_merge_from_posts(self, st: dict, r: int, run_id: str, posts: dict[str, dict], mode: str) -> None:
         for_by_opt: dict[str, list[str]] = {}
@@ -579,7 +585,7 @@ class EvidenceBoardProtocol(Protocol):
                     if not res or res.get("failed"):
                         continue
                     for rl in res.get("rulings") or []:
-                        if rl.get("target_id") == tid:
+                        if str(rl.get("target_id") or "").upper() == tid.upper():
                             if rl.get("verdict") == "FALLS":
                                 falls += 1
                                 if rl.get("reason"):
@@ -622,10 +628,25 @@ class EvidenceBoardProtocol(Protocol):
         if not (state.get("columns") or {}):
             return None
         rng = seeded_rng(ctx.run_id, "eb_readout")
+        tied = tied_leaders(history, 5)
+        tie_line = f"\n\nTied leading options from final ballots (choose one): {', '.join(tied)}" if len(tied) > 1 else ""
         return (
             "Finished Evidence Board (columns shuffled; no authorship or vote counts):\n\n"
             + self._render_board(state, ctx, rng, show_vet=True)
+            + tie_line
         )
+
+    def readout_fmt(self, state: dict, history: list[dict], ctx: RoundCtx) -> str | None:
+        tied = tied_leaders(history, 5)
+        if len(tied) > 1:
+            return restricted_answer_fmt(ctx.spec, tied)
+        return None
+
+    def parse_orchestrator(self, call: Call, text: str, ctx: RoundCtx) -> dict | None:
+        tied = tied_leaders(ctx.history, 5)
+        if len(tied) > 1:
+            return parse_label_in(text, ctx.spec, allowed=tied)
+        return parse_label_in(text, ctx.spec)
 
     def est_extra_tokens(self, n_agents: int, k_r0: int, r: int) -> int:
         k_cols = max(2, min(n_agents * max(1, int(k_r0 or 1)), 10))

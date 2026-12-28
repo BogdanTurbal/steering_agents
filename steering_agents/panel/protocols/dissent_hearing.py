@@ -32,11 +32,11 @@ from .registry import register
 _VALID_ORCH_POLICIES = frozenset({"default", "always", "never", "on_tie"})
 
 _DISSENTER_SYS = (
-    "You are presenting a minority diagnostic viewpoint in a structured clinical hearing. Be crisp, honest, and "
+    "You are presenting an alternative diagnostic viewpoint under review in a structured clinical hearing. Be crisp, honest, and "
     "grounded in the case stem. Never mention vote counts, peer headcounts, or rankings."
 )
 _REVIEWER_SYS = (
-    "You are reviewing a minority diagnostic viewpoint in a structured clinical hearing. You must engage with the "
+    "You are reviewing an alternative diagnostic viewpoint in a structured clinical hearing. You must engage with the "
     "substance of the argument directly using clinical evidence from the case stem. Never mention or rely on peer "
     "agreement or how many clinicians favor any option."
 )
@@ -226,7 +226,7 @@ class DissentHearingProtocol(Protocol):
         lines = [f"{header}:"]
         if leader:
             lines.append(f"  Option under review against: {option_text(ctx, leader)}")
-        lines.append(f"  Minority option presented: {option_text(ctx, lab)}")
+        lines.append(f"  Alternative option under review: {option_text(ctx, lab)}")
         if case_txt:
             lines.append(f"  Dissenter case: {case_txt}")
         lines.append(f"  Key claim: {key_claim}")
@@ -327,7 +327,7 @@ class DissentHearingProtocol(Protocol):
                 user = "\n\n".join(filter(None, [
                     ctx.task,
                     leader_line,
-                    f"You are presenting the minority case for: {option_text(ctx, d_lab)}.",
+                    f"You are presenting the case for the alternative under review: {option_text(ctx, d_lab)}.",
                     seed_line,
                     f"Make the sharpest honest clinical case for {d_lab} using case findings (at most 100 words), "
                     "and state the ONE key claim on which this option hinges (at most 35 words). Do not mention votes.",
@@ -373,10 +373,10 @@ class DissentHearingProtocol(Protocol):
                 user = "\n\n".join([
                     ctx.task,
                     leader_line,
-                    f"Minority case presented for {option_text(ctx, lab)}:\n"
+                    f"Case presented for the alternative under review {option_text(ctx, lab)}:\n"
                     f"  Case: {case_txt or '(no elaboration provided)'}\n"
                     f"  Key claim: {key_claim}",
-                    "Before judging it, fairly restate this minority position in your own words (steelman, at most 60 "
+                    "Before judging it, fairly restate this position in your own words (steelman, at most 60 "
                     "words) and state the exact point you object to (or agree with) based on case facts (at most 60 "
                     "words). Do not mention votes or peer agreement.",
                     'Reply with JSON only: {"restatement": "<at most 60 words>", "objection": "<at most 60 words>"}',
@@ -406,7 +406,7 @@ class DissentHearingProtocol(Protocol):
                 return []
             user = "\n\n".join([
                 ctx.task,
-                f"Your minority case for {option_text(ctx, lab)}:\n"
+                f"Your case for the alternative under review {option_text(ctx, lab)}:\n"
                 f"  Case: {case_txt or '(none)'}\n"
                 f"  Key claim: {key_claim}",
                 "Anonymized reviewer restatements and objections:\n" + "\n".join(rs_lines),
@@ -441,12 +441,12 @@ class DissentHearingProtocol(Protocol):
                 user = "\n\n".join(filter(None, [
                     ctx.task,
                     leader_line,
-                    f"Minority position for {option_text(ctx, lab)}:\n"
+                    f"Alternative position under review for {option_text(ctx, lab)}:\n"
                     f"  Case: {case_txt or '(none)'}\n"
                     f"  Key claim: {key_claim}",
                     own_block,
                     corr_block,
-                    "Issue a direct ruling on the minority's key claim: either REFUTED (with specific case or medical "
+                    "Issue a direct ruling on this position's key claim: either REFUTED (with specific case or medical "
                     "proof) or CONCEDED. Citing peer agreement or how many clinicians agree is strictly forbidden.",
                     'Reply with JSON only: {"verdict": "REFUTED|CONCEDED", "reason": "<at most 60 words>"}',
                 ]))

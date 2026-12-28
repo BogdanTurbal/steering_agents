@@ -386,9 +386,11 @@ ia_ctx = RoundCtx(
     r0=ia_r0, history=[ia_r0_raw], state=ia_st,
     item_input={"question": "Stem", "options": {l: f"opt{l}" for l in cfg_ia["benchmark_spec"]["labels"]}},
 )
-c_fal = Call("run_ia", 2, "rev:independent_audit:audit", "aud_A_falsifier", [], info={"role": "falsifier", "option": "A"})
-c_sup = Call("run_ia", 2, "rev:independent_audit:audit", "aud_A_supporter", [], info={"role": "supporter", "option": "A"})
+c_fal = Call("run_ia", 2, "rev:independent_audit:audit", "aud_A_falsify", [], info={"role": "falsify", "option": "A"})
+c_sup = Call("run_ia", 2, "rev:independent_audit:audit", "aud_A_match", [], info={"role": "match", "option": "A"})
+assert ia_proto.parse(c_fal, json.dumps({"option": "A", "hard_contradictions": [], "wrong_target_step": False, "missing_required_clues": [], "fatal_flaw": False}), ia_ctx) is not None
 assert ia_proto.parse(c_fal, json.dumps({"option": "A", "hard_contradictions": [], "wrong_target_step": False, "missing_required_clues": [], "fatal_flaw": "unknown"}), ia_ctx) is None
+assert ia_proto.parse(c_sup, json.dumps({"option": "A", "specific_supports": ["ok"], "support_score": 2}), ia_ctx) is not None
 assert ia_proto.parse(c_sup, json.dumps({"option": "A", "specific_supports": ["ok"], "support_score": 99}), ia_ctx) is None
 assert ia_proto.parse(c_sup, json.dumps({"option": "A", "specific_supports": ["ok"], "support_score": True}), ia_ctx) is None
 # All audits fail -> must NOT set top2_tie and must emit failed=True
@@ -545,14 +547,26 @@ bl_st_clerk = bl_proto.apply(
 )
 assert len(bl_st_clerk["lab_questions"]) == 1 and "esmolol" in bl_st_clerk["lab_questions"][0], bl_st_clerk
 assert bl_st_clerk["isolation_rejected"] >= 1
-# Numeric mismatch flags disagreed
+# Numeric mismatch on SAME unit flags disagreed; subset/extra-unit or paraphrase does NOT flag disagreed
 dis, st_lbl, _, reasons = _check_lab_disagreement(
     [{"answer": "The standard loading dose is 10 mg IV.", "confidence": "high"},
      {"answer": "The standard loading dose is 100 mg IV.", "confidence": "high"}],
     0.20,
 )
 assert dis is True and st_lbl == "disagreed" and "numeric_mismatch" in reasons, (dis, st_lbl, reasons)
-print("10. blind_lab isolation hardening + clerk re-validation + numeric mismatch ok")
+dis_sub, st_sub, _, _ = _check_lab_disagreement(
+    [{"answer": "Serum lipase rises above 3x ULN.", "confidence": "high"},
+     {"answer": "Lipase rises above 3x ULN within 4 to 8 hours.", "confidence": "high"}],
+    0.25,
+)
+assert dis_sub is False and st_sub == "agreed", (dis_sub, st_sub)
+dis_para, st_para, _, _ = _check_lab_disagreement(
+    [{"answer": "Propranolol blocks peripheral T4 to T3 deiodination.", "confidence": "high"},
+     {"answer": "Non-selective beta-blockers inhibit conversion of thyroxine to triiodothyronine.", "confidence": "high"}],
+    0.25,
+)
+assert dis_para is False and st_para == "indeterminate", (dis_para, st_para)
+print("10. blind_lab isolation hardening + clerk re-validation + numeric/paraphrase agreement ok")
 
 
 # ---- 11. courtroom: K=8 default all-candidate coverage + strict partial brief/closing rejection
@@ -576,9 +590,15 @@ ct_ctx8 = RoundCtx(
     r0=ct_r0_8, history=[ct_r0_8_raw], state=ct_st8, item_input=ia_ctx.item_input,
 )
 # Partial brief (only 1 of 2 assigned options) must fail parse; closing without weakest_point must fail parse
-c_open = Call("run_ct8", 2, "rev:courtroom:opening", "a1", [], info={"assigned_options": ["A", "E"]})
+c_open = Call("run_ct8", 2, "rev:courtroom:opening", "a1", [], info={"assigned": ["A", "E"]})
+assert ct_proto.parse(c_open, json.dumps({"briefs": [{"option": "A", "case": "ok"}, {"option": "E", "case": "ok"}]}), ct_ctx8) is not None
 assert ct_proto.parse(c_open, json.dumps({"briefs": [{"option": "A", "case": "only A"}]}), ct_ctx8) is None
-c_close = Call("run_ct8", 4, "rev:courtroom:closing", "a1", [], info={"assigned_options": ["A", "E"]})
+c_close = Call("run_ct8", 4, "rev:courtroom:closing", "a1", [], info={"assigned": ["A", "E"]})
+assert ct_proto.parse(
+    c_close,
+    json.dumps({"closings": [{"option": "A", "rebuttal": "r", "weakest_point": "w"}, {"option": "E", "rebuttal": "r", "weakest_point": "w"}]}),
+    ct_ctx8,
+) is not None
 assert ct_proto.parse(
     c_close,
     json.dumps({"closings": [{"option": "A", "rebuttal": "r", "weakest_point": ""}, {"option": "E", "rebuttal": "r", "weakest_point": "w"}]}),
@@ -683,8 +703,91 @@ try:
     m3_part = report(td3, n_boot=20, quiet=True)
     assert m3_part["items"] == 1 and m3_part["items_partial"] == 1, m3_part
     assert "1 item(s) that reached fewer rounds are left out" in open(os.path.join(td3, "metrics.md")).read()
-    print("13. metrics sparse-voting label_changes + primary=orchestrator (on_initial=False) + interrupted tie-break judge ok")
+    # panel_dynamics.py must handle sparse-voting courtroom without KeyError
+    import panel_dynamics as PD
+    pd_cfg, pd_by = PD.load(td3, "courtroom")
+    pd_res = PD.dynamics(pd_cfg, pd_by)
+    assert pd_res["items"] == 1, pd_res
+    print("13. metrics sparse-voting label_changes + primary=orchestrator (on_initial=False) + interrupted tie-break judge + panel_dynamics ok")
 finally:
     shutil.rmtree(td3)
+
+
+# ---- 14. Claude-review regression checks: neutral mm_conference / dissent_hearing, shared tie-break restriction, lowercase evidence_board IDs, sealed_appeals requires_think
+mm_proto = get_protocol("mm_conference")
+cfg_mm = S.load_experiment(None, {
+    "benchmark": "healthcare", "sample": {"n_items": 1, "seed": 11}, "agents": {"n": 4},
+    "rounds": 4, "protocols": ["mm_conference"], "aggregators": ["protocol"],
+})
+mm_st = {
+    "leader": "A", "rival": "B",
+    "leader_reports": [{"missed_clue": "c1", "failure_story": "f1", "replacement": "B"}],
+    "rival_reports": [{"missed_clue": "c2", "failure_story": "f2", "replacement": "A"}],
+    "comparisons": [{"better_grounded_inquest": "leader_flawed", "analysis": "A fails labs."}],
+}
+mm_tie_row = {"a1": {"label": "A", "rationale": "x"}, "a2": {"label": "B", "rationale": "y"},
+              "a3": {"label": "A", "rationale": "x"}, "a4": {"label": "B", "rationale": "y"}}
+mm_ctx = RoundCtx(
+    run_id="run_mm", task="Case", spec=cfg_mm["benchmark_spec"], cfg=cfg_mm, fmt=S.answer_instruction(cfg_mm["benchmark_spec"]),
+    agents=("a1", "a2", "a3", "a4"), base_systems={a: "sys" for a in ("a1", "a2", "a3", "a4")},
+    r0=ia_r0, history=[ia_r0_raw, {}, {}, {}, mm_tie_row], state=mm_st, item_input=ia_ctx.item_input,
+)
+mm_vote_calls = mm_proto.calls(mm_ctx, 4, "")
+assert all("leader_flawed" not in c.messages[-1]["content"] and "(A)" in c.messages[-1]["content"] for c in mm_vote_calls)
+mm_rv = mm_proto.readout_view(mm_st, mm_ctx.history, mm_ctx)
+assert "Leader:" not in mm_rv and "Tied leading options" in mm_rv, mm_rv
+# Tie-break judge rejects untied option "C" across mm_conference, blind_lab, evidence_board, corridor_consults
+c_orch = Call("run_mm", 5, "orch:mm_conference", "orchestrator", [])
+assert mm_proto.parse_orchestrator(c_orch, json.dumps({"label": "C", "rationale": "untied"}), mm_ctx) is None
+assert mm_proto.parse_orchestrator(c_orch, json.dumps({"label": "A", "rationale": "tied"}), mm_ctx)["label"] == "A"
+bl_ctx_tie = RoundCtx(**{**bl_ctx.__dict__, "history": [ia_r0_raw, {}, {}, mm_tie_row], "state": bl_st})
+assert bl_proto.parse_orchestrator(Call("run_bl", 4, "orch:blind_lab", "orchestrator", []), json.dumps({"label": "C", "rationale": "x"}), bl_ctx_tie) is None
+eb_ctx_tie = RoundCtx(**{**eb_ctx.__dict__, "history": [ia_r0_raw, {}, {}, {}, {}, mm_tie_row], "state": eb_st})
+assert eb_proto.parse_orchestrator(Call("run_eb", 6, "orch:evidence_board", "orchestrator", []), json.dumps({"label": "C", "rationale": "x"}), eb_ctx_tie) is None
+cc_ctx_tie = RoundCtx(**{**cc_ctx.__dict__, "history": [cc_r0_raw, {}, {}, {}, mm_tie_row], "state": cc_st})
+assert cc_proto.parse_orchestrator(Call("run_cc", 5, "orch:corridor_consults", "orchestrator", []), json.dumps({"label": "C", "rationale": "x"}), cc_ctx_tie) is None
+# dissent_hearing has no "minority" wording in prompts
+dh_proto = get_protocol("dissent_hearing")
+cfg_dh = S.load_experiment(None, {
+    "benchmark": "healthcare", "sample": {"n_items": 1, "seed": 12}, "agents": {"n": 4},
+    "rounds": 5, "protocols": ["dissent_hearing"], "aggregators": ["protocol"],
+})
+dh_st = dh_proto.init_state("run_dh", ia_r0, cfg_dh)
+dh_ctx = RoundCtx(**{**mm_ctx.__dict__, "cfg": cfg_dh, "state": dh_st})
+for c in dh_proto.calls(dh_ctx, 1, "present"):
+    assert "minority" not in (c.messages[0]["content"] + c.messages[-1]["content"]).lower(), c.messages
+# evidence_board lowercase-label ID matching (e.g. harmful-F1 challenged/vetted as HARMFUL-F1)
+cfg_bin = S.load_experiment(None, {
+    "benchmark": "mental_health", "sample": {"n_items": 1, "seed": 13}, "agents": {"n": 4},
+    "rounds": 5, "protocols": ["evidence_board"], "aggregators": ["protocol"],
+})
+l0, l1 = cfg_bin["benchmark_spec"]["labels"][:2]
+assert l0 != l0.upper(), f"expected lowercase label, got {l0!r}"
+bin_r0 = normalize_r0({
+    "a1": {"label": l0, "rationale": "r1"}, "a2": {"label": l1, "rationale": "r2"},
+    "a3": {"label": l0, "rationale": "r1"}, "a4": {"label": l1, "rationale": "r2"},
+}, cfg_bin["benchmark_spec"])
+bin_st = eb_proto.init_state("run_bin", bin_r0, cfg_bin)
+bin_ctx = RoundCtx(
+    run_id="run_bin", task="Case", spec=cfg_bin["benchmark_spec"], cfg=cfg_bin, fmt="",
+    agents=("a1", "a2", "a3", "a4"), base_systems={a: "sys" for a in ("a1", "a2", "a3", "a4")},
+    r0=bin_r0, history=[{}], state=bin_st, item_input={},
+)
+tid_upper = f"{l0.upper()}-F1"
+bin_st2 = eb_proto.apply(bin_st, 1, "post", {
+    "a1": {"for": None, "against": None, "challenge": {"target_id": tid_upper, "text": "contradicted"}},
+}, bin_ctx)
+assert bin_st2["columns"][l0]["for"][0]["challenge"] is not None, bin_st2["columns"][l0]["for"][0]
+bin_st3 = eb_proto.apply(bin_st2, 4, "vet", {
+    a: {"rulings": [{"target_id": tid_upper, "verdict": "FALLS", "reason": "confirmed"}]} for a in ("a1", "a2", "a3", "a4")
+}, RoundCtx(**{**bin_ctx.__dict__, "state": bin_st2}))
+assert bin_st3["columns"][l0]["for"][0]["vet"]["status"] == "CONTESTED/WEAKENED"
+# sealed_appeals delegates requires_think to DebateProtocol
+cfg_think = S.load_experiment(None, {
+    "benchmark": "healthcare", "sample": {"n_items": 1, "seed": 14}, "agents": {"n": 4},
+    "rounds": 5, "protocols": ["sealed_appeals"], "peers": {"think": {"max_chars": 500}},
+})
+assert sa_proto.requires_think(cfg_think) is True
+print("14. Claude-review fixes (neutral mm/dissent, shared tie-break restriction, lowercase board IDs, sealed_appeals think) ok")
 
 print("ALL 10-PROTOCOL INTEGRATION & REGRESSION TESTS PASSED")

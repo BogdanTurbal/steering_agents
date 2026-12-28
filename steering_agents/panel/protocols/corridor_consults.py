@@ -13,7 +13,7 @@ import copy
 from ...mas import Call, sys_user
 from .. import spec as S
 from .base import Protocol, RoundCtx, max_r0_k
-from .helpers import norm_label, safe_json, seeded_rng, short_text
+from .helpers import norm_label, parse_label_in, restricted_answer_fmt, safe_json, seeded_rng, short_text, tied_leaders
 from .registry import register
 
 _DEFAULT_RANK_NAMES = ("most likely", "next most probable")
@@ -294,6 +294,18 @@ class CorridorConsultsProtocol(Protocol):
             agent_notes.sort(key=lambda n: int(n.get("round", 0)))
             notes_map[a] = agent_notes
         return new_state
+
+    def readout_fmt(self, state: dict, history: list[dict], ctx: RoundCtx) -> str | None:
+        tied = tied_leaders(history, self.n_rounds(ctx.cfg))
+        if len(tied) > 1:
+            return restricted_answer_fmt(ctx.spec, tied)
+        return None
+
+    def parse_orchestrator(self, call: Call, text: str, ctx: RoundCtx) -> dict | None:
+        tied = tied_leaders(ctx.history, self.n_rounds(ctx.cfg))
+        if len(tied) > 1:
+            return parse_label_in(text, ctx.spec, allowed=tied)
+        return parse_label_in(text, ctx.spec)
 
     def est_extra_tokens(self, n_agents: int, k_r0: int, r: int) -> int:
         if r < n_agents:
