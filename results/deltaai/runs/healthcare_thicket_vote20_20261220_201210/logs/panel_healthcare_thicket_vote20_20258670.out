@@ -1,0 +1,125 @@
+thicket society: top_accuracy K=20 from 48 candidates, construction proposal hit 0.755, members ['candidate-000001', 'candidate-000005', 'candidate-000039', 'candidate-000007', 'candidate-000024', 'candidate-000026', 'candidate-000006', 'candidate-000013', 'candidate-000012', 'candidate-000000', 'candidate-000004', 'candidate-000008', 'candidate-000017', 'candidate-000036', 'candidate-000003', 'candidate-000015', 'candidate-000020', 'candidate-000021', 'candidate-000028', 'candidate-000031']
+panel healthcare: 100 items, 20 agents, rounds 0+0, protocols ['debate'], shard 0/1
+INFO 12-20 20:22:04 [api_utils.py:273] non-default args: {'trust_remote_code': True, 'max_model_len': 65536, 'enable_prefix_caching': True, 'gpu_memory_utilization': 0.9, 'max_num_seqs': 300, 'disable_log_stats': True, 'worker_extension_cls': 'steering_agents.thicket.ThicketWorkerExtension', 'gdn_prefill_backend': 'triton', 'model': '/scratch/gpfs/KOROLOVA/huggingface/models--Qwen--Qwen3.8-27B/snapshots/1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0'}
+INFO 12-20 20:22:16 [model.py:619] Resolved architecture: Qwen3_5ForConditionalGeneration
+INFO 12-20 20:22:16 [model.py:1776] Using max model len 65536
+INFO 12-20 20:22:16 [scheduler.py:252] Chunked prefill is enabled with max_num_batched_tokens=8192.
+WARNING 12-20 20:22:16 [config.py:563] Mamba cache mode is set to 'align' for Qwen3_5ForConditionalGeneration by default when prefix caching is enabled
+INFO 12-20 20:22:16 [config.py:583] Warning: Prefix caching in Mamba cache 'align' mode is currently enabled. Its support for Mamba layers is experimental. Please report any issues you may observe.
+INFO 12-20 20:22:16 [vllm.py:1042] Asynchronous scheduling is enabled.
+INFO 12-20 20:22:16 [kernel.py:292] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+WARNING 12-20 20:22:24 [system_utils.py:157] We must use the `spawn` multiprocessing start method. Overriding VLLM_WORKER_MULTIPROC_METHOD to 'spawn'. See https://docs.vllm.ai/en/latest/usage/troubleshooting.html#python-multiprocessing for more information. Reasons: CUDA is initialized
+(EngineCore pid=3579061) INFO 12-20 20:22:32 [core.py:114] Initializing a V1 LLM engine (v0.25.1) with config: model='/scratch/gpfs/KOROLOVA/huggingface/models--Qwen--Qwen3.8-27B/snapshots/1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0', speculative_config=None, tokenizer='/scratch/gpfs/KOROLOVA/huggingface/models--Qwen--Qwen3.8-27B/snapshots/1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=True, dtype=torch.bfloat16, max_seq_len=65536, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=False, enable_return_routed_experts=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=/scratch/gpfs/KOROLOVA/huggingface/models--Qwen--Qwen3.8-27B/snapshots/1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::linear_attention', 'vllm::plamo2_mamba_mixer', 'vllm::qwen_gdn_attention_core', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::kda_attention', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': [], 'compile_ranges_endpoints': [8192], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'size_asserts': False, 'alignment_asserts': False, 'scalar_asserts': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False}, 'max_cudagraph_capture_size': 512, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native']), enable_flashinfer_autotune=True, enable_cutedsl_warmup=True, moe_backend='auto', linear_backend='auto')
+(EngineCore pid=3579061) INFO 12-20 20:22:33 [worker_base.py:282] Injected <class 'steering_agents.thicket.ThicketWorkerExtension'> into <class 'vllm.v1.worker.gpu_worker.Worker'> for extended collective_rpc calls ['thicket_apply', 'thicket_init', 'thicket_restore']
+(EngineCore pid=3579061) INFO 12-20 20:22:34 [parallel_state.py:1607] world_size=1 rank=0 local_rank=0 distributed_init_method=tcp://127.0.0.1:56307 backend=nccl
+(EngineCore pid=3579061) INFO 12-20 20:22:34 [parallel_state.py:1942] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, EP rank N/A, EPLB rank N/A
+(EngineCore pid=3579061) INFO 12-20 20:22:34 [topk_topp_sampler.py:39] FlashInfer top-p/top-k sampling disabled via VLLM_USE_FLASHINFER_SAMPLER=0.
+(EngineCore pid=3579061) INFO 12-20 20:22:39 [gpu_model_runner.py:5209] Starting to load model /scratch/gpfs/KOROLOVA/huggingface/models--Qwen--Qwen3.8-27B/snapshots/1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0...
+(EngineCore pid=3579061) INFO 12-20 20:22:40 [cuda.py:535] Using backend AttentionBackendEnum.FLASH_ATTN for vit attention
+(EngineCore pid=3579061) INFO 12-20 20:22:40 [mm_encoder_attention.py:373] Using AttentionBackendEnum.FLASH_ATTN for MMEncoderAttention.
+(EngineCore pid=3579061) INFO 12-20 20:22:40 [qwen_gdn_linear_attn.py:228] Using Triton/FLA GDN prefill kernel (requested=triton, head_k_dim=128).
+(EngineCore pid=3579061) INFO 12-20 20:22:40 [cuda.py:476] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+(EngineCore pid=3579061) INFO 12-20 20:22:40 [flash_attn.py:718] Using FlashAttention version 2
+(EngineCore pid=3579061) INFO 12-20 20:22:41 [weight_utils.py:849] Filesystem type for checkpoints: GPFS. Checkpoint size: 51.75 GiB. Available RAM: 972.78 GiB.
+(EngineCore pid=3579061) INFO 12-20 20:22:41 [weight_utils.py:872] Auto-prefetch is disabled because the filesystem (GPFS) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+(EngineCore pid=3579061) INFO 12-20 20:24:29 [default_loader.py:430] Loading weights took 108.25 seconds
+(EngineCore pid=3579061) INFO 12-20 20:24:30 [gpu_model_runner.py:5306] Model loading took 51.1 GiB memory and 109.901848 seconds
+(EngineCore pid=3579061) INFO 12-20 20:24:30 [interface.py:890] Setting attention block size to 784 tokens to ensure that attention page size is >= mamba page size.
+(EngineCore pid=3579061) INFO 12-20 20:24:30 [interface.py:914] Padding mamba page size by 0.13% to ensure that mamba page size and attention page size are exactly equal.
+(EngineCore pid=3579061) INFO 12-20 20:24:30 [gpu_model_runner.py:6322] Encoder cache will be initialized with a budget of 16384 tokens, and profiled with 1 image items of the maximum feature size.
+(EngineCore pid=3579061) INFO 12-20 20:24:42 [backends.py:1089] Using cache directory: /scratch/gpfs/KOROLOVA/bt4811/tmp/steering_20258670_-5/vllm/torch_compile_cache/6287067f22/rank_0_0/backbone for vLLM's torch.compile
+(EngineCore pid=3579061) INFO 12-20 20:24:42 [backends.py:1148] Dynamo bytecode transform time: 9.81 s
+(EngineCore pid=3579061) INFO 12-20 20:24:45 [backends.py:378] Cache the graph of compile range (1, 8192) for later use
+(EngineCore pid=3579061) INFO 12-20 20:25:16 [backends.py:393] Compiling a graph for compile range (1, 8192) takes 32.97 s
+(EngineCore pid=3579061) INFO 12-20 20:25:21 [decorators.py:708] saved AOT compiled function to /scratch/gpfs/KOROLOVA/bt4811/tmp/steering_20258670_-5/vllm/torch_compile_cache/torch_aot_compile/9518b731236ed00849afd4a7712d79dabb7dea7abc5f622edc5004695c90fbf0/rank_0_0/model
+(EngineCore pid=3579061) INFO 12-20 20:25:21 [monitor.py:53] torch.compile took 48.07 s in total
+(EngineCore pid=3579061) INFO 12-20 20:26:35 [monitor.py:81] Initial profiling/warmup run took 74.26 s
+(EngineCore pid=3579061) INFO 12-20 20:26:42 [gpu_model_runner.py:6534] Profiling CUDA graph memory: PIECEWISE=51 (largest=512), FULL=37 (largest=288)
+(EngineCore pid=3579061) INFO 12-20 20:26:45 [gpu_model_runner.py:6639] Estimated CUDA graph memory: 1.04 GiB total
+(EngineCore pid=3579061) INFO 12-20 20:26:45 [gpu_worker.py:538] Available KV cache memory: 17.17 GiB
+(EngineCore pid=3579061) INFO 12-20 20:26:45 [gpu_worker.py:553] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.9000 is equivalent to --gpu-memory-utilization=0.8869 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.9131. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0.
+(EngineCore pid=3579061) INFO 12-20 20:26:45 [kv_cache_utils.py:2146] GPU KV cache size: 260,687 tokens
+(EngineCore pid=3579061) INFO 12-20 20:26:45 [kv_cache_utils.py:2147] Maximum concurrency for 65,536 tokens per request: 3.98x
+(EngineCore pid=3579061) INFO 12-20 20:26:46 [qwen_triton_warmup.py:372] Warming up Qwen Triton kernels for model_type=qwen3_5_text.
+(EngineCore pid=3579061) INFO 12-20 20:26:48 [cutedsl_warmup.py:97] Skipping CuTeDSL warmup because no compile units were requested.
+(EngineCore pid=3579061) INFO 12-20 20:26:58 [gpu_model_runner.py:6707] Graph capturing finished in 10 secs, took 1.04 GiB
+(EngineCore pid=3579061) INFO 12-20 20:26:58 [gpu_worker.py:771] CUDA graph pool memory: 1.04 GiB (actual), 1.04 GiB (estimated), difference: 0.0 GiB (0.4%).
+(EngineCore pid=3579061) INFO 12-20 20:26:58 [jit_monitor.py:73] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(EngineCore pid=3579061) INFO 12-20 20:26:59 [core.py:337] init engine (profile, create kv cache, warmup model) took 148.86 s (compilation: 48.07 s)
+(EngineCore pid=3579061) INFO 12-20 20:26:59 [vllm.py:1042] Asynchronous scheduling is enabled.
+(EngineCore pid=3579061) INFO 12-20 20:26:59 [kernel.py:292] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'])
+thicket: weight snapshot taken {'tensors': 659, 'parameters': 26895998464, 'snapshot_gib': 50.1}
+engine ready, MTP 0, max_num_seqs 300
+[      0s] wave 1/1: 100 runs
+[      0s]  round 1 phase initial: 2000 calls
+(EngineCore pid=3579061) INFO 12-20 20:27:12 [block_pool.py:685] Successfully reset prefix cache
+[      0s]   agent model {'seed': 107420369, 'sigma': 0.0005}: 100 calls
+(EngineCore pid=3579061) WARNING 12-20 20:27:13 [jit_monitor.py:129] Triton kernel JIT compilation during inference: batch_memcpy_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(EngineCore pid=3579061) WARNING 12-20 20:27:56 [jit_monitor.py:129] Triton kernel JIT compilation during inference: _topk_topp_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+[    365s]   pass done: 100 calls, 144490 gen tok, 365s, retry-queue 0
+(EngineCore pid=3579061) INFO 12-20 20:33:38 [block_pool.py:685] Successfully reset prefix cache
+[    387s]   agent model {'seed': 599310825, 'sigma': 0.0005}: 100 calls
+[    718s]   pass done: 100 calls, 139386 gen tok, 332s, retry-queue 2
+[    764s]   pass done: 2 calls, 2395 gen tok, 45s, retry-queue 0
+(EngineCore pid=3579061) INFO 12-20 20:40:16 [block_pool.py:685] Successfully reset prefix cache
+[    785s]   agent model {'seed': 338444264, 'sigma': 0.002}: 100 calls
+[   1210s]   pass done: 100 calls, 141763 gen tok, 425s, retry-queue 0
+(EngineCore pid=3579061) INFO 12-20 20:47:43 [block_pool.py:685] Successfully reset prefix cache
+[   1232s]   agent model {'seed': 373399426, 'sigma': 0.0005}: 100 calls
+[   1489s]   pass done: 100 calls, 134905 gen tok, 257s, retry-queue 1
+[   1533s]   pass done: 1 calls, 1199 gen tok, 45s, retry-queue 0
+(EngineCore pid=3579061) INFO 12-20 20:53:05 [block_pool.py:685] Successfully reset prefix cache
+[   1554s]   agent model {'seed': 1193448329, 'sigma': 0.001}: 100 calls
+[   1783s]   pass done: 100 calls, 136926 gen tok, 230s, retry-queue 0
+(EngineCore pid=3579061) INFO 12-20 20:57:15 [block_pool.py:685] Successfully reset prefix cache
+[   1804s]   agent model {'seed': 924765563, 'sigma': 0.001}: 100 calls
+[   2017s]   pass done: 100 calls, 122973 gen tok, 213s, retry-queue 0
+(EngineCore pid=3579061) INFO 12-20 21:01:09 [block_pool.py:685] Successfully reset prefix cache
+[   2037s]   agent model {'seed': 440213415, 'sigma': 0.0005}: 100 calls
+[   2282s]   pass done: 100 calls, 133867 gen tok, 244s, retry-queue 1
+[   2368s]   pass done: 1 calls, 2324 gen tok, 86s, retry-queue 0
+(EngineCore pid=3579061) INFO 12-20 21:07:00 [block_pool.py:685] Successfully reset prefix cache
+[   2388s]   agent model {'seed': 999270936, 'sigma': 0.0005}: 100 calls
+[   2595s]   pass done: 100 calls, 125512 gen tok, 207s, retry-queue 0
+(EngineCore pid=3579061) INFO 12-20 21:10:47 [block_pool.py:685] Successfully reset prefix cache
+[   2616s]   agent model {'seed': 939042955, 'sigma': 0.0005}: 100 calls
+[   2847s]   pass done: 100 calls, 136909 gen tok, 231s, retry-queue 0
+(EngineCore pid=3579061) INFO 12-20 21:14:59 [block_pool.py:685] Successfully reset prefix cache
+[   2867s]   agent model {'seed': 478163327, 'sigma': 0.0005}: 100 calls
+[   3141s]   pass done: 100 calls, 135781 gen tok, 273s, retry-queue 1
+[   3230s]   pass done: 1 calls, 2392 gen tok, 89s, retry-queue 0
+(EngineCore pid=3579061) INFO 12-20 21:21:22 [block_pool.py:685] Successfully reset prefix cache
+[   3250s]   agent model {'seed': 958682846, 'sigma': 0.0005}: 100 calls
+[   3526s]   pass done: 100 calls, 131240 gen tok, 276s, retry-queue 2
+[   3575s]   pass done: 2 calls, 2591 gen tok, 49s, retry-queue 0
+(EngineCore pid=3579061) INFO 12-20 21:27:07 [block_pool.py:685] Successfully reset prefix cache
+[   3596s]   agent model {'seed': 1812140441, 'sigma': 0.0005}: 100 calls
+[   3834s]   pass done: 100 calls, 125711 gen tok, 239s, retry-queue 0
+(EngineCore pid=3579061) INFO 12-20 21:31:27 [block_pool.py:685] Successfully reset prefix cache
+[   3856s]   agent model {'seed': 946785248, 'sigma': 0.001}: 100 calls
+[   4111s]   pass done: 100 calls, 144675 gen tok, 255s, retry-queue 0
+(EngineCore pid=3579061) INFO 12-20 21:36:04 [block_pool.py:685] Successfully reset prefix cache
+[   4132s]   agent model {'seed': 1973214822, 'sigma': 0.002}: 100 calls
+[   4332s]   pass done: 100 calls, 122392 gen tok, 200s, retry-queue 0
+(EngineCore pid=3579061) INFO 12-20 21:39:44 [block_pool.py:685] Successfully reset prefix cache
+[   4353s]   agent model {'seed': 1051802512, 'sigma': 0.0005}: 100 calls
+[   4657s]   pass done: 100 calls, 131138 gen tok, 304s, retry-queue 0
+(EngineCore pid=3579061) INFO 12-20 21:45:09 [block_pool.py:685] Successfully reset prefix cache
+[   4677s]   agent model {'seed': 854001193, 'sigma': 0.0005}: 100 calls
+[   4959s]   pass done: 100 calls, 140826 gen tok, 282s, retry-queue 1
+[   4991s]   pass done: 1 calls, 845 gen tok, 31s, retry-queue 0
+(EngineCore pid=3579061) INFO 12-20 21:50:43 [block_pool.py:685] Successfully reset prefix cache
+[   5011s]   agent model {'seed': 27911967, 'sigma': 0.001}: 100 calls
+[   5288s]   pass done: 100 calls, 139272 gen tok, 277s, retry-queue 0
+(EngineCore pid=3579061) INFO 12-20 21:55:40 [block_pool.py:685] Successfully reset prefix cache
+[   5309s]   agent model {'seed': 685731524, 'sigma': 0.001}: 100 calls
+[   5628s]   pass done: 100 calls, 150619 gen tok, 319s, retry-queue 2
+[   5740s]   pass done: 2 calls, 4502 gen tok, 113s, retry-queue 0
+(EngineCore pid=3579061) INFO 12-20 22:03:12 [block_pool.py:685] Successfully reset prefix cache
+[   5761s]   agent model {'seed': 438989805, 'sigma': 0.001}: 100 calls
+(EngineCore pid=3579061) INFO 12-20 22:06:42 [core.py:1214] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore pid=3579061) INFO 12-20 22:06:42 [core.py:1333] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=3579061) INFO 12-20 22:06:42 [core.py:1342] [shutdown] EngineCore: aborting in-flight requests count=2
+run_panel exit code 124 (124 = hit the time box)
+(EngineCore pid=3579061) INFO 12-20 22:06:42 [core.py:1364] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=3579061) INFO 12-20 22:06:42 [core.py:1227] [shutdown] EngineCore: exiting busy loop

@@ -1,0 +1,225 @@
+{
+ "benchmark": "healthcare",
+ "sample": {
+  "n_items": 100,
+  "seed": 0,
+  "filter": {},
+  "stratify": null
+ },
+ "agents": {
+  "n": 20,
+  "system": null,
+  "personas": [],
+  "announce_identity": false,
+  "sampling": null,
+  "thicket": {
+   "method": "top_accuracy",
+   "k": 20,
+   "decoding": "sampled",
+   "profile": "/scratch/gpfs/KOROLOVA/bt4811/steering_agents_thicket/results/deltaai/runs/healthcare_qwen38_profile_20261218_005945/profile",
+   "members": [
+    {
+     "candidate_id": "candidate-000001",
+     "seed": 107420369,
+     "sigma": 0.0005,
+     "construction_score": 0.5
+    },
+    {
+     "candidate_id": "candidate-000005",
+     "seed": 599310825,
+     "sigma": 0.0005,
+     "construction_score": 0.49
+    },
+    {
+     "candidate_id": "candidate-000039",
+     "seed": 338444264,
+     "sigma": 0.002,
+     "construction_score": 0.49
+    },
+    {
+     "candidate_id": "candidate-000007",
+     "seed": 373399426,
+     "sigma": 0.0005,
+     "construction_score": 0.485
+    },
+    {
+     "candidate_id": "candidate-000024",
+     "seed": 1193448329,
+     "sigma": 0.001,
+     "construction_score": 0.485
+    },
+    {
+     "candidate_id": "candidate-000026",
+     "seed": 924765563,
+     "sigma": 0.001,
+     "construction_score": 0.485
+    },
+    {
+     "candidate_id": "candidate-000006",
+     "seed": 440213415,
+     "sigma": 0.0005,
+     "construction_score": 0.48
+    },
+    {
+     "candidate_id": "candidate-000013",
+     "seed": 999270936,
+     "sigma": 0.0005,
+     "construction_score": 0.48
+    },
+    {
+     "candidate_id": "candidate-000012",
+     "seed": 939042955,
+     "sigma": 0.0005,
+     "construction_score": 0.475
+    },
+    {
+     "candidate_id": "candidate-000000",
+     "seed": 478163327,
+     "sigma": 0.0005,
+     "construction_score": 0.47
+    },
+    {
+     "candidate_id": "candidate-000004",
+     "seed": 958682846,
+     "sigma": 0.0005,
+     "construction_score": 0.47
+    },
+    {
+     "candidate_id": "candidate-000008",
+     "seed": 1812140441,
+     "sigma": 0.0005,
+     "construction_score": 0.47
+    },
+    {
+     "candidate_id": "candidate-000017",
+     "seed": 946785248,
+     "sigma": 0.001,
+     "construction_score": 0.47
+    },
+    {
+     "candidate_id": "candidate-000036",
+     "seed": 1973214822,
+     "sigma": 0.002,
+     "construction_score": 0.47
+    },
+    {
+     "candidate_id": "candidate-000003",
+     "seed": 1051802512,
+     "sigma": 0.0005,
+     "construction_score": 0.465
+    },
+    {
+     "candidate_id": "candidate-000015",
+     "seed": 854001193,
+     "sigma": 0.0005,
+     "construction_score": 0.465
+    },
+    {
+     "candidate_id": "candidate-000020",
+     "seed": 27911967,
+     "sigma": 0.001,
+     "construction_score": 0.465
+    },
+    {
+     "candidate_id": "candidate-000021",
+     "seed": 685731524,
+     "sigma": 0.001,
+     "construction_score": 0.465
+    },
+    {
+     "candidate_id": "candidate-000028",
+     "seed": 438989805,
+     "sigma": 0.001,
+     "construction_score": 0.465
+    },
+    {
+     "candidate_id": "candidate-000031",
+     "seed": 415393687,
+     "sigma": 0.001,
+     "construction_score": 0.465
+    }
+   ],
+   "perturb": {
+    "include": null,
+    "exclude": "visual",
+    "scale_mode": "absolute"
+   }
+  }
+ },
+ "rounds": 0,
+ "protocols": [
+  "debate"
+ ],
+ "history": "last",
+ "peers": {
+  "style": "anonymous",
+  "anonymous": true,
+  "shuffle": true,
+  "fields": [
+   "label",
+   "rationale"
+  ],
+  "label": null,
+  "think": null
+ },
+ "prompts": {
+  "revise_intro": "Here is the task again and your earlier answer. Reconsider it. You may keep or change your answer.",
+  "own": "Your earlier answer: {own}",
+  "own_all": "Your earlier answers, oldest first:\n{own}",
+  "peers": "Other agents answered the same task independently:\n{peers}",
+  "close": "Reconsider your answer. Reply with the same JSON format.",
+  "identity": "You are Agent {k} in a panel of {n} agents working on the same task.",
+  "think_peer": "  {who}'s reasoning:\n  <<<\n{think}\n  >>>",
+  "think_own": "Your earlier reasoning:\n<<<\n{think}\n>>>",
+  "transcript_intro": "Here is the task again with the answers of all agents in the earlier rounds. Reconsider your answer. You may keep or change it.",
+  "transcript": "Answers so far (Agent 1 to Agent {n}, oldest round first):\n{transcript}"
+ },
+ "aggregators": [
+  "plurality"
+ ],
+ "orchestrator": {
+  "enabled": false,
+  "on_initial": true,
+  "sampling": null,
+  "system": "You are the chair of a review panel. You read a task and the panel members' final answers with their rationales, and you decide the panel's final answer. Weigh the arguments; do not simply count votes.",
+  "instruction": "Here are the panel members' final answers:\n{answers}\nGive the panel's final answer."
+ },
+ "engine": {
+  "model": "Qwen/Qwen3.8-27B",
+  "effort": "medium",
+  "max_tokens": 12288
+ },
+ "primary_aggregator": "plurality",
+ "benchmark_spec": {
+  "name": "healthcare",
+  "data": "/scratch/gpfs/KOROLOVA/bt4811/steering_agents_thicket/data/demian/healthcare/data.jsonl",
+  "labels": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F",
+   "G",
+   "H",
+   "I",
+   "J"
+  ],
+  "positive": null,
+  "system": "You are a physician taking a medical licensing exam. Choose the single best answer.",
+  "user": "{question}",
+  "answer": [
+   {
+    "name": "label",
+    "type": "label"
+   },
+   {
+    "name": "rationale",
+    "type": "text",
+    "hint": "at most 60 words"
+   }
+  ],
+  "renderers": {}
+ },
+ "config_path": "/scratch/gpfs/KOROLOVA/bt4811/steering_agents_thicket/configs/panel/thicket/healthcare_thicket_vote20.yaml"
+}

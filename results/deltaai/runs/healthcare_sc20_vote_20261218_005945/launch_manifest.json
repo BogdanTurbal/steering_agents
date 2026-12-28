@@ -1,0 +1,34 @@
+{
+ "kind": "panel",
+ "run": "/work/hdd/bkba/bturbal/steering_agents/experiments/healthcare_sc20_vote_20261218_005945",
+ "cluster": "deltaai",
+ "jobs": {
+  "panel": [
+   "3808921"
+  ]
+ },
+ "args": {
+  "config": "/u/bturbal/steering_agents/configs/panel/thicket/healthcare_sc20_vote.yaml",
+  "name": "healthcare_sc20_vote",
+  "hours": 1,
+  "n_items": null,
+  "cluster": null,
+  "after": null,
+  "resume": null,
+  "mtp": 2,
+  "wave": null,
+  "max_num_seqs": "512",
+  "rounds": null,
+  "conda_env": null,
+  "mem": null,
+  "thicket_profile": null,
+  "after_any": false,
+  "dry_run": false
+ },
+ "launches": [
+  {
+   "time": "Fri Dec 18 00:59:47 2026",
+   "job": "3808921"
+  }
+ ]
+}

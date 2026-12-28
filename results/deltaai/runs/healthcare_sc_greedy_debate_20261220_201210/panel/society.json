@@ -1,0 +1,60 @@
+{
+ "method": "sc_greedy",
+ "k": 4,
+ "seed": 42,
+ "pool_size": 48,
+ "construction_examples": 200,
+ "members": [
+  {
+   "candidate_id": "candidate-000007",
+   "seed": 373399426,
+   "sigma": 0.0005,
+   "construction_score": 0.485
+  },
+  {
+   "candidate_id": "candidate-000017",
+   "seed": 946785248,
+   "sigma": 0.001,
+   "construction_score": 0.47
+  },
+  {
+   "candidate_id": "candidate-000038",
+   "seed": 1625792787,
+   "sigma": 0.002,
+   "construction_score": 0.42
+  },
+  {
+   "candidate_id": "candidate-000024",
+   "seed": 1193448329,
+   "sigma": 0.001,
+   "construction_score": 0.485
+  }
+ ],
+ "construction_proposal_hit": 0.615,
+ "steps": [
+  {
+   "candidate_id": "candidate-000007",
+   "individual_score": 0.485,
+   "marginal_gain": 0.7322700762080966,
+   "objective": 0.7322700762080966
+  },
+  {
+   "candidate_id": "candidate-000017",
+   "individual_score": 0.47,
+   "marginal_gain": 0.03420194870270021,
+   "objective": 0.7664720249107968
+  },
+  {
+   "candidate_id": "candidate-000038",
+   "individual_score": 0.42,
+   "marginal_gain": 0.0047916666666667496,
+   "objective": 0.7712636915774636
+  },
+  {
+   "candidate_id": "candidate-000024",
+   "individual_score": 0.485,
+   "marginal_gain": 0.0006249999999999867,
+   "objective": 0.7718886915774635
+  }
+ ]
+}

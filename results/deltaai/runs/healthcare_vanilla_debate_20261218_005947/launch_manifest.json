@@ -1,0 +1,34 @@
+{
+ "kind": "panel",
+ "run": "/work/hdd/bkba/bturbal/steering_agents/experiments/healthcare_vanilla_debate_20261218_005947",
+ "cluster": "deltaai",
+ "jobs": {
+  "panel": [
+   "3808922"
+  ]
+ },
+ "args": {
+  "config": "/u/bturbal/steering_agents/configs/panel/thicket/healthcare_vanilla_debate.yaml",
+  "name": "healthcare_vanilla_debate",
+  "hours": 2,
+  "n_items": null,
+  "cluster": null,
+  "after": null,
+  "resume": null,
+  "mtp": 2,
+  "wave": null,
+  "max_num_seqs": "512",
+  "rounds": null,
+  "conda_env": null,
+  "mem": null,
+  "thicket_profile": null,
+  "after_any": false,
+  "dry_run": false
+ },
+ "launches": [
+  {
+   "time": "Fri Dec 18 00:59:47 2026",
+   "job": "3808922"
+  }
+ ]
+}

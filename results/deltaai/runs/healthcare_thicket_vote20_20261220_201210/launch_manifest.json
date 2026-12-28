@@ -1,0 +1,42 @@
+{
+ "kind": "panel",
+ "run": "/scratch/gpfs/KOROLOVA/bt4811/steering_agents_thicket/experiments/healthcare_thicket_vote20_20261220_201210",
+ "cluster": "della_a100",
+ "jobs": {
+  "panel": [
+   "20273517"
+  ]
+ },
+ "args": {
+  "config": "/scratch/gpfs/KOROLOVA/bt4811/steering_agents_thicket/configs/panel/thicket/healthcare_thicket_vote20.yaml",
+  "name": "healthcare_thicket_vote20",
+  "hours": 1,
+  "n_items": null,
+  "cluster": "della_a100",
+  "after": null,
+  "resume": "experiments/healthcare_thicket_vote20_20261220_201210",
+  "mtp": 0,
+  "wave": null,
+  "max_num_seqs": null,
+  "rounds": null,
+  "conda_env": null,
+  "mem": "110G",
+  "thicket_profile": "results/deltaai/runs/healthcare_qwen38_profile_20261218_005945/profile",
+  "after_any": false,
+  "dry_run": false
+ },
+ "launches": [
+  {
+   "time": "Sun Dec 20 20:12:10 2026",
+   "job": "20258362"
+  },
+  {
+   "time": "Sun Dec 20 20:16:00 2026",
+   "job": "20258670"
+  },
+  {
+   "time": "Sun Dec 20 22:23:01 2026",
+   "job": "20273517"
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "kind": "thicket_profile",
+ "run": "/scratch/gpfs/KOROLOVA/bt4811/steering_agents_thicket/experiments/healthcare_qwen38_prompt_profile_creative_20261221_013450",
+ "cluster": "della_a100",
+ "jobs": {
+  "profile": [
+   "20286325",
+   "20286326",
+   "20286327",
+   "20286328"
+  ]
+ },
+ "args": {
+  "config": "/scratch/gpfs/KOROLOVA/bt4811/steering_agents_thicket/configs/prompt_thicket/healthcare_qwen38_prompt_profile_creative.yaml",
+  "name": "healthcare_qwen38_prompt_profile_creative",
+  "shards": 4,
+  "hours": 3,
+  "mtp": 0,
+  "max_num_seqs": null,
+  "conda_env": null,
+  "mem": "64G",
+  "cluster": "della_a100",
+  "resume": null,
+  "dry_run": false
+ }
+}

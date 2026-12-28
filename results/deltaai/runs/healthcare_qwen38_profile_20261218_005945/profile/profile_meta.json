@@ -1,0 +1,32 @@
+{
+ "config": "/u/bturbal/steering_agents/configs/thicket/healthcare_qwen38_profile.yaml",
+ "benchmark": "healthcare",
+ "engine": {
+  "model": "Qwen/Qwen3.8-27B",
+  "effort": "medium",
+  "max_tokens": 12288
+ },
+ "thicket_profile": {
+  "n_construction": 200,
+  "construction_seed": 1,
+  "sigmas": [
+   0.0005,
+   0.001,
+   0.002
+  ],
+  "counts_per_sigma": [
+   16,
+   16,
+   16
+  ],
+  "seeds_per_sigma": null,
+  "global_seed": 42,
+  "include": null,
+  "exclude": "visual",
+  "scale_mode": "absolute",
+  "decoding": "sampled",
+  "include_base": true
+ },
+ "n_candidates": 49,
+ "n_construction": 200
+}

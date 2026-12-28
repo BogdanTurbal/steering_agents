@@ -169,3 +169,91 @@ dp = [json.loads(l) for l in open(os.path.join(tp, "decisions.jsonl"))]
 assert max(d["round"] for d in dp) == 7 and len(dp) == 6 * 2 * 8
 shutil.rmtree(tp)
 print("partial runs: metrics cover the complete rounds ok")
+
+# ---- reasoning/answer split on the </think> token id (Qwen4: the tag is a special token, absent from skip-decoded text)
+import types
+from steering_agents.llm import Engine
+
+
+class _Tok:   # word-level stub: '</think>' is one special token that decode(skip_special_tokens=True) drops
+    V = ["reason", "B", "</think>", '{"label":', '"B"}']
+    def encode(self, text, add_special_tokens=False):
+        return [self.V.index(w) for w in text.split()]
+    def decode(self, ids, skip_special_tokens=False):
+        return " ".join(self.V[i] for i in ids if not (skip_special_tokens and self.V[i] == "</think>"))
+
+
+_e = Engine.__new__(Engine); _e.tok = _Tok()
+_ids = _e.tok.encode('reason B </think> {"label": "B"}')
+_o = types.SimpleNamespace(outputs=[types.SimpleNamespace(token_ids=_ids, text=_e.tok.decode(_ids, True), finish_reason="stop")])
+_out = _e._out(_o)
+assert _out.answer == '{"label": "B"}' and _out.think == "reason B" and _out.think_tokens == 2, _out
+print("think split on token id ok")
+
+# ---- neural thicket (docs/thicket.md): perturber, selection, runner grouping by model, per-role sampling, vote_then_judge
+import torch
+from steering_agents.thicket import Perturber
+torch.manual_seed(0)
+_m = torch.nn.Sequential(torch.nn.Linear(64, 64), torch.nn.LayerNorm(64), torch.nn.Linear(64, 8)).to(torch.bfloat16)
+_orig = {n: p.detach().clone() for n, p in _m.named_parameters()}
+_pt = Perturber(_m)
+_pt.apply(123, 0.01)
+_d1 = {n: (p.detach().float() - _orig[n].float()) for n, p in _m.named_parameters()}
+assert all(d.abs().sum() > 0 for d in _d1.values())
+_std = torch.cat([d.flatten() for d in _d1.values()]).std().item()
+assert 0.007 < _std < 0.013, _std                     # noise std ~ sigma (bf16 rounding)
+_pt.restore()
+assert all(torch.equal(p, _orig[n]) for n, p in _m.named_parameters())      # exact restore
+_pt.apply(123, 0.01)
+assert all(torch.equal(p.detach().float() - _orig[n].float(), _d1[n]) for n, p in _m.named_parameters())   # same seed, same agent
+_pt.restore(); _pt.apply(124, 0.01)
+assert any(not torch.equal(p.detach().float() - _orig[n].float(), _d1[n]) for n, p in _m.named_parameters())
+_pt.restore()
+_pt2 = Perturber(_m, include=r"^0\.")                  # include / exclude filters
+assert {n for n, _ in _pt2.params} == {"0.weight", "0.bias"}
+print("thicket perturber ok")
+
+from steering_agents.mas import Runner, Call
+from steering_agents.panel.fake import FakePanelEngine
+from steering_agents.panel.thicket_select import select
+_pool = [{"candidate_id": f"c{i}", "seed": 1000 + i, "sigma": 0.001, "score": 0.3 + 0.01 * i,
+          "predictions": [{"example_id": f"q{j}", "prediction": "A" if (i + j) % 3 else "B", "correct": (i + j) % 3 == 0}
+                          for j in range(30)]} for i in range(10)]
+_soc = select(_pool, "ac_greedy", 3)
+_cfg = S.load_experiment(os.path.join(ROOT, "configs", "panel", "thicket", "healthcare_ac_greedy_debate.yaml"),
+                         {"sample": {"n_items": 6}, "rounds": 2, "orchestrator": {"sampling": {"temperature": 0.0}},
+                          "agents": {"n": 3, "thicket": {"members": _soc["members"], "decoding": "greedy"}}})
+
+
+class _RecEngine(FakePanelEngine):   # records the sampling each request got, per active weights
+    def __init__(self, spec):
+        super().__init__(spec)
+        self.seen = []
+    def stream(self, batch, probes=None, sampling=None):
+        self.seen.append((self.agent, len(batch), (sampling or [None])[0]))
+        yield from super().stream(batch, probes, sampling)
+
+
+_app = PanelApp(_cfg)
+_eng = _RecEngine(_cfg["benchmark_spec"])
+_td = tempfile.mkdtemp()
+Runner(_app, _eng, _td, wave=100, log=lambda m: None).run(_app.runs(6, 1, 0))
+_seeds = [m["seed"] for m in _soc["members"]]
+_agents_seen = [s for s in _eng.switches if s is not None]
+assert [k[0] for k in _agents_seen] == _seeds * 3, _eng.switches          # 3 agent phases (initial + 2 rounds), one switch per agent
+assert all(s[2] == {"temperature": 0.0} for s in _eng.seen)                # greedy agents and judge when configured
+_cfg_s = S.load_experiment(os.path.join(ROOT, "configs", "panel", "thicket", "healthcare_ac_greedy_debate.yaml"),
+                           {"agents": {"n": 3, "thicket": {"members": _soc["members"]}}})
+_app_s = PanelApp(_cfg_s)
+assert _app_s.sampling(Call("x", 1, "initial", "a1", [])) is None          # shipped configs: model-card sampling
+assert _app_s.sampling(Call("x", 6, "orch:debate", "orchestrator", [])) is None
+assert _eng.seen[-1][0] is None and _eng.seen[-1][1] == 6                   # judge: base model, one call per item
+_recs = [json.loads(l) for l in open(os.path.join(_td, "records_shard0of1.jsonl"))]
+assert all((r["agent_model"] is None) == (r["agent"] == "orchestrator") for r in _recs)
+_mt = M.compute(_cfg, *M.load_records(_td), n_boot=20)
+_last = _mt["per_round"]["debate"][-1]["aggregators"]
+assert _last["vote_then_judge"]["coverage"] == 1.0 and _last["vote_then_judge"]["acc"] >= 0
+assert decide("vote_then_judge", [{"label": "A"}, {"label": "B"}], {"labels": ["A", "B"]}, {"label": "B"}) == "B"
+assert decide("vote_then_judge", [{"label": "A"}, {"label": "A"}, {"label": "B"}], {"labels": ["A", "B"]}, {"label": "B"}) == "A"
+shutil.rmtree(_td)
+print("thicket runner grouping + sampling + vote_then_judge ok")

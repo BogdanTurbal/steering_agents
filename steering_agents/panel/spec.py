@@ -22,17 +22,46 @@ REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 DEFAULT_EXPERIMENT = {
     "benchmark": None,                    # name in configs/benchmarks/ or a path to a spec
     "sample": {"n_items": 100, "seed": 0, "filter": {}, "stratify": None},   # filter: {"meta.split": "screen_pool"}; stratify: "gold"
-    "agents": {"n": 5, "system": None, "personas": []},   # system None = the benchmark's; personas: see agent_systems()
+    "agents": {"n": 5, "system": None, "personas": [], "announce_identity": False,   # identity: "You are Agent k ..."
+               "sampling": None,    # per-request sampling override for the agents, e.g. {temperature: 0.7, top_p: 0.95}
+               # neural-thicket agents (docs/thicket.md): agent a_k runs on the weights of society member k.
+               # {profile: <profile dir or .jsonl>, method: ac_greedy|sc_greedy|top_accuracy|random, k: 4, decoding: greedy|sampled}
+               # or {society: <society.json>} (members already selected)
+               "thicket": None,
+               # prompt-thicket agents: same weights, agent a_k gets society member k's system-prompt addition (its persona).
+               # {profile: <prompt profile dir>, method: ac_greedy|sc_greedy|top_accuracy|random, k: 4, expect_candidates: 48}
+               "prompt_thicket": None,
+               # upper-bound probe: {agents: [a1], text: "... {gold} ..."} appends text (with the gold label) to those agents'
+               # ROUND-0 user prompt only; later rounds and the other agents never see it
+               "oracle": None},   # system None = the benchmark's; personas: see agent_systems()
+    # multi-answer round 0: {k: 2, instruction, round1_intro, round1_close, candidate: "Candidate {i}"}. Round 0 asks every agent
+    # for k DIFFERENT answers (JSON {"answers": [{label, rationale}, ...]}); round 1 shows all N*k candidates (no own/peer
+    # split) and asks for one final answer; later rounds are the normal protocol. Round-0 metrics use each agent's first answer.
+    "multi_initial": None,
     "rounds": 1,                          # revision rounds after round 0 (README protocol: 1)
     "protocols": ["debate", "independent"],   # run side by side on the SAME round-0 answers
     "history": "last",                    # revision prompt shows the previous round only ("last") or every earlier round ("all")
-    "peers": {"anonymous": True, "shuffle": True, "fields": ["label", "rationale"]},
+    # style "anonymous": each agent sees the OTHER agents' previous-round answers as Agent B.., shuffled per item/round/agent.
+    # style "transcript": fixed names Agent 1..N (no shuffle), every agent sees ALL agents' answers (its own included) of
+    # ALL earlier rounds; pair with agents.announce_identity so it knows which agent it is.
+    # label: how a peer is named in the prompt, {i} = 1-based position shown, {letter} = B, C, ... (default "Agent {letter}")
+    # think: share the agents' private reasoning (the text before </think>) in revision prompts. None = never (default).
+    #        {own: true, max_chars: null, keep: last}: each peer's reasoning (and the agent's own, if own) below its answer,
+    #        cut to max_chars keeping the last (or first) part; null = the full reasoning.
+    "peers": {"style": "anonymous", "anonymous": True, "shuffle": True, "fields": ["label", "rationale"], "label": None,
+              "think": None},
     "prompts": {                          # revision prompt pieces (README wording); placeholders: {own}, {peers}, {format}
         "revise_intro": "Here is the task again and your earlier answer. Reconsider it. You may keep or change your answer.",
         "own": "Your earlier answer: {own}",
         "own_all": "Your earlier answers, oldest first:\n{own}",
         "peers": "Other agents answered the same task independently:\n{peers}",
         "close": "Reconsider your answer. Reply with the same JSON format.",
+        "identity": "You are Agent {k} in a panel of {n} agents working on the same task.",
+        "think_peer": "  {who}'s reasoning:\n  <<<\n{think}\n  >>>",
+        "think_own": "Your earlier reasoning:\n<<<\n{think}\n>>>",
+        "transcript_intro": "Here is the task again with the answers of all agents in the earlier rounds. Reconsider your answer. "
+                            "You may keep or change it.",
+        "transcript": "Answers so far (Agent 1 to Agent {n}, oldest round first):\n{transcript}",
         # Optional: ONE revision text replacing revise_intro / own / peers / close. "{own}" is replaced by the agent's earlier
         # answer (the "own" / "own_all" wording above), "{peers}" by the peers' answers (debate only). The task comes
         # before it and the answer format after it. Used by the GEPA loop (scripts/gepa_panel.py) so that the whole
@@ -40,7 +69,7 @@ DEFAULT_EXPERIMENT = {
         "revise_template": None,
     },
     "aggregators": ["majority", "plurality", "strict_majority", "unanimous", "any_positive"],
-    "orchestrator": {"enabled": False, "on_initial": True,
+    "orchestrator": {"enabled": False, "on_initial": True, "sampling": None,   # sampling: e.g. {temperature: 0.0} for a greedy judge
                      "system": "You are the chair of a review panel. You read a task and the panel members' final answers with their "
                                "rationales, and you decide the panel's final answer. Weigh the arguments; do not simply count votes.",
                      "instruction": "Here are the panel members' final answers:\n{answers}\nGive the panel's final answer."},
@@ -92,10 +121,11 @@ def load_experiment(path, overrides=None):
     for p in cfg["protocols"]:
         assert p in ("debate", "independent"), f"unknown protocol {p}"
     assert cfg["history"] in ("last", "all")
-    known = {"majority", "plurality", "strict_majority", "unanimous", "any_positive", "mean", "orchestrator"}
+    assert cfg["peers"].get("style", "anonymous") in ("anonymous", "transcript"), "peers.style: anonymous or transcript"
+    known = {"majority", "plurality", "strict_majority", "unanimous", "any_positive", "mean", "orchestrator", "vote_then_judge"}
     for a in cfg["aggregators"]:
         assert (a if isinstance(a, str) else a["name"]) in known, f"unknown aggregator {a}"
-    if "orchestrator" in [a if isinstance(a, str) else a["name"] for a in cfg["aggregators"]]:
+    if {"orchestrator", "vote_then_judge"} & {a if isinstance(a, str) else a["name"] for a in cfg["aggregators"]}:
         cfg["orchestrator"]["enabled"] = True
     tpl = cfg["prompts"].get("revise_template")
     if tpl:

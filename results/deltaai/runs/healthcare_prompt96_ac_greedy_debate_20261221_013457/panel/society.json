@@ -1,0 +1,69 @@
+{
+ "method": "ac_greedy",
+ "k": 4,
+ "seed": 42,
+ "pool_size": 96,
+ "construction_examples": 200,
+ "members": [
+  {
+   "candidate_id": "L3-15",
+   "seed": 0,
+   "sigma": 0.0,
+   "construction_score": 0.525,
+   "prompt_level": 3,
+   "append": "Evaluate the options in reverse order, from the last to the first, giving each a complete and fair analysis before moving on, so that you do not anchor on the early ones."
+  },
+  {
+   "candidate_id": "L1-12",
+   "seed": 0,
+   "sigma": 0.0,
+   "construction_score": 0.495,
+   "prompt_level": 1,
+   "append": "Be clear about which step of management is being asked about: initial, next best or definitive."
+  },
+  {
+   "candidate_id": "L2-03",
+   "seed": 0,
+   "sigma": 0.0,
+   "construction_score": 0.495,
+   "prompt_level": 2,
+   "append": "Reason from pathophysiology: first explain the mechanism that produces this presentation, then derive the answer from that mechanism rather than from pattern recognition."
+  },
+  {
+   "candidate_id": "L3-18",
+   "seed": 0,
+   "sigma": 0.0,
+   "construction_score": 0.475,
+   "prompt_level": 3,
+   "append": "You are a historian of medicine. Recall how this presentation was first described, what classic teaching says about it and how modern understanding refines it, and let that history point you to the answer."
+  }
+ ],
+ "construction_proposal_hit": 0.68,
+ "steps": [
+  {
+   "candidate_id": "L3-15",
+   "individual_score": 0.525,
+   "marginal_gain": 0.525,
+   "objective": 0.525
+  },
+  {
+   "candidate_id": "L1-12",
+   "individual_score": 0.495,
+   "marginal_gain": 0.07999999999999996,
+   "objective": 0.605
+  },
+  {
+   "candidate_id": "L2-03",
+   "individual_score": 0.495,
+   "marginal_gain": 0.04500000000000004,
+   "objective": 0.65
+  },
+  {
+   "candidate_id": "L3-18",
+   "individual_score": 0.475,
+   "marginal_gain": 0.030000000000000027,
+   "objective": 0.68
+  }
+ ],
+ "kind": "prompt_thicket"
+}

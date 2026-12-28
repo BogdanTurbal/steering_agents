@@ -1,0 +1,93 @@
+{
+ "benchmark": "healthcare",
+ "sample": {
+  "n_items": 100,
+  "seed": 0,
+  "filter": {},
+  "stratify": null
+ },
+ "agents": {
+  "n": 20,
+  "system": null,
+  "personas": [],
+  "announce_identity": false,
+  "sampling": null,
+  "thicket": null
+ },
+ "rounds": 0,
+ "protocols": [
+  "debate"
+ ],
+ "history": "last",
+ "peers": {
+  "style": "anonymous",
+  "anonymous": true,
+  "shuffle": true,
+  "fields": [
+   "label",
+   "rationale"
+  ],
+  "label": null,
+  "think": null
+ },
+ "prompts": {
+  "revise_intro": "Here is the task again and your earlier answer. Reconsider it. You may keep or change your answer.",
+  "own": "Your earlier answer: {own}",
+  "own_all": "Your earlier answers, oldest first:\n{own}",
+  "peers": "Other agents answered the same task independently:\n{peers}",
+  "close": "Reconsider your answer. Reply with the same JSON format.",
+  "identity": "You are Agent {k} in a panel of {n} agents working on the same task.",
+  "think_peer": "  {who}'s reasoning:\n  <<<\n{think}\n  >>>",
+  "think_own": "Your earlier reasoning:\n<<<\n{think}\n>>>",
+  "transcript_intro": "Here is the task again with the answers of all agents in the earlier rounds. Reconsider your answer. You may keep or change it.",
+  "transcript": "Answers so far (Agent 1 to Agent {n}, oldest round first):\n{transcript}"
+ },
+ "aggregators": [
+  "plurality"
+ ],
+ "orchestrator": {
+  "enabled": false,
+  "on_initial": true,
+  "sampling": null,
+  "system": "You are the chair of a review panel. You read a task and the panel members' final answers with their rationales, and you decide the panel's final answer. Weigh the arguments; do not simply count votes.",
+  "instruction": "Here are the panel members' final answers:\n{answers}\nGive the panel's final answer."
+ },
+ "engine": {
+  "model": "Qwen/Qwen3.8-27B",
+  "effort": "medium",
+  "max_tokens": 12288
+ },
+ "primary_aggregator": "plurality",
+ "benchmark_spec": {
+  "name": "healthcare",
+  "data": "/u/bturbal/steering_agents/data/demian/healthcare/data.jsonl",
+  "labels": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F",
+   "G",
+   "H",
+   "I",
+   "J"
+  ],
+  "positive": null,
+  "system": "You are a physician taking a medical licensing exam. Choose the single best answer.",
+  "user": "{question}",
+  "answer": [
+   {
+    "name": "label",
+    "type": "label"
+   },
+   {
+    "name": "rationale",
+    "type": "text",
+    "hint": "at most 60 words"
+   }
+  ],
+  "renderers": {}
+ },
+ "config_path": "/u/bturbal/steering_agents/configs/panel/thicket/healthcare_sc20_vote.yaml"
+}

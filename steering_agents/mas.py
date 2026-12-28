@@ -104,6 +104,25 @@ class Runner:
                 self.done[r["key"]] = r
 
     def _generate(self, calls):
+        """Apps whose agents are different MODELS (neural-thicket agents: app.agent_model(call) -> spec) cannot share a
+        batch: the calls are grouped by model, the engine switches weights (engine.set_agent), then each group runs.
+        Groups run in a fixed order (base model last)."""
+        if getattr(self.app, "agent_model", None) is None:
+            return self._generate_batch(calls)
+        groups = {}
+        for c in calls:
+            spec = self.app.agent_model(c)
+            groups.setdefault(json.dumps(spec, sort_keys=True), (spec, []))[1].append(c)
+        for key in sorted(groups, key=lambda k: k == "null"):   # agents in the order they appear (a1, a2, ...), base model last
+            spec, cs = groups[key]
+            if not any(c.key not in self.done for c in cs):
+                continue
+            self.eng.set_agent(spec)
+            if spec:
+                self.log(f"  agent model {spec}: {len(cs)} calls")
+            self._generate_batch(cs)
+
+    def _generate_batch(self, calls):
         """Fill self.done for calls. Every reply is appended (and flushed) to records.jsonl the moment it finishes, so an
         interrupted job loses only the calls that were still generating. Unparsable replies are re-sampled in a new pass."""
         pending = {c.key: c for c in calls if c.key not in self.done}
@@ -114,8 +133,10 @@ class Runner:
             nxt, n, ntok, t0 = {}, 0, 0, time.time()
             batch = [(pending[k].messages, seed_for(k, attempts[k])) for k in keys]
             probes = [self.app.probe_spec(pending[k]) for k in keys]
+            sampling = [self.app.sampling(pending[k]) for k in keys] if hasattr(self.app, "sampling") else None
+            kw = {"sampling": sampling} if sampling and any(sampling) else {}
             with open(self.rec_path, "a", buffering=1) as f:
-                for i, o in self.eng.stream(batch, probes if any(probes) else None):
+                for i, o in self.eng.stream(batch, probes if any(probes) else None, **kw):
                     k, c = keys[i], pending[keys[i]]
                     parsed = self.app.parse(c, o.answer) if o.answer else None
                     attempts[k] += 1
@@ -133,6 +154,8 @@ class Runner:
                                "time": round(time.time(), 1)}
                         if c.info:
                             rec["info"] = c.info
+                        if getattr(self.app, "agent_model", None) is not None:   # which weights produced it (thicket)
+                            rec["agent_model"] = self.app.agent_model(c)
                         if self.save_logs:   # full log: the exact prompt, the private reasoning, and the discarded attempts
                             rec["messages"], rec["think"] = c.messages, o.think
                             if discarded[k]:
@@ -146,6 +169,14 @@ class Runner:
                         self.log(f"  {n}/{len(keys)} calls, {ntok / dt:.0f} gen tok/s, retry-queue {len(nxt)}")
             self.log(f"  pass done: {n} calls, {ntok} gen tok, {time.time() - t0:.0f}s, retry-queue {len(nxt)}")
             pending = nxt
+
+    def _result(self, key):
+        """The parsed answer handed to app.apply. Apps that show agents' reasoning to each other (needs_think) also get the
+        private reasoning, as "_think" (from the record: saved with save_logs, which they require)."""
+        rec = self.done[key]
+        if getattr(self.app, "needs_think", False) and not rec["parsed"].get("failed"):
+            return {**rec["parsed"], "_think": rec.get("think", "")}
+        return rec["parsed"]
 
     def run(self, runs):
         assert len({r.id for r in runs}) == len(runs), "duplicate run ids"
@@ -162,6 +193,6 @@ class Runner:
                     self.log(f" round {t} phase {phase}: {sum(map(len, per_run.values()))} calls")
                     self._generate([c for cs in per_run.values() for c in cs])
                     for r in wave:
-                        self.app.apply(r, t, phase, {c.agent: self.done[c.key]["parsed"] for c in per_run[r.id]})
+                        self.app.apply(r, t, phase, {c.agent: self._result(c.key) for c in per_run[r.id]})
                 if self.on_round:
                     self.on_round(t)

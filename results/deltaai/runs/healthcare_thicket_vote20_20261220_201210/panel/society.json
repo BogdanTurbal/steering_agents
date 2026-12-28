@@ -1,0 +1,232 @@
+{
+ "method": "top_accuracy",
+ "k": 20,
+ "seed": 42,
+ "pool_size": 48,
+ "construction_examples": 200,
+ "members": [
+  {
+   "candidate_id": "candidate-000001",
+   "seed": 107420369,
+   "sigma": 0.0005,
+   "construction_score": 0.5
+  },
+  {
+   "candidate_id": "candidate-000005",
+   "seed": 599310825,
+   "sigma": 0.0005,
+   "construction_score": 0.49
+  },
+  {
+   "candidate_id": "candidate-000039",
+   "seed": 338444264,
+   "sigma": 0.002,
+   "construction_score": 0.49
+  },
+  {
+   "candidate_id": "candidate-000007",
+   "seed": 373399426,
+   "sigma": 0.0005,
+   "construction_score": 0.485
+  },
+  {
+   "candidate_id": "candidate-000024",
+   "seed": 1193448329,
+   "sigma": 0.001,
+   "construction_score": 0.485
+  },
+  {
+   "candidate_id": "candidate-000026",
+   "seed": 924765563,
+   "sigma": 0.001,
+   "construction_score": 0.485
+  },
+  {
+   "candidate_id": "candidate-000006",
+   "seed": 440213415,
+   "sigma": 0.0005,
+   "construction_score": 0.48
+  },
+  {
+   "candidate_id": "candidate-000013",
+   "seed": 999270936,
+   "sigma": 0.0005,
+   "construction_score": 0.48
+  },
+  {
+   "candidate_id": "candidate-000012",
+   "seed": 939042955,
+   "sigma": 0.0005,
+   "construction_score": 0.475
+  },
+  {
+   "candidate_id": "candidate-000000",
+   "seed": 478163327,
+   "sigma": 0.0005,
+   "construction_score": 0.47
+  },
+  {
+   "candidate_id": "candidate-000004",
+   "seed": 958682846,
+   "sigma": 0.0005,
+   "construction_score": 0.47
+  },
+  {
+   "candidate_id": "candidate-000008",
+   "seed": 1812140441,
+   "sigma": 0.0005,
+   "construction_score": 0.47
+  },
+  {
+   "candidate_id": "candidate-000017",
+   "seed": 946785248,
+   "sigma": 0.001,
+   "construction_score": 0.47
+  },
+  {
+   "candidate_id": "candidate-000036",
+   "seed": 1973214822,
+   "sigma": 0.002,
+   "construction_score": 0.47
+  },
+  {
+   "candidate_id": "candidate-000003",
+   "seed": 1051802512,
+   "sigma": 0.0005,
+   "construction_score": 0.465
+  },
+  {
+   "candidate_id": "candidate-000015",
+   "seed": 854001193,
+   "sigma": 0.0005,
+   "construction_score": 0.465
+  },
+  {
+   "candidate_id": "candidate-000020",
+   "seed": 27911967,
+   "sigma": 0.001,
+   "construction_score": 0.465
+  },
+  {
+   "candidate_id": "candidate-000021",
+   "seed": 685731524,
+   "sigma": 0.001,
+   "construction_score": 0.465
+  },
+  {
+   "candidate_id": "candidate-000028",
+   "seed": 438989805,
+   "sigma": 0.001,
+   "construction_score": 0.465
+  },
+  {
+   "candidate_id": "candidate-000031",
+   "seed": 415393687,
+   "sigma": 0.001,
+   "construction_score": 0.465
+  }
+ ],
+ "construction_proposal_hit": 0.755,
+ "steps": [
+  {
+   "candidate_id": "candidate-000001",
+   "individual_score": 0.5,
+   "objective": null
+  },
+  {
+   "candidate_id": "candidate-000005",
+   "individual_score": 0.49,
+   "objective": null
+  },
+  {
+   "candidate_id": "candidate-000039",
+   "individual_score": 0.49,
+   "objective": null
+  },
+  {
+   "candidate_id": "candidate-000007",
+   "individual_score": 0.485,
+   "objective": null
+  },
+  {
+   "candidate_id": "candidate-000024",
+   "individual_score": 0.485,
+   "objective": null
+  },
+  {
+   "candidate_id": "candidate-000026",
+   "individual_score": 0.485,
+   "objective": null
+  },
+  {
+   "candidate_id": "candidate-000006",
+   "individual_score": 0.48,
+   "objective": null
+  },
+  {
+   "candidate_id": "candidate-000013",
+   "individual_score": 0.48,
+   "objective": null
+  },
+  {
+   "candidate_id": "candidate-000012",
+   "individual_score": 0.475,
+   "objective": null
+  },
+  {
+   "candidate_id": "candidate-000000",
+   "individual_score": 0.47,
+   "objective": null
+  },
+  {
+   "candidate_id": "candidate-000004",
+   "individual_score": 0.47,
+   "objective": null
+  },
+  {
+   "candidate_id": "candidate-000008",
+   "individual_score": 0.47,
+   "objective": null
+  },
+  {
+   "candidate_id": "candidate-000017",
+   "individual_score": 0.47,
+   "objective": null
+  },
+  {
+   "candidate_id": "candidate-000036",
+   "individual_score": 0.47,
+   "objective": null
+  },
+  {
+   "candidate_id": "candidate-000003",
+   "individual_score": 0.465,
+   "objective": null
+  },
+  {
+   "candidate_id": "candidate-000015",
+   "individual_score": 0.465,
+   "objective": null
+  },
+  {
+   "candidate_id": "candidate-000020",
+   "individual_score": 0.465,
+   "objective": null
+  },
+  {
+   "candidate_id": "candidate-000021",
+   "individual_score": 0.465,
+   "objective": null
+  },
+  {
+   "candidate_id": "candidate-000028",
+   "individual_score": 0.465,
+   "objective": null
+  },
+  {
+   "candidate_id": "candidate-000031",
+   "individual_score": 0.465,
+   "objective": null
+  }
+ ]
+}

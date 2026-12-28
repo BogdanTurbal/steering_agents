@@ -1,0 +1,34 @@
+{
+ "kind": "panel",
+ "run": "/work/hdd/bkba/bturbal/steering_agents/experiments/healthcare_r5_4agents_20261218_082741",
+ "cluster": "deltaai",
+ "jobs": {
+  "panel": [
+   "3811475"
+  ]
+ },
+ "args": {
+  "config": "/u/bturbal/steering_agents/configs/panel/healthcare_r5_4agents.yaml",
+  "name": "healthcare_r5_4agents",
+  "hours": 1,
+  "n_items": null,
+  "cluster": null,
+  "after": null,
+  "resume": null,
+  "mtp": 2,
+  "wave": null,
+  "max_num_seqs": "512",
+  "rounds": null,
+  "conda_env": null,
+  "mem": null,
+  "thicket_profile": null,
+  "after_any": false,
+  "dry_run": false
+ },
+ "launches": [
+  {
+   "time": "Fri Dec 18 08:27:41 2026",
+   "job": "3811475"
+  }
+ ]
+}

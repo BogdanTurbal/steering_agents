@@ -1,0 +1,9 @@
+# SC@20 (paper baseline "vote20"): 20 samples of the BASE model, plurality vote, no debate (rounds 0).
+benchmark: healthcare
+sample: {n_items: 100, seed: 0}
+agents: {n: 20}
+rounds: 0
+protocols: [debate]
+aggregators: [plurality]
+primary_aggregator: plurality
+engine: {model: Qwen/Qwen3.8-27B, effort: medium, max_tokens: 12288}

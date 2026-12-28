@@ -1,0 +1,40 @@
+{
+ "kind": "panel",
+ "run": "/scratch/gpfs/KOROLOVA/bt4811/steering_agents_thicket/experiments/healthcare_ranked_two_revealed_vanilla_debate_20261221_122154",
+ "cluster": "della_a100",
+ "jobs": {
+  "panel": [
+   "20321545"
+  ]
+ },
+ "args": {
+  "config": "/scratch/gpfs/KOROLOVA/bt4811/steering_agents_thicket/configs/panel/thicket/healthcare_ranked_two_revealed_vanilla_debate.yaml",
+  "name": "healthcare_ranked_two_revealed_vanilla_debate",
+  "hours": 1,
+  "n_items": null,
+  "cluster": "della_a100",
+  "after": "20320128",
+  "resume": "experiments/healthcare_ranked_two_revealed_vanilla_debate_20261221_122154",
+  "mtp": 0,
+  "wave": null,
+  "max_num_seqs": null,
+  "rounds": null,
+  "conda_env": null,
+  "mem": "160G",
+  "thicket_profile": null,
+  "after_any": true,
+  "run_min": 40,
+  "gpus": 2,
+  "dry_run": false
+ },
+ "launches": [
+  {
+   "time": "Mon Dec 21 12:21:54 2026",
+   "job": "20320128"
+  },
+  {
+   "time": "Mon Dec 21 12:51:10 2026",
+   "job": "20321545"
+  }
+ ]
+}

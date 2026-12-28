@@ -9,6 +9,8 @@ Aggregators (name in the experiment config, or {"name": ..., options}):
   mean             mean of a numeric answer field (option field) or of label_values[label]; thresholded at option threshold
                    into the labels given by options above / below (or the closest label value if those are not given)
   orchestrator     the orchestrator agent's label (from its own call)
+  vote_then_judge  plurality; on a tie (or no valid vote) the orchestrator's label, i.e. the orchestrator acts as a tie-break
+                   judge (the readout of Zhao et al. 2026). Where no orchestrator call exists for the round: plurality only
 """
 from collections import Counter
 
@@ -22,6 +24,9 @@ def decide(agg, answers, spec, orch=None):
     opts = {} if isinstance(agg, str) else agg
     if name == "orchestrator":
         return orch.get("label") if orch and not orch.get("failed") else None
+    if name == "vote_then_judge":
+        d = decide("plurality", answers, spec)
+        return d if d is not None else (orch.get("label") if orch and not orch.get("failed") else None)
     labels = _valid(answers or [])
     if not labels:
         return None

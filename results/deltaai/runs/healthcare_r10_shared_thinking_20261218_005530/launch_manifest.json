@@ -1,0 +1,33 @@
+{
+ "kind": "panel",
+ "run": "/work/hdd/bkba/bturbal/steering_agents/experiments/healthcare_r10_shared_thinking_20261218_005530",
+ "cluster": "deltaai",
+ "jobs": {
+  "panel": [
+   "3808902"
+  ]
+ },
+ "args": {
+  "config": "/u/bturbal/steering_agents/configs/panel/healthcare_r10_shared_thinking.yaml",
+  "name": "healthcare_r10_shared_thinking",
+  "hours": 2,
+  "n_items": null,
+  "cluster": null,
+  "after": null,
+  "resume": null,
+  "mtp": 2,
+  "wave": null,
+  "max_num_seqs": "512",
+  "rounds": null,
+  "conda_env": null,
+  "mem": null,
+  "thicket_profile": null,
+  "dry_run": false
+ },
+ "launches": [
+  {
+   "time": "Fri Dec 18 00:55:30 2026",
+   "job": "3808902"
+  }
+ ]
+}

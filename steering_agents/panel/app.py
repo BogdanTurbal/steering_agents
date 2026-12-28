@@ -29,8 +29,40 @@ class PanelApp(App):
         self.T = 1 + int(cfg["rounds"])
         self.agents = [f"a{i + 1}" for i in range(cfg["agents"]["n"])]
         self.systems = dict(zip(self.agents, S.agent_systems(cfg)))
+        if cfg["agents"].get("announce_identity"):   # "You are Agent k ..." before each agent's system prompt
+            n = len(self.agents)
+            self.systems = {a: cfg["prompts"]["identity"].format(k=i + 1, n=n) + "\n\n" + self.systems[a]
+                            for i, a in enumerate(self.agents)}
+        self.transcript = cfg["peers"].get("style", "anonymous") == "transcript"
+        th = cfg["agents"].get("thicket")
+        self.members = None
+        if th:   # neural-thicket agents: a_k runs on society member k's weights (run_panel resolves the society first)
+            self.members = th.get("members") or json.load(open(th["society"]))["members"]
+            assert len(self.members) >= len(self.agents), f"society has {len(self.members)} members for {len(self.agents)} agents"
+            self.members = self.members[:len(self.agents)]
+            self.decoding = th.get("decoding", "greedy")
+        else:   # the Runner groups calls by model only when agent_model is set
+            self.agent_model = None
+        self.think = cfg["peers"].get("think") or None   # share private reasoning in revision prompts
+        self.needs_think = bool(self.think)
         self.fmt = S.answer_instruction(self.spec)
         self.inputs = {}
+
+    # ------------------------------------------------------------ models and sampling per call (Runner hooks)
+    def agent_model(self, call):
+        """The weights a call runs on: {"seed", "sigma"} for a thicket agent, None = the base model (also orchestrator)."""
+        if self.members is None or call.agent == "orchestrator":
+            return None
+        m = self.members[self.agents.index(call.agent)]
+        return {"seed": int(m["seed"]), "sigma": float(m["sigma"])}
+
+    def sampling(self, call):
+        """Per-request sampling override (None = the engine default, the model card's thinking-mode setting)."""
+        if call.agent == "orchestrator":
+            return self.cfg["orchestrator"].get("sampling")
+        if self.members is not None and self.decoding == "greedy":
+            return {"temperature": 0.0}
+        return self.cfg["agents"].get("sampling")
 
     # ------------------------------------------------------------ runs and phases
     def runs(self, n_items, n_trials, seed=0):
@@ -63,10 +95,32 @@ class PanelApp(App):
             random.Random(f"{run.id}|{t}|{agent}").shuffle(others)
         return others
 
+    def _peer_name(self, i, a):
+        lab = self.cfg["peers"].get("label")
+        if lab:
+            return lab.format(i=i + 1, letter=LETTERS[i], n=self.agents.index(a) + 1)   # {n}: the agent's fixed number
+        return f"Agent {LETTERS[i]}" if self.cfg["peers"]["anonymous"] else a
+
+    def _line(self, p):
+        """One answer as a peer line: 'label. "rationale"' (or a marker if it failed)."""
+        p = p or {}
+        if p.get("failed") or "label" not in p:
+            return "(no valid answer)"
+        extra = " ".join(f'"{p[k]}"' if k == "rationale" else f"{k}={p[k]}" for k in self.cfg["peers"]["fields"]
+                         if k != "label" and k in p)
+        return f"{p['label']}. {extra}".rstrip()
+
+    def _think_text(self, ans):
+        t = ((ans or {}).get("_think") or "").strip()
+        cap = self.think.get("max_chars") if isinstance(self.think, dict) else None
+        if cap and len(t) > cap:
+            t = ("[...] " + t[-cap:]) if (self.think.get("keep", "last") == "last") else (t[:cap] + " [...]")
+        return t or "(no reasoning)"
+
     def _peer_lines(self, run, t, agent, prev):
         lines = []
         for i, a in enumerate(self._peer_order(run, t, agent)):
-            who = f"Agent {LETTERS[i]}" if self.cfg["peers"]["anonymous"] else a
+            who = self._peer_name(i, a)
             p = prev.get(a) or {}
             if p.get("failed") or "label" not in p:
                 lines.append(f"  {who}: (no valid answer)")
@@ -74,6 +128,8 @@ class PanelApp(App):
                 extra = " ".join(f'"{p[k]}"' if k == "rationale" else f"{k}={p[k]}" for k in self.cfg["peers"]["fields"]
                                  if k != "label" and k in p)
                 lines.append(f"  {who}: {p['label']}. {extra}".rstrip())
+                if self.think:
+                    lines.append(self.cfg["prompts"]["think_peer"].format(who=who, think=self._think_text(p)))
         return "\n".join(lines)
 
     def _history(self, run, proto, t):
@@ -85,12 +141,63 @@ class PanelApp(App):
         st = run.state
         task = self._task(run)
         if phase == "initial":
-            return [Call(run.id, t, phase, a, sys_user(self.systems[a], f"{task}\n\n{self.fmt}"),
-                         info={"round": 0, "protocol": None}) for a in self.agents]
+            orc = self.cfg["agents"].get("oracle") or {}
+            told = set(orc.get("agents") or [])
+
+            mi = self.cfg.get("multi_initial")
+
+            def user(a):   # oracle agents get the gold label as hidden information, round 0 only
+                u = f"{task}\n\n{mi['instruction']}\n\n{self._multi_fmt()}" if mi else f"{task}\n\n{self.fmt}"
+                return u + "\n\n" + orc["text"].format(gold=run.item["gold"]) if a in told else u
+            return [Call(run.id, t, phase, a, sys_user(self.systems[a], user(a)),
+                         info={"round": 0, "protocol": None, **({"oracle": True} if a in told else {})})
+                    for a in self.agents]
         if phase.startswith("rev:"):
             proto, P = phase[4:], self.cfg["prompts"]
             hist = self._history(run, proto, t)
             cs = []
+            mi = self.cfg.get("multi_initial")
+            if mi and t == 2 and proto == "debate" and mi.get("reveal") == "grouped":   # round 1, structure revealed
+                rank = mi.get("rank_names", ["most likely", "next most probable"])
+
+                def pair(x):
+                    xs = (x or {}).get("answers") or []
+                    return "; ".join(f"{rank[j] if j < len(rank) else f'answer {j + 1}'}: {self._line(y)}" for j, y in enumerate(xs)) \
+                        or "(no valid answer)"
+                out = []
+                for a in self.agents:
+                    lines = [f"  {mi.get('own_label', 'Your answers')}: {pair(hist[-1].get(a))}"]
+                    lines += [f"  {self._peer_name(i, b)}: {pair(hist[-1].get(b))}" for i, b in enumerate(self._peer_order(run, t, a))]
+                    out.append(Call(run.id, t, phase, a, sys_user(self.systems[a], "\n\n".join(
+                        [task, mi["round1_intro"], "\n".join(lines), mi["round1_close"], self.fmt])),
+                        info={"round": t - 1, "protocol": proto, "peers": {self._peer_name(i, p): p for i, p in
+                                                                          enumerate(self._peer_order(run, t, a))}}))
+                return out
+            if mi and t == 2 and proto == "debate":   # round 1 after a multi-answer round 0: all N*k candidates, one answer
+                cands = [(a, x) for a in self.agents for x in ((hist[-1].get(a) or {}).get("answers") or [])]
+                out = []
+                for a in self.agents:
+                    order = list(cands)
+                    if mi.get("shuffle", self.cfg["peers"]["shuffle"]):   # shuffle: hide which candidates came in pairs
+                        random.Random(f"{run.id}|{t}|{a}|multi").shuffle(order)
+                    lab = mi.get("candidate", "Candidate {i}")
+                    block = "\n".join(f"  {lab.format(i=i + 1)}: {self._line(x)}" for i, (_, x) in enumerate(order))
+                    out.append(Call(run.id, t, phase, a, sys_user(self.systems[a], "\n\n".join(
+                        [task, mi["round1_intro"], block, mi["round1_close"], self.fmt])),
+                        info={"round": t - 1, "protocol": proto, "multi_candidates": [[b, x["label"]] for b, x in order]}))
+                return out
+            if self.transcript and proto == "debate":   # fixed names, all agents, all earlier rounds
+                lines = []
+                for i, h in enumerate(hist):
+                    lines.append(f"Round {i}:")
+                    for j, b in enumerate(self.agents):
+                        lines.append(f"  Agent {j + 1}: {self._line(h.get(b))}")
+                block = P["transcript"].format(n=len(self.agents), transcript="\n".join(lines))
+                names = {f"Agent {j + 1}": b for j, b in enumerate(self.agents)}
+                return [Call(run.id, t, phase, a, sys_user(self.systems[a], "\n\n".join(
+                            [task, P["transcript_intro"], block, P["close"], self.fmt])),
+                             info={"round": t - 1, "protocol": proto, "peers": names, "style": "transcript"})
+                        for a in self.agents]
             for a in self.agents:
                 if self.cfg["history"] == "all" and len(hist) > 1:
                     own_raw = "\n" + "\n".join(f"  round {i}: {self._show(h.get(a))}" for i, h in enumerate(hist))
@@ -98,11 +205,13 @@ class PanelApp(App):
                 else:
                     own_raw = self._show(hist[-1].get(a))
                     own = P["own"].format(own=own_raw)
+                if self.think and (not isinstance(self.think, dict) or self.think.get("own", True)):
+                    extra = "\n" + P["think_own"].format(think=self._think_text(hist[-1].get(a)))
+                    own, own_raw = own + extra, own_raw + extra
                 info = {"round": t - 1, "protocol": proto}
                 peer_text = self._peer_lines(run, t, a, hist[-1]) if proto == "debate" else None
-                if proto == "debate":   # who was shown as which letter, in the order shown (for peer-influence analysis)
-                    info["peers"] = {(f"Agent {LETTERS[i]}" if self.cfg["peers"]["anonymous"] else p): p
-                                     for i, p in enumerate(self._peer_order(run, t, a))}
+                if proto == "debate":   # who was shown as which name, in the order shown (for peer-influence analysis)
+                    info["peers"] = {self._peer_name(i, p): p for i, p in enumerate(self._peer_order(run, t, a))}
                 if P.get("revise_template"):   # one text with {own} and {peers} (used by the GEPA loop, scripts/gepa_panel.py)
                     # {own} = the bare answer (history "all": one line per round); one pass, so an answer that contains
                     # the text "{peers}" is left as is
@@ -121,16 +230,49 @@ class PanelApp(App):
             final = st["initial"] if src == "initial" else st[f"rev:{src}"][t]
             O = self.cfg["orchestrator"]
             order = list(self.agents)
-            if self.cfg["peers"]["shuffle"]:   # no fixed position for any agent
+            if self.cfg["peers"]["shuffle"] and not self.transcript:   # no fixed position for any agent
                 random.Random(f"{run.id}|{t}|{phase}").shuffle(order)
-            lines = "\n".join(f"  Member {chr(65 + i)}: {self._show(final.get(a))}" for i, a in enumerate(order))
+            name = (lambda i: f"Agent {i + 1}") if self.transcript else (lambda i: f"Member {chr(65 + i)}")
+            lines = "\n".join(f"  {name(i)}: {self._show(final.get(a))}" for i, a in enumerate(order))
             user = f"{task}\n\n{O['instruction'].format(answers=lines)}\n\n{self.fmt}"
             info = {"round": 0 if src == "initial" else t - 1, "protocol": None if src == "initial" else src,
-                    "members": {f"Member {chr(65 + i)}": a for i, a in enumerate(order)}}
+                    "members": {name(i): a for i, a in enumerate(order)}}
             return [Call(run.id, t, phase, "orchestrator", sys_user(S._includes(O["system"]), user), info=info)]
         raise ValueError(phase)
 
+    def _multi_fmt(self):
+        mi = self.cfg["multi_initial"]
+        k, k_min = int(mi.get("k", 2)), int(mi.get("k_min", mi.get("k", 2)))
+        lab = f'"label": "<one of {", ".join(self.spec["labels"])}>"'
+        one = "{" + lab + ', "rationale": "<at most 40 words>"}'
+        if k_min < k:   # a variable number of answers: show the longest form and say how many entries are allowed
+            return ('Reply with JSON only: {"answers": [' + ", ".join([one] * k) + "]}, with " +
+                    (f"{k_min} to {k}" if k - k_min > 1 else f"{k_min} or {k}") +
+                    " entries (one per answer you give), ordered from most to least likely")
+        return 'Reply with JSON only: {"answers": [' + ", ".join([one] * k) + "]}"
+
     def parse(self, call, text):
+        mi = self.cfg.get("multi_initial")
+        if mi and call.phase == "initial" and call.agent != "orchestrator":   # exactly k DIFFERENT valid labels, else re-sample
+            from ..jsonio import extract_json
+            obj = extract_json(text or "")
+            items = obj.get("answers") if isinstance(obj, dict) else None
+            if not isinstance(items, list):
+                return None
+            ans, seen = [], set()
+            for x in items:
+                if not isinstance(x, dict):
+                    continue
+                lab = S._norm_label(x.get("label"), self.spec["labels"])
+                rat = x.get("rationale")
+                if lab and lab not in seen:
+                    seen.add(lab)
+                    ans.append({"label": lab, "rationale": rat.strip() if isinstance(rat, str) else ""})
+            k, k_min = int(mi.get("k", 2)), int(mi.get("k_min", mi.get("k", 2)))
+            if len(ans) < k_min:
+                return None
+            ans = ans[:k]
+            return {"label": ans[0]["label"], "rationale": ans[0]["rationale"], "answers": ans}
         return S.parse_answer(self.spec, text)
 
     def apply(self, run, t, phase, results):

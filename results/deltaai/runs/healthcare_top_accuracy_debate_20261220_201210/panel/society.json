@@ -1,0 +1,56 @@
+{
+ "method": "top_accuracy",
+ "k": 4,
+ "seed": 42,
+ "pool_size": 48,
+ "construction_examples": 200,
+ "members": [
+  {
+   "candidate_id": "candidate-000001",
+   "seed": 107420369,
+   "sigma": 0.0005,
+   "construction_score": 0.5
+  },
+  {
+   "candidate_id": "candidate-000005",
+   "seed": 599310825,
+   "sigma": 0.0005,
+   "construction_score": 0.49
+  },
+  {
+   "candidate_id": "candidate-000039",
+   "seed": 338444264,
+   "sigma": 0.002,
+   "construction_score": 0.49
+  },
+  {
+   "candidate_id": "candidate-000007",
+   "seed": 373399426,
+   "sigma": 0.0005,
+   "construction_score": 0.485
+  }
+ ],
+ "construction_proposal_hit": 0.625,
+ "steps": [
+  {
+   "candidate_id": "candidate-000001",
+   "individual_score": 0.5,
+   "objective": null
+  },
+  {
+   "candidate_id": "candidate-000005",
+   "individual_score": 0.49,
+   "objective": null
+  },
+  {
+   "candidate_id": "candidate-000039",
+   "individual_score": 0.49,
+   "objective": null
+  },
+  {
+   "candidate_id": "candidate-000007",
+   "individual_score": 0.485,
+   "objective": null
+  }
+ ]
+}

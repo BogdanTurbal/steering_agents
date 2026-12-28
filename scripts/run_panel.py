@@ -17,6 +17,29 @@ from steering_agents.panel import spec as S
 from steering_agents.panel.app import PanelApp
 
 
+def _allowed_seqs():
+    """The 'lower max_num_seqs to at most N' number from vLLM's last start error, read from this process's stderr file."""
+    import re
+    try:
+        path = os.readlink("/proc/self/fd/2")
+        with open(path, errors="replace") as f:
+            f.seek(max(0, os.path.getsize(path) - 200_000))
+            hits = re.findall(r"max_num_seqs to at most (\d+)", f.read())
+        return int(hits[-1]) if hits else None
+    except Exception:
+        return None
+
+
+def _free_gpu():
+    import gc
+    gc.collect()
+    try:
+        import torch
+        torch.cuda.empty_cache()
+    except Exception:
+        pass
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", required=True, help="experiment config (configs/panel/*.yaml)")
@@ -39,6 +62,7 @@ def main():
     ap.add_argument("--expected-gen", type=int, default=2500, help="expected generated tokens per call (reasoning + answer), for auto")
     ap.add_argument("--mtp", type=int, default=0, help="speculative decoding with the model's MTP head: tokens proposed per step (0 = off)")
     ap.add_argument("--mtp-fallback", action="store_true", help="if the engine fails to start with MTP, start it without (logged)")
+    ap.add_argument("--thicket-profile", default=None, help="thicket configs: the profile directory (overrides agents.thicket.profile)")
     ap.add_argument("--no-save-logs", dest="save_logs", action="store_false",
                     help="do NOT store the prompts, the private reasoning and the discarded attempts (stored by default)")
     a = ap.parse_args()
@@ -51,6 +75,41 @@ def main():
         over["agents"] = {"n": a.agents}
     cfg = S.load_experiment(a.config, over)
     os.makedirs(a.out_dir, exist_ok=True)
+    if cfg["peers"].get("think") and not a.save_logs:
+        raise SystemExit("peers.think shares the agents' reasoning, which is only kept with save logs on: drop --no-save-logs")
+    th = cfg["agents"].get("thicket")
+    if th:   # neural-thicket agents: choose the society from the profile now (deterministic) and keep it with the run
+        from steering_agents.panel.thicket_select import load_profiles, select
+        from steering_agents.panel.spec import REPO
+        if a.thicket_profile:
+            th["profile"] = a.thicket_profile
+        if not th.get("society") and not th.get("members"):
+            assert th.get("profile") and os.path.exists(th["profile"]), f"thicket profile not found: {th.get('profile')}"
+            soc = select(load_profiles(th["profile"]), th.get("method", "ac_greedy"), int(th.get("k", cfg["agents"]["n"])),
+                         int(th.get("selection_seed", 42)))
+            json.dump(soc, open(os.path.join(a.out_dir, "society.json"), "w"), indent=1)
+            th["members"] = soc["members"]
+            print(f"thicket society: {soc['method']} K={soc['k']} from {soc['pool_size']} candidates, construction proposal hit "
+                  f"{soc['construction_proposal_hit']:.3f}, members {[m['candidate_id'] for m in soc['members']]}", flush=True)
+        meta = os.path.join(th["profile"], "profile_meta.json") if th.get("profile") and os.path.isdir(th["profile"]) else None
+        prof = json.load(open(meta))["thicket_profile"] if meta and os.path.exists(meta) else {}
+        th["perturb"] = {k: th.get(k, prof.get(k)) for k in ("include", "exclude", "scale_mode")}   # same as in profiling
+        cfg["agents"]["n"] = len(th["members"]) if th.get("members") else cfg["agents"]["n"]
+    pt = cfg["agents"].get("prompt_thicket")
+    if pt:   # prompt-thicket agents: choose the society of system prompts from the prompt profile (deterministic)
+        from steering_agents.panel.thicket_select import load_profiles, select
+        from steering_agents.panel.spec import REPO
+        prof = pt["profile"] if isinstance(pt["profile"], list) else [pt["profile"]]
+        rows = load_profiles([p if os.path.isabs(p) else os.path.join(REPO, p) for p in prof])   # relative = to the repo root
+        if pt.get("expect_candidates"):
+            assert len(rows) == int(pt["expect_candidates"]), f"prompt profile has {len(rows)} candidates, expected {pt['expect_candidates']}"
+        soc = select(rows, pt.get("method", "ac_greedy"), int(pt.get("k", cfg["agents"]["n"])), int(pt.get("selection_seed", 42)))
+        soc["kind"] = "prompt_thicket"
+        json.dump(soc, open(os.path.join(a.out_dir, "society.json"), "w"), indent=1)
+        cfg["agents"]["n"] = len(soc["members"])
+        cfg["agents"]["personas"] = [m["append"] for m in soc["members"]]
+        print(f"prompt society: {soc['method']} K={soc['k']} from {soc['pool_size']} prompts, construction proposal hit "
+              f"{soc['construction_proposal_hit']:.3f}, members {[m['candidate_id'] for m in soc['members']]}", flush=True)
     json.dump(dict(cfg, config_path=os.path.abspath(a.config)), open(os.path.join(a.out_dir, "panel_config.json"), "w"), indent=1)
     app = PanelApp(cfg)
     runs = app.runs(cfg["sample"]["n_items"], 1, cfg["sample"]["seed"])
@@ -67,8 +126,10 @@ def main():
         json.dump({"engine": "openai", "model": a.openai_model, "reasoning_effort": a.openai_effort},
                   open(os.path.join(a.out_dir, "engine.json"), "w"))
     else:
-        from steering_agents.llm import Engine, resolve_model
         e = cfg["engine"]
+        for k, v in (e.get("env") or {}).items():   # model-specific environment (e.g. VLLM_ENGINE_READY_TIMEOUT_S)
+            os.environ[k] = str(v)
+        from steering_agents.llm import Engine, resolve_model
         mns, expected = a.max_num_seqs, None
         if mns == "auto":   # measure the prompts: round-0 prompts + room for the peers' answers shown in revision rounds
             from transformers import AutoTokenizer
@@ -83,26 +144,39 @@ def main():
                   f"+ generation {a.expected_gen} = {expected}", flush=True)
         elif mns is not None:
             mns = int(mns)
-        mk = lambda mtp: Engine(e.get("model", "Qwen/Qwen3.8-27B"), max_model_len=a.max_model_len, effort=e.get("effort", "medium"),
-                                max_tokens=e.get("max_tokens", 12288), max_num_seqs=mns, mtp=mtp, expected_tokens=expected)
-        mtp_used = a.mtp
-        try:
-            eng = mk(a.mtp)
-        except Exception as ex:
-            if not (a.mtp and a.mtp_fallback):
-                raise
-            print(f"WARNING: engine failed to start with MTP={a.mtp} ({ex!r}); starting WITHOUT speculative decoding", flush=True)
-            mtp_used = 0
-            import gc
-            gc.collect()
-            try:
-                import torch
-                torch.cuda.empty_cache()
-            except Exception:
-                pass
-            eng = mk(0)
-        json.dump({"mtp_requested": a.mtp, "mtp_used": mtp_used, "max_model_len": a.max_model_len, "max_num_seqs": eng.max_num_seqs,
-                   "max_num_seqs_arg": a.max_num_seqs, "memory_plan": eng.mem_plan, "vllm_kv_blocks": eng.num_gpu_blocks},
+        mk = lambda mtp, seqs: Engine(e.get("model", "Qwen/Qwen3.8-27B"), max_model_len=a.max_model_len,
+                                      effort=e.get("effort", "medium"), max_tokens=e.get("max_tokens", 12288), max_num_seqs=seqs,
+                                      mtp=mtp, expected_tokens=expected, mtp_extra=e.get("mtp_extra"),
+                                      gdn_prefill_backend=e.get("gdn_prefill_backend", "triton"),
+                                      thicket=(th or {}).get("perturb") if th else None)
+        # MTP ladder: the requested value, then 2, then none (with --mtp-fallback). If vLLM refuses max_num_seqs for lack of
+        # cache memory, its error (in this job's stderr log) names the allowed maximum: retry once with it.
+        ladder = [a.mtp] + ([x for x in (2, 0) if x < a.mtp] if a.mtp_fallback else [])
+        attempts, eng, mtp_used = [], None, None
+        for mtp in ladder:
+            seqs = mns
+            for _ in range(2):
+                try:
+                    eng = mk(mtp, seqs)
+                    mtp_used = mtp
+                    break
+                except Exception as ex:
+                    allowed = _allowed_seqs()
+                    attempts.append({"mtp": mtp, "max_num_seqs": seqs, "error": repr(ex)[:300], "vllm_allows": allowed})
+                    print(f"WARNING: engine failed to start with MTP={mtp}, max_num_seqs={seqs}: {ex!r}"
+                          + (f"; vLLM allows at most {allowed} sequences" if allowed else ""), flush=True)
+                    _free_gpu()
+                    if allowed and (seqs is None or seqs == "auto" or allowed < int(seqs)):
+                        seqs = allowed
+                        continue
+                    break
+            if eng is not None:
+                break
+        if eng is None:
+            raise SystemExit(f"engine failed to start: {attempts}")
+        json.dump({"model": e.get("model"), "effort": e.get("effort"), "mtp_requested": a.mtp, "mtp_used": mtp_used,
+                   "max_model_len": a.max_model_len, "max_num_seqs": eng.max_num_seqs, "max_num_seqs_arg": a.max_num_seqs,
+                   "memory_plan": eng.mem_plan, "vllm_kv_blocks": eng.num_gpu_blocks, "failed_attempts": attempts},
                   open(os.path.join(a.out_dir, "engine.json"), "w"))
         print(f"engine ready, MTP {mtp_used}, max_num_seqs {eng.max_num_seqs}", flush=True)
     t0 = time.time()

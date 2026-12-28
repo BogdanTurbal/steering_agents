@@ -1,0 +1,14 @@
+# Prompt-thicket profiling on healthcare (MedXpertQA), Qwen3.8-27B: the base model with 48 system-prompt additions
+# (configs/prompt_thicket/healthcare_prompt_bank.yaml, 3 levels x 16) plus the plain base prompt, each answering the SAME
+# 200 construction questions as the weight-thicket profile (construction_seed 1, test sample excluded), once each.
+# Same engine settings and model-card sampling as the weight-thicket profile, so the two pools are comparable.
+benchmark: healthcare
+sample: {n_items: 100, seed: 0}          # the test items: excluded from the construction split
+agents: {n: 1}
+engine: {model: Qwen/Qwen3.8-27B, effort: medium, max_tokens: 12288}
+thicket_profile:
+  n_construction: 200
+  construction_seed: 1
+  decoding: sampled
+  include_base: true
+  prompt_bank: configs/prompt_thicket/healthcare_prompt_bank.yaml

@@ -1,0 +1,13 @@
+# Prompt-thicket profiling of the SECOND (creative) prompt bank: 48 more candidates (L1-17 .. L3-32), same model, engine,
+# sampling and the SAME 200 construction questions as healthcare_qwen38_prompt_profile.yaml. The base prompt is not profiled
+# again (it is in the first profile). Pool the two profiles for selection (prompt_thicket.profile: [first, second]).
+benchmark: healthcare
+sample: {n_items: 100, seed: 0}          # the test items: excluded from the construction split
+agents: {n: 1}
+engine: {model: Qwen/Qwen3.8-27B, effort: medium, max_tokens: 12288}
+thicket_profile:
+  n_construction: 200
+  construction_seed: 1
+  decoding: sampled
+  include_base: false
+  prompt_bank: configs/prompt_thicket/healthcare_prompt_bank_creative.yaml
