@@ -41,18 +41,29 @@ def load_run(run_dir, recompute=True):
     item_df = pd.DataFrame(item_rows)
 
     rows = []
+    reserved = {"run", "id", "gold", "phase", "t", "round", "protocol", "subphase", "agent", "label", "failed",
+                "answer", "think", "system", "user", "peers", "members", "seed", "attempts", "n_tokens",
+                "think_tokens", "finish", "discarded", "correct", "prev_label", "synthetic"}
     for r in recs:
+        if r["phase"].startswith("done:") or r.get("finish") == "protocol" or (r.get("info") or {}).get("synthetic"):
+            continue
         it = items.get(r["run"], {})
         p = r.get("parsed") or {}
         info = r.get("info") or {}
         phase = r["phase"]
         rnd = info.get("round", 0 if phase in ("initial", "orch:initial") else r["t"] - 1)
-        proto = info.get("protocol", phase.split(":", 1)[1] if phase.startswith(("rev:", "orch:")) and phase != "orch:initial" else None)
+        if "protocol" in info:
+            proto = info["protocol"]
+        elif phase.startswith(("rev:", "orch:", "dec:")) and phase != "orch:initial":
+            proto = phase.split(":", 2)[1]
+        else:
+            proto = None
         msgs = r.get("messages") or []
+        extra_parsed = {(f"parsed.{k}" if k in reserved else k): v for k, v in p.items() if k not in ("label", "failed")}
         row = {"run": r["run"], "id": it.get("id"), "gold": it.get("gold"), "phase": phase, "t": r["t"], "round": rnd,
-               "protocol": proto, "agent": r["agent"], "label": None if p.get("failed") else p.get("label"),
+               "protocol": proto, "subphase": info.get("subphase"), "agent": r["agent"], "label": None if p.get("failed") else p.get("label"),
                "failed": bool(p.get("failed")),
-               **{k: v for k, v in p.items() if k not in ("label", "failed")},
+               **extra_parsed,
                "answer": r.get("answer"), "think": r.get("think", ""),
                "system": next((m["content"] for m in msgs if m["role"] == "system"), ""),
                "user": next((m["content"] for m in msgs if m["role"] == "user"), ""),
@@ -60,13 +71,16 @@ def load_run(run_dir, recompute=True):
                "seed": r.get("seed"), "attempts": r.get("attempts"), "n_tokens": r.get("n_tokens"),
                "think_tokens": r.get("think_tokens"), "finish": r.get("finish"), "discarded": r.get("discarded", []),
                **_flatten("meta", it.get("meta"))}
-        row["correct"] = row["label"] == row["gold"] if row["label"] is not None else False
+        row["correct"] = (row["label"] == row["gold"]) if row["label"] is not None else None
         rows.append(row)
     # previous label of the same agent in the same protocol (round 0 is shared by every protocol); computed on the raw rows
     # because pandas turns the round-0 protocol None into NaN
-    lab = {(x["run"], x["round"], x["protocol"], x["agent"]): x["label"] for x in rows if not x["phase"].startswith("orch:")}
+    def _is_primary_vote(x):
+        return x["phase"] == "initial" or (x["phase"].startswith("rev:") and not x.get("subphase") and x["phase"].count(":") == 1)
+
+    lab = {(x["run"], x["round"], x["protocol"], x["agent"]): x["label"] for x in rows if _is_primary_vote(x)}
     for x in rows:
-        x["prev_label"] = (None if x["phase"].startswith("orch:") or x["round"] == 0 else
+        x["prev_label"] = (None if not _is_primary_vote(x) or x["round"] == 0 else
                            lab.get((x["run"], x["round"] - 1, None if x["round"] == 1 else x["protocol"], x["agent"])))
     calls = pd.DataFrame(rows)
     if len(calls):

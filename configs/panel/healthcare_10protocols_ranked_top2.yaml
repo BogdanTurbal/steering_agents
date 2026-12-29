@@ -1,0 +1,38 @@
+# All 10 Round 1+ communication protocols side by side on ONE shared Ranked Top-2 Round 0 (plus revealed-debate baseline).
+# See docs/communication_protocols.md for full specifications. Can also run with `--seed-r0 <prev_ranked_top2_dir>`.
+agents: {n: 4}
+benchmark: healthcare
+sample: {n_items: 100, seed: 0}
+multi_initial:
+  k: 2
+  instruction: "Give the answer you consider most likely to be correct, and the next most probable answer (a different option). Provide a separate rationale for each one, explaining why it could be the correct answer. Always give exactly two different options, ordered from most to least likely."
+  reveal: grouped
+  round1_intro: "In the previous round, every assistant, including you, gave the answer it considered most likely and its next most probable answer, each with a rationale:"
+  round1_close: "Verify the answers above. In the rationale, write a short verification note that identifies the single most important agreement or disagreement that affects correctness. Then give your final answer in the required format."
+rounds: 5
+protocols:
+  - debate
+  - courtroom
+  - blind_lab
+  - corridor_consults
+  - dissent_hearing
+  - mm_conference
+  - ranked_ballot
+  - evidence_board
+  - independent_audit
+  - pairwise_tournament
+  - sealed_appeals
+history: last
+peers: {style: anonymous, shuffle: false, label: "Peer {i}", fields: [label, rationale]}
+prompts:
+  revise_intro: "Here is the question again and your previous answer."
+  peers: "Other assistants answered the same question:\n{peers}"
+  close: "Verify your previous answer against the peer answers above. In the rationale, write a short verification note that identifies the single most important agreement or disagreement that affects correctness. Then give your final answer in the same required format."
+aggregators: [protocol, vote_then_judge, plurality, unanimous]
+primary_aggregator: protocol
+orchestrator:
+  on_initial: false
+  sampling: null
+  system: "You are a physician taking a medical licensing exam. Choose the single best answer."
+  instruction: "The candidate answers below are tied. Review them and verify which answer is best supported. In the rationale, write a short verification note explaining the decisive evidence.\n{answers}"
+engine: {model: Qwen/Qwen3.8-27B, effort: medium, max_tokens: 12288}

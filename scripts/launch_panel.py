@@ -33,6 +33,10 @@ def main():
     ap.add_argument("--conda-env", default=None, help="conda env for the job (default: the cluster profile's, steering_agents)")
     ap.add_argument("--mem", default=None, help="host memory, e.g. 200G (default: the cluster profile's)")
     ap.add_argument("--thicket-profile", default=None, help="thicket configs: profile directory from launch_thicket_profile.py")
+    ap.add_argument("--seed-r0", default=None, help="prior run dir or records_shard*.jsonl[.gz] to reuse cached Round-0 answers")
+    ap.add_argument("--allow-partial-seed-r0", action="store_true", help="allow --seed-r0 when source lacks some Round-0 records")
+    ap.add_argument("--force-seed-r0", action="store_true", help="allow --seed-r0 despite missing or differing engine/agent/instruction config")
+    ap.add_argument("--expected-gen", type=int, default=None, help="expected generated tokens per call for --max-num-seqs auto")
     ap.add_argument("--after-any", action="store_true", help="start after the --after jobs END (any state), e.g. profiling shards that may hit their time box")
     ap.add_argument("--run-min", type=int, default=None, help="generation time box in minutes (default: hours*60 - 15)")
     ap.add_argument("--gpus", type=int, default=1, help="GPUs in the one job: the items are split into this many shards, one engine per GPU")
@@ -48,6 +52,10 @@ def main():
         a.rounds = old["args"].get("rounds")
         a.conda_env, a.mem = old["args"].get("conda_env"), old["args"].get("mem")
         a.thicket_profile = old["args"].get("thicket_profile")
+        a.seed_r0 = old["args"].get("seed_r0")
+        a.allow_partial_seed_r0 = old["args"].get("allow_partial_seed_r0", False)
+        a.force_seed_r0 = old["args"].get("force_seed_r0", False)
+        a.expected_gen = old["args"].get("expected_gen")
         a.gpus = old["args"].get("gpus", 1)
         name = old["args"]["name"]
     else:
@@ -65,7 +73,12 @@ def main():
     run_min = a.run_min or max(10, a.hours * 60 - 15)   # time box for generation; the report runs after it either way
     worker = (f"timeout -s TERM {run_min}m python scripts/run_panel.py --config {cfg_path} --out-dir {run}/panel "
         f"--max-model-len {v['max_model_len']} --max-num-seqs {a.max_num_seqs or v['max_num_seqs']}" + (f" --n-items {a.n_items}" if a.n_items else "")
-        + (f" --mtp {a.mtp} --mtp-fallback" if a.mtp else "") + (f" --wave {a.wave}" if a.wave else "") + (f" --rounds {a.rounds}" if a.rounds else "") + (f" --thicket-profile {os.path.abspath(a.thicket_profile)}" if a.thicket_profile else ""))
+        + (f" --mtp {a.mtp} --mtp-fallback" if a.mtp else "") + (f" --wave {a.wave}" if a.wave else "") + (f" --rounds {a.rounds}" if a.rounds else "")
+        + (f" --thicket-profile {os.path.abspath(a.thicket_profile)}" if a.thicket_profile else "")
+        + (f" --seed-r0 {os.path.abspath(a.seed_r0)}" if a.seed_r0 else "")
+        + (" --allow-partial-seed-r0" if a.allow_partial_seed_r0 else "")
+        + (" --force-seed-r0" if a.force_seed_r0 else "")
+        + (f" --expected-gen {a.expected_gen}" if a.expected_gen is not None else ""))
     if a.gpus > 1:   # one engine per GPU, each on a shard of the items; the report merges the shards
         LMP.CFG["slurm"]["gres"] = f"gpu:{a.gpus}"
         LMP.CFG["slurm"]["gpu_job"] = dict(LMP.CFG["slurm"]["gpu_job"], cpus=8 * a.gpus)

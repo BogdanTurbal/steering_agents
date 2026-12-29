@@ -17,7 +17,7 @@ def extract_json(text):
             obj, _ = dec.raw_decode(t[i:])
             if isinstance(obj, dict):
                 return obj
-        except json.JSONDecodeError:
+        except (json.JSONDecodeError, ValueError, RecursionError):
             pass
         i = t.find("{", i + 1)
     return None

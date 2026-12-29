@@ -114,28 +114,57 @@ def _includes(text):
 
 
 def load_experiment(path, overrides=None):
+    from .protocols import build as build_protocol, parse_protocol_specs
+
     cfg = _merge(DEFAULT_EXPERIMENT, yaml.safe_load(open(path)) if path else {})
     cfg = _merge(cfg, overrides or {})
-    assert cfg["benchmark"], "experiment config needs 'benchmark'"
+    if not cfg["benchmark"]:
+        raise ValueError("experiment config needs 'benchmark'")
     cfg["benchmark_spec"] = load_benchmark(cfg["benchmark"])
-    for p in cfg["protocols"]:
-        assert p in ("debate", "independent"), f"unknown protocol {p}"
-    assert cfg["history"] in ("last", "all")
-    assert cfg["peers"].get("style", "anonymous") in ("anonymous", "transcript"), "peers.style: anonymous or transcript"
-    known = {"majority", "plurality", "strict_majority", "unanimous", "any_positive", "mean", "orchestrator", "vote_then_judge"}
-    for a in cfg["aggregators"]:
-        assert (a if isinstance(a, str) else a["name"]) in known, f"unknown aggregator {a}"
-    if {"orchestrator", "vote_then_judge"} & {a if isinstance(a, str) else a["name"] for a in cfg["aggregators"]}:
+    proto_specs = parse_protocol_specs(cfg["protocols"])
+    cfg["protocol_specs"] = proto_specs
+    cfg["protocols"] = [s["id"] for s in proto_specs]
+    if cfg["history"] not in ("last", "all"):
+        raise ValueError(f"history must be 'last' or 'all', got {cfg['history']!r}")
+    if cfg["peers"].get("style", "anonymous") not in ("anonymous", "transcript"):
+        raise ValueError("peers.style: anonymous or transcript")
+    known = {"majority", "plurality", "strict_majority", "unanimous", "any_positive", "mean", "orchestrator",
+             "vote_then_judge", "protocol"}
+    agg_names = {a if isinstance(a, str) else a["name"] for a in cfg["aggregators"]}
+    for a in agg_names:
+        if a not in known:
+            raise ValueError(f"unknown aggregator {a!r}")
+    valid_policies = {"default", "always", "never", "on_tie"}
+    proto_objs = []
+    for s in proto_specs:
+        proto = build_protocol(s)
+        proto.validate(cfg)
+        s["rounds"] = proto.n_rounds(cfg)
+        s["has_native_decision"] = proto.has_native_decision
+        eff_policy = str(proto.params.get("orchestrator_policy", getattr(proto, "default_orchestrator_policy", "default")))
+        if eff_policy not in valid_policies:
+            raise ValueError(f"protocol {s['id']!r}: unknown orchestrator_policy {eff_policy!r} (allowed: {sorted(valid_policies)})")
+        s["orchestrator_policy"] = eff_policy
+        proto_objs.append(proto)
+    needs_orch_for_proto = "protocol" in agg_names and any(
+        (not p.has_native_decision) or getattr(p, "may_require_orchestrator", False)
+        for p in proto_objs
+    )
+    if ({"orchestrator", "vote_then_judge"} & agg_names) or needs_orch_for_proto:
         cfg["orchestrator"]["enabled"] = True
+    has_debate = any(s["type"] == "debate" for s in proto_specs)
     tpl = cfg["prompts"].get("revise_template")
     if tpl:
-        assert tpl.count("{own}") == 1, "prompts.revise_template needs exactly one {own}"
-        if "debate" in cfg["protocols"]:
-            assert tpl.count("{peers}") == 1, "prompts.revise_template needs exactly one {peers} for the debate protocol"
-        else:
-            assert "{peers}" not in tpl, "prompts.revise_template has {peers} but no debate protocol"
+        if tpl.count("{own}") != 1:
+            raise ValueError("prompts.revise_template needs exactly one {own}")
+        if has_debate:
+            if tpl.count("{peers}") != 1:
+                raise ValueError("prompts.revise_template needs exactly one {peers} for the debate protocol")
+        elif "{peers}" in tpl:
+            raise ValueError("prompts.revise_template has {peers} but no debate protocol")
     n = cfg["agents"]["n"]
-    assert len(cfg["agents"]["personas"]) in (0, n), f"agents.personas needs {n} entries (one per agent) or none"
+    if len(cfg["agents"]["personas"]) not in (0, n):
+        raise ValueError(f"agents.personas needs {n} entries (one per agent) or none")
     return cfg
 
 
@@ -252,7 +281,7 @@ def agent_systems(cfg):
 
 # ---------------------------------------------------------------- answers
 def _norm_label(x, labels):
-    if x is None:
+    if x is None or isinstance(x, (list, dict, tuple, set, bool)):
         return None
     s = str(x).strip()
     s = re.sub(r"^[\(\[\s\"']+|[\)\]\.\s\"':]+$", "", s)

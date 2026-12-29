@@ -38,10 +38,11 @@ def dynamics(cfg, by):
         if agg not in rs[0]["correct"]:
             agg = next(iter(rs[0]["correct"]))
         flips[("R" if rs[0]["correct"][agg] else "W") + "->" + ("R" if rs[R]["correct"][agg] else "W")] += 1
-        if 0 < rs[0]["n_correct"] <= 2 and rs[R]["n_correct"] == 0:
+        if 0 < rs[0]["n_correct"] <= 2 and rs[R].get("n_valid", 0) > 0 and rs[R]["n_correct"] == 0:
             crushed += 1
-        for t in range(R):
-            L, N = rs[t]["labels"], rs[t + 1]["labels"]
+        v_rounds = sorted(r for r, row in rs.items() if row.get("n_valid", 0) > 0)
+        for t0, t1 in zip(v_rounds, v_rounds[1:]):
+            L, N = rs[t0]["labels"], rs[t1]["labels"]
             n = len(L)
             for a, lab in L.items():
                 if lab is None:
