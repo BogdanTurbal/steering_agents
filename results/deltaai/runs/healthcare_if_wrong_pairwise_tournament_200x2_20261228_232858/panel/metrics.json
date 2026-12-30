@@ -1,0 +1,225 @@
+{
+ "items": 400,
+ "rounds": 3,
+ "rounds_planned": 3,
+ "rounds_per_protocol": {
+  "pairwise_tournament": 3
+ },
+ "rounds_planned_per_protocol": {
+  "pairwise_tournament": 3
+ },
+ "items_partial": 0,
+ "items_total": 400,
+ "agents": 4,
+ "protocols": [
+  "pairwise_tournament"
+ ],
+ "primary_aggregator": "protocol",
+ "labels": [
+  "A",
+  "B",
+  "C",
+  "D",
+  "E",
+  "F",
+  "G",
+  "H",
+  "I",
+  "J"
+ ],
+ "positive": null,
+ "gold_counts": {
+  "C": 32,
+  "J": 56,
+  "E": 44,
+  "I": 34,
+  "B": 40,
+  "A": 42,
+  "G": 46,
+  "H": 32,
+  "D": 44,
+  "F": 30
+ },
+ "per_round": {
+  "pairwise_tournament": [
+   {
+    "round": 0,
+    "aggregators": {
+     "protocol": {
+      "acc": 0.3625,
+      "coverage": 0.87,
+      "acc_covered": 0.4166666666666667,
+      "n": 400
+     },
+     "vote_then_judge": {
+      "acc": 0.3625,
+      "coverage": 0.87,
+      "acc_covered": 0.4166666666666667,
+      "n": 400
+     },
+     "plurality": {
+      "acc": 0.3625,
+      "coverage": 0.87,
+      "acc_covered": 0.4166666666666667,
+      "n": 400
+     },
+     "unanimous": {
+      "acc": 0.295,
+      "coverage": 0.57,
+      "acc_covered": 0.5175438596491229,
+      "n": 400
+     }
+    },
+    "single_agent_acc": 0.4,
+    "invalid_rate": 0,
+    "pairwise_agreement": 0.7258333333333333,
+    "unanimous": 228,
+    "unanimous_correct": 118,
+    "unanimous_wrong": 110
+   },
+   {
+    "round": 3,
+    "aggregators": {
+     "protocol": {
+      "acc": 0.4075,
+      "coverage": 1,
+      "acc_covered": 0.4075,
+      "n": 400
+     },
+     "vote_then_judge": {
+      "acc": 0.4075,
+      "coverage": 1,
+      "acc_covered": 0.4075,
+      "n": 400
+     },
+     "plurality": {
+      "acc": 0.39,
+      "coverage": 0.9075,
+      "acc_covered": 0.4297520661157025,
+      "n": 400
+     },
+     "unanimous": {
+      "acc": 0.315,
+      "coverage": 0.68,
+      "acc_covered": 0.4632352941176471,
+      "n": 400
+     }
+    },
+    "single_agent_acc": 0.401875,
+    "invalid_rate": 0,
+    "pairwise_agreement": 0.8245833333333333,
+    "unanimous": 272,
+    "unanimous_correct": 126,
+    "unanimous_wrong": 146
+   }
+  ]
+ },
+ "dynamics": {
+  "pairwise_tournament": {
+   "proposal_coverage": 0.5275,
+   "proposal_coverage_any_rank": 0.7075,
+   "headroom": {
+    "n": 66,
+    "wrong": 35,
+    "abstained": 31,
+    "recovered": 30
+   },
+   "headroom_any_rank": {
+    "n": 138,
+    "recovered": 40
+   },
+   "unanimous_wrong_r0_first": 110,
+   "unanimous_wrong_gold_in_lower_rank": {
+    "n": 54,
+    "recovered": 7
+   },
+   "repair": 40,
+   "repair_from_all_wrong": 10,
+   "damage": 22,
+   "peer_influence": {
+    "n": 338,
+    "switched": 139,
+    "n_majority_right": 84,
+    "switched_majority_right": 33,
+    "n_majority_wrong": 254,
+    "switched_majority_wrong": 106
+   },
+   "label_changes": 517
+  }
+ },
+ "cost": {
+  "initial": {
+   "calls": 1600,
+   "attempts": 1610,
+   "seeded": 1600,
+   "gen_tokens": 3502097,
+   "total_gen_tokens": 3502097,
+   "think_tokens": 3303290,
+   "total_think_tokens": 3303290,
+   "failed": 0,
+   "retried": 7
+  },
+  "rev:pairwise_tournament:m1": {
+   "calls": 2228,
+   "attempts": 2257,
+   "seeded": 0,
+   "gen_tokens": 2677876,
+   "total_gen_tokens": 2714265,
+   "think_tokens": 2552282,
+   "total_think_tokens": 2586884,
+   "failed": 0,
+   "retried": 26
+  },
+  "rev:pairwise_tournament:m2": {
+   "calls": 508,
+   "attempts": 510,
+   "seeded": 0,
+   "gen_tokens": 801664,
+   "total_gen_tokens": 804853,
+   "think_tokens": 772544,
+   "total_think_tokens": 775644,
+   "failed": 0,
+   "retried": 2
+  },
+  "rev:pairwise_tournament": {
+   "calls": 1600,
+   "attempts": 1605,
+   "seeded": 0,
+   "gen_tokens": 1380398,
+   "total_gen_tokens": 1384629,
+   "think_tokens": 1241615,
+   "total_think_tokens": 1245402,
+   "failed": 0,
+   "retried": 5
+  },
+  "orch:pairwise_tournament": {
+   "calls": 37,
+   "attempts": 38,
+   "seeded": 0,
+   "gen_tokens": 41786,
+   "total_gen_tokens": 44128,
+   "think_tokens": 38179,
+   "total_think_tokens": 40397,
+   "failed": 0,
+   "retried": 1
+  }
+ },
+ "synthetic_records": {
+  "done:pairwise_tournament": 800,
+  "done_orch:pairwise_tournament": 363,
+  "dec:pairwise_tournament": 400
+ },
+ "bootstrap": {
+  "aggregator": "protocol",
+  "unit": "item",
+  "n_units": 200,
+  "replicates": 1000,
+  "pairwise_tournament: round 3 - round 0": {
+   "diff": 0.044999999999999984,
+   "ci95": [
+    -0.0025000000000000022,
+    0.09249999999999997
+   ]
+  }
+ }
+}

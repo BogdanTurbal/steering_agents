@@ -1,0 +1,273 @@
+{
+ "items": 400,
+ "rounds": 5,
+ "rounds_planned": 5,
+ "items_partial": 0,
+ "agents": 4,
+ "protocols": [
+  "debate"
+ ],
+ "primary_aggregator": "vote_then_judge",
+ "labels": [
+  "A",
+  "B",
+  "C",
+  "D",
+  "E",
+  "F",
+  "G",
+  "H",
+  "I",
+  "J"
+ ],
+ "positive": null,
+ "gold_counts": {
+  "C": 32,
+  "J": 56,
+  "E": 44,
+  "I": 34,
+  "B": 40,
+  "A": 42,
+  "G": 46,
+  "H": 32,
+  "D": 44,
+  "F": 30
+ },
+ "per_round": {
+  "debate": [
+   {
+    "round": 0,
+    "aggregators": {
+     "plurality": {
+      "acc": 0.3475,
+      "coverage": 0.9,
+      "acc_covered": 0.3861111111111111,
+      "n": 400
+     },
+     "vote_then_judge": {
+      "acc": 0.3475,
+      "coverage": 0.9,
+      "acc_covered": 0.3861111111111111,
+      "n": 400
+     },
+     "unanimous": {
+      "acc": 0.2675,
+      "coverage": 0.555,
+      "acc_covered": 0.481981981981982,
+      "n": 400
+     }
+    },
+    "single_agent_acc": 0.380625,
+    "invalid_rate": 0,
+    "pairwise_agreement": 0.7216666666666667,
+    "unanimous": 222,
+    "unanimous_correct": 107,
+    "unanimous_wrong": 115
+   },
+   {
+    "round": 1,
+    "aggregators": {
+     "plurality": {
+      "acc": 0.4025,
+      "coverage": 0.93,
+      "acc_covered": 0.4327956989247312,
+      "n": 400
+     },
+     "vote_then_judge": {
+      "acc": 0.4025,
+      "coverage": 0.93,
+      "acc_covered": 0.4327956989247312,
+      "n": 400
+     },
+     "unanimous": {
+      "acc": 0.3325,
+      "coverage": 0.7125,
+      "acc_covered": 0.4666666666666667,
+      "n": 400
+     }
+    },
+    "single_agent_acc": 0.41625,
+    "invalid_rate": 0,
+    "pairwise_agreement": 0.8379166666666666,
+    "unanimous": 285,
+    "unanimous_correct": 133,
+    "unanimous_wrong": 152
+   },
+   {
+    "round": 2,
+    "aggregators": {
+     "plurality": {
+      "acc": 0.4125,
+      "coverage": 0.97,
+      "acc_covered": 0.4252577319587629,
+      "n": 400
+     },
+     "vote_then_judge": {
+      "acc": 0.4125,
+      "coverage": 0.97,
+      "acc_covered": 0.4252577319587629,
+      "n": 400
+     },
+     "unanimous": {
+      "acc": 0.3825,
+      "coverage": 0.885,
+      "acc_covered": 0.4322033898305085,
+      "n": 400
+     }
+    },
+    "single_agent_acc": 0.4175,
+    "invalid_rate": 0,
+    "pairwise_agreement": 0.9366666666666666,
+    "unanimous": 354,
+    "unanimous_correct": 153,
+    "unanimous_wrong": 201
+   },
+   {
+    "round": 3,
+    "aggregators": {
+     "plurality": {
+      "acc": 0.415,
+      "coverage": 0.9875,
+      "acc_covered": 0.42025316455696204,
+      "n": 400
+     },
+     "vote_then_judge": {
+      "acc": 0.415,
+      "coverage": 0.9875,
+      "acc_covered": 0.42025316455696204,
+      "n": 400
+     },
+     "unanimous": {
+      "acc": 0.4,
+      "coverage": 0.9425,
+      "acc_covered": 0.4244031830238727,
+      "n": 400
+     }
+    },
+    "single_agent_acc": 0.4175,
+    "invalid_rate": 0,
+    "pairwise_agreement": 0.9691666666666666,
+    "unanimous": 377,
+    "unanimous_correct": 160,
+    "unanimous_wrong": 217
+   },
+   {
+    "round": 4,
+    "aggregators": {
+     "plurality": {
+      "acc": 0.4175,
+      "coverage": 0.9975,
+      "acc_covered": 0.41854636591478694,
+      "n": 400
+     },
+     "vote_then_judge": {
+      "acc": 0.4175,
+      "coverage": 0.9975,
+      "acc_covered": 0.41854636591478694,
+      "n": 400
+     },
+     "unanimous": {
+      "acc": 0.41,
+      "coverage": 0.97,
+      "acc_covered": 0.422680412371134,
+      "n": 400
+     }
+    },
+    "single_agent_acc": 0.41812499999999997,
+    "invalid_rate": 0,
+    "pairwise_agreement": 0.9845833333333334,
+    "unanimous": 388,
+    "unanimous_correct": 164,
+    "unanimous_wrong": 224
+   },
+   {
+    "round": 5,
+    "aggregators": {
+     "plurality": {
+      "acc": 0.415,
+      "coverage": 0.995,
+      "acc_covered": 0.41708542713567837,
+      "n": 400
+     },
+     "vote_then_judge": {
+      "acc": 0.4175,
+      "coverage": 1,
+      "acc_covered": 0.4175,
+      "n": 400
+     },
+     "unanimous": {
+      "acc": 0.41,
+      "coverage": 0.9775,
+      "acc_covered": 0.4194373401534527,
+      "n": 400
+     }
+    },
+    "single_agent_acc": 0.416875,
+    "invalid_rate": 0,
+    "pairwise_agreement": 0.9879166666666667,
+    "unanimous": 391,
+    "unanimous_correct": 164,
+    "unanimous_wrong": 227
+   }
+  ]
+ },
+ "dynamics": {
+  "debate": {
+   "proposal_coverage": 0.525,
+   "headroom": {
+    "n": 71,
+    "wrong": 44,
+    "abstained": 27,
+    "recovered": 29
+   },
+   "repair": 37,
+   "repair_from_all_wrong": 8,
+   "damage": 9,
+   "peer_influence": {
+    "n": 653,
+    "switched": 421,
+    "n_majority_right": 180,
+    "switched_majority_right": 132,
+    "n_majority_wrong": 473,
+    "switched_majority_wrong": 289
+   },
+   "label_changes": 735
+  }
+ },
+ "cost": {
+  "initial": {
+   "calls": 1600,
+   "gen_tokens": 3529028,
+   "think_tokens": 3329817,
+   "failed": 0,
+   "retried": 4
+  },
+  "rev:debate": {
+   "calls": 8000,
+   "gen_tokens": 5819730,
+   "think_tokens": 5074150,
+   "failed": 0,
+   "retried": 5
+  },
+  "orch:debate": {
+   "calls": 400,
+   "gen_tokens": 266163,
+   "think_tokens": 228040,
+   "failed": 0,
+   "retried": 0
+  }
+ },
+ "bootstrap": {
+  "aggregator": "vote_then_judge",
+  "unit": "item",
+  "n_units": 200,
+  "replicates": 1000,
+  "debate: round 5 - round 0": {
+   "diff": 0.07,
+   "ci95": [
+    0.03249999999999997,
+    0.10999999999999999
+   ]
+  }
+ }
+}

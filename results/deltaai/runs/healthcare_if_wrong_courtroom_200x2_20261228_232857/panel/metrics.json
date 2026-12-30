@@ -1,0 +1,235 @@
+{
+ "items": 400,
+ "rounds": 4,
+ "rounds_planned": 4,
+ "rounds_per_protocol": {
+  "courtroom": 4
+ },
+ "rounds_planned_per_protocol": {
+  "courtroom": 4
+ },
+ "items_partial": 0,
+ "items_total": 400,
+ "agents": 4,
+ "protocols": [
+  "courtroom"
+ ],
+ "primary_aggregator": "protocol",
+ "labels": [
+  "A",
+  "B",
+  "C",
+  "D",
+  "E",
+  "F",
+  "G",
+  "H",
+  "I",
+  "J"
+ ],
+ "positive": null,
+ "gold_counts": {
+  "C": 32,
+  "J": 56,
+  "E": 44,
+  "I": 34,
+  "B": 40,
+  "A": 42,
+  "G": 46,
+  "H": 32,
+  "D": 44,
+  "F": 30
+ },
+ "per_round": {
+  "courtroom": [
+   {
+    "round": 0,
+    "aggregators": {
+     "protocol": {
+      "acc": 0.3625,
+      "coverage": 0.87,
+      "acc_covered": 0.4166666666666667,
+      "n": 400
+     },
+     "vote_then_judge": {
+      "acc": 0.3625,
+      "coverage": 0.87,
+      "acc_covered": 0.4166666666666667,
+      "n": 400
+     },
+     "plurality": {
+      "acc": 0.3625,
+      "coverage": 0.87,
+      "acc_covered": 0.4166666666666667,
+      "n": 400
+     },
+     "unanimous": {
+      "acc": 0.295,
+      "coverage": 0.57,
+      "acc_covered": 0.5175438596491229,
+      "n": 400
+     }
+    },
+    "single_agent_acc": 0.4,
+    "invalid_rate": 0,
+    "pairwise_agreement": 0.7258333333333333,
+    "unanimous": 228,
+    "unanimous_correct": 118,
+    "unanimous_wrong": 110
+   },
+   {
+    "round": 4,
+    "aggregators": {
+     "protocol": {
+      "acc": 0.4075,
+      "coverage": 1,
+      "acc_covered": 0.4075,
+      "n": 400
+     },
+     "vote_then_judge": {
+      "acc": 0.4075,
+      "coverage": 1,
+      "acc_covered": 0.4075,
+      "n": 400
+     },
+     "plurality": {
+      "acc": 0.39,
+      "coverage": 0.9125,
+      "acc_covered": 0.4273972602739726,
+      "n": 400
+     },
+     "unanimous": {
+      "acc": 0.3075,
+      "coverage": 0.6225,
+      "acc_covered": 0.4939759036144578,
+      "n": 400
+     }
+    },
+    "single_agent_acc": 0.40625,
+    "invalid_rate": 0,
+    "pairwise_agreement": 0.7841666666666667,
+    "unanimous": 249,
+    "unanimous_correct": 123,
+    "unanimous_wrong": 126
+   }
+  ]
+ },
+ "dynamics": {
+  "courtroom": {
+   "proposal_coverage": 0.5275,
+   "proposal_coverage_any_rank": 0.7075,
+   "headroom": {
+    "n": 66,
+    "wrong": 35,
+    "abstained": 31,
+    "recovered": 35
+   },
+   "headroom_any_rank": {
+    "n": 138,
+    "recovered": 42
+   },
+   "unanimous_wrong_r0_first": 110,
+   "unanimous_wrong_gold_in_lower_rank": {
+    "n": 54,
+    "recovered": 4
+   },
+   "repair": 42,
+   "repair_from_all_wrong": 7,
+   "damage": 24,
+   "peer_influence": {
+    "n": 338,
+    "switched": 150,
+    "n_majority_right": 84,
+    "switched_majority_right": 39,
+    "n_majority_wrong": 254,
+    "switched_majority_wrong": 111
+   },
+   "label_changes": 519
+  }
+ },
+ "cost": {
+  "initial": {
+   "calls": 1600,
+   "attempts": 1610,
+   "seeded": 1600,
+   "gen_tokens": 3502097,
+   "total_gen_tokens": 3502097,
+   "think_tokens": 3303290,
+   "total_think_tokens": 3303290,
+   "failed": 0,
+   "retried": 7
+  },
+  "rev:courtroom:opening": {
+   "calls": 1159,
+   "attempts": 1903,
+   "seeded": 0,
+   "gen_tokens": 1858445,
+   "total_gen_tokens": 2792225,
+   "think_tokens": 1628434,
+   "total_think_tokens": 2418356,
+   "failed": 134,
+   "retried": 491
+  },
+  "rev:courtroom:crossexam": {
+   "calls": 1600,
+   "attempts": 1602,
+   "seeded": 0,
+   "gen_tokens": 4004392,
+   "total_gen_tokens": 4020914,
+   "think_tokens": 3646439,
+   "total_think_tokens": 3662536,
+   "failed": 0,
+   "retried": 2
+  },
+  "rev:courtroom:closing": {
+   "calls": 1159,
+   "attempts": 1666,
+   "seeded": 0,
+   "gen_tokens": 2000759,
+   "total_gen_tokens": 2841351,
+   "think_tokens": 1785074,
+   "total_think_tokens": 2533600,
+   "failed": 72,
+   "retried": 358
+  },
+  "rev:courtroom": {
+   "calls": 1600,
+   "attempts": 1611,
+   "seeded": 0,
+   "gen_tokens": 2657326,
+   "total_gen_tokens": 2677757,
+   "think_tokens": 2501332,
+   "total_think_tokens": 2520653,
+   "failed": 0,
+   "retried": 11
+  },
+  "orch:courtroom": {
+   "calls": 35,
+   "attempts": 36,
+   "seeded": 0,
+   "gen_tokens": 51684,
+   "total_gen_tokens": 52764,
+   "think_tokens": 48302,
+   "total_think_tokens": 49282,
+   "failed": 0,
+   "retried": 1
+  }
+ },
+ "synthetic_records": {
+  "done:courtroom": 1200,
+  "done_orch:courtroom": 365
+ },
+ "bootstrap": {
+  "aggregator": "protocol",
+  "unit": "item",
+  "n_units": 200,
+  "replicates": 1000,
+  "courtroom: round 4 - round 0": {
+   "diff": 0.044999999999999984,
+   "ci95": [
+    -0.0025000000000000022,
+    0.09000000000000002
+   ]
+  }
+ }
+}

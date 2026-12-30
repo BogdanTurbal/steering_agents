@@ -1,0 +1,40 @@
+{
+ "kind": "panel",
+ "run": "/scratch/gpfs/KOROLOVA/bt4811/steering_agents_protocols/experiments/healthcare_vanilla_independent_audit_200x2_20261228_232859",
+ "cluster": "della_a100",
+ "jobs": {
+  "panel": [
+   "20974762"
+  ]
+ },
+ "args": {
+  "config": "/scratch/gpfs/KOROLOVA/bt4811/steering_agents_protocols/configs/panel/protocols_200x2/healthcare_vanilla_independent_audit_200x2.yaml",
+  "name": "healthcare_vanilla_independent_audit_200x2",
+  "hours": 4,
+  "n_items": null,
+  "cluster": "della_a100",
+  "after": null,
+  "resume": null,
+  "mtp": 0,
+  "wave": null,
+  "max_num_seqs": null,
+  "rounds": null,
+  "conda_env": null,
+  "mem": "160G",
+  "thicket_profile": null,
+  "seed_r0": "/scratch/gpfs/KOROLOVA/bt4811/steering_agents_thicket/experiments/healthcare_vanilla_debate_confirm200x2_20261228_053716/panel",
+  "allow_partial_seed_r0": false,
+  "force_seed_r0": false,
+  "expected_gen": null,
+  "after_any": false,
+  "run_min": 225,
+  "gpus": 2,
+  "dry_run": false
+ },
+ "launches": [
+  {
+   "time": "Mon Dec 28 23:28:59 2026",
+   "job": "20974762"
+  }
+ ]
+}
