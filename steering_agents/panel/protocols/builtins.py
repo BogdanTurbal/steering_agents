@@ -115,6 +115,27 @@ class _LegacyBase(Protocol):
 class DebateProtocol(_LegacyBase):
     """Standard peer-revision debate (supports anonymous peers, transcript, and multi_initial round-1 formats)."""
 
+    def _cand_line(self, x: dict, fields: list[str], mi: dict) -> str:
+        """One round-0 candidate in the pool: 'label. field=value "rationale"'; hide_label shows only the rationale."""
+        if mi.get("hide_label"):
+            return f'"{x["rationale"]}"'
+        f = mi.get("number_field")
+        return self._line(x, fields) if not f else f'{x["label"]}. ({f["show"].format(x[f["name"]])}) "{x["rationale"]}"'
+
+    def _pool(self, ctx: RoundCtx, agent: str, first: dict, fields: list[str], peers_cfg: dict, mi: dict):
+        """The round-0 candidates as `agent` sees them: ([(proposer, answer), ...] in the order shown, text block)."""
+        order = [(a, x) for a in ctx.agents for x in ((first.get(a) or {}).get("answers") or [])]
+        rng = random.Random(f"{ctx.run_id}|2|{agent}|multi")
+        if mi.get("distinct"):   # every proposed option once (rationale of a random proposer), so the counts are not visible
+            by = {}
+            for a, x in order:
+                by.setdefault(x["label"], []).append((a, x))
+            order = [rng.choice(by[l]) for l in sorted(by)]
+        if mi.get("shuffle", peers_cfg["shuffle"]):   # shuffle: hide which candidates came in pairs
+            rng.shuffle(order)
+        lab = mi.get("candidate", "Candidate {i}")
+        return order, "\n".join(f"  {lab.format(i=i + 1)}: {self._cand_line(x, fields, mi)}" for i, (_, x) in enumerate(order))
+
     def calls(self, ctx: RoundCtx, r: int, subphase: str) -> list[Call]:
         t = r + 1
         phase = f"rev:{self.id}"
@@ -148,14 +169,9 @@ class DebateProtocol(_LegacyBase):
             return out
 
         if mi and r == 1:
-            cands = [(a, x) for a in ctx.agents for x in ((hist[-1].get(a) or {}).get("answers") or [])]
             out = []
             for a in ctx.agents:
-                order = list(cands)
-                if mi.get("shuffle", peers_cfg["shuffle"]):
-                    random.Random(f"{ctx.run_id}|{t}|{a}|multi").shuffle(order)
-                lab = mi.get("candidate", "Candidate {i}")
-                block = "\n".join(f"  {lab.format(i=i + 1)}: {self._line(x, fields)}" for i, (_, x) in enumerate(order))
+                order, block = self._pool(ctx, a, hist[-1], fields, peers_cfg, mi)
                 out.append(Call(
                     ctx.run_id, t, phase, a,
                     sys_user(self._system_for(ctx, a), "\n\n".join(
@@ -202,6 +218,8 @@ class DebateProtocol(_LegacyBase):
                 parts = [ctx.task, body.strip(), ctx.fmt]
             else:
                 parts = [ctx.task, P["revise_intro"], own, P["peers"].format(peers=peer_text), P["close"], ctx.fmt]
+                if mi and mi.get("keep_pool"):   # rounds 2+: the round-0 candidates stay on the table
+                    parts.insert(1, mi["keep_pool"] + "\n" + self._pool(ctx, a, hist[0], fields, peers_cfg, mi)[1])
             cs.append(Call(ctx.run_id, t, phase, a, sys_user(self._system_for(ctx, a), "\n\n".join(parts)), info=info))
         return cs
 

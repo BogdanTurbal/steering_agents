@@ -19,7 +19,7 @@ env:
   exports: {}
 
 slurm:
-  account: ailab-c-korolova
+  account: korolova-gpu                       # A100 jobs; ailab-c-korolova is for H200 (ailab) jobs only: A100 use lowers its priority
   account_on_cpu_jobs: false                  # the cpu partition rejects the ailab account
   gpu_partition: ailab                        # "gpu" was rejected by sbatch
   cpu_partition: cpu

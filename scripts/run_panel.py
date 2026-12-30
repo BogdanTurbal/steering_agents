@@ -256,13 +256,13 @@ def main():
     json.dump(dict(cfg, config_path=os.path.abspath(a.config)), open(os.path.join(a.out_dir, "panel_config.json"), "w"), indent=1)
     if app.needs_think and not a.save_logs:
         raise SystemExit("a configured protocol shares agents' reasoning (needs_think), which requires save logs on: drop --no-save-logs")
-    runs = app.runs(cfg["sample"]["n_items"], 1, cfg["sample"]["seed"])
+    runs = app.runs(cfg["sample"]["n_items"], int(cfg["sample"].get("trials") or 1), cfg["sample"]["seed"])
     i, n = map(int, a.shard.split("/"))
     if a.seed_r0:
         _seed_round0(a.seed_r0, a.out_dir, (i, n), runs, app.agents, cfg,
                      needs_think=app.needs_think, save_logs=a.save_logs, allow_partial=a.allow_partial_seed_r0,
                      force_seed=a.force_seed_r0)
-    print(f"panel {cfg['benchmark_spec']['name']}: {len(runs)} items, {cfg['agents']['n']} agents, rounds 0+{cfg['rounds']}, "
+    print(f"panel {cfg['benchmark_spec']['name']}: {len(runs)} items x trials, {cfg['agents']['n']} agents, rounds 0+{cfg['rounds']}, "
           f"protocols {cfg['protocols']}, shard {i}/{n}", flush=True)
     if a.engine == "fake":
         from steering_agents.panel.fake import FakePanelEngine

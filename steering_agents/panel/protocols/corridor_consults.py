@@ -69,6 +69,20 @@ def _format_r0_rec(rec: dict | None, rank_names: tuple[str, ...] = _DEFAULT_RANK
     return "; ".join(parts)
 
 
+def _format_r0_view(ctx: RoundCtx, owner: str) -> str:
+    """`owner`'s Round-0 record as a consult shows it.
+
+    multi_initial.rank_names replaces the default rank labels. With multi_initial.shuffle the experiment hides which answer
+    came first, so the answers are shown in a random order (fixed per run and owner) under neutral names.
+    """
+    rec, mi = ctx.r0.get(owner), ctx.cfg.get("multi_initial") or {}
+    if mi.get("shuffle") and rec and len(rec.get("candidates") or []) > 1:
+        cs = list(rec["candidates"])
+        seeded_rng(ctx.run_id, "corridor_hidden_rank", owner).shuffle(cs)
+        return _format_r0_rec(dict(rec, candidates=cs), tuple(f"answer {i + 1}" for i in range(len(cs))))
+    return _format_r0_rec(rec, tuple(mi.get("rank_names") or _DEFAULT_RANK_NAMES))
+
+
 @register("corridor_consults")
 class CorridorConsultsProtocol(Protocol):
     """Private 1-on-1 corridor consults restarting fresh from Round 0, followed by a private final vote."""
@@ -131,6 +145,7 @@ class CorridorConsultsProtocol(Protocol):
         t = r + 1
         phase = f"rev:{self.id}" if not subphase else f"rev:{self.id}:{subphase}"
         n_consult = int(ctx.state.get("n_consult_rounds", len(ctx.agents) - 1))
+        pair_note = (ctx.cfg.get("multi_initial") or {}).get("pair_note")   # what an agent's several Round-0 answers mean
 
         if subphase:
             schedule = ctx.state.get("schedule") or []
@@ -143,20 +158,21 @@ class CorridorConsultsProtocol(Protocol):
                 partner = round_map.get(a)
                 if partner is None:
                     continue
-                own_rec = ctx.r0.get(a)
                 partner_rec = ctx.r0.get(partner)
                 # Skip consult when partner has no valid Round-0 answer (avoids fictional critiques)
                 if not partner_rec or partner_rec.get("failed"):
                     continue
                 # Critical design invariant: ALWAYS restart fresh from Round 0.
                 # No earlier consult notes, no other peers, no vote counts, no peer identity.
-                own_txt = _format_r0_rec(own_rec)
-                partner_txt = _format_r0_rec(partner_rec)
+                own_txt = _format_r0_view(ctx, a)
+                partner_txt = _format_r0_view(ctx, partner)
                 body = (
                     f"This is private 1-on-1 consult {r} of {n_consult} with a single colleague. "
                     "Both of you are sharing your original independent Round 0 assessments (no prior consults are shown). "
                     "Critically evaluate your colleague's reasoning against the case facts and record brief private notes."
                 )
+                if pair_note:
+                    body += " " + pair_note
                 user = "\n\n".join([
                     ctx.task,
                     body,
@@ -183,7 +199,7 @@ class CorridorConsultsProtocol(Protocol):
         notes_map = ctx.state.get("notes") or {}
         out = []
         for a in ctx.agents:
-            own_txt = _format_r0_rec(ctx.r0.get(a))
+            own_txt = _format_r0_view(ctx, a)
             notes = notes_map.get(a) or []
             if notes:
                 note_lines = []
@@ -206,6 +222,8 @@ class CorridorConsultsProtocol(Protocol):
                 "and your own private notes below, then cast your final independent vote. "
                 "Weigh the medical evidence directly rather than counting agreements."
             )
+            if pair_note:
+                intro += " " + pair_note
             user = "\n\n".join([
                 ctx.task,
                 intro,

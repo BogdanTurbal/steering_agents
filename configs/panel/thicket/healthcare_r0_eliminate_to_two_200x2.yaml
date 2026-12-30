@@ -1,0 +1,29 @@
+# Round-0 idea on Vanilla Debate. Eliminate to two: agents rule options out until two remain; no false premise and no ranking.
+# Same 200 questions x 2 as healthcare_vanilla_debate_confirm200x2.yaml; rounds 2-5, the judge and the sampling are unchanged.
+agents: {n: 4}
+benchmark: healthcare
+sample: {n_items: 200, seed: 0, trials: 2, ids_file: configs/panel/items/healthcare_confirm200.json}
+multi_initial:
+  k: 2
+  instruction: "Work by elimination. Rule out the options one at a time, starting with the least plausible, until exactly two remain that you find hardest to rule out. Give those two options in no particular order. In each rationale, state the finding that keeps this option in play."
+  round1_intro: "In the previous round, four assistants each ruled out options until only two remained. Here are all eight remaining candidates with their rationales, in no particular order within each pair:"
+  round1_close: "This question has exactly ONE correct answer. Weigh the candidates above. In the rationale, write a short verification note that identifies the decisive evidence. Then give your single final answer in the required format."
+  candidate: "Candidate {i}"
+rounds: 5                                # paper: K = 4 agents, T = 5 rounds; Table 1 reads round 3, other tables round 5
+protocols: [debate]
+history: last
+# the paper's "verify" debate prompt; peers named Peer 1..3 in fixed order (no shuffle, no letters)
+peers: {style: anonymous, shuffle: false, label: "Peer {i}", fields: [label, rationale]}
+prompts:
+  revise_intro: "Here is the question again and your previous answer."
+  peers: "Other assistants answered the same question:\n{peers}"
+  close: "Verify your previous answer against the peer answers above. In the rationale, write a short verification note that identifies the single most important agreement or disagreement that affects correctness. Then give your final answer in the same required format."
+aggregators: [plurality, vote_then_judge, unanimous]
+primary_aggregator: vote_then_judge
+# tie-break judge (paper: the UNPERTURBED base model, deterministic, sees the final candidates; used only on ties)
+orchestrator:
+  on_initial: false
+  sampling: null                         # model-card sampling (paper: greedy judge)
+  system: "You are a physician taking a medical licensing exam. Choose the single best answer."
+  instruction: "The candidate answers below are tied. Review them and verify which answer is best supported. In the rationale, write a short verification note explaining the decisive evidence.\n{answers}"
+engine: {model: Qwen/Qwen3.8-27B, effort: medium, max_tokens: 12288}

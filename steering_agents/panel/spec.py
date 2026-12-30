@@ -21,7 +21,10 @@ REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 
 DEFAULT_EXPERIMENT = {
     "benchmark": None,                    # name in configs/benchmarks/ or a path to a spec
-    "sample": {"n_items": 100, "seed": 0, "filter": {}, "stratify": None},   # filter: {"meta.split": "screen_pool"}; stratify: "gold"
+    "sample": {"n_items": 100, "seed": 0, "filter": {}, "stratify": None,
+               "trials": 1,         # independent repeats of the whole debate per item (other sampling seeds: the trial is in the call key)
+               "ids_file": None},   # a JSON file with {"ids": [...]}: draw only from these items
+    # filter: {"meta.split": "screen_pool"}; stratify: "gold"; first_trial: number of the first repeat (2: repeats #t2, #t3, ...)
     "agents": {"n": 5, "system": None, "personas": [], "announce_identity": False,   # identity: "You are Agent k ..."
                "sampling": None,    # per-request sampling override for the agents, e.g. {temperature: 0.7, top_p: 0.95}
                # neural-thicket agents (docs/thicket.md): agent a_k runs on the weights of society member k.
@@ -37,6 +40,11 @@ DEFAULT_EXPERIMENT = {
     # multi-answer round 0: {k: 2, instruction, round1_intro, round1_close, candidate: "Candidate {i}"}. Round 0 asks every agent
     # for k DIFFERENT answers (JSON {"answers": [{label, rationale}, ...]}); round 1 shows all N*k candidates (no own/peer
     # split) and asks for one final answer; later rounds are the normal protocol. Round-0 metrics use each agent's first answer.
+    # Options: k_min (fewer answers allowed); reveal: grouped (own / peer pairs, ranked); shuffle; distinct: true (each proposed
+    # option once, no counts); keep_pool: "<intro text>" (the candidates stay visible in rounds 2+); split: g (the options are
+    # split at random into g groups, agents take groups in turn, {group} in the instruction); instruction_by_agent: [one text
+    # per agent]; number_field: {name, hint, show} (a 0-100 number per answer); hide_label: true (round 1 shows rationales only);
+    # rationale_hint.
     "multi_initial": None,
     "rounds": 1,                          # revision rounds after round 0 (README protocol: 1)
     "protocols": ["debate", "independent"],   # run side by side on the SAME round-0 answers
@@ -185,6 +193,10 @@ def load_items(cfg):
     for k, v in (smp.get("filter") or {}).items():
         allowed = v if isinstance(v, list) else [v]
         rows = [r for r in rows if get_path(r, k) in allowed]
+    if smp.get("ids_file"):
+        ids = set(json.load(open(_resolve(smp["ids_file"], REPO)))["ids"])
+        rows = [r for r in rows if str(r["id"]) in ids]
+        assert len(rows) == len(ids), f"ids_file: {len(ids)} ids, {len(rows)} found in the data"
     rng = random.Random(smp.get("seed", 0))
     rng.shuffle(rows)
     n = smp.get("n_items") or len(rows)

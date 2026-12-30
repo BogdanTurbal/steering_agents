@@ -424,7 +424,7 @@ def compute(cfg, recs, items, n_boot=1000, seed=0):
     grp_field = spec.get("group")
     def grp(run):
         if not grp_field:
-            return items[run].get("id") or run
+            return items[run].get("id") or run   # repeats (trials) of one item are one unit, not independent items
         v = items[run].get("meta", {})
         for k in grp_field.split("."):
             v = v.get(k) if isinstance(v, dict) else None

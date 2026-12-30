@@ -42,7 +42,9 @@ class FakePanelEngine:
             count = max(1, m_cnt.group(1).count('"label":')) if m_cnt else max(1, user.count('"label":'))
             k = min(count, len(allowed))
             picks = rng.sample(allowed, k)
-            return json.dumps({"answers": [{"label": lab, "rationale": f"fake ranked rationale for {lab}"} for lab in picks]})
+            num = re.search(r'"(\w+)": <[^>]*0[^>]*100', m_cnt.group(1)) if m_cnt else None   # multi_initial number_field
+            return json.dumps({"answers": [{"label": lab, **({num.group(1): rng.randint(0, 100)} if num else {}),
+                                            "rationale": f"fake ranked rationale for {lab}"} for lab in picks]})
 
         # Courtroom subphases
         if '"rival_label":' in user:
