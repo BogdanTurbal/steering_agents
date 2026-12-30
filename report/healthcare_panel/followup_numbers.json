@@ -1,0 +1,2355 @@
+{
+ "repeats": {
+  "vanilla": [
+   0.425,
+   0.4,
+   0.445,
+   0.405
+  ],
+  "if_wrong": [
+   0.445,
+   0.45,
+   0.41,
+   0.425
+  ],
+  "first": {
+   "items": 200,
+   "debates": [
+    400,
+    400
+   ],
+   "a": 0.4475,
+   "b": 0.4125,
+   "diff": 0.035,
+   "ci95": [
+    0.005,
+    0.0675
+   ],
+   "p": 0.042495750424957505,
+   "items_better": 19,
+   "items_worse": 8
+  },
+  "new": {
+   "items": 200,
+   "debates": [
+    400,
+    400
+   ],
+   "a": 0.4175,
+   "b": 0.425,
+   "diff": -0.0075,
+   "ci95": [
+    -0.045,
+    0.03
+   ],
+   "p": 0.7946205379462054,
+   "items_better": 16,
+   "items_worse": 19
+  },
+  "all": {
+   "items": 200,
+   "debates": [
+    800,
+    800
+   ],
+   "a": 0.4325,
+   "b": 0.41875,
+   "diff": 0.01375,
+   "ci95": [
+    -0.0125,
+    0.04
+   ],
+   "p": 0.36166383361663834,
+   "items_better": 22,
+   "items_worse": 18
+  },
+  "rounds_vanilla": [
+   0.37124999999999997,
+   0.405,
+   0.41375,
+   0.41625,
+   0.415,
+   0.41874999999999996
+  ],
+  "rounds_if_wrong": [
+   0.355,
+   0.40625,
+   0.42125,
+   0.4275,
+   0.43374999999999997,
+   0.4325
+  ],
+  "ceil": {
+   "v": 0.5425,
+   "v2": 0.5275,
+   "w": 0.7075,
+   "w2": 0.695
+  }
+ },
+ "vanilla": {
+  "dir": "healthcare_vanilla_debate_confirm200x2_20261228_053716",
+  "r0": 0.37,
+  "r3": 0.4075,
+  "final": 0.4125,
+  "trials": [
+   0.425,
+   0.4
+  ],
+  "ceiling": 0.5425,
+  "fixed": 22,
+  "broken": 5,
+  "vs": {
+   "items": 200,
+   "debates": [
+    400,
+    400
+   ],
+   "a": 0.4125,
+   "b": 0.4125,
+   "diff": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "p": 1.0,
+   "items_better": 0,
+   "items_worse": 0
+  },
+  "vs4": {
+   "items": 200,
+   "debates": [
+    400,
+    800
+   ],
+   "a": 0.4125,
+   "b": 0.41875,
+   "diff": -0.00625,
+   "ci95": [
+    -0.02,
+    0.0075
+   ],
+   "p": 0.4874512548745126,
+   "items_better": 11,
+   "items_worse": 16
+  },
+  "tokens": 12702.0075,
+  "calls": 21.0,
+  "failed": {}
+ },
+ "if_wrong_debate": {
+  "dir": "healthcare_r0_if_wrong_200x2_20261228_184602",
+  "r0": 0.3625,
+  "r3": 0.44,
+  "final": 0.4475,
+  "trials": [
+   0.445,
+   0.45
+  ],
+  "ceiling": 0.7075,
+  "fixed": 40,
+  "broken": 6,
+  "vs": {
+   "items": 200,
+   "debates": [
+    400,
+    400
+   ],
+   "a": 0.4475,
+   "b": 0.4475,
+   "diff": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "p": 1.0,
+   "items_better": 0,
+   "items_worse": 0
+  },
+  "vs4": {
+   "items": 200,
+   "debates": [
+    400,
+    800
+   ],
+   "a": 0.4475,
+   "b": 0.4325,
+   "diff": 0.015,
+   "ci95": [
+    -0.00125,
+    0.03125
+   ],
+   "p": 0.10128987101289871,
+   "items_better": 20,
+   "items_worse": 9
+  },
+  "tokens": 15290.85,
+  "calls": 21.0,
+  "failed": {}
+ },
+ "round0": {
+  "If I'm wrong": {
+   "dir": "healthcare_r0_if_wrong_200x2_20261228_184602",
+   "r0": 0.3625,
+   "r3": 0.44,
+   "final": 0.4475,
+   "trials": [
+    0.445,
+    0.45
+   ],
+   "ceiling": 0.7075,
+   "fixed": 40,
+   "broken": 6,
+   "vs": {
+    "items": 200,
+    "debates": [
+     400,
+     400
+    ],
+    "a": 0.4475,
+    "b": 0.4125,
+    "diff": 0.035,
+    "ci95": [
+     0.005,
+     0.0675
+    ],
+    "p": 0.042495750424957505,
+    "items_better": 19,
+    "items_worse": 8
+   },
+   "vs4": {
+    "items": 200,
+    "debates": [
+     400,
+     800
+    ],
+    "a": 0.4475,
+    "b": 0.41875,
+    "diff": 0.02875,
+    "ci95": [
+     0.0025,
+     0.0575
+    ],
+    "p": 0.05169483051694831,
+    "items_better": 24,
+    "items_worse": 15
+   },
+   "tokens": 15290.85,
+   "calls": 21.0,
+   "failed": {}
+  },
+  "Two correct, each option once": {
+   "dir": "healthcare_r0_two_correct_distinct_200x2_20261228_184602",
+   "r0": 0.3525,
+   "r3": 0.425,
+   "final": 0.43,
+   "trials": [
+    0.41,
+    0.45
+   ],
+   "ceiling": 0.6875,
+   "fixed": 57,
+   "broken": 26,
+   "vs": {
+    "items": 200,
+    "debates": [
+     400,
+     400
+    ],
+    "a": 0.43,
+    "b": 0.4125,
+    "diff": 0.0175,
+    "ci95": [
+     -0.02,
+     0.055
+    ],
+    "p": 0.44895510448955106,
+    "items_better": 20,
+    "items_worse": 14
+   },
+   "vs4": {
+    "items": 200,
+    "debates": [
+     400,
+     800
+    ],
+    "a": 0.43,
+    "b": 0.41875,
+    "diff": 0.01125,
+    "ci95": [
+     -0.025,
+     0.0475
+    ],
+    "p": 0.5858414158584142,
+    "items_better": 27,
+    "items_worse": 22
+   },
+   "tokens": 16522.4775,
+   "calls": 21.0,
+   "failed": {}
+  },
+  "Trap warning for half": {
+   "dir": "healthcare_r0_trap_half_200x2_20261228_184602",
+   "r0": 0.3775,
+   "r3": 0.43,
+   "final": 0.43,
+   "trials": [
+    0.42,
+    0.44
+   ],
+   "ceiling": 0.5625,
+   "fixed": 34,
+   "broken": 13,
+   "vs": {
+    "items": 200,
+    "debates": [
+     400,
+     400
+    ],
+    "a": 0.43,
+    "b": 0.4125,
+    "diff": 0.0175,
+    "ci95": [
+     -0.0125,
+     0.0475
+    ],
+    "p": 0.32286771322867713,
+    "items_better": 17,
+    "items_worse": 11
+   },
+   "vs4": {
+    "items": 200,
+    "debates": [
+     400,
+     800
+    ],
+    "a": 0.43,
+    "b": 0.41875,
+    "diff": 0.01125,
+    "ci95": [
+     -0.0175,
+     0.04
+    ],
+    "p": 0.5036496350364964,
+    "items_better": 23,
+    "items_worse": 16
+   },
+   "tokens": 14355.6125,
+   "calls": 21.0,
+   "failed": {}
+  },
+  "Two correct, then a duel": {
+   "dir": "healthcare_r0_two_correct_duel_200x2_20261228_184602",
+   "r0": 0.345,
+   "r3": 0.4175,
+   "final": 0.4275,
+   "trials": [
+    0.445,
+    0.41
+   ],
+   "ceiling": 0.6775,
+   "fixed": 53,
+   "broken": 20,
+   "vs": {
+    "items": 200,
+    "debates": [
+     400,
+     400
+    ],
+    "a": 0.4275,
+    "b": 0.4125,
+    "diff": 0.015,
+    "ci95": [
+     -0.015,
+     0.0475
+    ],
+    "p": 0.42985701429857015,
+    "items_better": 15,
+    "items_worse": 13
+   },
+   "vs4": {
+    "items": 200,
+    "debates": [
+     400,
+     800
+    ],
+    "a": 0.4275,
+    "b": 0.41875,
+    "diff": 0.00875,
+    "ci95": [
+     -0.02,
+     0.0375
+    ],
+    "p": 0.6166383361663834,
+    "items_better": 19,
+    "items_worse": 19
+   },
+   "tokens": 16788.8025,
+   "calls": 21.0,
+   "failed": {}
+  },
+  "Two answers with probabilities": {
+   "dir": "healthcare_r0_two_probabilities_200x2_20261228_184603",
+   "r0": 0.37,
+   "r3": 0.42,
+   "final": 0.425,
+   "trials": [
+    0.42,
+    0.43
+   ],
+   "ceiling": 0.7225,
+   "fixed": 28,
+   "broken": 6,
+   "vs": {
+    "items": 200,
+    "debates": [
+     400,
+     400
+    ],
+    "a": 0.425,
+    "b": 0.4125,
+    "diff": 0.0125,
+    "ci95": [
+     -0.015,
+     0.04
+    ],
+    "p": 0.48785121487851213,
+    "items_better": 16,
+    "items_worse": 11
+   },
+   "vs4": {
+    "items": 200,
+    "debates": [
+     400,
+     800
+    ],
+    "a": 0.425,
+    "b": 0.41875,
+    "diff": 0.00625,
+    "ci95": [
+     -0.01875,
+     0.0325
+    ],
+    "p": 0.7091290870912909,
+    "items_better": 19,
+    "items_worse": 17
+   },
+   "tokens": 13908.1025,
+   "calls": 21.0,
+   "failed": {}
+  },
+  "Two correct, for and against": {
+   "dir": "healthcare_r0_two_correct_pro_con_200x2_20261228_184602",
+   "r0": 0.3325,
+   "r3": 0.4075,
+   "final": 0.42,
+   "trials": [
+    0.425,
+    0.415
+   ],
+   "ceiling": 0.705,
+   "fixed": 51,
+   "broken": 16,
+   "vs": {
+    "items": 200,
+    "debates": [
+     400,
+     400
+    ],
+    "a": 0.42,
+    "b": 0.4125,
+    "diff": 0.0075,
+    "ci95": [
+     -0.025,
+     0.0375
+    ],
+    "p": 0.7561243875612439,
+    "items_better": 16,
+    "items_worse": 13
+   },
+   "vs4": {
+    "items": 200,
+    "debates": [
+     400,
+     800
+    ],
+    "a": 0.42,
+    "b": 0.41875,
+    "diff": 0.00125,
+    "ci95": [
+     -0.02625,
+     0.02875
+    ],
+    "p": 1.0,
+    "items_better": 20,
+    "items_worse": 16
+   },
+   "tokens": 14728.8125,
+   "calls": 21.0,
+   "failed": {}
+  },
+  "Evidence only": {
+   "dir": "healthcare_r0_evidence_only_200x2_20261228_184603",
+   "r0": 0.39,
+   "r3": 0.405,
+   "final": 0.42,
+   "trials": [
+    0.41,
+    0.43
+   ],
+   "ceiling": 0.515,
+   "fixed": 18,
+   "broken": 6,
+   "vs": {
+    "items": 200,
+    "debates": [
+     400,
+     400
+    ],
+    "a": 0.42,
+    "b": 0.4125,
+    "diff": 0.0075,
+    "ci95": [
+     -0.0225,
+     0.04
+    ],
+    "p": 0.7476252374762524,
+    "items_better": 16,
+    "items_worse": 14
+   },
+   "vs4": {
+    "items": 200,
+    "debates": [
+     400,
+     800
+    ],
+    "a": 0.42,
+    "b": 0.41875,
+    "diff": 0.00125,
+    "ci95": [
+     -0.02375,
+     0.0275
+    ],
+    "p": 1.0,
+    "items_better": 18,
+    "items_worse": 18
+   },
+   "tokens": 13385.7475,
+   "calls": 21.0,
+   "failed": {}
+  },
+  "Options split in halves": {
+   "dir": "healthcare_r0_split_halves_200x2_20261228_184603",
+   "r0": 0.115,
+   "r3": 0.415,
+   "final": 0.415,
+   "trials": [
+    0.425,
+    0.405
+   ],
+   "ceiling": 0.59,
+   "fixed": 127,
+   "broken": 7,
+   "vs": {
+    "items": 200,
+    "debates": [
+     400,
+     400
+    ],
+    "a": 0.415,
+    "b": 0.4125,
+    "diff": 0.0025,
+    "ci95": [
+     -0.0275,
+     0.035
+    ],
+    "p": 1.0,
+    "items_better": 16,
+    "items_worse": 16
+   },
+   "vs4": {
+    "items": 200,
+    "debates": [
+     400,
+     800
+    ],
+    "a": 0.415,
+    "b": 0.41875,
+    "diff": -0.00375,
+    "ci95": [
+     -0.035,
+     0.0275
+    ],
+    "p": 0.8723127687231277,
+    "items_better": 19,
+    "items_worse": 25
+   },
+   "tokens": 15085.54,
+   "calls": 21.0,
+   "failed": {}
+  },
+  "Three correct, explained": {
+   "dir": "healthcare_r0_three_correct_200x2_20261228_184602",
+   "r0": 0.3025,
+   "r3": 0.4,
+   "final": 0.4075,
+   "trials": [
+    0.425,
+    0.39
+   ],
+   "ceiling": 0.77,
+   "fixed": 69,
+   "broken": 27,
+   "vs": {
+    "items": 200,
+    "debates": [
+     400,
+     400
+    ],
+    "a": 0.4075,
+    "b": 0.4125,
+    "diff": -0.005,
+    "ci95": [
+     -0.0425,
+     0.03
+    ],
+    "p": 0.8983101689831017,
+    "items_better": 17,
+    "items_worse": 18
+   },
+   "vs4": {
+    "items": 200,
+    "debates": [
+     400,
+     800
+    ],
+    "a": 0.4075,
+    "b": 0.41875,
+    "diff": -0.01125,
+    "ci95": [
+     -0.045,
+     0.0225
+    ],
+    "p": 0.5694430556944305,
+    "items_better": 19,
+    "items_worse": 27
+   },
+   "tokens": 15636.0375,
+   "calls": 21.0,
+   "failed": {}
+  },
+  "Two correct, candidates kept": {
+   "dir": "healthcare_r0_two_correct_keep_pool_200x2_20261228_184602",
+   "r0": 0.3525,
+   "r3": 0.395,
+   "final": 0.4025,
+   "trials": [
+    0.415,
+    0.39
+   ],
+   "ceiling": 0.68,
+   "fixed": 48,
+   "broken": 28,
+   "vs": {
+    "items": 200,
+    "debates": [
+     400,
+     400
+    ],
+    "a": 0.4025,
+    "b": 0.4125,
+    "diff": -0.01,
+    "ci95": [
+     -0.04,
+     0.0175
+    ],
+    "p": 0.616938306169383,
+    "items_better": 11,
+    "items_worse": 13
+   },
+   "vs4": {
+    "items": 200,
+    "debates": [
+     400,
+     800
+    ],
+    "a": 0.4025,
+    "b": 0.41875,
+    "diff": -0.01625,
+    "ci95": [
+     -0.045,
+     0.01125
+    ],
+    "p": 0.2886711328867113,
+    "items_better": 17,
+    "items_worse": 21
+   },
+   "tokens": 16328.8,
+   "calls": 21.0,
+   "failed": {}
+  },
+  "Eliminate to two": {
+   "dir": "healthcare_r0_eliminate_to_two_200x2_20261228_184602",
+   "r0": 0.3625,
+   "r3": 0.3875,
+   "final": 0.4,
+   "trials": [
+    0.415,
+    0.385
+   ],
+   "ceiling": 0.7175,
+   "fixed": 39,
+   "broken": 24,
+   "vs": {
+    "items": 200,
+    "debates": [
+     400,
+     400
+    ],
+    "a": 0.4,
+    "b": 0.4125,
+    "diff": -0.0125,
+    "ci95": [
+     -0.045,
+     0.02
+    ],
+    "p": 0.5489451054894511,
+    "items_better": 13,
+    "items_worse": 17
+   },
+   "vs4": {
+    "items": 200,
+    "debates": [
+     400,
+     800
+    ],
+    "a": 0.4,
+    "b": 0.41875,
+    "diff": -0.01875,
+    "ci95": [
+     -0.0475,
+     0.00875
+    ],
+    "p": 0.24347565243475652,
+    "items_better": 16,
+    "items_worse": 25
+   },
+   "tokens": 15074.005,
+   "calls": 21.0,
+   "failed": {}
+  },
+  "Options split in quarters": {
+   "dir": "healthcare_r0_split_quarters_200x2_20261228_184602",
+   "r0": 0,
+   "r3": 0.3925,
+   "final": 0.4,
+   "trials": [
+    0.4,
+    0.4
+   ],
+   "ceiling": 0.6975,
+   "fixed": 160,
+   "broken": 0,
+   "vs": {
+    "items": 200,
+    "debates": [
+     400,
+     400
+    ],
+    "a": 0.4,
+    "b": 0.4125,
+    "diff": -0.0125,
+    "ci95": [
+     -0.0475,
+     0.0225
+    ],
+    "p": 0.585041495850415,
+    "items_better": 17,
+    "items_worse": 21
+   },
+   "vs4": {
+    "items": 200,
+    "debates": [
+     400,
+     800
+    ],
+    "a": 0.4,
+    "b": 0.41875,
+    "diff": -0.01875,
+    "ci95": [
+     -0.05375,
+     0.015
+    ],
+    "p": 0.33566643335666435,
+    "items_better": 19,
+    "items_worse": 25
+   },
+   "tokens": 15278.9375,
+   "calls": 21.0,
+   "failed": {}
+  }
+ },
+ "confirm": {
+  "Two correct, explained": {
+   "dir": "healthcare_two_answer_vanilla_debate_confirm200x2_20261228_145529",
+   "r0": 0.3475,
+   "r3": 0.425,
+   "final": 0.4375,
+   "trials": [
+    0.43,
+    0.445
+   ],
+   "ceiling": 0.69,
+   "fixed": 57,
+   "broken": 21,
+   "vs": {
+    "items": 200,
+    "debates": [
+     400,
+     400
+    ],
+    "a": 0.4375,
+    "b": 0.4125,
+    "diff": 0.025,
+    "ci95": [
+     -0.01,
+     0.06
+    ],
+    "p": 0.20577942205779423,
+    "items_better": 21,
+    "items_worse": 14
+   },
+   "vs4": {
+    "items": 200,
+    "debates": [
+     400,
+     800
+    ],
+    "a": 0.4375,
+    "b": 0.41875,
+    "diff": 0.01875,
+    "ci95": [
+     -0.01375,
+     0.05125
+    ],
+    "p": 0.28817118288171184,
+    "items_better": 25,
+    "items_worse": 19
+   },
+   "tokens": 15211.615,
+   "calls": 21.0,
+   "failed": {}
+  },
+  "Ranked top-2, revealed": {
+   "dir": "healthcare_ranked_two_revealed_vanilla_debate_confirm200x2_20261228_053716",
+   "r0": 0.355,
+   "r3": 0.4225,
+   "final": 0.425,
+   "trials": [
+    0.445,
+    0.405
+   ],
+   "ceiling": 0.715,
+   "fixed": 32,
+   "broken": 4,
+   "vs": {
+    "items": 200,
+    "debates": [
+     400,
+     400
+    ],
+    "a": 0.425,
+    "b": 0.4125,
+    "diff": 0.0125,
+    "ci95": [
+     -0.0175,
+     0.0425
+    ],
+    "p": 0.5261473852614739,
+    "items_better": 15,
+    "items_worse": 12
+   },
+   "vs4": {
+    "items": 200,
+    "debates": [
+     400,
+     800
+    ],
+    "a": 0.425,
+    "b": 0.41875,
+    "diff": 0.00625,
+    "ci95": [
+     -0.0175,
+     0.03125
+    ],
+    "p": 0.6999300069993001,
+    "items_better": 19,
+    "items_worse": 20
+   },
+   "tokens": 13878.0125,
+   "calls": 21.0,
+   "failed": {}
+  },
+  "One or two, hidden": {
+   "dir": "healthcare_one_or_two_hidden_vanilla_debate_confirm200x2_20261228_145528",
+   "r0": 0.3325,
+   "r3": 0.42,
+   "final": 0.42,
+   "trials": [
+    0.435,
+    0.405
+   ],
+   "ceiling": 0.5875,
+   "fixed": 39,
+   "broken": 4,
+   "vs": {
+    "items": 200,
+    "debates": [
+     400,
+     400
+    ],
+    "a": 0.42,
+    "b": 0.4125,
+    "diff": 0.0075,
+    "ci95": [
+     -0.0175,
+     0.0325
+    ],
+    "p": 0.6978302169783022,
+    "items_better": 13,
+    "items_worse": 11
+   },
+   "vs4": {
+    "items": 200,
+    "debates": [
+     400,
+     800
+    ],
+    "a": 0.42,
+    "b": 0.41875,
+    "diff": 0.00125,
+    "ci95": [
+     -0.02625,
+     0.0275
+    ],
+    "p": 1.0,
+    "items_better": 18,
+    "items_worse": 17
+   },
+   "tokens": 14052.2175,
+   "calls": 21.0,
+   "failed": {}
+  },
+  "Prompt AC-Greedy, 48 prompts": {
+   "dir": "healthcare_prompt_ac_greedy_debate_confirm200x2_20261228_145529",
+   "r0": 0.38,
+   "r3": 0.4125,
+   "final": 0.42,
+   "trials": [
+    0.42,
+    0.42
+   ],
+   "ceiling": 0.52,
+   "fixed": 23,
+   "broken": 7,
+   "vs": {
+    "items": 200,
+    "debates": [
+     400,
+     400
+    ],
+    "a": 0.42,
+    "b": 0.4125,
+    "diff": 0.0075,
+    "ci95": [
+     -0.025,
+     0.04
+    ],
+    "p": 0.7619238076192381,
+    "items_better": 16,
+    "items_worse": 11
+   },
+   "vs4": {
+    "items": 200,
+    "debates": [
+     400,
+     800
+    ],
+    "a": 0.42,
+    "b": 0.41875,
+    "diff": 0.00125,
+    "ci95": [
+     -0.02875,
+     0.03125
+    ],
+    "p": 1.0,
+    "items_better": 21,
+    "items_worse": 21
+   },
+   "tokens": 15708.7175,
+   "calls": 21.0,
+   "failed": {}
+  },
+  "Ranked top-2, hidden": {
+   "dir": "healthcare_ranked_two_hidden_vanilla_debate_confirm200x2_20261228_145528",
+   "r0": 0.365,
+   "r3": 0.42,
+   "final": 0.4175,
+   "trials": [
+    0.42,
+    0.415
+   ],
+   "ceiling": 0.7025,
+   "fixed": 31,
+   "broken": 10,
+   "vs": {
+    "items": 200,
+    "debates": [
+     400,
+     400
+    ],
+    "a": 0.4175,
+    "b": 0.4125,
+    "diff": 0.005,
+    "ci95": [
+     -0.02,
+     0.03
+    ],
+    "p": 0.8409159084091591,
+    "items_better": 11,
+    "items_worse": 10
+   },
+   "vs4": {
+    "items": 200,
+    "debates": [
+     400,
+     800
+    ],
+    "a": 0.4175,
+    "b": 0.41875,
+    "diff": -0.00125,
+    "ci95": [
+     -0.02375,
+     0.0225
+    ],
+    "p": 1.0,
+    "items_better": 17,
+    "items_worse": 17
+   },
+   "tokens": 14763.935,
+   "calls": 21.0,
+   "failed": {}
+  },
+  "AC-Greedy thicket": {
+   "dir": "healthcare_ac_greedy_debate_confirm200x2_20261228_145527",
+   "r0": 0.35,
+   "r3": 0.3925,
+   "final": 0.4,
+   "trials": [
+    0.395,
+    0.405
+   ],
+   "ceiling": 0.5325,
+   "fixed": 29,
+   "broken": 9,
+   "vs": {
+    "items": 200,
+    "debates": [
+     400,
+     400
+    ],
+    "a": 0.4,
+    "b": 0.4125,
+    "diff": -0.0125,
+    "ci95": [
+     -0.0475,
+     0.0225
+    ],
+    "p": 0.5985401459854015,
+    "items_better": 15,
+    "items_worse": 19
+   },
+   "vs4": {
+    "items": 200,
+    "debates": [
+     400,
+     800
+    ],
+    "a": 0.4,
+    "b": 0.41875,
+    "diff": -0.01875,
+    "ci95": [
+     -0.0525,
+     0.01375
+    ],
+    "p": 0.3113688631136886,
+    "items_better": 17,
+    "items_worse": 24
+   },
+   "tokens": 15708.94,
+   "calls": 21.0,
+   "failed": {}
+  },
+  "SC@20 (no debate)": {
+   "dir": "healthcare_sc20_vote_confirm200x2_20261228_145528",
+   "r0": 0.39,
+   "r3": null,
+   "final": 0.39,
+   "trials": [
+    0.4,
+    0.38
+   ],
+   "ceiling": 0.6375,
+   "fixed": 0,
+   "broken": 0,
+   "vs": {
+    "items": 200,
+    "debates": [
+     400,
+     400
+    ],
+    "a": 0.39,
+    "b": 0.4125,
+    "diff": -0.0225,
+    "ci95": [
+     -0.055,
+     0.01
+    ],
+    "p": 0.23007699230076992,
+    "items_better": 10,
+    "items_worse": 17
+   },
+   "vs4": {
+    "items": 200,
+    "debates": [
+     400,
+     800
+    ],
+    "a": 0.39,
+    "b": 0.41875,
+    "diff": -0.02875,
+    "ci95": [
+     -0.05625,
+     -0.0025
+    ],
+    "p": 0.043995600439956005,
+    "items_better": 10,
+    "items_worse": 24
+   },
+   "tokens": 0.0,
+   "calls": 0.0,
+   "failed": {}
+  }
+ },
+ "protocols": {
+  "vanilla": {
+   "Blind lab": {
+    "dir": "healthcare_vanilla_blind_lab_200x2_20261228_232858",
+    "r0": 0.37,
+    "r3": null,
+    "final": 0.435,
+    "trials": [
+     0.43,
+     0.44
+    ],
+    "ceiling": 0.5425,
+    "fixed": 38,
+    "broken": 12,
+    "vs": {
+     "items": 200,
+     "debates": [
+      400,
+      400
+     ],
+     "a": 0.435,
+     "b": 0.4125,
+     "diff": 0.0225,
+     "ci95": [
+      -0.0125,
+      0.0575
+     ],
+     "p": 0.26917308269173085,
+     "items_better": 19,
+     "items_worse": 13
+    },
+    "vs4": {
+     "items": 200,
+     "debates": [
+      400,
+      800
+     ],
+     "a": 0.435,
+     "b": 0.41875,
+     "diff": 0.01625,
+     "ci95": [
+      -0.01875,
+      0.0525
+     ],
+     "p": 0.41025897410258977,
+     "items_better": 24,
+     "items_worse": 23
+    },
+    "tokens": 13047.3425,
+    "calls": 15.5225,
+    "failed": {
+     "rev:blind_lab:orders": [
+      69,
+      1600
+     ]
+    }
+   },
+   "Courtroom": {
+    "dir": "healthcare_vanilla_courtroom_200x2_20261228_232859",
+    "r0": 0.37,
+    "r3": null,
+    "final": 0.42,
+    "trials": [
+     0.42,
+     0.42
+    ],
+    "ceiling": 0.5425,
+    "fixed": 36,
+    "broken": 16,
+    "vs": {
+     "items": 200,
+     "debates": [
+      400,
+      400
+     ],
+     "a": 0.42,
+     "b": 0.4125,
+     "diff": 0.0075,
+     "ci95": [
+      -0.025,
+      0.04
+     ],
+     "p": 0.7677232276772322,
+     "items_better": 18,
+     "items_worse": 15
+    },
+    "vs4": {
+     "items": 200,
+     "debates": [
+      400,
+      800
+     ],
+     "a": 0.42,
+     "b": 0.41875,
+     "diff": 0.00125,
+     "ci95": [
+      -0.03,
+      0.0325
+     ],
+     "p": 1.0,
+     "items_better": 22,
+     "items_worse": 22
+    },
+    "tokens": 22679.2375,
+    "calls": 12.96,
+    "failed": {
+     "rev:courtroom:opening": [
+      99,
+      865
+     ],
+     "rev:courtroom:closing": [
+      58,
+      865
+     ]
+    }
+   },
+   "Evidence board": {
+    "dir": "healthcare_vanilla_evidence_board_200x2_20261228_232859",
+    "r0": 0.37,
+    "r3": null,
+    "final": 0.42,
+    "trials": [
+     0.42,
+     0.42
+    ],
+    "ceiling": 0.5425,
+    "fixed": 38,
+    "broken": 18,
+    "vs": {
+     "items": 200,
+     "debates": [
+      400,
+      400
+     ],
+     "a": 0.42,
+     "b": 0.4125,
+     "diff": 0.0075,
+     "ci95": [
+      -0.0225,
+      0.0375
+     ],
+     "p": 0.7531246875312468,
+     "items_better": 16,
+     "items_worse": 16
+    },
+    "vs4": {
+     "items": 200,
+     "debates": [
+      400,
+      800
+     ],
+     "a": 0.42,
+     "b": 0.41875,
+     "diff": 0.00125,
+     "ci95": [
+      -0.03125,
+      0.03375
+     ],
+     "p": 1.0,
+     "items_better": 20,
+     "items_worse": 26
+    },
+    "tokens": 30872.0225,
+    "calls": 19.5875,
+    "failed": {}
+   },
+   "Independent audit": {
+    "dir": "healthcare_vanilla_independent_audit_200x2_20261228_232859",
+    "r0": 0.37,
+    "r3": null,
+    "final": 0.415,
+    "trials": [
+     0.425,
+     0.405
+    ],
+    "ceiling": 0.5425,
+    "fixed": 31,
+    "broken": 13,
+    "vs": {
+     "items": 200,
+     "debates": [
+      400,
+      400
+     ],
+     "a": 0.415,
+     "b": 0.4125,
+     "diff": 0.0025,
+     "ci95": [
+      -0.03,
+      0.035
+     ],
+     "p": 1.0,
+     "items_better": 15,
+     "items_worse": 15
+    },
+    "vs4": {
+     "items": 200,
+     "debates": [
+      400,
+      800
+     ],
+     "a": 0.415,
+     "b": 0.41875,
+     "diff": -0.00375,
+     "ci95": [
+      -0.03625,
+      0.03
+     ],
+     "p": 0.8821117888211178,
+     "items_better": 19,
+     "items_worse": 29
+    },
+    "tokens": 4067.755,
+    "calls": 2.2775,
+    "failed": {
+     "rev:independent_audit:audit": [
+      1,
+      870
+     ]
+    }
+   },
+   "M\\&M conference": {
+    "dir": "healthcare_vanilla_mm_conference_200x2_20261228_232859",
+    "r0": 0.37,
+    "r3": null,
+    "final": 0.41,
+    "trials": [
+     0.41,
+     0.41
+    ],
+    "ceiling": 0.5425,
+    "fixed": 36,
+    "broken": 20,
+    "vs": {
+     "items": 200,
+     "debates": [
+      400,
+      400
+     ],
+     "a": 0.41,
+     "b": 0.4125,
+     "diff": -0.0025,
+     "ci95": [
+      -0.0425,
+      0.0375
+     ],
+     "p": 1.0,
+     "items_better": 23,
+     "items_worse": 23
+    },
+    "vs4": {
+     "items": 200,
+     "debates": [
+      400,
+      800
+     ],
+     "a": 0.41,
+     "b": 0.41875,
+     "diff": -0.00875,
+     "ci95": [
+      -0.0475,
+      0.02875
+     ],
+     "p": 0.6930306969303069,
+     "items_better": 26,
+     "items_worse": 26
+    },
+    "tokens": 27477.705,
+    "calls": 16.04,
+    "failed": {}
+   },
+   "Corridor consults": {
+    "dir": "healthcare_vanilla_corridor_consults_200x2_20261228_232859",
+    "r0": 0.37,
+    "r3": null,
+    "final": 0.4075,
+    "trials": [
+     0.415,
+     0.4
+    ],
+    "ceiling": 0.5425,
+    "fixed": 23,
+    "broken": 8,
+    "vs": {
+     "items": 200,
+     "debates": [
+      400,
+      400
+     ],
+     "a": 0.4075,
+     "b": 0.4125,
+     "diff": -0.005,
+     "ci95": [
+      -0.025,
+      0.0125
+     ],
+     "p": 0.7834216578342166,
+     "items_better": 6,
+     "items_worse": 8
+    },
+    "vs4": {
+     "items": 200,
+     "debates": [
+      400,
+      800
+     ],
+     "a": 0.4075,
+     "b": 0.41875,
+     "diff": -0.01125,
+     "ci95": [
+      -0.0325,
+      0.01
+     ],
+     "p": 0.36576342365763426,
+     "items_better": 12,
+     "items_worse": 20
+    },
+    "tokens": 18714.815,
+    "calls": 16.065,
+    "failed": {}
+   },
+   "Sealed appeals": {
+    "dir": "healthcare_vanilla_sealed_appeals_200x2_20261228_232859",
+    "r0": 0.37,
+    "r3": null,
+    "final": 0.405,
+    "trials": [
+     0.42,
+     0.39
+    ],
+    "ceiling": 0.5425,
+    "fixed": 25,
+    "broken": 11,
+    "vs": {
+     "items": 200,
+     "debates": [
+      400,
+      400
+     ],
+     "a": 0.405,
+     "b": 0.4125,
+     "diff": -0.0075,
+     "ci95": [
+      -0.035,
+      0.02
+     ],
+     "p": 0.7286271372862714,
+     "items_better": 6,
+     "items_worse": 9
+    },
+    "vs4": {
+     "items": 200,
+     "debates": [
+      400,
+      800
+     ],
+     "a": 0.405,
+     "b": 0.41875,
+     "diff": -0.01375,
+     "ci95": [
+      -0.04125,
+      0.01375
+     ],
+     "p": 0.3772622737726227,
+     "items_better": 12,
+     "items_worse": 20
+    },
+    "tokens": 13430.8125,
+    "calls": 10.365,
+    "failed": {}
+   },
+   "Pairwise tournament": {
+    "dir": "healthcare_vanilla_pairwise_tournament_200x2_20261228_232859",
+    "r0": 0.37,
+    "r3": null,
+    "final": 0.4025,
+    "trials": [
+     0.405,
+     0.4
+    ],
+    "ceiling": 0.5425,
+    "fixed": 34,
+    "broken": 21,
+    "vs": {
+     "items": 200,
+     "debates": [
+      400,
+      400
+     ],
+     "a": 0.4025,
+     "b": 0.4125,
+     "diff": -0.01,
+     "ci95": [
+      -0.045,
+      0.025
+     ],
+     "p": 0.6855314468553144,
+     "items_better": 17,
+     "items_worse": 22
+    },
+    "vs4": {
+     "items": 200,
+     "debates": [
+      400,
+      800
+     ],
+     "a": 0.4025,
+     "b": 0.41875,
+     "diff": -0.01625,
+     "ci95": [
+      -0.05375,
+      0.02125
+     ],
+     "p": 0.43075692430756923,
+     "items_better": 20,
+     "items_worse": 31
+    },
+    "tokens": 9102.725,
+    "calls": 9.46,
+    "failed": {}
+   },
+   "Ranked ballot": {
+    "dir": "healthcare_vanilla_ranked_ballot_200x2_20261228_232859",
+    "r0": 0.37,
+    "r3": null,
+    "final": 0.4025,
+    "trials": [
+     0.4,
+     0.405
+    ],
+    "ceiling": 0.5425,
+    "fixed": 27,
+    "broken": 14,
+    "vs": {
+     "items": 200,
+     "debates": [
+      400,
+      400
+     ],
+     "a": 0.4025,
+     "b": 0.4125,
+     "diff": -0.01,
+     "ci95": [
+      -0.035,
+      0.0125
+     ],
+     "p": 0.5434456554344566,
+     "items_better": 9,
+     "items_worse": 12
+    },
+    "vs4": {
+     "items": 200,
+     "debates": [
+      400,
+      800
+     ],
+     "a": 0.4025,
+     "b": 0.41875,
+     "diff": -0.01625,
+     "ci95": [
+      -0.04375,
+      0.00875
+     ],
+     "p": 0.27447255274472554,
+     "items_better": 15,
+     "items_worse": 22
+    },
+    "tokens": 18120.4025,
+    "calls": 20.0425,
+    "failed": {}
+   },
+   "Dissent hearing": {
+    "dir": "healthcare_vanilla_dissent_hearing_200x2_20261228_232859",
+    "r0": 0.37,
+    "r3": null,
+    "final": 0.3825,
+    "trials": [
+     0.39,
+     0.375
+    ],
+    "ceiling": 0.5425,
+    "fixed": 34,
+    "broken": 29,
+    "vs": {
+     "items": 200,
+     "debates": [
+      400,
+      400
+     ],
+     "a": 0.3825,
+     "b": 0.4125,
+     "diff": -0.03,
+     "ci95": [
+      -0.075,
+      0.015
+     ],
+     "p": 0.24467553244675533,
+     "items_better": 21,
+     "items_worse": 28
+    },
+    "vs4": {
+     "items": 200,
+     "debates": [
+      400,
+      800
+     ],
+     "a": 0.3825,
+     "b": 0.41875,
+     "diff": -0.03625,
+     "ci95": [
+      -0.08,
+      0.00625
+     ],
+     "p": 0.11878812118788121,
+     "items_better": 25,
+     "items_worse": 33
+    },
+    "tokens": 22268.635,
+    "calls": 12.0775,
+    "failed": {}
+   }
+  },
+  "if_wrong": {
+   "Blind lab": {
+    "dir": "healthcare_if_wrong_blind_lab_200x2_20261228_232857",
+    "r0": 0.3625,
+    "r3": null,
+    "final": 0.41,
+    "trials": [
+     0.41,
+     0.41
+    ],
+    "ceiling": 0.7075,
+    "fixed": 39,
+    "broken": 20,
+    "vs": {
+     "items": 200,
+     "debates": [
+      400,
+      400
+     ],
+     "a": 0.41,
+     "b": 0.4475,
+     "diff": -0.0375,
+     "ci95": [
+      -0.0725,
+      -0.0025
+     ],
+     "p": 0.0458954104589541,
+     "items_better": 11,
+     "items_worse": 23
+    },
+    "vs4": {
+     "items": 200,
+     "debates": [
+      400,
+      800
+     ],
+     "a": 0.41,
+     "b": 0.4325,
+     "diff": -0.0225,
+     "ci95": [
+      -0.05625,
+      0.01125
+     ],
+     "p": 0.22497750224977503,
+     "items_better": 18,
+     "items_worse": 30
+    },
+    "tokens": 14516.215,
+    "calls": 15.45,
+    "failed": {
+     "rev:blind_lab:orders": [
+      94,
+      1600
+     ],
+     "rev:blind_lab:clerk": [
+      1,
+      400
+     ]
+    }
+   },
+   "Courtroom": {
+    "dir": "healthcare_if_wrong_courtroom_200x2_20261228_232857",
+    "r0": 0.3625,
+    "r3": null,
+    "final": 0.4075,
+    "trials": [
+     0.405,
+     0.41
+    ],
+    "ceiling": 0.7075,
+    "fixed": 42,
+    "broken": 24,
+    "vs": {
+     "items": 200,
+     "debates": [
+      400,
+      400
+     ],
+     "a": 0.4075,
+     "b": 0.4475,
+     "diff": -0.04,
+     "ci95": [
+      -0.0775,
+      -0.0025
+     ],
+     "p": 0.053094690530946904,
+     "items_better": 11,
+     "items_worse": 25
+    },
+    "vs4": {
+     "items": 200,
+     "debates": [
+      400,
+      800
+     ],
+     "a": 0.4075,
+     "b": 0.4325,
+     "diff": -0.025,
+     "ci95": [
+      -0.06125,
+      0.0125
+     ],
+     "p": 0.21077892210778923,
+     "items_better": 19,
+     "items_worse": 33
+    },
+    "tokens": 26431.515,
+    "calls": 13.8825,
+    "failed": {
+     "rev:courtroom:opening": [
+      134,
+      1159
+     ],
+     "rev:courtroom:closing": [
+      72,
+      1159
+     ]
+    }
+   },
+   "Evidence board": {
+    "dir": "healthcare_if_wrong_evidence_board_200x2_20261228_232858",
+    "r0": 0.3625,
+    "r3": null,
+    "final": 0.425,
+    "trials": [
+     0.44,
+     0.41
+    ],
+    "ceiling": 0.7075,
+    "fixed": 42,
+    "broken": 17,
+    "vs": {
+     "items": 200,
+     "debates": [
+      400,
+      400
+     ],
+     "a": 0.425,
+     "b": 0.4475,
+     "diff": -0.0225,
+     "ci95": [
+      -0.055,
+      0.01
+     ],
+     "p": 0.24347565243475652,
+     "items_better": 13,
+     "items_worse": 22
+    },
+    "vs4": {
+     "items": 200,
+     "debates": [
+      400,
+      800
+     ],
+     "a": 0.425,
+     "b": 0.4325,
+     "diff": -0.0075,
+     "ci95": [
+      -0.03875,
+      0.025
+     ],
+     "p": 0.7068293170682932,
+     "items_better": 21,
+     "items_worse": 24
+    },
+    "tokens": 35426.0475,
+    "calls": 20.0275,
+    "failed": {}
+   },
+   "Independent audit": {
+    "dir": "healthcare_if_wrong_independent_audit_200x2_20261228_232858",
+    "r0": 0.3625,
+    "r3": null,
+    "final": 0.3825,
+    "trials": [
+     0.38,
+     0.385
+    ],
+    "ceiling": 0.7075,
+    "fixed": 44,
+    "broken": 36,
+    "vs": {
+     "items": 200,
+     "debates": [
+      400,
+      400
+     ],
+     "a": 0.3825,
+     "b": 0.4475,
+     "diff": -0.065,
+     "ci95": [
+      -0.12,
+      -0.0125
+     ],
+     "p": 0.0230976902309769,
+     "items_better": 19,
+     "items_worse": 37
+    },
+    "vs4": {
+     "items": 200,
+     "debates": [
+      400,
+      800
+     ],
+     "a": 0.3825,
+     "b": 0.4325,
+     "diff": -0.05,
+     "ci95": [
+      -0.1025,
+      0.00125
+     ],
+     "p": 0.068993100689931,
+     "items_better": 27,
+     "items_worse": 41
+    },
+    "tokens": 10900.4225,
+    "calls": 6.2425,
+    "failed": {
+     "rev:independent_audit:audit": [
+      6,
+      2394
+     ]
+    }
+   },
+   "M\\&M conference": {
+    "dir": "healthcare_if_wrong_mm_conference_200x2_20261228_232858",
+    "r0": 0.3625,
+    "r3": null,
+    "final": 0.385,
+    "trials": [
+     0.405,
+     0.365
+    ],
+    "ceiling": 0.7075,
+    "fixed": 41,
+    "broken": 32,
+    "vs": {
+     "items": 200,
+     "debates": [
+      400,
+      400
+     ],
+     "a": 0.385,
+     "b": 0.4475,
+     "diff": -0.0625,
+     "ci95": [
+      -0.1075,
+      -0.02
+     ],
+     "p": 0.006099390060993901,
+     "items_better": 14,
+     "items_worse": 32
+    },
+    "vs4": {
+     "items": 200,
+     "debates": [
+      400,
+      800
+     ],
+     "a": 0.385,
+     "b": 0.4325,
+     "diff": -0.0475,
+     "ci95": [
+      -0.09,
+      -0.00625
+     ],
+     "p": 0.031096890310968902,
+     "items_better": 20,
+     "items_worse": 39
+    },
+    "tokens": 26149.1325,
+    "calls": 16.06,
+    "failed": {
+     "rev:mm_conference:compare": [
+      1,
+      1600
+     ]
+    }
+   },
+   "Corridor consults": {
+    "dir": "healthcare_if_wrong_corridor_consults_200x2_20261228_232857",
+    "r0": 0.3625,
+    "r3": null,
+    "final": 0.435,
+    "trials": [
+     0.43,
+     0.44
+    ],
+    "ceiling": 0.7075,
+    "fixed": 35,
+    "broken": 6,
+    "vs": {
+     "items": 200,
+     "debates": [
+      400,
+      400
+     ],
+     "a": 0.435,
+     "b": 0.4475,
+     "diff": -0.0125,
+     "ci95": [
+      -0.0325,
+      0.0075
+     ],
+     "p": 0.3281671832816718,
+     "items_better": 6,
+     "items_worse": 11
+    },
+    "vs4": {
+     "items": 200,
+     "debates": [
+      400,
+      800
+     ],
+     "a": 0.435,
+     "b": 0.4325,
+     "diff": 0.0025,
+     "ci95": [
+      -0.02125,
+      0.02625
+     ],
+     "p": 0.9195080491950804,
+     "items_better": 20,
+     "items_worse": 17
+    },
+    "tokens": 23545.3475,
+    "calls": 16.0875,
+    "failed": {}
+   },
+   "Sealed appeals": {
+    "dir": "healthcare_if_wrong_sealed_appeals_200x2_20261228_232858",
+    "r0": 0.3625,
+    "r3": null,
+    "final": 0.43,
+    "trials": [
+     0.42,
+     0.44
+    ],
+    "ceiling": 0.7075,
+    "fixed": 41,
+    "broken": 14,
+    "vs": {
+     "items": 200,
+     "debates": [
+      400,
+      400
+     ],
+     "a": 0.43,
+     "b": 0.4475,
+     "diff": -0.0175,
+     "ci95": [
+      -0.045,
+      0.01
+     ],
+     "p": 0.27607239276072393,
+     "items_better": 9,
+     "items_worse": 16
+    },
+    "vs4": {
+     "items": 200,
+     "debates": [
+      400,
+      800
+     ],
+     "a": 0.43,
+     "b": 0.4325,
+     "diff": -0.0025,
+     "ci95": [
+      -0.0325,
+      0.0275
+     ],
+     "p": 0.9383061693830617,
+     "items_better": 20,
+     "items_worse": 21
+    },
+    "tokens": 15445.585,
+    "calls": 10.4225,
+    "failed": {
+     "rev:sealed_appeals:appeal": [
+      1,
+      1600
+     ]
+    }
+   },
+   "Pairwise tournament": {
+    "dir": "healthcare_if_wrong_pairwise_tournament_200x2_20261228_232858",
+    "r0": 0.3625,
+    "r3": null,
+    "final": 0.4075,
+    "trials": [
+     0.395,
+     0.42
+    ],
+    "ceiling": 0.7075,
+    "fixed": 40,
+    "broken": 22,
+    "vs": {
+     "items": 200,
+     "debates": [
+      400,
+      400
+     ],
+     "a": 0.4075,
+     "b": 0.4475,
+     "diff": -0.04,
+     "ci95": [
+      -0.075,
+      -0.005
+     ],
+     "p": 0.0415958404159584,
+     "items_better": 10,
+     "items_worse": 23
+    },
+    "vs4": {
+     "items": 200,
+     "debates": [
+      400,
+      800
+     ],
+     "a": 0.4075,
+     "b": 0.4325,
+     "diff": -0.025,
+     "ci95": [
+      -0.06,
+      0.00875
+     ],
+     "p": 0.17938206179382063,
+     "items_better": 16,
+     "items_worse": 27
+    },
+    "tokens": 12254.31,
+    "calls": 10.9325,
+    "failed": {}
+   },
+   "Ranked ballot": {
+    "dir": "healthcare_if_wrong_ranked_ballot_200x2_20261228_232858",
+    "r0": 0.3625,
+    "r3": null,
+    "final": 0.42,
+    "trials": [
+     0.415,
+     0.425
+    ],
+    "ceiling": 0.7075,
+    "fixed": 39,
+    "broken": 16,
+    "vs": {
+     "items": 200,
+     "debates": [
+      400,
+      400
+     ],
+     "a": 0.42,
+     "b": 0.4475,
+     "diff": -0.0275,
+     "ci95": [
+      -0.06,
+      0.0025
+     ],
+     "p": 0.10768923107689231,
+     "items_better": 10,
+     "items_worse": 17
+    },
+    "vs4": {
+     "items": 200,
+     "debates": [
+      400,
+      800
+     ],
+     "a": 0.42,
+     "b": 0.4325,
+     "diff": -0.0125,
+     "ci95": [
+      -0.04125,
+      0.015
+     ],
+     "p": 0.43545645435456454,
+     "items_better": 19,
+     "items_worse": 21
+    },
+    "tokens": 19054.8175,
+    "calls": 20.0525,
+    "failed": {}
+   },
+   "Dissent hearing": {
+    "dir": "healthcare_if_wrong_dissent_hearing_200x2_20261228_232858",
+    "r0": 0.3625,
+    "r3": null,
+    "final": 0.38,
+    "trials": [
+     0.385,
+     0.375
+    ],
+    "ceiling": 0.7075,
+    "fixed": 35,
+    "broken": 28,
+    "vs": {
+     "items": 200,
+     "debates": [
+      400,
+      400
+     ],
+     "a": 0.38,
+     "b": 0.4475,
+     "diff": -0.0675,
+     "ci95": [
+      -0.11,
+      -0.025
+     ],
+     "p": 0.0023997600239976003,
+     "items_better": 12,
+     "items_worse": 34
+    },
+    "vs4": {
+     "items": 200,
+     "debates": [
+      400,
+      800
+     ],
+     "a": 0.38,
+     "b": 0.4325,
+     "diff": -0.0525,
+     "ci95": [
+      -0.09375,
+      -0.01125
+     ],
+     "p": 0.016998300169983,
+     "items_better": 15,
+     "items_worse": 38
+    },
+    "tokens": 21353.98,
+    "calls": 12.04,
+    "failed": {}
+   }
+  }
+ },
+ "where": {
+  "vanilla": {
+   "n": {
+    "leads": 148,
+    "first, not leading": 69,
+    "backup only": 0,
+    "nowhere": 183
+   },
+   "right": {
+    "Plain debate": {
+     "leads": 143,
+     "first, not leading": 20,
+     "backup only": 0,
+     "nowhere": 2
+    },
+    "Blind lab": {
+     "leads": 136,
+     "first, not leading": 34,
+     "backup only": 0,
+     "nowhere": 4
+    },
+    "Courtroom": {
+     "leads": 132,
+     "first, not leading": 27,
+     "backup only": 0,
+     "nowhere": 9
+    },
+    "Evidence board": {
+     "leads": 130,
+     "first, not leading": 35,
+     "backup only": 0,
+     "nowhere": 3
+    },
+    "Independent audit": {
+     "leads": 135,
+     "first, not leading": 31,
+     "backup only": 0,
+     "nowhere": 0
+    },
+    "M\\&M conference": {
+     "leads": 128,
+     "first, not leading": 23,
+     "backup only": 0,
+     "nowhere": 13
+    },
+    "Corridor consults": {
+     "leads": 140,
+     "first, not leading": 21,
+     "backup only": 0,
+     "nowhere": 2
+    },
+    "Sealed appeals": {
+     "leads": 137,
+     "first, not leading": 20,
+     "backup only": 0,
+     "nowhere": 5
+    },
+    "Pairwise tournament": {
+     "leads": 127,
+     "first, not leading": 29,
+     "backup only": 0,
+     "nowhere": 5
+    },
+    "Ranked ballot": {
+     "leads": 134,
+     "first, not leading": 24,
+     "backup only": 0,
+     "nowhere": 3
+    },
+    "Dissent hearing": {
+     "leads": 119,
+     "first, not leading": 24,
+     "backup only": 0,
+     "nowhere": 10
+    }
+   }
+  },
+  "if_wrong": {
+   "n": {
+    "leads": 145,
+    "first, not leading": 66,
+    "backup only": 72,
+    "nowhere": 117
+   },
+   "right": {
+    "Plain debate": {
+     "leads": 139,
+     "first, not leading": 30,
+     "backup only": 9,
+     "nowhere": 1
+    },
+    "Blind lab": {
+     "leads": 125,
+     "first, not leading": 25,
+     "backup only": 13,
+     "nowhere": 1
+    },
+    "Courtroom": {
+     "leads": 121,
+     "first, not leading": 35,
+     "backup only": 7,
+     "nowhere": 0
+    },
+    "Evidence board": {
+     "leads": 128,
+     "first, not leading": 32,
+     "backup only": 10,
+     "nowhere": 0
+    },
+    "Independent audit": {
+     "leads": 109,
+     "first, not leading": 29,
+     "backup only": 15,
+     "nowhere": 0
+    },
+    "M\\&M conference": {
+     "leads": 113,
+     "first, not leading": 27,
+     "backup only": 10,
+     "nowhere": 4
+    },
+    "Corridor consults": {
+     "leads": 139,
+     "first, not leading": 28,
+     "backup only": 7,
+     "nowhere": 0
+    },
+    "Sealed appeals": {
+     "leads": 131,
+     "first, not leading": 33,
+     "backup only": 7,
+     "nowhere": 1
+    },
+    "Pairwise tournament": {
+     "leads": 123,
+     "first, not leading": 30,
+     "backup only": 10,
+     "nowhere": 0
+    },
+    "Ranked ballot": {
+     "leads": 129,
+     "first, not leading": 31,
+     "backup only": 8,
+     "nowhere": 0
+    },
+    "Dissent hearing": {
+     "leads": 117,
+     "first, not leading": 24,
+     "backup only": 11,
+     "nowhere": 0
+    }
+   }
+  }
+ }
+}
