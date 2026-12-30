@@ -1,0 +1,10 @@
+# CONFIRMATION RUN of healthcare_sc20_vote.yaml: 200 NEW questions x 2 independent repeats each; everything else is unchanged.
+# SC@20 (paper baseline "vote20"): 20 samples of the BASE model, plurality vote, no debate (rounds 0).
+benchmark: healthcare
+sample: {n_items: 200, seed: 0, trials: 2, ids_file: configs/panel/items/healthcare_confirm200.json}
+agents: {n: 20}
+rounds: 0
+protocols: [debate]
+aggregators: [plurality]
+primary_aggregator: plurality
+engine: {model: Qwen/Qwen3.8-27B, effort: medium, max_tokens: 12288}

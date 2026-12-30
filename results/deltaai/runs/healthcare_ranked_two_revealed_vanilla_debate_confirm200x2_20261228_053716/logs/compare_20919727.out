@@ -1,0 +1,5 @@
+PRIMARY vote_then_judge  round 5: A 0.425  B 0.412  diff +0.013 [-0.018, +0.043]  p = 0.5261  (200 items, [400, 400] debates, better/worse on 15/12)
+        vote_then_judge  round 3: A 0.422  B 0.407  diff +0.015 [-0.020, +0.050]  p = 0.4692  (200 items, [400, 400] debates, better/worse on 18/12)
+        plurality        round 5: A 0.425  B 0.412  diff +0.013 [-0.018, +0.043]  p = 0.5261  (200 items, [400, 400] debates, better/worse on 15/12)
+        single_agent     round 5: A 0.426  B 0.412  diff +0.014 [-0.016, +0.045]  p = 0.3671  (200 items, [400, 400] debates, better/worse on 18/13)
+        single_agent     round 0: A 0.389  B 0.394  diff -0.005 [-0.025, +0.015]  p = 0.6700  (200 items, [400, 400] debates, better/worse on 38/43)

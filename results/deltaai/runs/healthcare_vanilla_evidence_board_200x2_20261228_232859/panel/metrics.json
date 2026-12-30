@@ -1,0 +1,224 @@
+{
+ "items": 400,
+ "rounds": 5,
+ "rounds_planned": 5,
+ "rounds_per_protocol": {
+  "evidence_board": 5
+ },
+ "rounds_planned_per_protocol": {
+  "evidence_board": 5
+ },
+ "items_partial": 0,
+ "items_total": 400,
+ "agents": 4,
+ "protocols": [
+  "evidence_board"
+ ],
+ "primary_aggregator": "protocol",
+ "labels": [
+  "A",
+  "B",
+  "C",
+  "D",
+  "E",
+  "F",
+  "G",
+  "H",
+  "I",
+  "J"
+ ],
+ "positive": null,
+ "gold_counts": {
+  "C": 32,
+  "J": 56,
+  "E": 44,
+  "I": 34,
+  "B": 40,
+  "A": 42,
+  "G": 46,
+  "H": 32,
+  "D": 44,
+  "F": 30
+ },
+ "per_round": {
+  "evidence_board": [
+   {
+    "round": 0,
+    "aggregators": {
+     "protocol": {
+      "acc": 0.37,
+      "coverage": 0.905,
+      "acc_covered": 0.4088397790055249,
+      "n": 400
+     },
+     "vote_then_judge": {
+      "acc": 0.37,
+      "coverage": 0.905,
+      "acc_covered": 0.4088397790055249,
+      "n": 400
+     },
+     "plurality": {
+      "acc": 0.37,
+      "coverage": 0.905,
+      "acc_covered": 0.4088397790055249,
+      "n": 400
+     },
+     "unanimous": {
+      "acc": 0.2725,
+      "coverage": 0.5375,
+      "acc_covered": 0.5069767441860465,
+      "n": 400
+     }
+    },
+    "single_agent_acc": 0.39375000000000004,
+    "invalid_rate": 0,
+    "pairwise_agreement": 0.70375,
+    "unanimous": 215,
+    "unanimous_correct": 109,
+    "unanimous_wrong": 106
+   },
+   {
+    "round": 5,
+    "aggregators": {
+     "protocol": {
+      "acc": 0.42,
+      "coverage": 1,
+      "acc_covered": 0.42,
+      "n": 400
+     },
+     "vote_then_judge": {
+      "acc": 0.42,
+      "coverage": 1,
+      "acc_covered": 0.42,
+      "n": 400
+     },
+     "plurality": {
+      "acc": 0.415,
+      "coverage": 0.9825,
+      "acc_covered": 0.4223918575063613,
+      "n": 400
+     },
+     "unanimous": {
+      "acc": 0.3975,
+      "coverage": 0.905,
+      "acc_covered": 0.43922651933701656,
+      "n": 400
+     }
+    },
+    "single_agent_acc": 0.41812499999999997,
+    "invalid_rate": 0,
+    "pairwise_agreement": 0.94625,
+    "unanimous": 362,
+    "unanimous_correct": 159,
+    "unanimous_wrong": 203
+   }
+  ]
+ },
+ "dynamics": {
+  "evidence_board": {
+   "proposal_coverage": 0.5425,
+   "proposal_coverage_any_rank": 0.5425,
+   "headroom": {
+    "n": 69,
+    "wrong": 46,
+    "abstained": 23,
+    "recovered": 35
+   },
+   "headroom_any_rank": {
+    "n": 69,
+    "recovered": 35
+   },
+   "unanimous_wrong_r0_first": 106,
+   "unanimous_wrong_gold_in_lower_rank": {
+    "n": 0,
+    "recovered": 0
+   },
+   "repair": 38,
+   "repair_from_all_wrong": 3,
+   "damage": 18,
+   "peer_influence": {
+    "n": 328,
+    "switched": 154,
+    "n_majority_right": 91,
+    "switched_majority_right": 53,
+    "n_majority_wrong": 237,
+    "switched_majority_wrong": 101
+   },
+   "label_changes": 430
+  }
+ },
+ "cost": {
+  "initial": {
+   "calls": 1600,
+   "attempts": 1608,
+   "seeded": 1600,
+   "gen_tokens": 1931588,
+   "total_gen_tokens": 1931588,
+   "think_tokens": 1785506,
+   "total_think_tokens": 1785506,
+   "failed": 0,
+   "retried": 7
+  },
+  "rev:evidence_board:post": {
+   "calls": 4800,
+   "attempts": 4804,
+   "seeded": 0,
+   "gen_tokens": 7669018,
+   "total_gen_tokens": 7696532,
+   "think_tokens": 7070707,
+   "total_think_tokens": 7097977,
+   "failed": 0,
+   "retried": 4
+  },
+  "rev:evidence_board:vet": {
+   "calls": 1428,
+   "attempts": 1435,
+   "seeded": 0,
+   "gen_tokens": 3042344,
+   "total_gen_tokens": 3111162,
+   "think_tokens": 2787410,
+   "total_think_tokens": 2855633,
+   "failed": 0,
+   "retried": 6
+  },
+  "rev:evidence_board": {
+   "calls": 1600,
+   "attempts": 1606,
+   "seeded": 0,
+   "gen_tokens": 1627196,
+   "total_gen_tokens": 1658105,
+   "think_tokens": 1476852,
+   "total_think_tokens": 1507360,
+   "failed": 0,
+   "retried": 6
+  },
+  "orch:evidence_board": {
+   "calls": 7,
+   "attempts": 7,
+   "seeded": 0,
+   "gen_tokens": 10251,
+   "total_gen_tokens": 10251,
+   "think_tokens": 9501,
+   "total_think_tokens": 9501,
+   "failed": 0,
+   "retried": 0
+  }
+ },
+ "synthetic_records": {
+  "done:evidence_board": 1600,
+  "done_orch:evidence_board": 393
+ },
+ "bootstrap": {
+  "aggregator": "protocol",
+  "unit": "item",
+  "n_units": 200,
+  "replicates": 1000,
+  "evidence_board: round 5 - round 0": {
+   "diff": 0.04999999999999999,
+   "ci95": [
+    0.010000000000000009,
+    0.09499999999999997
+   ]
+  }
+ }
+}

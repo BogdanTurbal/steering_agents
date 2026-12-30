@@ -1,0 +1,36 @@
+{
+ "kind": "panel",
+ "run": "/scratch/gpfs/KOROLOVA/bt4811/steering_agents_thicket/experiments/healthcare_r0_split_quarters_200x2_20261228_184602",
+ "cluster": "della_a100",
+ "jobs": {
+  "panel": [
+   "20959678"
+  ]
+ },
+ "args": {
+  "config": "/scratch/gpfs/KOROLOVA/bt4811/steering_agents_thicket/configs/panel/thicket/healthcare_r0_split_quarters_200x2.yaml",
+  "name": "healthcare_r0_split_quarters_200x2",
+  "hours": 4,
+  "n_items": null,
+  "cluster": "della_a100",
+  "after": null,
+  "resume": null,
+  "mtp": 0,
+  "wave": null,
+  "max_num_seqs": null,
+  "rounds": null,
+  "conda_env": null,
+  "mem": "160G",
+  "thicket_profile": null,
+  "after_any": false,
+  "run_min": 225,
+  "gpus": 2,
+  "dry_run": false
+ },
+ "launches": [
+  {
+   "time": "Mon Dec 28 18:46:02 2026",
+   "job": "20959678"
+  }
+ ]
+}

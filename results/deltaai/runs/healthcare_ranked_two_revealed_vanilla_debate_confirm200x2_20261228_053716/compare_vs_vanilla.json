@@ -1,0 +1,92 @@
+{
+ "a": "/scratch/gpfs/KOROLOVA/bt4811/steering_agents_thicket/experiments/healthcare_ranked_two_revealed_vanilla_debate_confirm200x2_20261228_053716/panel",
+ "b": "/scratch/gpfs/KOROLOVA/bt4811/steering_agents_thicket/experiments/healthcare_vanilla_debate_confirm200x2_20261228_053716/panel",
+ "primary": "vote_then_judge@5",
+ "results": {
+  "vote_then_judge@5": {
+   "items": 200,
+   "debates": [
+    400,
+    400
+   ],
+   "a": 0.425,
+   "b": 0.4125,
+   "diff": 0.0125,
+   "ci95": [
+    -0.0175,
+    0.0425
+   ],
+   "p": 0.5261473852614739,
+   "items_better": 15,
+   "items_worse": 12
+  },
+  "vote_then_judge@3": {
+   "items": 200,
+   "debates": [
+    400,
+    400
+   ],
+   "a": 0.4225,
+   "b": 0.4075,
+   "diff": 0.015,
+   "ci95": [
+    -0.02,
+    0.05
+   ],
+   "p": 0.46915308469153083,
+   "items_better": 18,
+   "items_worse": 12
+  },
+  "plurality@5": {
+   "items": 200,
+   "debates": [
+    400,
+    400
+   ],
+   "a": 0.425,
+   "b": 0.4125,
+   "diff": 0.0125,
+   "ci95": [
+    -0.0175,
+    0.0425
+   ],
+   "p": 0.5261473852614739,
+   "items_better": 15,
+   "items_worse": 12
+  },
+  "single_agent@5": {
+   "items": 200,
+   "debates": [
+    400,
+    400
+   ],
+   "a": 0.42625,
+   "b": 0.411875,
+   "diff": 0.014375,
+   "ci95": [
+    -0.015625,
+    0.045
+   ],
+   "p": 0.36706329367063295,
+   "items_better": 18,
+   "items_worse": 13
+  },
+  "single_agent@0": {
+   "items": 200,
+   "debates": [
+    400,
+    400
+   ],
+   "a": 0.38875,
+   "b": 0.39375,
+   "diff": -0.005,
+   "ci95": [
+    -0.025,
+    0.015
+   ],
+   "p": 0.67003299670033,
+   "items_better": 38,
+   "items_worse": 43
+  }
+ }
+}

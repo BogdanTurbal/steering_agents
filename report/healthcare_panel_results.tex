@@ -1,6 +1,6 @@
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
-\usepackage{graphicx,booktabs,amsmath,float,xcolor,caption,array,url,hyperref}
+\usepackage{graphicx,booktabs,amsmath,amssymb,float,xcolor,caption,array,url,hyperref}
 \def\UrlBreaks{\do\_\do\/\do\,}
 \hypersetup{colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black}
 \graphicspath{{healthcare_panel/}}
@@ -8,7 +8,7 @@
 
 \title{Healthcare (MedXpertQA) panels: weight and prompt thickets, anonymous vs.\ named agents, and pushing the right answer onto the table}
 \author{steering\_agents project}
-\date{December 21, 2026}
+\date{December 21, 2026; extended December 29, 2026 (Sections~\ref{sec:follow}--\ref{sec:math})}
 
 \begin{document}
 \sloppy
@@ -19,7 +19,7 @@ Multi-agent debate experiments on the same 100 MedXpertQA text questions (10 opt
 (1) \textbf{Weight thicket} (replication of ``When Debate Helps''): 4-agent debates whose agents are weight-perturbed copies
 picked by Top-4, AC-Greedy or SC-Greedy selection, against Vanilla Debate and two 20-voter baselines. All end at
 0.38--0.42; AC-Greedy is the only selection that raises the round-0 ceiling (0.62 vs.\ 0.52) and recovers twice as many
-questions, but no difference from Vanilla is significant at $n=100$.
+questions; the paired differences from Vanilla at round 5 are between $-0.01$ and $+0.03$.
 (2) \textbf{Prompt thicket}: the same selection over 48 and then 96 system-prompt strategies at three levels of influence.
 Prompts change how long the model thinks, not what it answers (pairwise agreement $\approx 0.72$ at every level), and the
 selected society's coverage does not transfer to the test questions; it ends where Vanilla does.
@@ -30,8 +30,17 @@ helps (Qwen3.8: 0.38 vs.\ 0.42 at round 10; Qwen4: 0.46 vs.\ 0.49); only Qwen4 l
 votes, final accuracy only reaches 0.40--0.43 (oracle: 0.46); a lone right dissenter wins the panel no more often than a
 lone wrong one (7\% vs.\ 7\%). The exception is the honest, structured version: each agent gives its most likely and next
 most probable answer, and round 1 shows every agent's ranked pair. It reaches 0.49 at round 5, the best Qwen3.8 result here
-and the only one clearly above Vanilla Debate ($+0.10$, 95\% CI $[+0.03, +0.18]$); a single run that needs confirming.
+($+0.10$ over Vanilla Debate, 95\% CI $[+0.03, +0.18]$, one run); on the 200 new questions of item (5) it reaches 0.425.
 Letting agents choose between one and two answers gives a second answer only 18\% of the time and ends at 0.43.
+(5) \textbf{200 new questions, two debates each}: seven methods from (1)--(4) and twelve new round-0 variants. Vanilla Debate
+scores 0.413; the seven methods score 0.390--0.438 and the new variants 0.400--0.448. The highest variant, ``If I'm wrong'',
+was rerun together with Vanilla: over four debates per question it averages 0.433 and Vanilla 0.419.
+(6) \textbf{Ten communication protocols} replacing debate rounds 1--5, each run after two openings on the same 200 questions.
+After the one-answer opening they score 0.383--0.435 (plain debate 0.413); after the ``If I'm wrong'' opening 0.380--0.435
+(plain debate 0.448, or 0.433 over four debates per question).
+(7) \textbf{A mathematical view}, fitted to these debates: question difficulty is U-shaped, so resampling raises the ceiling only slowly; a lone right agent keeps
+its answer 25\% of the time; and a model fitted on Vanilla Debate and single-agent samples predicts the final accuracy of 26 other runs with a mean error of 0.9 points. In that model, extra
+headroom from noise pays only if agents recognise right answers better than they do now.
 \end{abstract}
 
 \section{Common setup}
@@ -301,7 +310,7 @@ Qwen4 named + transcript   & 0.41 / 0.46 & 0.54 & 10 & 3 & 3  & 1 & 91\% / 60\% 
 \textbf{Findings.}
 \begin{enumerate}\setlength\itemsep{2pt}
 \item \textbf{Naming never helps.} For both models the named panel matches the anonymous one up to round 3--5 and ends 3--4
-points lower at round 10. Neither difference is significant on its own, but they point the same way.
+points lower at round 10 ($-0.04$ [$-0.11$, $+0.03$] and $-0.03$ [$-0.09$, $+0.03$]).
 \item \textbf{The early lock-in is specific to Qwen4.} The named Qwen4 panel is fully unanimous by round 6 and its accuracy
 does not move after round 1. The named Qwen3.8 panel never locks in: 7--11 questions stay split from round 3 on, against 3--9
 for the anonymous one, and its accuracy drifts from 0.42 at round 5 to 0.38 at round 10.
@@ -419,7 +428,8 @@ questions and breaks 1, and its single agents reach 0.47 at round 5 (Vanilla 0.3
 step comes from the tie-break judge, which resolved 3 tied questions correctly: the plurality vote alone gives 0.46 at round
 5 ($+0.07$ [$0.00$, $+0.15$] against Vanilla). Our reading: when agents see ``Peer 2: most likely D; next most probable A'',
 they can treat a runner-up as a runner-up, and notice when one option is several peers' second choice; mixed into the vote
-as eight equal answers, the same information is noise. This is one run on 100 questions and needs confirming.
+as eight equal answers, the same information is noise. This is one run on 100 questions; Section~\ref{sec:follow} repeats the
+comparison on 200 new ones.
 \item \textbf{Naming does not help here either.} Ranked top-2, hidden, named ends at 0.41, 2 points below the anonymous
 version ($-0.02$ [$-0.08$, $+0.03$]), with 7 fixed and 3 broken.
 \item \textbf{Given the choice, the model rarely offers a second answer.} Told the question may have one or two correct
@@ -567,7 +577,7 @@ AC-Greedy thicket (0.42 at round 5, 0.44 at round 3) and plain SC@20 (0.41). Wit
 by 3 points and the intervals against these two include 0 ($+0.04$ and $+0.05$).
 \item \textbf{The best run was picked after the fact.} It is the best of about a dozen variants tried on the same 100
 questions, so its margin is likely somewhat inflated; the comparison needs a fresh run with new seeds, ideally on new
-questions, before it is a result.
+questions, before it is a result. That run is in Section~\ref{sec:follow}.
 \item \textbf{Recoverability: a high ceiling is easy, using it is not.} The two-answer runs and the oracle put the right
 answer on the table for 73--99\% of questions, giving 36--59 questions of headroom, but recover only 7--17 of them; the
 oracle uses 10\% of its room, the hidden two-answer runs about 20\%. Low-ceiling runs use a larger share (Prompt AC-Greedy
@@ -582,14 +592,606 @@ and anonymity variants (0.39--0.42) $\approx$ SC@20 and the other paper methods 
 \end{enumerate}
 
 \textbf{Possible next steps.}
-(o) \textbf{Confirm ranked top-2, revealed}: rerun it with new seeds and on more questions; it is the only candidate for a
-real gain so far.
+(o) \textbf{Confirm ranked top-2, revealed}: rerun it with new seeds and on more questions (done, Section~\ref{sec:follow}).
 (i) \textbf{A verification readout}, tested offline on the saved two-answer candidates (79\% ceiling): judge each distinct
 candidate in its own call, without votes or peers, and pick the best-supported answer. If this beats the debate's 0.42, it
-attacks the bottleneck directly.
+attacks the bottleneck directly (tested as the ``independent audit'' in Section~\ref{sec:protocols}).
 (ii) \textbf{More test questions} (300--500) for the few comparisons that matter (Vanilla, weight AC-Greedy, ranked top-2),
-since $n=100$ cannot resolve gains of 3--6 points; the new questions must exclude the 200 construction questions.
+since $n=100$ cannot resolve gains of 3--6 points; the new questions must exclude the 200 construction questions (done,
+Section~\ref{sec:follow}).
 
+
+\section{Follow-up on 200 new questions: round-0 variants}
+\label{sec:follow}
+\textbf{Data.} 200 MedXpertQA Text questions drawn at random from those in neither the 100-question test sample used above nor the
+200 construction questions. Every method runs two independent debates per question (400 debates).
+\textbf{Protocol.} Unchanged unless stated: 4 Qwen3.8-27B agents, verify prompt, 5 rounds, vote-then-judge, the same
+sampling. A variant changes only round 0 and the way round 1 presents it (one also changes rounds 2--5, as noted).
+\textbf{Reading the tables.} The two debates of a question are averaged first, so the unit is the question. $\Delta$ is the
+paired difference with its 95\% bootstrap interval (10{,}000 resamples of the questions); better\,/\,worse counts the questions
+on which a method scores higher\,/\,lower than the reference. The two repeats are also listed separately. In
+Tables~\ref{tab:confirm} and~\ref{tab:round0} every row is compared with the same Vanilla run, so that run's own sampling
+affects all rows alike.
+
+\subsection{Methods from the 100-question study}
+\begin{table}[H]
+\centering\small
+\caption{Seven methods from the previous sections on the original 100 questions (one run) and on the 200 new ones (two debates
+each). SC@20 is read by plurality, the rest by vote-then-judge at round 5. Ceiling: the right answer is among all round-0
+answers (new questions).}
+\label{tab:confirm}
+\resizebox{\linewidth}{!}{\begin{tabular}{lcccccccc}
+\toprule
+ & \multicolumn{2}{c}{100 questions} & \multicolumn{5}{c}{200 new questions $\times$ 2} & \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-8}
+Method & Accuracy & $\Delta$ vs.\ Vanilla & Accuracy & Repeat 1 / 2 & $\Delta$ vs.\ Vanilla & Better / worse & Ceiling \\
+\midrule
+Vanilla Debate & 0.39 & --- & 0.413 & 0.425 / 0.400 & --- & --- & 0.54 \\
+\midrule
+Two correct, explained & 0.42 & $+0.03$ [$-0.03,+0.09$] & 0.438 & 0.430 / 0.445 & $+0.025$ [$-0.010,+0.060$] & 21 / 14 & 0.69 \\
+Ranked top-2, revealed & 0.49 & $+0.10$ [$+0.03,+0.18$] & 0.425 & 0.445 / 0.405 & $+0.013$ [$-0.018,+0.043$] & 15 / 12 & 0.71 \\
+One or two, hidden & 0.43 & $+0.04$ [$-0.01,+0.10$] & 0.420 & 0.435 / 0.405 & $+0.008$ [$-0.018,+0.033$] & 13 / 11 & 0.59 \\
+Prompt AC-Greedy, 48 prompts & 0.42 & $+0.03$ [$-0.03,+0.09$] & 0.420 & 0.420 / 0.420 & $+0.008$ [$-0.025,+0.040$] & 16 / 11 & 0.52 \\
+Ranked top-2, hidden & 0.43 & $+0.04$ [$-0.04,+0.12$] & 0.418 & 0.420 / 0.415 & $+0.005$ [$-0.020,+0.030$] & 11 / 10 & 0.70 \\
+AC-Greedy thicket & 0.42 & $+0.03$ [$-0.04,+0.11$] & 0.400 & 0.395 / 0.405 & $-0.013$ [$-0.048,+0.023$] & 15 / 19 & 0.53 \\
+SC@20 (no debate) & 0.41 & $+0.02$ [$-0.04,+0.08$] & 0.390 & 0.400 / 0.380 & $-0.023$ [$-0.055,+0.010$] & 10 / 17 & 0.64 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+Vanilla Debate is 2 points higher on the new questions than on the old ones (0.413 vs.\ 0.39). Ranked top-2, revealed, the highest
+run on the 100 questions, scores 0.425 here, 1.3 points above Vanilla (it was 10 points above); two correct, explained is
+the highest of the seven at 0.438. The two-answer methods again raise the round-0 ceiling, from 0.54 to 0.69--0.71.
+
+\subsection{Twelve new round-0 variants}
+\textbf{Two answers per agent, with a premise.}
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{If I'm wrong.} Each agent picks its best answer, then supposes it learns for certain that this answer is wrong and
+solves the question again among the remaining options. Round 1 shows all 8 answers in random order, without saying which
+came first.
+\item \textbf{Two correct, each option once.} The ``two correct answers'' premise of the earlier study; round 1 lists every
+proposed option once, in random order, without saying how many agents proposed it.
+\item \textbf{Two correct, then a duel.} Same premise; round 1 asks for the two strongest candidates and the one finding that
+separates them.
+\item \textbf{Two correct, for and against.} Same premise; every candidate comes with the strongest evidence for it and against it.
+\item \textbf{Two correct, candidates kept.} Same premise; the 8 candidates stay visible in rounds 2--5.
+\item \textbf{Three correct, explained.} The premise with three correct answers, giving 12 candidates.
+\end{itemize}
+\textbf{Two answers per agent, no premise.}
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{Two answers with probabilities.} The two most likely options, each with the agent's own probability (0--100).
+\item \textbf{Eliminate to two.} Agents rule options out until two remain, given in no particular order.
+\end{itemize}
+\textbf{One answer per agent.}
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{Trap warning for half.} Agents 3 and 4 are told that the most tempting answer is a trap. Round 1 says that two agents
+had this warning, but not which.
+\item \textbf{Evidence only.} Round 1 shows the agents' decisive evidence, but not the options they chose.
+\item \textbf{Options split in halves / in quarters.} The ten options are split at random into two or four groups; each agent
+names the best option of its own group (two agents per half, one per quarter).
+\end{itemize}
+
+\begin{table}[H]
+\centering\small
+\caption{Twelve round-0 variants on the 200 new questions $\times$ 2, sorted by round-5 accuracy. Fixed\,/\,broken: debates (of 400)
+whose decision went from wrong to right\,/\,right to wrong between round 0 and round 5. Round 0 of the split variants is low
+by construction, because agents answer from different groups of options.}
+\label{tab:round0}
+\resizebox{\linewidth}{!}{\begin{tabular}{lcccccccc}
+\toprule
+Variant & Round 0 & Round 3 & \textbf{Round 5} & Repeat 1 / 2 & $\Delta$ vs.\ Vanilla & Better / worse & Ceiling & Fixed / broken \\
+\midrule
+Vanilla Debate & 0.370 & 0.408 & 0.413 & 0.425 / 0.400 & --- & --- & 0.54 & 22 / 5 \\
+\midrule
+If I'm wrong & 0.363 & 0.440 & 0.448 & 0.445 / 0.450 & $+0.035$ [$+0.005,+0.068$] & 19 / 8 & 0.71 & 40 / 6 \\
+Two correct, each option once & 0.353 & 0.425 & 0.430 & 0.410 / 0.450 & $+0.018$ [$-0.020,+0.055$] & 20 / 14 & 0.69 & 57 / 26 \\
+Trap warning for half & 0.378 & 0.430 & 0.430 & 0.420 / 0.440 & $+0.018$ [$-0.013,+0.048$] & 17 / 11 & 0.56 & 34 / 13 \\
+Two correct, then a duel & 0.345 & 0.418 & 0.428 & 0.445 / 0.410 & $+0.015$ [$-0.015,+0.048$] & 15 / 13 & 0.68 & 53 / 20 \\
+Two answers with probabilities & 0.370 & 0.420 & 0.425 & 0.420 / 0.430 & $+0.013$ [$-0.015,+0.040$] & 16 / 11 & 0.72 & 28 / 6 \\
+Two correct, for and against & 0.333 & 0.408 & 0.420 & 0.425 / 0.415 & $+0.008$ [$-0.025,+0.038$] & 16 / 13 & 0.70 & 51 / 16 \\
+Evidence only & 0.390 & 0.405 & 0.420 & 0.410 / 0.430 & $+0.008$ [$-0.023,+0.040$] & 16 / 14 & 0.52 & 18 / 6 \\
+Options split in halves & 0.115 & 0.415 & 0.415 & 0.425 / 0.405 & $+0.003$ [$-0.028,+0.035$] & 16 / 16 & 0.59 & 127 / 7 \\
+Three correct, explained & 0.303 & 0.400 & 0.408 & 0.425 / 0.390 & $-0.005$ [$-0.043,+0.030$] & 17 / 18 & 0.77 & 69 / 27 \\
+Two correct, candidates kept & 0.353 & 0.395 & 0.403 & 0.415 / 0.390 & $-0.010$ [$-0.040,+0.018$] & 11 / 13 & 0.68 & 48 / 28 \\
+Eliminate to two & 0.363 & 0.388 & 0.400 & 0.415 / 0.385 & $-0.013$ [$-0.045,+0.020$] & 13 / 17 & 0.72 & 39 / 24 \\
+Options split in quarters & 0.000 & 0.393 & 0.400 & 0.400 / 0.400 & $-0.013$ [$-0.048,+0.023$] & 17 / 21 & 0.70 & 160 / 0 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\linewidth]{fig_followup_round0.pdf}
+\caption{All 19 methods of Tables~\ref{tab:confirm} and~\ref{tab:round0} against the same Vanilla Debate run (0.413).}
+\label{fig:follow}
+\end{figure}
+
+\textbf{Observations.}
+\begin{enumerate}\setlength\itemsep{2pt}
+\item \textbf{Final accuracies lie between 0.400 and 0.448.} Eight of the twelve variants are above the Vanilla run and four below.
+\item \textbf{The ceiling moves much more than the result.} It ranges from 0.52 to 0.77. The highest ceiling (three correct
+answers, 0.77) ends at 0.408; trap warning for half, with a ceiling of 0.56, ends at 0.430.
+\item \textbf{Large repairs come with large losses.} The ``two correct'' variants fix 48--57 debates and break 16--28.
+``If I'm wrong'' fixes 40 and breaks 6; Vanilla fixes 22 and breaks 5.
+\item \textbf{Splitting the options ends near Vanilla.} Agents that each saw only a half or a quarter of the options in
+round 0 end at 0.415 and 0.400 (Vanilla 0.413).
+\end{enumerate}
+
+\subsection{``If I'm wrong'' and Vanilla Debate, four debates per question}
+``If I'm wrong'' had the highest score of the twelve, so it and Vanilla Debate were both run again on the same 200 questions with
+new samples in every round, round 0 included.
+
+\begin{table}[H]
+\centering\small
+\caption{``If I'm wrong'' and Vanilla Debate at round 5. Top: accuracy of each repeat (200 debates each). Bottom: paired comparison.}
+\label{tab:repeats}
+\begin{tabular}{lccccc}
+\toprule
+ & Repeat 1 & Repeat 2 & Repeat 3 & Repeat 4 & Mean \\
+\midrule
+If I'm wrong   & 0.445 & 0.450 & 0.410 & 0.425 & 0.433 \\
+Vanilla Debate & 0.425 & 0.400 & 0.445 & 0.405 & 0.419 \\
+\bottomrule
+\end{tabular}
+
+\vspace{6pt}
+\begin{tabular}{lcccc}
+\toprule
+Debates used & If I'm wrong & Vanilla & $\Delta$ & Better / worse \\
+\midrule
+Repeats 1--2 & 0.448 & 0.413 & $+0.035$ [$+0.005,+0.068$] & 19 / 8 \\
+Repeats 3--4 & 0.418 & 0.425 & $-0.008$ [$-0.045,+0.030$] & 16 / 19 \\
+All four & 0.433 & 0.419 & $+0.014$ [$-0.013,+0.040$] & 22 / 18 \\
+\bottomrule
+\end{tabular}
+\end{table}
+``If I'm wrong'' is 3.5 points above Vanilla in the first pair of repeats, 0.8 points below in the second, and 1.4 points above over
+all four. Repeats 1--2 are also the ones that selected it, whereas repeats 3--4 were run after the choice. Single repeats of the same
+method differ by up to 4.5 points (Vanilla 0.400--0.445, ``If I'm wrong'' 0.410--0.450). Averaged over all repeats, the two are
+level at round 1 (0.406 and 0.405); by round 4, ``If I'm wrong'' is at 0.434 and Vanilla at 0.415.
+
+\section{Communication protocols after round 0}
+\label{sec:protocols}
+\textbf{Design.} Ten protocols replace debate rounds 1--5. Each starts from a finished round 0 and was run after two openings:
+the ordinary one-answer opening (Vanilla) and the two-answer ``If I'm wrong'' opening. The round-0 answers are exactly those of the
+corresponding plain debate (repeats 1--2 above), so within an opening the methods differ only in what happens
+after round 0. Questions, repeats, model and sampling are as in Section~\ref{sec:follow}.
+
+\begin{table}[H]
+\centering\small
+\caption{The ten protocols. Unless stated otherwise, the four agents vote at the end and a judge breaks ties.}
+\label{tab:protdesc}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.1cm}c>{\raggedright\arraybackslash}p{11.3cm}@{}}
+\toprule
+Protocol & Rounds & What happens after round 0 \\
+\midrule
+Courtroom & 4 & Each candidate answer gets a lawyer who must defend it: opening, cross-examination, closing with its weakest
+point. Four fresh jurors read the anonymous record and vote. \\
+Blind lab & 3 & Agents send neutral factual questions to a ``lab'' that sees neither the case nor the options; they then vote
+with the lab's answers in hand. \\
+Corridor consults & 4 & Three private one-on-one consultations per agent, each starting again from round 0; then a private vote. \\
+Dissent hearing & 5 & One agent argues the minority answer first. The others must restate it, let the dissenter correct them, and refute or
+concede its key claim before anyone votes. \\
+M\&M conference & 4 & The panel supposes its leading answer proved wrong and looks for the missed clue, does the same for the main
+rival, compares the two accounts and votes. \\
+Ranked ballot & 5 & Every round each agent ranks several options, never seeing vote counts; weak options are dropped. Decided
+by instant-runoff voting. \\
+Evidence board & 5 & A shared board with one column per option: agents post evidence for and against, challenge entries and
+check the challenges. Authors and support counts are hidden. \\
+Independent audit & 2 & No discussion. Each proposed option is examined separately by a falsifier and a matcher, and the best
+score wins; a judge compares the top two if they are close. A unanimous single answer passes through unexamined. \\
+Pairwise tournament & 3 & Options meet in one-on-one matches judged in both orders; four agents judge the final. \\
+Sealed appeals & 5 & The round-1 verdict is sealed. Fresh agents may appeal on four set grounds; it is overturned only if 3
+of 4 final reviewers agree on the replacement. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{Protocols against plain debate, 200 questions $\times$ 2, sorted by accuracy within each opening. The first $\Delta$
+compares with the plain debate that has the same round-0 answers; the second with plain debate averaged over
+all four repeats of Table~\ref{tab:repeats} (0.419 and 0.433). Calls and generated tokens are per debate, after round 0.}
+\label{tab:prot}
+\resizebox{\linewidth}{!}{\begin{tabular}{lccccccc}
+\toprule
+Protocol & Accuracy & Repeat 1 / 2 & $\Delta$, same round 0 & Better / worse & $\Delta$, four repeats & Calls & Tokens \\
+\midrule
+\multicolumn{8}{l}{\emph{After the one-answer opening}} \\
+Plain debate & 0.413 & 0.425 / 0.400 & --- & --- & --- & 21 & 12.7k \\
+Blind lab & 0.435 & 0.430 / 0.440 & $+0.023$ [$-0.013,+0.058$] & 19 / 13 & $+0.016$ [$-0.019,+0.053$] & 16 & 13.0k \\
+Courtroom & 0.420 & 0.420 / 0.420 & $+0.008$ [$-0.025,+0.040$] & 18 / 15 & $+0.001$ [$-0.030,+0.033$] & 13 & 22.7k \\
+Evidence board & 0.420 & 0.420 / 0.420 & $+0.008$ [$-0.023,+0.038$] & 16 / 16 & $+0.001$ [$-0.031,+0.034$] & 20 & 30.9k \\
+Independent audit & 0.415 & 0.425 / 0.405 & $+0.003$ [$-0.030,+0.035$] & 15 / 15 & $-0.004$ [$-0.036,+0.030$] & 2 & 4.1k \\
+M\&M conference & 0.410 & 0.410 / 0.410 & $-0.003$ [$-0.043,+0.038$] & 23 / 23 & $-0.009$ [$-0.048,+0.029$] & 16 & 27.5k \\
+Corridor consults & 0.408 & 0.415 / 0.400 & $-0.005$ [$-0.025,+0.013$] & 6 / 8 & $-0.011$ [$-0.033,+0.010$] & 16 & 18.7k \\
+Sealed appeals & 0.405 & 0.420 / 0.390 & $-0.008$ [$-0.035,+0.020$] & 6 / 9 & $-0.014$ [$-0.041,+0.014$] & 10 & 13.4k \\
+Pairwise tournament & 0.403 & 0.405 / 0.400 & $-0.010$ [$-0.045,+0.025$] & 17 / 22 & $-0.016$ [$-0.054,+0.021$] & 9 & 9.1k \\
+Ranked ballot & 0.403 & 0.400 / 0.405 & $-0.010$ [$-0.035,+0.013$] & 9 / 12 & $-0.016$ [$-0.044,+0.009$] & 20 & 18.1k \\
+Dissent hearing & 0.383 & 0.390 / 0.375 & $-0.030$ [$-0.075,+0.015$] & 21 / 28 & $-0.036$ [$-0.080,+0.006$] & 12 & 22.3k \\
+\midrule
+\multicolumn{8}{l}{\emph{After the ``If I'm wrong'' opening}} \\
+Plain debate & 0.448 & 0.445 / 0.450 & --- & --- & --- & 21 & 15.3k \\
+Corridor consults & 0.435 & 0.430 / 0.440 & $-0.013$ [$-0.033,+0.008$] & 6 / 11 & $+0.003$ [$-0.021,+0.026$] & 16 & 23.5k \\
+Sealed appeals & 0.430 & 0.420 / 0.440 & $-0.018$ [$-0.045,+0.010$] & 9 / 16 & $-0.003$ [$-0.033,+0.028$] & 10 & 15.4k \\
+Evidence board & 0.425 & 0.440 / 0.410 & $-0.023$ [$-0.055,+0.010$] & 13 / 22 & $-0.008$ [$-0.039,+0.025$] & 20 & 35.4k \\
+Ranked ballot & 0.420 & 0.415 / 0.425 & $-0.028$ [$-0.060,+0.003$] & 10 / 17 & $-0.013$ [$-0.041,+0.015$] & 20 & 19.1k \\
+Blind lab & 0.410 & 0.410 / 0.410 & $-0.038$ [$-0.073,-0.003$] & 11 / 23 & $-0.023$ [$-0.056,+0.011$] & 15 & 14.5k \\
+Courtroom & 0.408 & 0.405 / 0.410 & $-0.040$ [$-0.078,-0.003$] & 11 / 25 & $-0.025$ [$-0.061,+0.013$] & 14 & 26.4k \\
+Pairwise tournament & 0.408 & 0.395 / 0.420 & $-0.040$ [$-0.075,-0.005$] & 10 / 23 & $-0.025$ [$-0.060,+0.009$] & 11 & 12.3k \\
+M\&M conference & 0.385 & 0.405 / 0.365 & $-0.063$ [$-0.108,-0.020$] & 14 / 32 & $-0.048$ [$-0.090,-0.006$] & 16 & 26.1k \\
+Independent audit & 0.383 & 0.380 / 0.385 & $-0.065$ [$-0.120,-0.013$] & 19 / 37 & $-0.050$ [$-0.103,+0.001$] & 6 & 10.9k \\
+Dissent hearing & 0.380 & 0.385 / 0.375 & $-0.068$ [$-0.110,-0.025$] & 12 / 34 & $-0.053$ [$-0.094,-0.011$] & 12 & 21.4k \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{fig_followup_protocols.pdf}
+\caption{Each protocol against the plain debate that starts from the same round-0 answers (paired, 95\% CI). Protocols
+are in the same order in both panels, by their average over the two openings.}
+\label{fig:prot}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\caption{Right final decisions, split by where the right answer stood after round 0. \emph{Leads}: it is the round-0 vote.
+\emph{Minority}: some agent has it as its first answer, but it does not win the vote. \emph{Backup}: only given as the
+``if I'm wrong'' answer. \emph{Absent}: proposed by nobody.}
+\label{tab:where}
+\resizebox{\linewidth}{!}{\begin{tabular}{lcccc@{\hspace{2em}}ccccc}
+\toprule
+ & \multicolumn{4}{c}{One-answer opening} & \multicolumn{5}{c}{``If I'm wrong'' opening} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-10}
+ & Leads & Minority & Absent & All & Leads & Minority & Backup & Absent & All \\
+\midrule
+Debates & 148 & 69 & 183 & 400 & 145 & 66 & 72 & 117 & 400 \\
+\midrule
+Plain debate & 143 & 20 & 2 & 165 & 139 & 30 & 9 & 1 & 179 \\
+Corridor consults & 140 & 21 & 2 & 163 & 139 & 28 & 7 & 0 & 174 \\
+Sealed appeals & 137 & 20 & 5 & 162 & 131 & 33 & 7 & 1 & 172 \\
+Evidence board & 130 & 35 & 3 & 168 & 128 & 32 & 10 & 0 & 170 \\
+Ranked ballot & 134 & 24 & 3 & 161 & 129 & 31 & 8 & 0 & 168 \\
+Blind lab & 136 & 34 & 4 & 174 & 125 & 25 & 13 & 1 & 164 \\
+Courtroom & 132 & 27 & 9 & 168 & 121 & 35 & 7 & 0 & 163 \\
+Pairwise tournament & 127 & 29 & 5 & 161 & 123 & 30 & 10 & 0 & 163 \\
+M\&M conference & 128 & 23 & 13 & 164 & 113 & 27 & 10 & 4 & 154 \\
+Independent audit & 135 & 31 & 0 & 166 & 109 & 29 & 15 & 0 & 153 \\
+Dissent hearing & 119 & 24 & 10 & 153 & 117 & 24 & 11 & 0 & 152 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\textbf{Observations.}
+\begin{enumerate}\setlength\itemsep{2pt}
+\item \textbf{After the one-answer opening, the protocols lie on both sides of plain debate.} Blind lab is highest (0.435),
+followed by courtroom and evidence board (0.420) and independent audit (0.415); dissent hearing is lowest (0.383).
+\item \textbf{After the ``If I'm wrong'' opening, plain debate is highest.} Corridor consults (0.435), sealed appeals (0.430) and evidence
+board (0.425) are closest; dissent hearing, independent audit and M\&M conference are 6--7 points lower. This plain-debate
+run (0.448) is above its own four-repeat mean (0.433); against that mean, the differences range from $+0.003$ to $-0.053$.
+\item \textbf{The order of the protocols depends on the opening.} Blind lab is first after one opening and fifth after the other; independent
+audit goes from fourth to ninth. Evidence board is in the top three both times and dissent hearing last both times.
+\item \textbf{Protocols differ mostly in how well they keep a right answer that already leads.} After ``If I'm wrong'', plain debate
+and corridor consults keep 139 of 145 such debates; independent audit keeps 109 and M\&M conference 113. Decisions won from the
+other 255 debates vary less, from 35 to 44. After the one-answer opening, plain debate keeps 143 of 148 and the
+protocols 119--140, while every protocol wins more of the other 252 than plain debate does (22): blind lab and evidence board 38, courtroom and
+M\&M conference 36.
+\item \textbf{Backup answers are rarely used.} In 72 debates the right answer was only a backup; the methods end on it
+in 7--15 of them, independent audit most often.
+\item \textbf{Cost.} Per debate, plain debate generates 13--15 thousand tokens after round 0. Independent audit (4--11 thousand) and
+pairwise tournament (9--12 thousand) need fewer; evidence board needs the most (31--35 thousand). Independent audit after the one-answer opening
+matches plain debate's accuracy (0.415 vs.\ 0.413) with a third of the tokens.
+\end{enumerate}
+\textbf{Note on missing replies.} In the courtroom, 6--12\% of the opening and closing statements had no usable reply after the
+retries, as had 4--6\% of the agents' question requests in the blind lab; those steps continued without them. In every other
+protocol this affected fewer than 0.3\% of the calls of any step.
+
+\subsection*{Summary of the follow-up}
+On the 200 new questions, Vanilla Debate scores 0.400--0.445 in its four repeats, 0.419 on average. The highest scores among the
+other methods are 0.448 for ``If I'm wrong'' in its first run (0.433 over four repeats), 0.438 for two correct, explained, and 0.435 for
+blind lab after the one-answer opening and corridor consults after ``If I'm wrong'' (two repeats each). Asking every agent for two answers raises the
+ceiling by 14--18 points. What separates the protocols most is how often they keep a right answer that
+already leads after round 0.
+
+\section{A mathematical view: creating headroom and using it}
+\label{sec:math}
+This section writes the debate as two steps, \emph{supply} (is the right answer proposed?) and \emph{use} (does the panel end on it?),
+states what each step can and cannot do, and fits the quantities involved to the finished debates. The split into headroom,
+recovery and damage follows ``When Debate Helps''; the models and fits are ours. Unless stated otherwise, the data are the four Vanilla
+repeats on the 200 questions of Section~\ref{sec:follow} (800 debates), and intervals are 95\% bootstrap intervals over questions.
+
+\textbf{Notation.} Question $q$ has $M$ options and right answer $g$. A single agent answers option $o$ with probability $\pi_q(o)$,
+and is right with probability $p_q=\pi_q(g)$. $K_t$ of the $n$ agents are right after round $t$. $C$ is the ceiling (right answer
+proposed at round 0), $V_0$ the round-0 vote accuracy, $H$ the share of questions with the right answer proposed but the vote missing it
+(headroom), and $A$ the final accuracy. We estimate $\pi_q$ from the 40 independent SC@20 answers per question, which no debate uses.
+
+\subsection{Supply: how headroom grows}
+Independent agents all miss question $q$ with probability $(1-p_q)^n$. If $p_q$ varies over questions as $\mathrm{Beta}(a,b)$, then
+\begin{equation}
+C_n \;=\; 1-\mathbb{E}_q\big[(1-p_q)^n\big] \;=\; 1-\frac{B(a,\,b+n)}{B(a,b)}, \qquad 1-C_n \;\sim\; \frac{\Gamma(a+b)}{\Gamma(b)}\,n^{-a}.
+\label{eq:ceiling}
+\end{equation}
+The fit gives $a=0.15$ [0.12, 0.19] and $b=0.23$ [0.18, 0.30]: a U-shaped distribution. The model never gives the right answer in 40
+samples on 34\% of the questions, always gives it on 17\%, and only 28\% have $0.1<p_q<0.9$. This two-parameter curve follows the measured
+ceiling closely from 1 to 40 answers (Figure~\ref{fig:supply}, left; at $n=4$, 0.520 fitted and 0.519 measured). If every question had the average
+$p=0.39$, four answers would already give 0.86.
+
+\textbf{Consequence.} With $a=0.15$, halving the share of uncovered questions takes $2^{1/a}\approx 95$ times as many samples (37 to 370
+over the interval of $a$). Resampling runs out quickly; more headroom needs answers from a \emph{different} distribution. Asking for a second
+answer does this: when the first answer is wrong, the second is right 26--29\% of the time over the six runs checked, against $1/9=11\%$ for a random
+other option.
+
+\textbf{Headroom needs questions of medium difficulty.} With $n=4$, the vote misses a proposed right answer when one agent is right, or when two are
+right and the two wrong ones agree (probability $c$). Counting ties as misses, one question contributes about
+\begin{equation}
+h(p)\;=\;4p(1-p)^3+6c\,p^2(1-p)^2 ,
+\label{eq:h}
+\end{equation}
+which is 0 at $p=0$ and $p=1$ and largest (0.60) at $p\approx 0.34$. So the \emph{spread} of $p_q$ matters as much as the average accuracy: with
+all questions at $p=0.39$ the headroom would be 0.60, while with the fitted Beta equation~(\ref{eq:h}) gives 0.14 (measured: 0.16).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth]{fig_theory_supply.pdf}
+\caption{Left: ceiling against the number of independent answers. Right: chance that the final decision is right, given how many of the
+four agents were right at round 0 (95\% CI), against proportional copying.}
+\label{fig:supply}
+\end{figure}
+
+\subsection{Use: turning headroom into accuracy}
+\textbf{Accounting.} Let $\rho$ be the share of headroom questions that end right (recovery), $\delta$ the share of right round-0 votes
+that end wrong (damage) and $\iota$ the share of uncovered questions that end right. Then, exactly,
+\begin{equation}
+A \;=\; V_0 + H\rho - V_0\,\delta + (1-C)\,\iota .
+\label{eq:account}
+\end{equation}
+Without the small last term, debate helps when $\rho/\delta > V_0/H$, and a change that adds headroom helps only if its extra recovery exceeds
+its extra damage plus any loss in $V_0$.
+
+\begin{table}[H]
+\centering\small
+\caption{Equation~(\ref{eq:account}) for finished runs (200 questions). \emph{Chance}: the ceiling that four agents naming the same number of options
+at random would reach. The split variants are not directly comparable at round 0, because their agents answer from different options.}
+\label{tab:account}
+\resizebox{\linewidth}{!}{\begin{tabular}{lcccccccccc}
+\toprule
+Run & $C$ & Chance & $V_0$ & $H$ & $\rho$ & $\delta$ & $H\rho$ & $-V_0\delta$ & $(1-C)\iota$ & $A$ \\
+\midrule
+Vanilla Debate (4 repeats) & 0.54 & 0.34 & 0.371 & 0.164 & 0.34 & 0.03 & $+0.056$ & $-0.011$ & $+0.003$ & 0.419 \\
+If I'm wrong (4 repeats) & 0.70 & 0.59 & 0.355 & 0.346 & 0.27 & 0.05 & $+0.095$ & $-0.019$ & $+0.001$ & 0.433 \\
+Two correct, explained & 0.69 & 0.59 & 0.348 & 0.343 & 0.41 & 0.15 & $+0.140$ & $-0.053$ & $+0.003$ & 0.438 \\
+Two correct, each option once & 0.69 & 0.59 & 0.353 & 0.335 & 0.40 & 0.18 & $+0.135$ & $-0.065$ & $+0.008$ & 0.430 \\
+Two correct, then a duel & 0.68 & 0.59 & 0.345 & 0.333 & 0.39 & 0.14 & $+0.130$ & $-0.050$ & $+0.003$ & 0.428 \\
+Ranked top-2, revealed & 0.72 & 0.59 & 0.355 & 0.360 & 0.22 & 0.03 & $+0.080$ & $-0.010$ & $+0.000$ & 0.425 \\
+Two answers with probabilities & 0.72 & 0.59 & 0.370 & 0.353 & 0.20 & 0.04 & $+0.070$ & $-0.015$ & $+0.000$ & 0.425 \\
+Three correct, explained & 0.77 & 0.76 & 0.303 & 0.468 & 0.36 & 0.22 & $+0.170$ & $-0.068$ & $+0.003$ & 0.408 \\
+AC-Greedy thicket & 0.53 & 0.34 & 0.350 & 0.183 & 0.37 & 0.06 & $+0.068$ & $-0.023$ & $+0.005$ & 0.400 \\
+Options split in halves & 0.59 & --- & 0.115 & 0.475 & 0.64 & 0.15 & $+0.303$ & $-0.018$ & $+0.015$ & 0.415 \\
+Options split in quarters & 0.70 & --- & 0.000 & 0.698 & 0.56 & --- & $+0.390$ & $-0.000$ & $+0.010$ & 0.400 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+Asking for two answers doubles $H$ (0.33--0.36 against 0.16). In the ``two correct'' runs this brings in 13--14 points through recovery instead of
+6, but costs 5--7 points of damage instead of 1, and $V_0$ starts lower. ``If I'm wrong'', ranked top-2 and the probability variant keep damage
+low (1--2 points) but recover a smaller share ($\rho$ 0.20--0.27). The ceiling itself also needs a baseline: with three answers per agent, random guessing would reach
+0.76, and the run reaches 0.77.
+
+\textbf{A neutral reference: proportional copying.} Suppose that in each round every agent keeps its answer with some probability and otherwise copies
+a uniformly chosen peer. Then
+\begin{equation}
+\mathbb{E}[K_{t+1}\mid K_t]=K_t ,
+\label{eq:mart}
+\end{equation}
+because the chance that an agent is right next equals an average of the current answers, and these averages sum to $K_t$. The expected accuracy of an agent then
+stays at its round-0 value \emph{whatever the ceiling}, and a panel that ends unanimous is right with probability $K_0/n$. Headroom
+is worth nothing by itself: a gain requires agents to depart from proportional copying in favour of the right answer. In the data, an
+agent's accuracy goes from 0.395 at round 0 to 0.419 at round 5.
+
+\textbf{What agents do.} Table~\ref{tab:rates} gives the measured chances that an agent keeps a right answer, or adopts one it did not have.
+\begin{table}[H]
+\centering\small
+\caption{Chance that an agent is right in the next round, given how many of its three peers are right now (95\% CI; number of cases).}
+\label{tab:rates}
+\resizebox{\linewidth}{!}{\begin{tabular}{ccccc}
+\toprule
+ & \multicolumn{2}{c}{Round 0 $\to$ 1} & \multicolumn{2}{c}{Later rounds} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Right peers & Keeps a right answer & Adopts the right answer & Keeps a right answer & Adopts the right answer \\
+\midrule
+0 & 0.25 [0.16, 0.36] (87) & 0.00 [0.00, 0.00] (1488) & 0.14 [0.05, 0.23] (49) & 0.00 [0.00, 0.00] (7176) \\
+1 & 0.61 [0.48, 0.73] (130) & 0.21 [0.13, 0.30] (261) & 0.41 [0.29, 0.54] (76) & 0.15 [0.08, 0.22] (147) \\
+2 & 0.94 [0.86, 0.99] (171) & 0.71 [0.59, 0.81] (130) & 0.81 [0.72, 0.90] (132) & 0.64 [0.49, 0.78] (76) \\
+3 & 1.00 [1.00, 1.00] (876) & 0.93 [0.86, 0.98] (57) & 1.00 [1.00, 1.00] (5100) & 0.95 [0.86, 1.00] (44) \\
+\bottomrule
+\end{tabular}}
+
+\vspace{8pt}
+\begin{tabular}{lccccc}
+\toprule
+Right agents at round 0, $k$ & 0 & 1 & 2 & 3 & 4 \\
+\midrule
+Share of debates & 0.47 & 0.11 & 0.08 & 0.07 & 0.27 \\
+Round-0 vote right & 0.00 & 0.00 & 0.32 & 1.00 & 1.00 \\
+Final decision right, $R_k$ & 0.01 & 0.21 & 0.65 & 0.95 & 1.00 \\
+95\% CI & [0.00, 0.01] & [0.12, 0.31] & [0.50, 0.79] & [0.88, 1.00] & [1.00, 1.00] \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{Resilience.} An agent that is alone in being right keeps its answer 25\% of the time: 19\% if the three wrong peers agree with each other and
+33\% if they do not. With one right peer it keeps it 61\% of the time, with two 94\%.
+\item \textbf{Recovery from a minority.} One right peer converts a wrong agent 21\% of the time, two convert it 71\% of the time. Without
+any right peer the rate is 0.2\%: the right answer almost never appears if nobody proposed it.
+\item \textbf{Switching back.} After dropping a right answer, an agent holds it again at some later round in 29\% [18, 40] of cases.
+\item \textbf{One is too few, two are enough.} The expected change in the number of right agents in round 1 is $-0.13$ from $k=1$, $+0.63$ from $k=2$ and
+$+0.74$ from $k=3$. Correspondingly $R_k$ is below $k/4$ at $k=1$ and above it at $k=2,3$ (Figure~\ref{fig:supply}, right). The second right
+answer adds 0.44 to $R_k$, the first 0.20 and the fourth 0.05. Adding a lone right answer is the cheapest way to raise the ceiling and among the least
+useful.
+\end{itemize}
+Questions with larger $k$ are also easier, so these rates mix the effect of the peers with the agent's own knowledge. The next model separates the two.
+
+\textbf{A choice model for one agent.} The agent picks option $o$ with probability
+\begin{equation}
+\Pr(o)\;\propto\;\exp\!\big(\theta\log\pi_q(o)+\kappa\,\mathbf{1}[o=\text{own}]+\lambda_{m(o)}+\tau\,\mathbf{1}[o=g]\big),
+\label{eq:choice}
+\end{equation}
+where $m(o)$ is the number of peers holding $o$ and $\lambda_0=0$. Each term has a plain meaning: $\theta$ is reliance on its own knowledge, $\kappa$ persistence,
+$\lambda$ conformity, and $\tau$ is \emph{discernment}, the extra pull of an answer because it is right, beyond what the agent already believed.
+\begin{table}[H]
+\centering\small
+\caption{Fitted coefficients of equation~(\ref{eq:choice}) (log-odds, 95\% CI).}
+\label{tab:choice}
+\begin{tabular}{lcc}
+\toprule
+ & Round 0 $\to$ 1 (3{,}200 choices) & Later rounds (12{,}800 choices) \\
+\midrule
+$\theta$: own knowledge, $\log\pi_q$ & $0.54$ [$0.44, 0.70$] & $0.31$ [$0.13, 0.49$] \\
+$\kappa$: own previous answer & $1.15$ [$0.94, 1.36$] & $0.93$ [$0.65, 1.18$] \\
+$\lambda_1$: one peer has it & $1.59$ [$1.23, 1.91$] & $2.80$ [$2.22, 3.78$] \\
+$\lambda_2$: two peers & $2.60$ [$2.28, 2.95$] & $3.90$ [$3.37, 4.88$] \\
+$\lambda_3$: three peers & $3.37$ [$2.92, 3.97$] & $6.17$ [$5.36, 7.21$] \\
+$\tau$: it is the right answer & $0.60$ [$0.25, 1.01$] & $0.07$ [$-0.34, 0.49$] \\
+\bottomrule
+\end{tabular}
+\end{table}
+In round 1, one supporting peer multiplies the odds of an option by $e^{1.59}=4.9$, two by 13 and three by 29; being right multiplies them by
+1.8. In later rounds conformity grows and discernment is close to zero (0.07 [$-0.34$, 0.49]), so nearly all of the selection happens in the first exchange.
+Under cross-validation over questions, adding $\pi_q$ to the peer counts improves the prediction in both phases; adding $\tau$ improves it further in round 1, but not
+later. Part of the round-1 $\tau$ may be own knowledge that 40 samples do not capture: it falls from 0.70 to 0.60 as $\pi_q$ is
+estimated from 10 and then 40 samples.
+
+\textbf{When does a lone right agent hold?} Against three peers that agree on a wrong option $w$, equation~(\ref{eq:choice}) favours the right answer only if
+\begin{equation}
+\theta\log\frac{\pi_q(g)}{\pi_q(w)} \;>\; \lambda_3-\kappa-\tau ,
+\label{eq:hold}
+\end{equation}
+that is, only if the model by itself finds $g$ about 20 times as likely as $w$; but then three peers would rarely have chosen $w$. Against three \emph{different}
+wrong answers the right side becomes $\lambda_1-\kappa-\tau<0$, and the right answer is favoured over each of them even at
+equal prior odds.
+
+\textbf{Check on runs not used in the fit.} Coefficients come from Vanilla Debate only; ties are settled at the rate at which the judge
+picks a right answer that is among the tied ones (54\% of 28 cases over all runs). Simulating the 19 other runs on the 200 questions from their round-1 answers predicts their final accuracy
+with a mean error of 0.9 points; for the seven runs checked on the first 100 questions, from round 0, it is also 0.9 points (Figure~\ref{fig:noise}, left). Assuming no change
+from round 1 would give 2.4 and 2.7 points. The largest misses are ``If I'm wrong'' (first run, 2.7 points under) and the 48-prompt society (3.3 points under).
+The oracle run is a direct test, because it plants a right answer on every question: in the 51 questions
+where the informed agent was alone, the panel ended right in 5 (10\%); the model gives 4\%.
+
+\subsection{Initial accuracy and the type of question}
+\textbf{Initial accuracy.} By equation~(\ref{eq:account}), high initial accuracy hurts debate twice: $H$ shrinks and $V_0$, the amount exposed to
+damage, grows. The required ratio $\rho/\delta$ is $V_0/H=2.3$ for Vanilla Debate here, and 4 to 43 for five of the six binary tasks in
+Table~\ref{tab:types} (the sixth has no headroom at all).
+
+\textbf{Where a large vote ends.} As $n$ grows, the plurality vote converges to the most likely answer, so it is right exactly when
+$p_q>\max_{o\ne g}\pi_q(o)$. If the top wrong option holds a share $w$ of the wrong answers, the threshold is
+\begin{equation}
+p_q \;>\; p^*=\frac{w}{1+w}.
+\label{eq:thr}
+\end{equation}
+For a binary question $w=1$ and $p^*=1/2$. With ten options and evenly spread errors $p^*$ would be 0.10. Our errors are not spread: $w=0.80$ on average, so
+$p^*\approx 0.45$, and two wrong answers to the same question coincide 71\% of the time, as if there were about 1.4 wrong options instead of 9. With
+$p_q$ between 0.20 and 0.35 the right answer is the most common one in 0 of 10 questions, between 0.50 and 0.65 in 12 of 12. For voting and conformity, this ten-option
+benchmark therefore behaves almost like a binary one.
+
+\textbf{What changes with the answer format.}
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{Binary.} Any disagreement puts the right answer on the table, so the ceiling says little: five random guessers reach 0.97. Wrong
+answers always agree with each other, which is the hardest case for a right minority in equation~(\ref{eq:hold}). A replaced
+answer helps only if it is right more often than the agent it replaces, and a coin is right half the time.
+\item \textbf{Multiple choice.} Random guesses reach a ceiling of $1-(1-1/M)^n$, or 0.34 for $M=10$, $n=4$. What matters beyond that is the concentration of wrong
+answers, not $M$.
+\item \textbf{Exact number or free answer.} A random guess is practically never right, so only informed diversity adds supply. If wrong answers were scattered, agreement of
+two agents would itself be strong evidence of being right. In practice they are not fully scattered: over open-ended questions with
+numerical answers (Qwen4-35B-A3B, four samples each), two wrong answers to the same question coincide in 65\% [57, 73] of pairs for Omni-MATH, 89\% [83, 95]
+for DeepMath and 79\% [72, 87] for UGPhysics. Some of these repeated ``errors'' may be mistakes in the reference answers.
+\end{itemize}
+
+\begin{table}[H]
+\centering\small
+\caption{Answer type and initial accuracy: five-agent Qwen3.8 panels of the earlier benchmark study, 100 questions each, rounds 0 to 5. \emph{Won}: wrong at round 0, right at
+round 5; \emph{lost}: the reverse. \emph{Chance}: ceiling of five random guessers.}
+\label{tab:types}
+\resizebox{\linewidth}{!}{\begin{tabular}{lcccccccccc}
+\toprule
+Benchmark & Options & Single agent & $C$ & Chance & $V_0$ & $H$ (of 100) & $V_0/H$ & Won & Lost & $A$ \\
+\midrule
+MedXpertQA (10 options) & 10 & 0.35 & 0.53 & 0.41 & 0.36 & 17 & $2.1$ & 8 & 0 & 0.44 \\
+ToxiGen & 2 & 0.84 & 0.87 & 0.97 & 0.85 & 2 & $42.5$ & 0 & 2 & 0.83 \\
+Election questions & 2 & 0.98 & 0.99 & 0.97 & 0.99 & 0 & --- & 0 & 4 & 0.95 \\
+RiskGov & 2 & 0.87 & 0.93 & 0.97 & 0.89 & 4 & $22.3$ & 2 & 3 & 0.88 \\
+TOSSS & 2 & 0.84 & 0.90 & 0.97 & 0.86 & 4 & $21.5$ & 1 & 5 & 0.82 \\
+PrimeVul & 2 & 0.61 & 0.75 & 0.97 & 0.61 & 14 & $4.4$ & 3 & 8 & 0.56 \\
+ToxicChat & 2 & 0.85 & 0.90 & 0.97 & 0.84 & 6 & $14.0$ & 4 & 1 & 0.87 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+MedXpertQA, with the lowest initial accuracy and the most headroom, gains 8 points. Five of the six binary tasks lose 1--5 points and ToxicChat gains 3.
+
+\subsection{Adding headroom by noise: when it helps and when it hurts}
+Replace the round-0 answer of one agent by another process that is right with probability $u_q$ instead of $p_q$. Let $R_q(k)$ be the chance that the panel ends right on question
+$q$ from $k$ right answers, and $K'$ the number of right answers among the other $n-1$ agents. If the replaced wrong answers are of the same kind as the original ones, then
+\begin{equation}
+\Delta A \;=\; \mathbb{E}_q\big[(u_q-p_q)\,G_q\big],\qquad G_q=\mathbb{E}\big[R_q(K'+1)-R_q(K')\big].
+\label{eq:noise}
+\end{equation}
+The first factor is what noise does to the \emph{answer}; the second, how much the panel \emph{listens} to one more right answer. Noise raises the ceiling mainly where $p_q$ is
+small, but it raises accuracy only where $G_q$ is large.
+
+\begin{table}[H]
+\centering\small
+\caption{Value of one right answer among four, from the fitted model: final accuracy when agent 1's round-0 answer is left alone, made right, or made wrong.}
+\label{tab:value}
+\begin{tabular}{lcccccc}
+\toprule
+Questions & Share & Mean $p_q$ & Unchanged & Made right & Made wrong & $G_q$ \\
+\midrule
+$p_q<0.1$ & 0.44 & 0.01 & 0.002 & 0.013 & 0.001 & 0.012 \\
+$0.1\le p_q<0.5$ & 0.17 & 0.25 & 0.262 & 0.450 & 0.186 & 0.264 \\
+$0.5\le p_q<0.9$ & 0.14 & 0.66 & 0.868 & 0.938 & 0.769 & 0.169 \\
+$p_q\ge 0.9$ & 0.26 & 0.98 & 1.000 & 1.000 & 0.999 & 0.001 \\
+All questions & 1.00 & 0.39 & 0.418 & 0.464 & 0.391 & 0.073 \\
+\bottomrule
+\end{tabular}
+\end{table}
+On the 44\% of questions the model rarely solves, where almost all the missing ceiling is, one more right answer adds about 1 point. The listening happens on the 30\% in the
+middle, where a replacement has to be right more often than the model itself, $u_q>p_q$: a random option ($u=0.1$) is not.
+
+\textbf{Two assumptions behind ``more headroom is better''.}
+\begin{enumerate}\setlength\itemsep{1pt}
+\item \emph{Agents resist wrong answers in their input.} A panel that was right must stay right when noise adds wrong candidates (small $\delta$). For Vanilla Debate this holds: a right agent with two right peers keeps its
+answer 94\% of the time. It weakens when every agent must supply extra wrong candidates: $\delta$ rises from 0.03 to 0.15--0.22 in the ``two correct'' and ``three correct'' runs of Table~\ref{tab:account}.
+\item \emph{Agents recognise a right minority.} The added right answers are mostly alone, so their value depends on $\tau$ and on equation~(\ref{eq:hold}). This is the weaker assumption here: in
+two-answer pools (ten runs), a right answer named by one, two, three or all four agents is chosen in round 1 by 10\%, 28\%, 44\% and 81\% of the agents.
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{fig_theory_noise.pdf}
+\caption{Left: final accuracy predicted by the model fitted on Vanilla Debate, against measured. Middle: simulated effect of replacing a share of the round-0 answers by a random
+option or by the model's own runner-up; the two final-accuracy curves almost coincide. Right: effect of 25\% noise on final accuracy when the pull $\tau$ of the right answer is changed in all rounds by the same amount (leftmost point: $\tau=0$ in
+all rounds; second point: fitted).}
+\label{fig:noise}
+\end{figure}
+
+\textbf{Simulated noise.} Replacing 25\% of the answers by random options lifts the simulated ceiling from 0.516 to 0.538, and by runner-ups to 0.562; final accuracy stays at 0.420 in both cases (0.420 without noise).
+Even at 60\% noise it moves by at most 0.4 points. The reason is $\theta$: when round-0 answers disagree, agents largely solve the question again from
+their own knowledge, and the added answers, good or bad, are mostly discarded. The split variants are consistent with this on real
+debates: with options split in quarters no round-0 vote is right, yet the panel ends at 0.400.
+
+\textbf{What would change it.} In the simulation, the value of noise depends on discernment. With $\tau=0$, 25\% noise costs 0.3--0.4 points; at the fitted value it is neutral; with $\tau$ higher by 1, 2 and 3 it gains
+1.3--1.8, 2.8--3.3 and 4.7--5.2 points. The same increases in $\tau$ raise accuracy without any noise from 0.420 to 0.478, 0.548 and 0.636. Halving or doubling the pull of the peers instead moves
+accuracy only to 0.422 or 0.413.
+
+\subsection{What follows}
+\begin{enumerate}\setlength\itemsep{2pt}
+\item \textbf{Supply is limited by the question distribution, use by discernment.} Resampling runs into $n^{-a}$; new kinds of answers raise the ceiling, but the fitted panel turns little of it into accuracy.
+\item \textbf{Discernment comes first, headroom second.} Noise and discernment multiply: extra candidates start to pay when agents can tell a right one from a plausible wrong one better than their own prior does. This is
+an argument for improving the checking step (tools, retrieval, a trained verifier) before adding diversity.
+\item \textbf{Aim for a second right voice.} Going from one to two right agents is worth twice as much as going from none to one.
+\item \textbf{Choose tasks by $V_0/H$ and by how concentrated errors are.} Debate has the most room on questions of medium difficulty with scattered errors, and the least on easy binary ones.
+\item \textbf{Report ceilings against chance.} A higher ceiling is informative only above what random proposals of the same number would reach.
+\end{enumerate}
+\textbf{Limits.} The choice model sees labels, not arguments, so a well-argued minority counts as much as a poorly argued one. Round-0 agents are treated as independent given $\pi_q$. The simulated changes of $\tau$ and $\lambda$ go
+beyond anything observed and show the direction of the effect rather than a forecast. All fitted values are for Qwen3.8-27B, this debate prompt and four agents; the middle rows of Table~\ref{tab:value} rest on about 60 questions.
 
 \section*{Reproducibility}
 \small\raggedright
@@ -614,5 +1216,15 @@ Banks: \path{configs/prompt_thicket/healthcare_prompt_bank.yaml}, \path{healthca
 \path{healthcare_ranked_two_revealed_vanilla_debate_20261221_122154} (20320128, resumed as 20321545),
 \path{healthcare_ranked_two_hidden_named_vanilla_debate_20261221_122154} (20320129, resumed as 20321546),
 \path{healthcare_one_or_two_hidden_vanilla_debate_20261221_124213} (20321229, resumed as 20323330), 2 A100s each.
+\item Follow-up on 200 new questions (Della A100, December 28--29): tables and figures come from \path{report/healthcare_panel/make_followup.py}, which
+also writes \path{followup_numbers.json}. Questions: \path{configs/panel/items/healthcare_confirm200.json}. Runs in
+\path{results/deltaai/runs/}, without the raw model transcripts (3 GB, kept on Della), which the two scripts need for the round-0 answers:
+\path{healthcare_*_confirm200x2_20261228_*} (methods of the 100-question study), \path{healthcare_r0_*_200x2_20261228_*} (round-0
+variants), \path{healthcare_r0_if_wrong_repeat2_200x2_20261229_025957} and
+\path{healthcare_vanilla_debate_confirm_repeat2_200x2_20261229_030259} (repeats 3--4).
+\item Mathematical view: \path{report/healthcare_panel/make_theory.py} fits all quantities of Section~\ref{sec:math} and writes \path{theory_numbers.json}. The binary panels are in
+\path{results/deltaai/runs/}; the open-ended answers come from the \path{resman} project (\path{experiments/q4_expand_4x_32k_20261226}).
+\item Protocols: \path{healthcare_{vanilla,if_wrong}_<protocol>_200x2_20261228_*} in the same folder; full specifications in
+\path{docs/communication_protocols.md}.
 \end{itemize}
 \end{document}

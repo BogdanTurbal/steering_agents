@@ -1,0 +1,247 @@
+{
+ "items": 400,
+ "rounds": 5,
+ "rounds_planned": 5,
+ "rounds_per_protocol": {
+  "sealed_appeals": 5
+ },
+ "rounds_planned_per_protocol": {
+  "sealed_appeals": 5
+ },
+ "items_partial": 0,
+ "items_total": 400,
+ "agents": 4,
+ "protocols": [
+  "sealed_appeals"
+ ],
+ "primary_aggregator": "protocol",
+ "labels": [
+  "A",
+  "B",
+  "C",
+  "D",
+  "E",
+  "F",
+  "G",
+  "H",
+  "I",
+  "J"
+ ],
+ "positive": null,
+ "gold_counts": {
+  "C": 32,
+  "J": 56,
+  "E": 44,
+  "I": 34,
+  "B": 40,
+  "A": 42,
+  "G": 46,
+  "H": 32,
+  "D": 44,
+  "F": 30
+ },
+ "per_round": {
+  "sealed_appeals": [
+   {
+    "round": 0,
+    "aggregators": {
+     "protocol": {
+      "acc": 0.3625,
+      "coverage": 0.87,
+      "acc_covered": 0.4166666666666667,
+      "n": 400
+     },
+     "vote_then_judge": {
+      "acc": 0.3625,
+      "coverage": 0.87,
+      "acc_covered": 0.4166666666666667,
+      "n": 400
+     },
+     "plurality": {
+      "acc": 0.3625,
+      "coverage": 0.87,
+      "acc_covered": 0.4166666666666667,
+      "n": 400
+     },
+     "unanimous": {
+      "acc": 0.295,
+      "coverage": 0.57,
+      "acc_covered": 0.5175438596491229,
+      "n": 400
+     }
+    },
+    "single_agent_acc": 0.4,
+    "invalid_rate": 0,
+    "pairwise_agreement": 0.7258333333333333,
+    "unanimous": 228,
+    "unanimous_correct": 118,
+    "unanimous_wrong": 110
+   },
+   {
+    "round": 5,
+    "aggregators": {
+     "protocol": {
+      "acc": 0.43,
+      "coverage": 1,
+      "acc_covered": 0.43,
+      "n": 400
+     },
+     "vote_then_judge": {
+      "acc": 0.0325,
+      "coverage": 0.14,
+      "acc_covered": 0.23214285714285715,
+      "n": 400
+     },
+     "plurality": {
+      "acc": 0.0325,
+      "coverage": 0.14,
+      "acc_covered": 0.23214285714285715,
+      "n": 400
+     },
+     "unanimous": {
+      "acc": 0.025,
+      "coverage": 0.115,
+      "acc_covered": 0.21739130434782608,
+      "n": 400
+     }
+    },
+    "single_agent_acc": 0.23809523809523808,
+    "invalid_rate": 0,
+    "pairwise_agreement": 0.8465608465608465,
+    "unanimous": 46,
+    "unanimous_correct": 10,
+    "unanimous_wrong": 36,
+    "voted_items": 63
+   }
+  ]
+ },
+ "dynamics": {
+  "sealed_appeals": {
+   "proposal_coverage": 0.5275,
+   "proposal_coverage_any_rank": 0.7075,
+   "headroom": {
+    "n": 66,
+    "wrong": 35,
+    "abstained": 31,
+    "recovered": 33
+   },
+   "headroom_any_rank": {
+    "n": 138,
+    "recovered": 40
+   },
+   "unanimous_wrong_r0_first": 110,
+   "unanimous_wrong_gold_in_lower_rank": {
+    "n": 54,
+    "recovered": 5
+   },
+   "repair": 41,
+   "repair_from_all_wrong": 8,
+   "damage": 14,
+   "peer_influence": {
+    "n": 97,
+    "switched": 37,
+    "n_majority_right": 24,
+    "switched_majority_right": 11,
+    "n_majority_wrong": 73,
+    "switched_majority_wrong": 26
+   },
+   "label_changes": 173
+  }
+ },
+ "cost": {
+  "initial": {
+   "calls": 1600,
+   "attempts": 1610,
+   "seeded": 1600,
+   "gen_tokens": 3502097,
+   "total_gen_tokens": 3502097,
+   "think_tokens": 3303290,
+   "total_think_tokens": 3303290,
+   "failed": 0,
+   "retried": 7
+  },
+  "rev:sealed_appeals:r1": {
+   "calls": 1600,
+   "attempts": 1611,
+   "seeded": 0,
+   "gen_tokens": 2108159,
+   "total_gen_tokens": 2124811,
+   "think_tokens": 1953054,
+   "total_think_tokens": 1968614,
+   "failed": 0,
+   "retried": 11
+  },
+  "rev:sealed_appeals:r1_tie": {
+   "calls": 36,
+   "attempts": 36,
+   "seeded": 0,
+   "gen_tokens": 42691,
+   "total_gen_tokens": 42691,
+   "think_tokens": 39359,
+   "total_think_tokens": 39359,
+   "failed": 0,
+   "retried": 0
+  },
+  "rev:sealed_appeals:appeal": {
+   "calls": 1600,
+   "attempts": 1610,
+   "seeded": 0,
+   "gen_tokens": 2663733,
+   "total_gen_tokens": 2694930,
+   "think_tokens": 2475433,
+   "total_think_tokens": 2505493,
+   "failed": 1,
+   "retried": 6
+  },
+  "rev:sealed_appeals:defense": {
+   "calls": 189,
+   "attempts": 191,
+   "seeded": 0,
+   "gen_tokens": 400001,
+   "total_gen_tokens": 405134,
+   "think_tokens": 375933,
+   "total_think_tokens": 380786,
+   "failed": 0,
+   "retried": 1
+  },
+  "rev:sealed_appeals:select": {
+   "calls": 492,
+   "attempts": 492,
+   "seeded": 0,
+   "gen_tokens": 701293,
+   "total_gen_tokens": 701293,
+   "think_tokens": 659397,
+   "total_think_tokens": 659397,
+   "failed": 0,
+   "retried": 0
+  },
+  "rev:sealed_appeals": {
+   "calls": 252,
+   "attempts": 252,
+   "seeded": 0,
+   "gen_tokens": 262357,
+   "total_gen_tokens": 262357,
+   "think_tokens": 238509,
+   "total_think_tokens": 238509,
+   "failed": 0,
+   "retried": 0
+  }
+ },
+ "synthetic_records": {
+  "done:sealed_appeals": 1937,
+  "dec:sealed_appeals": 400
+ },
+ "bootstrap": {
+  "aggregator": "protocol",
+  "unit": "item",
+  "n_units": 200,
+  "replicates": 1000,
+  "sealed_appeals: round 5 - round 0": {
+   "diff": 0.0675,
+   "ci95": [
+    0.027500000000000024,
+    0.10750000000000004
+   ]
+  }
+ }
+}

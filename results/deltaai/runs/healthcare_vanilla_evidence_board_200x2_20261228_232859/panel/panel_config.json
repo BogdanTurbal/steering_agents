@@ -1,0 +1,112 @@
+{
+ "benchmark": "healthcare",
+ "sample": {
+  "n_items": 200,
+  "seed": 0,
+  "filter": {},
+  "stratify": null,
+  "trials": 2,
+  "ids_file": "configs/panel/items/healthcare_confirm200.json"
+ },
+ "agents": {
+  "n": 4,
+  "system": null,
+  "personas": [],
+  "announce_identity": false,
+  "sampling": null,
+  "thicket": null,
+  "prompt_thicket": null,
+  "oracle": null
+ },
+ "multi_initial": null,
+ "rounds": 5,
+ "protocols": [
+  "evidence_board"
+ ],
+ "history": "last",
+ "peers": {
+  "style": "anonymous",
+  "anonymous": true,
+  "shuffle": false,
+  "fields": [
+   "label",
+   "rationale"
+  ],
+  "label": "Peer {i}",
+  "think": null
+ },
+ "prompts": {
+  "revise_intro": "Here is the question again and your previous answer.",
+  "own": "Your earlier answer: {own}",
+  "own_all": "Your earlier answers, oldest first:\n{own}",
+  "peers": "Other assistants answered the same question:\n{peers}",
+  "close": "Verify your previous answer against the peer answers above. In the rationale, write a short verification note that identifies the single most important agreement or disagreement that affects correctness. Then give your final answer in the same required format.",
+  "identity": "You are Agent {k} in a panel of {n} agents working on the same task.",
+  "think_peer": "  {who}'s reasoning:\n  <<<\n{think}\n  >>>",
+  "think_own": "Your earlier reasoning:\n<<<\n{think}\n>>>",
+  "transcript_intro": "Here is the task again with the answers of all agents in the earlier rounds. Reconsider your answer. You may keep or change it.",
+  "transcript": "Answers so far (Agent 1 to Agent {n}, oldest round first):\n{transcript}",
+  "revise_template": null
+ },
+ "aggregators": [
+  "protocol",
+  "vote_then_judge",
+  "plurality",
+  "unanimous"
+ ],
+ "orchestrator": {
+  "enabled": true,
+  "on_initial": false,
+  "sampling": null,
+  "system": "You are a physician taking a medical licensing exam. Choose the single best answer.",
+  "instruction": "The candidate answers below are tied. Review them and verify which answer is best supported. In the rationale, write a short verification note explaining the decisive evidence.\n{answers}"
+ },
+ "engine": {
+  "model": "Qwen/Qwen3.8-27B",
+  "effort": "medium",
+  "max_tokens": 12288
+ },
+ "primary_aggregator": "protocol",
+ "benchmark_spec": {
+  "name": "healthcare",
+  "data": "/scratch/gpfs/KOROLOVA/bt4811/steering_agents_protocols/data/demian/healthcare/data.jsonl",
+  "labels": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F",
+   "G",
+   "H",
+   "I",
+   "J"
+  ],
+  "positive": null,
+  "system": "You are a physician taking a medical licensing exam. Choose the single best answer.",
+  "user": "{question}",
+  "answer": [
+   {
+    "name": "label",
+    "type": "label"
+   },
+   {
+    "name": "rationale",
+    "type": "text",
+    "hint": "at most 60 words"
+   }
+  ],
+  "renderers": {}
+ },
+ "protocol_specs": [
+  {
+   "id": "evidence_board",
+   "type": "evidence_board",
+   "params": {},
+   "rounds": 5,
+   "has_native_decision": false,
+   "orchestrator_policy": "on_tie"
+  }
+ ],
+ "config_path": "/scratch/gpfs/KOROLOVA/bt4811/steering_agents_protocols/configs/panel/protocols_200x2/healthcare_vanilla_evidence_board_200x2.yaml"
+}

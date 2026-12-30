@@ -129,7 +129,8 @@ class PanelApp(App):
     def runs(self, n_items, n_trials, seed=0):
         cfg = dict(self.cfg, sample=dict(self.cfg["sample"], n_items=n_items, seed=seed))
         items, self.inputs = S.load_items(cfg)
-        rs = [Run(f"{it['id']}#t{k}", it, k) for it in items for k in range(n_trials)]
+        k0 = int(self.cfg["sample"].get("first_trial") or 0)   # e.g. 2: repeats #t2, #t3, ... = fresh sampling seeds for items already run
+        rs = [Run(f"{it['id']}#t{k}", it, k) for it in items for k in range(k0, k0 + n_trials)]
         for r in rs:
             self._runs[r.id] = r
         return rs
@@ -234,7 +235,7 @@ class PanelApp(App):
             mi = self.cfg.get("multi_initial")
 
             def user(a):   # oracle agents get the gold label as hidden information, round 0 only
-                u = f"{task}\n\n{mi['instruction']}\n\n{self._multi_fmt()}" if mi else f"{task}\n\n{self.fmt}"
+                u = f"{task}\n\n{self._multi_text(run.id, a)}\n\n{self._multi_fmt(run.id, a)}" if mi else f"{task}\n\n{self.fmt}"
                 return u + "\n\n" + orc["text"].format(gold=run.item["gold"]) if a in told else u
             return [Call(run.id, t, phase, a, sys_user(self.systems[a], user(a)),
                          info={"round": 0, "protocol": None, **({"oracle": True} if a in told else {})})
@@ -294,17 +295,37 @@ class PanelApp(App):
                 random.Random(f"{run.id}|{t}|{phase}").shuffle(order)
             name = (lambda i: f"Agent {i + 1}") if is_tx else (lambda i: f"Member {chr(65 + i)}")
             lines = "\n".join(f"  {name(i)}: {self._show(final.get(a), peers_cfg.get('fields'))}" for i, a in enumerate(order))
-            user = f"{task}\n\n{O['instruction'].format(answers=lines)}\n\n{self.fmt}"
+            use_fmt = custom_fmt if custom_fmt is not None else self.fmt   # e.g. only the tied options, as the parser requires
+            user = f"{task}\n\n{O['instruction'].format(answers=lines)}\n\n{use_fmt}"
             info = {"round": 0 if src == "initial" else t - 1, "protocol": None if src == "initial" else src,
                     "members": {name(i): a for i, a in enumerate(order)}}
             return [Call(run.id, t, phase, "orchestrator", sys_user(S._includes(O["system"]), user), info=info)]
         raise ValueError(phase)
 
-    def _multi_fmt(self):
+    # ---- multi-answer round 0 (cfg multi_initial; options are described in spec.DEFAULT_EXPERIMENT)
+    def _group(self, run_id, agent):
+        """The options this agent may choose from in round 0: all of them, or its group of a random split (split: number of
+        groups; a new split per item and repeat, agents take the groups in turn)."""
+        g = self.cfg["multi_initial"].get("split")
+        if not g:
+            return list(self.spec["labels"])
+        labels = list(self.spec["labels"])
+        random.Random(f"{run_id}|split").shuffle(labels)
+        return sorted(labels[self.agents.index(agent) % int(g)::int(g)])
+
+    def _multi_text(self, run_id, agent):
+        mi = self.cfg["multi_initial"]
+        by = mi.get("instruction_by_agent")
+        text = by[self.agents.index(agent)] if by else mi["instruction"]
+        return text.replace("{group}", ", ".join(self._group(run_id, agent)))
+
+    def _multi_fmt(self, run_id, agent):
         mi = self.cfg["multi_initial"]
         k, k_min = int(mi.get("k", 2)), int(mi.get("k_min", mi.get("k", 2)))
-        lab = f'"label": "<one of {", ".join(self.spec["labels"])}>"'
-        one = "{" + lab + ', "rationale": "<at most 40 words>"}'
+        lab = f'"label": "<one of {", ".join(self._group(run_id, agent))}>"'
+        if mi.get("number_field"):
+            lab += f', "{mi["number_field"]["name"]}": <{mi["number_field"]["hint"]}>'
+        one = "{" + lab + f', "rationale": "<{mi.get("rationale_hint", "at most 40 words")}>"' + "}"
         if k_min < k:   # a variable number of answers: show the longest form and say how many entries are allowed
             return ('Reply with JSON only: {"answers": [' + ", ".join([one] * k) + "]}, with " +
                     (f"{k_min} to {k}" if k - k_min > 1 else f"{k_min} or {k}") +
@@ -320,14 +341,18 @@ class PanelApp(App):
             if not isinstance(items, list):
                 return None
             ans, seen = [], set()
+            allowed, nf = self._group(call.run, call.agent), mi.get("number_field")
             for x in items:
                 if not isinstance(x, dict):
                     continue
                 lab = S._norm_label(x.get("label"), self.spec["labels"])
                 rat = x.get("rationale")
-                if lab and lab not in seen:
+                if nf and not (isinstance(x.get(nf["name"]), (int, float)) and 0 <= x[nf["name"]] <= 100):
+                    continue
+                if lab in allowed and lab not in seen:
                     seen.add(lab)
-                    ans.append({"label": lab, "rationale": rat.strip() if isinstance(rat, str) else ""})
+                    ans.append({"label": lab, "rationale": rat.strip() if isinstance(rat, str) else "",
+                                **({nf["name"]: x[nf["name"]]} if nf else {})})
             k, k_min = int(mi.get("k", 2)), int(mi.get("k_min", mi.get("k", 2)))
             if len(ans) < k_min:
                 return None

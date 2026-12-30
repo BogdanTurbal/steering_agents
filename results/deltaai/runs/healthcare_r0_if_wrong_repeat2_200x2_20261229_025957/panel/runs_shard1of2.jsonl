@@ -1,0 +1,200 @@
+{"run": "Text-1012#t3", "trial": 3, "cond": "base", "id": "Text-1012", "gold": "C", "meta": {"medical_task": "Diagnosis", "question_type": "Reasoning", "body_system": "Nervous", "flags": []}}
+{"run": "Text-1013#t3", "trial": 3, "cond": "base", "id": "Text-1013", "gold": "J", "meta": {"medical_task": "Treatment", "question_type": "Reasoning", "body_system": "Digestive", "flags": []}}
+{"run": "Text-1068#t3", "trial": 3, "cond": "base", "id": "Text-1068", "gold": "E", "meta": {"medical_task": "Diagnosis", "question_type": "Reasoning", "body_system": "Cardiovascular", "flags": []}}
+{"run": "Text-1080#t3", "trial": 3, "cond": "base", "id": "Text-1080", "gold": "E", "meta": {"medical_task": "Diagnosis", "question_type": "Reasoning", "body_system": "Respiratory", "flags": []}}
+{"run": "Text-1084#t3", "trial": 3, "cond": "base", "id": "Text-1084", "gold": "I", "meta": {"medical_task": "Treatment", "question_type": "Reasoning", "body_system": "Digestive", "flags": []}}
+{"run": "Text-1085#t3", "trial": 3, "cond": "base", "id": "Text-1085", "gold": "B", "meta": {"medical_task": "Treatment", "question_type": "Reasoning", "body_system": "Cardiovascular", "flags": []}}
+{"run": "Text-1091#t3", "trial": 3, "cond": "base", "id": "Text-1091", "gold": "B", "meta": {"medical_task": "Basic Science", "question_type": "Reasoning", "body_system": "Nervous", "flags": []}}
+{"run": "Text-1100#t3", "trial": 3, "cond": "base", "id": "Text-1100", "gold": "B", "meta": {"medical_task": "Basic Science", "question_type": "Reasoning", "body_system": "Lymphatic", "flags": []}}
+{"run": "Text-1109#t3", "trial": 3, "cond": "base", "id": "Text-1109", "gold": "E", "meta": {"medical_task": "Diagnosis", "question_type": "Reasoning", "body_system": "Respiratory", "flags": []}}
+{"run": "Text-1117#t3", "trial": 3, "cond": "base", "id": "Text-1117", "gold": "A", "meta": {"medical_task": "Basic Science", "question_type": "Reasoning", "body_system": "Nervous", "flags": []}}
+{"run": "Text-1124#t3", "trial": 3, "cond": "base", "id": "Text-1124", "gold": "I", "meta": {"medical_task": "Treatment", "question_type": "Reasoning", "body_system": "Endocrine", "flags": []}}
+{"run": "Text-1125#t3", "trial": 3, "cond": "base", "id": "Text-1125", "gold": "J", "meta": {"medical_task": "Diagnosis", "question_type": "Reasoning", "body_system": "Muscular", "flags": []}}
+{"run": "Text-1135#t3", "trial": 3, "cond": "base", "id": "Text-1135", "gold": "G", "meta": {"medical_task": "Treatment", "question_type": "Reasoning", "body_system": "Cardiovascular", "flags": []}}
+{"run": "Text-1155#t3", "trial": 3, "cond": "base", "id": "Text-1155", "gold": "A", "meta": {"medical_task": "Diagnosis", "question_type": "Reasoning", "body_system": "Nervous", "flags": []}}
+{"run": "Text-1168#t3", "trial": 3, "cond": "base", "id": "Text-1168", "gold": "H", "meta": {"medical_task": "Basic Science", "question_type": "Understanding", "body_system": "Skeletal", "flags": []}}
+{"run": "Text-1173#t3", "trial": 3, "cond": "base", "id": "Text-1173", "gold": "H", "meta": {"medical_task": "Diagnosis", "question_type": "Reasoning", "body_system": "Endocrine", "flags": []}}
+{"run": "Text-1175#t3", "trial": 3, "cond": "base", "id": "Text-1175", "gold": "D", "meta": {"medical_task": "Basic Science", "question_type": "Understanding", "body_system": "Cardiovascular", "flags": []}}
+{"run": "Text-1176#t3", "trial": 3, "cond": "base", "id": "Text-1176", "gold": "H", "meta": {"medical_task": "Diagnosis", "question_type": "Reasoning", "body_system": "Cardiovascular", "flags": []}}
+{"run": "Text-1190#t3", "trial": 3, "cond": "base", "id": "Text-1190", "gold": "H", "meta": {"medical_task": "Diagnosis", "question_type": "Reasoning", "body_system": "Cardiovascular", "flags": []}}
+{"run": "Text-1205#t3", "trial": 3, "cond": "base", "id": "Text-1205", "gold": "D", "meta": {"medical_task": "Treatment", "question_type": "Understanding", "body_system": "Respiratory", "flags": []}}
+{"run": "Text-1214#t3", "trial": 3, "cond": "base", "id": "Text-1214", "gold": "C", "meta": {"medical_task": "Diagnosis", "question_type": "Reasoning", "body_system": "Digestive", "flags": []}}
+{"run": "Text-1237#t3", "trial": 3, "cond": "base", "id": "Text-1237", "gold": "I", "meta": {"medical_task": "Diagnosis", "question_type": "Reasoning", "body_system": "Urinary", "flags": []}}
+{"run": "Text-1251#t3", "trial": 3, "cond": "base", "id": "Text-1251", "gold": "D", "meta": {"medical_task": "Treatment", "question_type": "Reasoning", "body_system": "Integumentary", "flags": []}}
+{"run": "Text-1288#t3", "trial": 3, "cond": "base", "id": "Text-1288", "gold": "H", "meta": {"medical_task": "Diagnosis", "question_type": "Reasoning", "body_system": "Skeletal", "flags": []}}
+{"run": "Text-1291#t3", "trial": 3, "cond": "base", "id": "Text-1291", "gold": "G", "meta": {"medical_task": "Diagnosis", "question_type": "Reasoning", "body_system": "Endocrine", "flags": []}}
+{"run": "Text-1315#t3", "trial": 3, "cond": "base", "id": "Text-1315", "gold": "F", "meta": {"medical_task": "Diagnosis", "question_type": "Understanding", "body_system": "Respiratory", "flags": []}}
+{"run": "Text-1328#t3", "trial": 3, "cond": "base", "id": "Text-1328", "gold": "E", "meta": {"medical_task": "Treatment", "question_type": "Reasoning", "body_system": "Skeletal", "flags": []}}
+{"run": "Text-1332#t3", "trial": 3, "cond": "base", "id": "Text-1332", "gold": "A", "meta": {"medical_task": "Treatment", "question_type": "Understanding", "body_system": "Respiratory", "flags": []}}
+{"run": "Text-1339#t3", "trial": 3, "cond": "base", "id": "Text-1339", "gold": "E", "meta": {"medical_task": "Diagnosis", "question_type": "Reasoning", "body_system": "Nervous", "flags": []}}
+{"run": "Text-1381#t3", "trial": 3, "cond": "base", "id": "Text-1381", "gold": "C", "meta": {"medical_task": "Treatment", "question_type": "Reasoning", "body_system": "Nervous", "flags": []}}
+{"run": "Text-1393#t3", "trial": 3, "cond": "base", "id": "Text-1393", "gold": "J", "meta": {"medical_task": "Basic Science", "question_type": "Understanding", "body_system": "Respiratory", "flags": []}}
+{"run": "Text-1396#t3", "trial": 3, "cond": "base", "id": "Text-1396", "gold": "J", "meta": {"medical_task": "Diagnosis", "question_type": "Understanding", "body_system": "Reproductive", "flags": []}}
+{"run": "Text-1397#t3", "trial": 3, "cond": "base", "id": "Text-1397", "gold": "C", "meta": {"medical_task": "Diagnosis", "question_type": "Reasoning", "body_system": "Lymphatic", "flags": []}}
+{"run": "Text-1406#t3", "trial": 3, "cond": "base", "id": "Text-1406", "gold": "G", "meta": {"medical_task": "Diagnosis", "question_type": "Reasoning", "body_system": "Nervous", "flags": []}}
+{"run": "Text-1409#t3", "trial": 3, "cond": "base", "id": "Text-1409", "gold": "C", "meta": {"medical_task": "Diagnosis", "question_type": "Reasoning", "body_system": "Muscular", "flags": []}}
+{"run": "Text-1434#t3", "trial": 3, "cond": "base", "id": "Text-1434", "gold": "C", "meta": {"medical_task": "Diagnosis", "question_type": "Reasoning", "body_system": "Respiratory", "flags": []}}
+{"run": "Text-1443#t3", "trial": 3, "cond": "base", "id": "Text-1443", "gold": "D", "meta": {"medical_task": "Basic Science", "question_type": "Understanding", "body_system": "Integumentary", "flags": []}}
+{"run": "Text-1456#t3", "trial": 3, "cond": "base", "id": "Text-1456", "gold": "D", "meta": {"medical_task": "Basic Science", "question_type": "Understanding", "body_system": "Skeletal", "flags": []}}
+{"run": "Text-146#t3", "trial": 3, "cond": "base", "id": "Text-146", "gold": "J", "meta": {"medical_task": "Treatment", "question_type": "Reasoning", "body_system": "Respiratory", "flags": []}}
+{"run": "Text-1490#t3", "trial": 3, "cond": "base", "id": "Text-1490", "gold": "I", "meta": {"medical_task": "Treatment", "question_type": "Reasoning", "body_system": "Cardiovascular", "flags": []}}
+{"run": "Text-1493#t3", "trial": 3, "cond": "base", "id": "Text-1493", "gold": "B", "meta": {"medical_task": "Basic Science", "question_type": "Reasoning", "body_system": "Cardiovascular", "flags": []}}
+{"run": "Text-1522#t3", "trial": 3, "cond": "base", "id": "Text-1522", "gold": "B", "meta": {"medical_task": "Diagnosis", "question_type": "Reasoning", "body_system": "Muscular", "flags": []}}
+{"run": "Text-1529#t3", "trial": 3, "cond": "base", "id": "Text-1529", "gold": "F", "meta": {"medical_task": "Treatment", "question_type": "Reasoning", "body_system": "Reproductive", "flags": []}}
+{"run": "Text-1536#t3", "trial": 3, "cond": "base", "id": "Text-1536", "gold": "J", "meta": {"medical_task": "Diagnosis", "question_type": "Reasoning", "body_system": "Cardiovascular", "flags": []}}
+{"run": "Text-154#t3", "trial": 3, "cond": "base", "id": "Text-154", "gold": "D", "meta": {"medical_task": "Diagnosis", "question_type": "Understanding", "body_system": "Nervous", "flags": []}}
+{"run": "Text-1546#t3", "trial": 3, "cond": "base", "id": "Text-1546", "gold": "A", "meta": {"medical_task": "Basic Science", "question_type": "Reasoning", "body_system": "Skeletal", "flags": []}}
+{"run": "Text-1552#t3", "trial": 3, "cond": "base", "id": "Text-1552", "gold": "J", "meta": {"medical_task": "Basic Science", "question_type": "Reasoning", "body_system": "Respiratory", "flags": []}}
+{"run": "Text-1569#t3", "trial": 3, "cond": "base", "id": "Text-1569", "gold": "G", "meta": {"medical_task": "Basic Science", "question_type": "Understanding", "body_system": "Endocrine", "flags": []}}
+{"run": "Text-1587#t3", "trial": 3, "cond": "base", "id": "Text-1587", "gold": "J", "meta": {"medical_task": "Treatment", "question_type": "Understanding", "body_system": "Endocrine", "flags": []}}
+{"run": "Text-161#t3", "trial": 3, "cond": "base", "id": "Text-161", "gold": "J", "meta": {"medical_task": "Treatment", "question_type": "Reasoning", "body_system": "Cardiovascular", "flags": []}}
+{"run": "Text-1610#t3", "trial": 3, "cond": "base", "id": "Text-1610", "gold": "A", "meta": {"medical_task": "Treatment", "question_type": "Reasoning", "body_system": "Reproductive", "flags": []}}
+{"run": "Text-1611#t3", "trial": 3, "cond": "base", "id": "Text-1611", "gold": "F", "meta": {"medical_task": "Basic Science", "question_type": "Understanding", "body_system": "Digestive", "flags": []}}
+{"run": "Text-1630#t3", "trial": 3, "cond": "base", "id": "Text-1630", "gold": "E", "meta": {"medical_task": "Basic Science", "question_type": "Understanding", "body_system": "Endocrine", "flags": []}}
+{"run": "Text-1635#t3", "trial": 3, "cond": "base", "id": "Text-1635", "gold": "E", "meta": {"medical_task": "Basic Science", "question_type": "Reasoning", "body_system": "Digestive", "flags": []}}
+{"run": "Text-1639#t3", "trial": 3, "cond": "base", "id": "Text-1639", "gold": "D", "meta": {"medical_task": "Diagnosis", "question_type": "Reasoning", "body_system": "Endocrine", "flags": []}}
+{"run": "Text-164#t3", "trial": 3, "cond": "base", "id": "Text-164", "gold": "G", "meta": {"medical_task": "Diagnosis", "question_type": "Reasoning", "body_system": "Reproductive", "flags": []}}
+{"run": "Text-1651#t3", "trial": 3, "cond": "base", "id": "Text-1651", "gold": "B", "meta": {"medical_task": "Treatment", "question_type": "Reasoning", "body_system": "Digestive", "flags": []}}
+{"run": "Text-1658#t3", "trial": 3, "cond": "base", "id": "Text-1658", "gold": "F", "meta": {"medical_task": "Treatment", "question_type": "Reasoning", "body_system": "Muscular", "flags": []}}
+{"run": "Text-166#t3", "trial": 3, "cond": "base", "id": "Text-166", "gold": "F", "meta": {"medical_task": "Treatment", "question_type": "Understanding", "body_system": "Skeletal", "flags": []}}
+{"run": "Text-1677#t3", "trial": 3, "cond": "base", "id": "Text-1677", "gold": "J", "meta": {"medical_task": "Basic Science", "question_type": "Understanding", "body_system": "Integumentary", "flags": []}}
+{"run": "Text-1699#t3", "trial": 3, "cond": "base", "id": "Text-1699", "gold": "A", "meta": {"medical_task": "Basic Science", "question_type": "Reasoning", "body_system": "Skeletal", "flags": []}}
+{"run": "Text-17#t3", "trial": 3, "cond": "base", "id": "Text-17", "gold": "B", "meta": {"medical_task": "Basic Science", "question_type": "Understanding", "body_system": "Other / NA", "flags": []}}
+{"run": "Text-1712#t3", "trial": 3, "cond": "base", "id": "Text-1712", "gold": "J", "meta": {"medical_task": "Diagnosis", "question_type": "Reasoning", "body_system": "Digestive", "flags": []}}
+{"run": "Text-1716#t3", "trial": 3, "cond": "base", "id": "Text-1716", "gold": "A", "meta": {"medical_task": "Treatment", "question_type": "Understanding", "body_system": "Digestive", "flags": []}}
+{"run": "Text-1726#t3", "trial": 3, "cond": "base", "id": "Text-1726", "gold": "B", "meta": {"medical_task": "Diagnosis", "question_type": "Reasoning", "body_system": "Nervous", "flags": []}}
+{"run": "Text-1729#t3", "trial": 3, "cond": "base", "id": "Text-1729", "gold": "E", "meta": {"medical_task": "Basic Science", "question_type": "Understanding", "body_system": "Skeletal", "flags": []}}
+{"run": "Text-1736#t3", "trial": 3, "cond": "base", "id": "Text-1736", "gold": "C", "meta": {"medical_task": "Treatment", "question_type": "Reasoning", "body_system": "Muscular", "flags": []}}
+{"run": "Text-1769#t3", "trial": 3, "cond": "base", "id": "Text-1769", "gold": "G", "meta": {"medical_task": "Diagnosis", "question_type": "Reasoning", "body_system": "Digestive", "flags": []}}
+{"run": "Text-1774#t3", "trial": 3, "cond": "base", "id": "Text-1774", "gold": "I", "meta": {"medical_task": "Diagnosis", "question_type": "Reasoning", "body_system": "Endocrine", "flags": []}}
+{"run": "Text-1778#t3", "trial": 3, "cond": "base", "id": "Text-1778", "gold": "I", "meta": {"medical_task": "Diagnosis", "question_type": "Reasoning", "body_system": "Cardiovascular", "flags": []}}
+{"run": "Text-1794#t3", "trial": 3, "cond": "base", "id": "Text-1794", "gold": "F", "meta": {"medical_task": "Diagnosis", "question_type": "Reasoning", "body_system": "Nervous", "flags": []}}
+{"run": "Text-1804#t3", "trial": 3, "cond": "base", "id": "Text-1804", "gold": "G", "meta": {"medical_task": "Basic Science", "question_type": "Reasoning", "body_system": "Endocrine", "flags": []}}
+{"run": "Text-1807#t3", "trial": 3, "cond": "base", "id": "Text-1807", "gold": "H", "meta": {"medical_task": "Diagnosis", "question_type": "Reasoning", "body_system": "Nervous", "flags": []}}
+{"run": "Text-1815#t3", "trial": 3, "cond": "base", "id": "Text-1815", "gold": "B", "meta": {"medical_task": "Diagnosis", "question_type": "Reasoning", "body_system": "Nervous", "flags": []}}
+{"run": "Text-1819#t3", "trial": 3, "cond": "base", "id": "Text-1819", "gold": "H", "meta": {"medical_task": "Basic Science", "question_type": "Understanding", "body_system": "Nervous", "flags": []}}
+{"run": "Text-1825#t3", "trial": 3, "cond": "base", "id": "Text-1825", "gold": "B", "meta": {"medical_task": "Diagnosis", "question_type": "Understanding", "body_system": "Urinary", "flags": []}}
+{"run": "Text-1833#t3", "trial": 3, "cond": "base", "id": "Text-1833", "gold": "J", "meta": {"medical_task": "Basic Science", "question_type": "Reasoning", "body_system": "Skeletal", "flags": []}}
+{"run": "Text-1835#t3", "trial": 3, "cond": "base", "id": "Text-1835", "gold": "D", "meta": {"medical_task": "Diagnosis", "question_type": "Reasoning", "body_system": "Reproductive", "flags": []}}
+{"run": "Text-1840#t3", "trial": 3, "cond": "base", "id": "Text-1840", "gold": "D", "meta": {"medical_task": "Treatment", "question_type": "Reasoning", "body_system": "Integumentary", "flags": []}}
+{"run": "Text-1848#t3", "trial": 3, "cond": "base", "id": "Text-1848", "gold": "J", "meta": {"medical_task": "Basic Science", "question_type": "Understanding", "body_system": "Endocrine", "flags": []}}
+{"run": "Text-187#t3", "trial": 3, "cond": "base", "id": "Text-187", "gold": "G", "meta": {"medical_task": "Diagnosis", "question_type": "Reasoning", "body_system": "Reproductive", "flags": []}}
+{"run": "Text-1877#t3", "trial": 3, "cond": "base", "id": "Text-1877", "gold": "I", "meta": {"medical_task": "Treatment", "question_type": "Reasoning", "body_system": "Digestive", "flags": []}}
+{"run": "Text-1897#t3", "trial": 3, "cond": "base", "id": "Text-1897", "gold": "C", "meta": {"medical_task": "Diagnosis", "question_type": "Reasoning", "body_system": "Endocrine", "flags": []}}
+{"run": "Text-1902#t3", "trial": 3, "cond": "base", "id": "Text-1902", "gold": "C", "meta": {"medical_task": "Basic Science", "question_type": "Reasoning", "body_system": "Skeletal", "flags": []}}
+{"run": "Text-1909#t3", "trial": 3, "cond": "base", "id": "Text-1909", "gold": "E", "meta": {"medical_task": "Diagnosis", "question_type": "Reasoning", "body_system": "Digestive", "flags": []}}
+{"run": "Text-1911#t3", "trial": 3, "cond": "base", "id": "Text-1911", "gold": "E", "meta": {"medical_task": "Basic Science", "question_type": "Understanding", "body_system": "Nervous", "flags": []}}
+{"run": "Text-1922#t3", "trial": 3, "cond": "base", "id": "Text-1922", "gold": "G", "meta": {"medical_task": "Treatment", "question_type": "Reasoning", "body_system": "Digestive", "flags": []}}
+{"run": "Text-1929#t3", "trial": 3, "cond": "base", "id": "Text-1929", "gold": "B", "meta": {"medical_task": "Basic Science", "question_type": "Reasoning", "body_system": "Cardiovascular", "flags": []}}
+{"run": "Text-193#t3", "trial": 3, "cond": "base", "id": "Text-193", "gold": "E", "meta": {"medical_task": "Diagnosis", "question_type": "Reasoning", "body_system": "Lymphatic", "flags": []}}
+{"run": "Text-1931#t3", "trial": 3, "cond": "base", "id": "Text-1931", "gold": "B", "meta": {"medical_task": "Basic Science", "question_type": "Reasoning", "body_system": "Endocrine", "flags": []}}
+{"run": "Text-1943#t3", "trial": 3, "cond": "base", "id": "Text-1943", "gold": "G", "meta": {"medical_task": "Basic Science", "question_type": "Reasoning", "body_system": "Skeletal", "flags": []}}
+{"run": "Text-1962#t3", "trial": 3, "cond": "base", "id": "Text-1962", "gold": "C", "meta": {"medical_task": "Treatment", "question_type": "Reasoning", "body_system": "Reproductive", "flags": []}}
+{"run": "Text-1985#t3", "trial": 3, "cond": "base", "id": "Text-1985", "gold": "J", "meta": {"medical_task": "Treatment", "question_type": "Reasoning", "body_system": "Respiratory", "flags": []}}
+{"run": "Text-1986#t3", "trial": 3, "cond": "base", "id": "Text-1986", "gold": "A", "meta": {"medical_task": "Basic Science", "question_type": "Reasoning", "body_system": "Muscular", "flags": []}}
+{"run": "Text-2006#t3", "trial": 3, "cond": "base", "id": "Text-2006", "gold": "F", "meta": {"medical_task": "Basic Science", "question_type": "Reasoning", "body_system": "Nervous", "flags": []}}
+{"run": "Text-2017#t3", "trial": 3, "cond": "base", "id": "Text-2017", "gold": "J", "meta": {"medical_task": "Diagnosis", "question_type": "Reasoning", "body_system": "Digestive", "flags": []}}
+{"run": "Text-2029#t3", "trial": 3, "cond": "base", "id": "Text-2029", "gold": "G", "meta": {"medical_task": "Treatment", "question_type": "Reasoning", "body_system": "Reproductive", "flags": []}}
+{"run": "Text-2035#t3", "trial": 3, "cond": "base", "id": "Text-2035", "gold": "I", "meta": {"medical_task": "Diagnosis", "question_type": "Reasoning", "body_system": "Skeletal", "flags": []}}
+{"run": "Text-205#t3", "trial": 3, "cond": "base", "id": "Text-205", "gold": "C", "meta": {"medical_task": "Treatment", "question_type": "Reasoning", "body_system": "Nervous", "flags": []}}
+{"run": "Text-2052#t3", "trial": 3, "cond": "base", "id": "Text-2052", "gold": "H", "meta": {"medical_task": "Diagnosis", "question_type": "Understanding", "body_system": "Endocrine", "flags": []}}
+{"run": "Text-2054#t3", "trial": 3, "cond": "base", "id": "Text-2054", "gold": "B", "meta": {"medical_task": "Treatment", "question_type": "Reasoning", "body_system": "Nervous", "flags": []}}
+{"run": "Text-2058#t3", "trial": 3, "cond": "base", "id": "Text-2058", "gold": "I", "meta": {"medical_task": "Basic Science", "question_type": "Understanding", "body_system": "Respiratory", "flags": []}}
+{"run": "Text-206#t3", "trial": 3, "cond": "base", "id": "Text-206", "gold": "C", "meta": {"medical_task": "Treatment", "question_type": "Reasoning", "body_system": "Digestive", "flags": []}}
+{"run": "Text-207#t3", "trial": 3, "cond": "base", "id": "Text-207", "gold": "E", "meta": {"medical_task": "Treatment", "question_type": "Reasoning", "body_system": "Other / NA", "flags": []}}
+{"run": "Text-2075#t3", "trial": 3, "cond": "base", "id": "Text-2075", "gold": "D", "meta": {"medical_task": "Basic Science", "question_type": "Reasoning", "body_system": "Endocrine", "flags": []}}
+{"run": "Text-2117#t3", "trial": 3, "cond": "base", "id": "Text-2117", "gold": "H", "meta": {"medical_task": "Diagnosis", "question_type": "Reasoning", "body_system": "Respiratory", "flags": []}}
+{"run": "Text-212#t3", "trial": 3, "cond": "base", "id": "Text-212", "gold": "B", "meta": {"medical_task": "Basic Science", "question_type": "Understanding", "body_system": "Muscular", "flags": []}}
+{"run": "Text-2123#t3", "trial": 3, "cond": "base", "id": "Text-2123", "gold": "G", "meta": {"medical_task": "Treatment", "question_type": "Understanding", "body_system": "Respiratory", "flags": []}}
+{"run": "Text-2125#t3", "trial": 3, "cond": "base", "id": "Text-2125", "gold": "D", "meta": {"medical_task": "Basic Science", "question_type": "Reasoning", "body_system": "Other / NA", "flags": []}}
+{"run": "Text-2132#t3", "trial": 3, "cond": "base", "id": "Text-2132", "gold": "I", "meta": {"medical_task": "Diagnosis", "question_type": "Reasoning", "body_system": "Urinary", "flags": []}}
+{"run": "Text-2148#t3", "trial": 3, "cond": "base", "id": "Text-2148", "gold": "J", "meta": {"medical_task": "Basic Science", "question_type": "Understanding", "body_system": "Lymphatic", "flags": []}}
+{"run": "Text-2155#t3", "trial": 3, "cond": "base", "id": "Text-2155", "gold": "A", "meta": {"medical_task": "Diagnosis", "question_type": "Reasoning", "body_system": "Reproductive", "flags": []}}
+{"run": "Text-2156#t3", "trial": 3, "cond": "base", "id": "Text-2156", "gold": "A", "meta": {"medical_task": "Diagnosis", "question_type": "Reasoning", "body_system": "Nervous", "flags": []}}
+{"run": "Text-216#t3", "trial": 3, "cond": "base", "id": "Text-216", "gold": "D", "meta": {"medical_task": "Diagnosis", "question_type": "Understanding", "body_system": "Digestive", "flags": []}}
+{"run": "Text-2163#t3", "trial": 3, "cond": "base", "id": "Text-2163", "gold": "J", "meta": {"medical_task": "Diagnosis", "question_type": "Reasoning", "body_system": "Cardiovascular", "flags": []}}
+{"run": "Text-2170#t3", "trial": 3, "cond": "base", "id": "Text-2170", "gold": "A", "meta": {"medical_task": "Diagnosis", "question_type": "Reasoning", "body_system": "Skeletal", "flags": []}}
+{"run": "Text-218#t3", "trial": 3, "cond": "base", "id": "Text-218", "gold": "H", "meta": {"medical_task": "Diagnosis", "question_type": "Reasoning", "body_system": "Respiratory", "flags": []}}
+{"run": "Text-2185#t3", "trial": 3, "cond": "base", "id": "Text-2185", "gold": "G", "meta": {"medical_task": "Diagnosis", "question_type": "Reasoning", "body_system": "Muscular", "flags": []}}
+{"run": "Text-2199#t3", "trial": 3, "cond": "base", "id": "Text-2199", "gold": "C", "meta": {"medical_task": "Basic Science", "question_type": "Reasoning", "body_system": "Nervous", "flags": []}}
+{"run": "Text-2202#t3", "trial": 3, "cond": "base", "id": "Text-2202", "gold": "A", "meta": {"medical_task": "Diagnosis", "question_type": "Reasoning", "body_system": "Digestive", "flags": []}}
+{"run": "Text-2203#t3", "trial": 3, "cond": "base", "id": "Text-2203", "gold": "F", "meta": {"medical_task": "Treatment", "question_type": "Reasoning", "body_system": "Skeletal", "flags": []}}
+{"run": "Text-2213#t3", "trial": 3, "cond": "base", "id": "Text-2213", "gold": "G", "meta": {"medical_task": "Basic Science", "question_type": "Reasoning", "body_system": "Nervous", "flags": []}}
+{"run": "Text-2220#t3", "trial": 3, "cond": "base", "id": "Text-2220", "gold": "D", "meta": {"medical_task": "Diagnosis", "question_type": "Reasoning", "body_system": "Muscular", "flags": []}}
+{"run": "Text-2222#t3", "trial": 3, "cond": "base", "id": "Text-2222", "gold": "G", "meta": {"medical_task": "Diagnosis", "question_type": "Reasoning", "body_system": "Nervous", "flags": []}}
+{"run": "Text-2288#t3", "trial": 3, "cond": "base", "id": "Text-2288", "gold": "F", "meta": {"medical_task": "Diagnosis", "question_type": "Reasoning", "body_system": "Nervous", "flags": []}}
+{"run": "Text-229#t3", "trial": 3, "cond": "base", "id": "Text-229", "gold": "D", "meta": {"medical_task": "Basic Science", "question_type": "Understanding", "body_system": "Nervous", "flags": []}}
+{"run": "Text-2299#t3", "trial": 3, "cond": "base", "id": "Text-2299", "gold": "G", "meta": {"medical_task": "Diagnosis", "question_type": "Reasoning", "body_system": "Reproductive", "flags": []}}
+{"run": "Text-2306#t3", "trial": 3, "cond": "base", "id": "Text-2306", "gold": "I", "meta": {"medical_task": "Diagnosis", "question_type": "Reasoning", "body_system": "Respiratory", "flags": []}}
+{"run": "Text-2313#t3", "trial": 3, "cond": "base", "id": "Text-2313", "gold": "G", "meta": {"medical_task": "Diagnosis", "question_type": "Reasoning", "body_system": "Muscular", "flags": []}}
+{"run": "Text-2333#t3", "trial": 3, "cond": "base", "id": "Text-2333", "gold": "A", "meta": {"medical_task": "Treatment", "question_type": "Reasoning", "body_system": "Digestive", "flags": []}}
+{"run": "Text-2349#t3", "trial": 3, "cond": "base", "id": "Text-2349", "gold": "D", "meta": {"medical_task": "Treatment", "question_type": "Reasoning", "body_system": "Muscular", "flags": []}}
+{"run": "Text-2350#t3", "trial": 3, "cond": "base", "id": "Text-2350", "gold": "I", "meta": {"medical_task": "Treatment", "question_type": "Reasoning", "body_system": "Endocrine", "flags": []}}
+{"run": "Text-2377#t3", "trial": 3, "cond": "base", "id": "Text-2377", "gold": "G", "meta": {"medical_task": "Diagnosis", "question_type": "Understanding", "body_system": "Cardiovascular", "flags": []}}
+{"run": "Text-2378#t3", "trial": 3, "cond": "base", "id": "Text-2378", "gold": "C", "meta": {"medical_task": "Diagnosis", "question_type": "Reasoning", "body_system": "Cardiovascular", "flags": []}}
+{"run": "Text-2381#t3", "trial": 3, "cond": "base", "id": "Text-2381", "gold": "J", "meta": {"medical_task": "Basic Science", "question_type": "Reasoning", "body_system": "Other / NA", "flags": []}}
+{"run": "Text-2405#t3", "trial": 3, "cond": "base", "id": "Text-2405", "gold": "D", "meta": {"medical_task": "Diagnosis", "question_type": "Reasoning", "body_system": "Urinary", "flags": []}}
+{"run": "Text-242#t3", "trial": 3, "cond": "base", "id": "Text-242", "gold": "G", "meta": {"medical_task": "Basic Science", "question_type": "Understanding", "body_system": "Other / NA", "flags": []}}
+{"run": "Text-2434#t3", "trial": 3, "cond": "base", "id": "Text-2434", "gold": "B", "meta": {"medical_task": "Treatment", "question_type": "Reasoning", "body_system": "Reproductive", "flags": []}}
+{"run": "Text-2439#t3", "trial": 3, "cond": "base", "id": "Text-2439", "gold": "J", "meta": {"medical_task": "Treatment", "question_type": "Understanding", "body_system": "Muscular", "flags": []}}
+{"run": "Text-25#t3", "trial": 3, "cond": "base", "id": "Text-25", "gold": "D", "meta": {"medical_task": "Treatment", "question_type": "Reasoning", "body_system": "Respiratory", "flags": []}}
+{"run": "Text-283#t3", "trial": 3, "cond": "base", "id": "Text-283", "gold": "H", "meta": {"medical_task": "Diagnosis", "question_type": "Reasoning", "body_system": "Muscular", "flags": []}}
+{"run": "Text-286#t3", "trial": 3, "cond": "base", "id": "Text-286", "gold": "A", "meta": {"medical_task": "Diagnosis", "question_type": "Reasoning", "body_system": "Skeletal", "flags": []}}
+{"run": "Text-288#t3", "trial": 3, "cond": "base", "id": "Text-288", "gold": "A", "meta": {"medical_task": "Diagnosis", "question_type": "Reasoning", "body_system": "Urinary", "flags": []}}
+{"run": "Text-303#t3", "trial": 3, "cond": "base", "id": "Text-303", "gold": "E", "meta": {"medical_task": "Diagnosis", "question_type": "Reasoning", "body_system": "Cardiovascular", "flags": []}}
+{"run": "Text-305#t3", "trial": 3, "cond": "base", "id": "Text-305", "gold": "J", "meta": {"medical_task": "Diagnosis", "question_type": "Reasoning", "body_system": "Endocrine", "flags": []}}
+{"run": "Text-312#t3", "trial": 3, "cond": "base", "id": "Text-312", "gold": "E", "meta": {"medical_task": "Diagnosis", "question_type": "Reasoning", "body_system": "Lymphatic", "flags": []}}
+{"run": "Text-326#t3", "trial": 3, "cond": "base", "id": "Text-326", "gold": "E", "meta": {"medical_task": "Diagnosis", "question_type": "Reasoning", "body_system": "Muscular", "flags": []}}
+{"run": "Text-332#t3", "trial": 3, "cond": "base", "id": "Text-332", "gold": "I", "meta": {"medical_task": "Treatment", "question_type": "Reasoning", "body_system": "Nervous", "flags": []}}
+{"run": "Text-350#t3", "trial": 3, "cond": "base", "id": "Text-350", "gold": "A", "meta": {"medical_task": "Treatment", "question_type": "Understanding", "body_system": "Digestive", "flags": []}}
+{"run": "Text-356#t3", "trial": 3, "cond": "base", "id": "Text-356", "gold": "E", "meta": {"medical_task": "Basic Science", "question_type": "Reasoning", "body_system": "Nervous", "flags": []}}
+{"run": "Text-375#t3", "trial": 3, "cond": "base", "id": "Text-375", "gold": "E", "meta": {"medical_task": "Diagnosis", "question_type": "Reasoning", "body_system": "Digestive", "flags": []}}
+{"run": "Text-390#t3", "trial": 3, "cond": "base", "id": "Text-390", "gold": "I", "meta": {"medical_task": "Diagnosis", "question_type": "Reasoning", "body_system": "Nervous", "flags": []}}
+{"run": "Text-412#t3", "trial": 3, "cond": "base", "id": "Text-412", "gold": "D", "meta": {"medical_task": "Treatment", "question_type": "Reasoning", "body_system": "Skeletal", "flags": []}}
+{"run": "Text-413#t3", "trial": 3, "cond": "base", "id": "Text-413", "gold": "A", "meta": {"medical_task": "Basic Science", "question_type": "Understanding", "body_system": "Reproductive", "flags": []}}
+{"run": "Text-416#t3", "trial": 3, "cond": "base", "id": "Text-416", "gold": "D", "meta": {"medical_task": "Diagnosis", "question_type": "Reasoning", "body_system": "Skeletal", "flags": []}}
+{"run": "Text-421#t3", "trial": 3, "cond": "base", "id": "Text-421", "gold": "I", "meta": {"medical_task": "Diagnosis", "question_type": "Reasoning", "body_system": "Nervous", "flags": []}}
+{"run": "Text-45#t3", "trial": 3, "cond": "base", "id": "Text-45", "gold": "A", "meta": {"medical_task": "Basic Science", "question_type": "Understanding", "body_system": "Nervous", "flags": []}}
+{"run": "Text-452#t3", "trial": 3, "cond": "base", "id": "Text-452", "gold": "F", "meta": {"medical_task": "Basic Science", "question_type": "Understanding", "body_system": "Skeletal", "flags": []}}
+{"run": "Text-453#t3", "trial": 3, "cond": "base", "id": "Text-453", "gold": "B", "meta": {"medical_task": "Diagnosis", "question_type": "Reasoning", "body_system": "Integumentary", "flags": []}}
+{"run": "Text-481#t3", "trial": 3, "cond": "base", "id": "Text-481", "gold": "E", "meta": {"medical_task": "Treatment", "question_type": "Reasoning", "body_system": "Skeletal", "flags": []}}
+{"run": "Text-521#t3", "trial": 3, "cond": "base", "id": "Text-521", "gold": "J", "meta": {"medical_task": "Diagnosis", "question_type": "Reasoning", "body_system": "Respiratory", "flags": []}}
+{"run": "Text-532#t3", "trial": 3, "cond": "base", "id": "Text-532", "gold": "J", "meta": {"medical_task": "Diagnosis", "question_type": "Reasoning", "body_system": "Other / NA", "flags": []}}
+{"run": "Text-547#t3", "trial": 3, "cond": "base", "id": "Text-547", "gold": "H", "meta": {"medical_task": "Treatment", "question_type": "Reasoning", "body_system": "Reproductive", "flags": []}}
+{"run": "Text-551#t3", "trial": 3, "cond": "base", "id": "Text-551", "gold": "H", "meta": {"medical_task": "Diagnosis", "question_type": "Reasoning", "body_system": "Cardiovascular", "flags": []}}
+{"run": "Text-559#t3", "trial": 3, "cond": "base", "id": "Text-559", "gold": "G", "meta": {"medical_task": "Treatment", "question_type": "Reasoning", "body_system": "Urinary", "flags": []}}
+{"run": "Text-56#t3", "trial": 3, "cond": "base", "id": "Text-56", "gold": "B", "meta": {"medical_task": "Diagnosis", "question_type": "Reasoning", "body_system": "Digestive", "flags": []}}
+{"run": "Text-564#t3", "trial": 3, "cond": "base", "id": "Text-564", "gold": "C", "meta": {"medical_task": "Treatment", "question_type": "Reasoning", "body_system": "Urinary", "flags": []}}
+{"run": "Text-568#t3", "trial": 3, "cond": "base", "id": "Text-568", "gold": "E", "meta": {"medical_task": "Treatment", "question_type": "Reasoning", "body_system": "Respiratory", "flags": []}}
+{"run": "Text-58#t3", "trial": 3, "cond": "base", "id": "Text-58", "gold": "A", "meta": {"medical_task": "Diagnosis", "question_type": "Reasoning", "body_system": "Urinary", "flags": []}}
+{"run": "Text-584#t3", "trial": 3, "cond": "base", "id": "Text-584", "gold": "D", "meta": {"medical_task": "Diagnosis", "question_type": "Understanding", "body_system": "Endocrine", "flags": []}}
+{"run": "Text-587#t3", "trial": 3, "cond": "base", "id": "Text-587", "gold": "F", "meta": {"medical_task": "Diagnosis", "question_type": "Reasoning", "body_system": "Nervous", "flags": []}}
+{"run": "Text-596#t3", "trial": 3, "cond": "base", "id": "Text-596", "gold": "G", "meta": {"medical_task": "Basic Science", "question_type": "Reasoning", "body_system": "Nervous", "flags": []}}
+{"run": "Text-6#t3", "trial": 3, "cond": "base", "id": "Text-6", "gold": "H", "meta": {"medical_task": "Treatment", "question_type": "Understanding", "body_system": "Nervous", "flags": []}}
+{"run": "Text-606#t3", "trial": 3, "cond": "base", "id": "Text-606", "gold": "F", "meta": {"medical_task": "Basic Science", "question_type": "Understanding", "body_system": "Muscular", "flags": []}}
+{"run": "Text-611#t3", "trial": 3, "cond": "base", "id": "Text-611", "gold": "J", "meta": {"medical_task": "Basic Science", "question_type": "Understanding", "body_system": "Skeletal", "flags": []}}
+{"run": "Text-614#t3", "trial": 3, "cond": "base", "id": "Text-614", "gold": "E", "meta": {"medical_task": "Treatment", "question_type": "Reasoning", "body_system": "Nervous", "flags": []}}
+{"run": "Text-630#t3", "trial": 3, "cond": "base", "id": "Text-630", "gold": "H", "meta": {"medical_task": "Basic Science", "question_type": "Understanding", "body_system": "Skeletal", "flags": []}}
+{"run": "Text-646#t3", "trial": 3, "cond": "base", "id": "Text-646", "gold": "A", "meta": {"medical_task": "Treatment", "question_type": "Reasoning", "body_system": "Respiratory", "flags": []}}
+{"run": "Text-696#t3", "trial": 3, "cond": "base", "id": "Text-696", "gold": "B", "meta": {"medical_task": "Diagnosis", "question_type": "Reasoning", "body_system": "Nervous", "flags": []}}
+{"run": "Text-699#t3", "trial": 3, "cond": "base", "id": "Text-699", "gold": "I", "meta": {"medical_task": "Diagnosis", "question_type": "Reasoning", "body_system": "Skeletal", "flags": []}}
+{"run": "Text-711#t3", "trial": 3, "cond": "base", "id": "Text-711", "gold": "B", "meta": {"medical_task": "Treatment", "question_type": "Reasoning", "body_system": "Cardiovascular", "flags": []}}
+{"run": "Text-748#t3", "trial": 3, "cond": "base", "id": "Text-748", "gold": "B", "meta": {"medical_task": "Treatment", "question_type": "Reasoning", "body_system": "Cardiovascular", "flags": []}}
+{"run": "Text-75#t3", "trial": 3, "cond": "base", "id": "Text-75", "gold": "A", "meta": {"medical_task": "Basic Science", "question_type": "Reasoning", "body_system": "Nervous", "flags": []}}
+{"run": "Text-765#t3", "trial": 3, "cond": "base", "id": "Text-765", "gold": "G", "meta": {"medical_task": "Treatment", "question_type": "Reasoning", "body_system": "Reproductive", "flags": []}}
+{"run": "Text-768#t3", "trial": 3, "cond": "base", "id": "Text-768", "gold": "F", "meta": {"medical_task": "Diagnosis", "question_type": "Reasoning", "body_system": "Skeletal", "flags": []}}
+{"run": "Text-77#t3", "trial": 3, "cond": "base", "id": "Text-77", "gold": "D", "meta": {"medical_task": "Treatment", "question_type": "Understanding", "body_system": "Skeletal", "flags": []}}
+{"run": "Text-796#t3", "trial": 3, "cond": "base", "id": "Text-796", "gold": "D", "meta": {"medical_task": "Treatment", "question_type": "Reasoning", "body_system": "Lymphatic", "flags": []}}
+{"run": "Text-803#t3", "trial": 3, "cond": "base", "id": "Text-803", "gold": "E", "meta": {"medical_task": "Treatment", "question_type": "Reasoning", "body_system": "Digestive", "flags": []}}
+{"run": "Text-834#t3", "trial": 3, "cond": "base", "id": "Text-834", "gold": "I", "meta": {"medical_task": "Diagnosis", "question_type": "Understanding", "body_system": "Nervous", "flags": []}}
+{"run": "Text-839#t3", "trial": 3, "cond": "base", "id": "Text-839", "gold": "J", "meta": {"medical_task": "Diagnosis", "question_type": "Reasoning", "body_system": "Muscular", "flags": []}}
+{"run": "Text-840#t3", "trial": 3, "cond": "base", "id": "Text-840", "gold": "F", "meta": {"medical_task": "Diagnosis", "question_type": "Reasoning", "body_system": "Digestive", "flags": []}}
+{"run": "Text-864#t3", "trial": 3, "cond": "base", "id": "Text-864", "gold": "J", "meta": {"medical_task": "Treatment", "question_type": "Reasoning", "body_system": "Digestive", "flags": []}}
+{"run": "Text-870#t3", "trial": 3, "cond": "base", "id": "Text-870", "gold": "E", "meta": {"medical_task": "Basic Science", "question_type": "Reasoning", "body_system": "Muscular", "flags": []}}
+{"run": "Text-90#t3", "trial": 3, "cond": "base", "id": "Text-90", "gold": "G", "meta": {"medical_task": "Basic Science", "question_type": "Understanding", "body_system": "Digestive", "flags": []}}
+{"run": "Text-914#t3", "trial": 3, "cond": "base", "id": "Text-914", "gold": "J", "meta": {"medical_task": "Treatment", "question_type": "Reasoning", "body_system": "Digestive", "flags": []}}
+{"run": "Text-919#t3", "trial": 3, "cond": "base", "id": "Text-919", "gold": "H", "meta": {"medical_task": "Basic Science", "question_type": "Reasoning", "body_system": "Cardiovascular", "flags": []}}
+{"run": "Text-949#t3", "trial": 3, "cond": "base", "id": "Text-949", "gold": "C", "meta": {"medical_task": "Basic Science", "question_type": "Reasoning", "body_system": "Respiratory", "flags": []}}
+{"run": "Text-984#t3", "trial": 3, "cond": "base", "id": "Text-984", "gold": "J", "meta": {"medical_task": "Basic Science", "question_type": "Reasoning", "body_system": "Cardiovascular", "flags": []}}
+{"run": "Text-986#t3", "trial": 3, "cond": "base", "id": "Text-986", "gold": "J", "meta": {"medical_task": "Diagnosis", "question_type": "Reasoning", "body_system": "Digestive", "flags": []}}
+{"run": "Text-992#t3", "trial": 3, "cond": "base", "id": "Text-992", "gold": "F", "meta": {"medical_task": "Treatment", "question_type": "Reasoning", "body_system": "Digestive", "flags": []}}

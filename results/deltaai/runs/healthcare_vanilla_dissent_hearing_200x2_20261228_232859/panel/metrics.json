@@ -1,0 +1,246 @@
+{
+ "items": 400,
+ "rounds": 5,
+ "rounds_planned": 5,
+ "rounds_per_protocol": {
+  "dissent_hearing": 5
+ },
+ "rounds_planned_per_protocol": {
+  "dissent_hearing": 5
+ },
+ "items_partial": 0,
+ "items_total": 400,
+ "agents": 4,
+ "protocols": [
+  "dissent_hearing"
+ ],
+ "primary_aggregator": "protocol",
+ "labels": [
+  "A",
+  "B",
+  "C",
+  "D",
+  "E",
+  "F",
+  "G",
+  "H",
+  "I",
+  "J"
+ ],
+ "positive": null,
+ "gold_counts": {
+  "C": 32,
+  "J": 56,
+  "E": 44,
+  "I": 34,
+  "B": 40,
+  "A": 42,
+  "G": 46,
+  "H": 32,
+  "D": 44,
+  "F": 30
+ },
+ "per_round": {
+  "dissent_hearing": [
+   {
+    "round": 0,
+    "aggregators": {
+     "protocol": {
+      "acc": 0.37,
+      "coverage": 0.905,
+      "acc_covered": 0.4088397790055249,
+      "n": 400
+     },
+     "vote_then_judge": {
+      "acc": 0.37,
+      "coverage": 0.905,
+      "acc_covered": 0.4088397790055249,
+      "n": 400
+     },
+     "plurality": {
+      "acc": 0.37,
+      "coverage": 0.905,
+      "acc_covered": 0.4088397790055249,
+      "n": 400
+     },
+     "unanimous": {
+      "acc": 0.2725,
+      "coverage": 0.5375,
+      "acc_covered": 0.5069767441860465,
+      "n": 400
+     }
+    },
+    "single_agent_acc": 0.39375000000000004,
+    "invalid_rate": 0,
+    "pairwise_agreement": 0.70375,
+    "unanimous": 215,
+    "unanimous_correct": 109,
+    "unanimous_wrong": 106
+   },
+   {
+    "round": 5,
+    "aggregators": {
+     "protocol": {
+      "acc": 0.3825,
+      "coverage": 1,
+      "acc_covered": 0.3825,
+      "n": 400
+     },
+     "vote_then_judge": {
+      "acc": 0.3825,
+      "coverage": 1,
+      "acc_covered": 0.3825,
+      "n": 400
+     },
+     "plurality": {
+      "acc": 0.355,
+      "coverage": 0.9225,
+      "acc_covered": 0.38482384823848237,
+      "n": 400
+     },
+     "unanimous": {
+      "acc": 0.315,
+      "coverage": 0.7875,
+      "acc_covered": 0.4,
+      "n": 400
+     }
+    },
+    "single_agent_acc": 0.37375,
+    "invalid_rate": 0,
+    "pairwise_agreement": 0.8766666666666667,
+    "unanimous": 315,
+    "unanimous_correct": 126,
+    "unanimous_wrong": 189
+   }
+  ]
+ },
+ "dynamics": {
+  "dissent_hearing": {
+   "proposal_coverage": 0.5425,
+   "proposal_coverage_any_rank": 0.5425,
+   "headroom": {
+    "n": 69,
+    "wrong": 46,
+    "abstained": 23,
+    "recovered": 24
+   },
+   "headroom_any_rank": {
+    "n": 69,
+    "recovered": 24
+   },
+   "unanimous_wrong_r0_first": 106,
+   "unanimous_wrong_gold_in_lower_rank": {
+    "n": 0,
+    "recovered": 0
+   },
+   "repair": 34,
+   "repair_from_all_wrong": 10,
+   "damage": 29,
+   "peer_influence": {
+    "n": 328,
+    "switched": 171,
+    "n_majority_right": 91,
+    "switched_majority_right": 49,
+    "n_majority_wrong": 237,
+    "switched_majority_wrong": 122
+   },
+   "label_changes": 576
+  }
+ },
+ "cost": {
+  "initial": {
+   "calls": 1600,
+   "attempts": 1608,
+   "seeded": 1600,
+   "gen_tokens": 1931588,
+   "total_gen_tokens": 1931588,
+   "think_tokens": 1785506,
+   "total_think_tokens": 1785506,
+   "failed": 0,
+   "retried": 7
+  },
+  "rev:dissent_hearing:present": {
+   "calls": 400,
+   "attempts": 400,
+   "seeded": 0,
+   "gen_tokens": 904520,
+   "total_gen_tokens": 904520,
+   "think_tokens": 826849,
+   "total_think_tokens": 826849,
+   "failed": 0,
+   "retried": 0
+  },
+  "rev:dissent_hearing:restate": {
+   "calls": 1200,
+   "attempts": 1201,
+   "seeded": 0,
+   "gen_tokens": 2820082,
+   "total_gen_tokens": 2822809,
+   "think_tokens": 2606255,
+   "total_think_tokens": 2608801,
+   "failed": 0,
+   "retried": 1
+  },
+  "rev:dissent_hearing:correct": {
+   "calls": 400,
+   "attempts": 401,
+   "seeded": 0,
+   "gen_tokens": 979229,
+   "total_gen_tokens": 980835,
+   "think_tokens": 893427,
+   "total_think_tokens": 894835,
+   "failed": 0,
+   "retried": 1
+  },
+  "rev:dissent_hearing:answer": {
+   "calls": 1200,
+   "attempts": 1222,
+   "seeded": 0,
+   "gen_tokens": 1850404,
+   "total_gen_tokens": 1893736,
+   "think_tokens": 1725853,
+   "total_think_tokens": 1766803,
+   "failed": 0,
+   "retried": 20
+  },
+  "rev:dissent_hearing": {
+   "calls": 1600,
+   "attempts": 1604,
+   "seeded": 0,
+   "gen_tokens": 2308372,
+   "total_gen_tokens": 2324694,
+   "think_tokens": 2138322,
+   "total_think_tokens": 2154374,
+   "failed": 0,
+   "retried": 4
+  },
+  "orch:dissent_hearing": {
+   "calls": 31,
+   "attempts": 31,
+   "seeded": 0,
+   "gen_tokens": 44847,
+   "total_gen_tokens": 44847,
+   "think_tokens": 41728,
+   "total_think_tokens": 41728,
+   "failed": 0,
+   "retried": 0
+  }
+ },
+ "synthetic_records": {
+  "done:dissent_hearing": 1600,
+  "done_orch:dissent_hearing": 369
+ },
+ "bootstrap": {
+  "aggregator": "protocol",
+  "unit": "item",
+  "n_units": 200,
+  "replicates": 1000,
+  "dissent_hearing: round 5 - round 0": {
+   "diff": 0.012500000000000011,
+   "ci95": [
+    -0.03249999999999997,
+    0.05499999999999999
+   ]
+  }
+ }
+}
