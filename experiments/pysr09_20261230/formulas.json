@@ -1,0 +1,440 @@
+[
+ {
+  "seed": 0,
+  "complexity": 1,
+  "loss": 0.5974163,
+  "eq": "firmpeers"
+ },
+ {
+  "seed": 0,
+  "complexity": 3,
+  "loss": 0.48555598,
+  "eq": "firm + firmpeers"
+ },
+ {
+  "seed": 0,
+  "complexity": 4,
+  "loss": 0.48203692,
+  "eq": "firmpeers*exp(firm)"
+ },
+ {
+  "seed": 0,
+  "complexity": 5,
+  "loss": 0.4729083,
+  "eq": "(firm + firmpeers)*1.3029516"
+ },
+ {
+  "seed": 0,
+  "complexity": 6,
+  "loss": 0.46176693,
+  "eq": "exp(firm + firmpeers - 1.3117563)"
+ },
+ {
+  "seed": 0,
+  "complexity": 8,
+  "loss": 0.4602181,
+  "eq": "Max(firm, exp(firm + firmpeers - 1.3117563))"
+ },
+ {
+  "seed": 0,
+  "complexity": 10,
+  "loss": 0.4576135,
+  "eq": "Max(peers - 0.87646335, exp(firm + firmpeers - 1.3117563))"
+ },
+ {
+  "seed": 0,
+  "complexity": 12,
+  "loss": 0.45507094,
+  "eq": "Max(own + peers - 0.8952272, exp(firm + firmpeers - 1.3117563))"
+ },
+ {
+  "seed": 0,
+  "complexity": 13,
+  "loss": 0.45466718,
+  "eq": "Max(firm, firmpeers*(own + 0.90809315), peers - 0.85400426)*1.2858208"
+ },
+ {
+  "seed": 0,
+  "complexity": 14,
+  "loss": 0.4523444,
+  "eq": "Max(check + own + peers - 1.1788458, exp(firm + firmpeers - 1.3117563))"
+ },
+ {
+  "seed": 0,
+  "complexity": 15,
+  "loss": 0.4511954,
+  "eq": "Max(firm, firmpeers*(own + 0.90809315), -firmpeers + peers - 0.71036756)*1.2858208"
+ },
+ {
+  "seed": 0,
+  "complexity": 16,
+  "loss": 0.44974974,
+  "eq": "Max(alone, check + own + peers - 1.1788458, exp(firm + firmpeers - 1.3117563))"
+ },
+ {
+  "seed": 0,
+  "complexity": 18,
+  "loss": 0.44938114,
+  "eq": "Max(firm, firmpeers*(own + 0.90809315), peers - exp(firmpeers) + Max(check, firm))*1.2858208"
+ },
+ {
+  "seed": 1,
+  "complexity": 1,
+  "loss": 0.5892212,
+  "eq": "firmpeers"
+ },
+ {
+  "seed": 1,
+  "complexity": 3,
+  "loss": 0.49874166,
+  "eq": "firm + firmpeers"
+ },
+ {
+  "seed": 1,
+  "complexity": 5,
+  "loss": 0.4738774,
+  "eq": "check + firm + firmpeers"
+ },
+ {
+  "seed": 1,
+  "complexity": 7,
+  "loss": 0.47116148,
+  "eq": "check + (firm + firmpeers)*1.1652316"
+ },
+ {
+  "seed": 1,
+  "complexity": 8,
+  "loss": 0.45903727,
+  "eq": "check + exp((firm + firmpeers)*0.5553738)"
+ },
+ {
+  "seed": 1,
+  "complexity": 10,
+  "loss": 0.45287853,
+  "eq": "check + exp((firm + Max(0.44443727, firmpeers))*0.5553738)"
+ },
+ {
+  "seed": 1,
+  "complexity": 12,
+  "loss": 0.45287833,
+  "eq": "check + exp((firm + Max(0.44443727, firmpeers))*0.5553738) - 15.492103"
+ },
+ {
+  "seed": 1,
+  "complexity": 13,
+  "loss": 0.4513422,
+  "eq": "Max(firmpeers*(firm + firmpeers - 0.5597738), check + firm + 1.1453867)"
+ },
+ {
+  "seed": 1,
+  "complexity": 14,
+  "loss": 0.44905362,
+  "eq": "Max(firmpeers*(firm + sqrt(firmpeers)), check + firm + Max(0.44443727, firmpeers))"
+ },
+ {
+  "seed": 1,
+  "complexity": 15,
+  "loss": 0.44767454,
+  "eq": "Max(firmpeers*(firm + firmpeers - 0.5597738), check + firm + Max(0.44443727, firmpeers))"
+ },
+ {
+  "seed": 1,
+  "complexity": 17,
+  "loss": 0.4446567,
+  "eq": "Max(firmpeers*(firm + firmpeers - 0.5597738), check + firm + Max(0.44443727, firmpeers) + 0.44443727)"
+ },
+ {
+  "seed": 2,
+  "complexity": 1,
+  "loss": 0.5932642,
+  "eq": "firmpeers"
+ },
+ {
+  "seed": 2,
+  "complexity": 3,
+  "loss": 0.48500973,
+  "eq": "firm + firmpeers"
+ },
+ {
+  "seed": 2,
+  "complexity": 5,
+  "loss": 0.47798228,
+  "eq": "(firm + firmpeers)*1.2737082"
+ },
+ {
+  "seed": 2,
+  "complexity": 6,
+  "loss": 0.46670192,
+  "eq": "exp(firm + firmpeers - 1.6256181)"
+ },
+ {
+  "seed": 2,
+  "complexity": 7,
+  "loss": 0.46402663,
+  "eq": "alone + peers + Max(check, own)"
+ },
+ {
+  "seed": 2,
+  "complexity": 8,
+  "loss": 0.46079773,
+  "eq": "check + exp(firm + firmpeers - 1.6256181)"
+ },
+ {
+  "seed": 2,
+  "complexity": 9,
+  "loss": 0.45030636,
+  "eq": "Max(check, own) + Max(peers, alone + firmpeers)"
+ },
+ {
+  "seed": 2,
+  "complexity": 11,
+  "loss": 0.44671524,
+  "eq": "(Max(check, own) + Max(peers, alone + firmpeers))*1.1954733"
+ },
+ {
+  "seed": 2,
+  "complexity": 12,
+  "loss": 0.44552684,
+  "eq": "1.1954733*Max(check, own) + 1.1954733*Max(sqrt(peers), alone + firmpeers)"
+ },
+ {
+  "seed": 2,
+  "complexity": 13,
+  "loss": 0.44371432,
+  "eq": "1.2737082*Max(sqrt(check), own) + 1.2737082*Max(sqrt(peers), alone + firmpeers)"
+ },
+ {
+  "seed": 2,
+  "complexity": 14,
+  "loss": 0.4409128,
+  "eq": "1.2737082*Max(check, own) + 1.2737082*Max(1.2480677*sqrt(peers), alone + firmpeers)"
+ },
+ {
+  "seed": 2,
+  "complexity": 15,
+  "loss": 0.44069916,
+  "eq": "1.2737082*Max(sqrt(check), own) + 1.2737082*Max(1.2480677*sqrt(peers), alone + firmpeers)"
+ },
+ {
+  "seed": 2,
+  "complexity": 17,
+  "loss": 0.44069913,
+  "eq": "1.2737082*Max(sqrt(check), own) + 1.2737082*Max(1.2480677*sqrt(peers), alone + firmpeers) + 0.5855329"
+ },
+ {
+  "seed": 3,
+  "complexity": 1,
+  "loss": 0.60369015,
+  "eq": "firmpeers"
+ },
+ {
+  "seed": 3,
+  "complexity": 3,
+  "loss": 0.48419285,
+  "eq": "firmpeers + own"
+ },
+ {
+  "seed": 3,
+  "complexity": 5,
+  "loss": 0.46858737,
+  "eq": "1.3953149*(firmpeers + own)"
+ },
+ {
+  "seed": 3,
+  "complexity": 6,
+  "loss": 0.46408692,
+  "eq": "exp(firmpeers + own - 1*1.3953149)"
+ },
+ {
+  "seed": 3,
+  "complexity": 7,
+  "loss": 0.45727533,
+  "eq": "firmpeers + Max(alone, own*peers)"
+ },
+ {
+  "seed": 3,
+  "complexity": 9,
+  "loss": 0.45475584,
+  "eq": "(firmpeers + Max(alone, own*peers))*1.1432437"
+ },
+ {
+  "seed": 3,
+  "complexity": 10,
+  "loss": 0.45400813,
+  "eq": "Max(alone*peers, exp(firmpeers + own - 1*1.5069035))"
+ },
+ {
+  "seed": 3,
+  "complexity": 12,
+  "loss": 0.44981813,
+  "eq": "Max(alone*Max(firm, peers), exp(firmpeers + own - 1*1.5069035))"
+ },
+ {
+  "seed": 3,
+  "complexity": 14,
+  "loss": 0.4468744,
+  "eq": "Max(alone*Max(firm, check + peers), exp(firmpeers + own - 1*1.5069035))"
+ },
+ {
+  "seed": 3,
+  "complexity": 16,
+  "loss": 0.44687414,
+  "eq": "Max(alone*Max(firm, check + peers), exp(firmpeers + own - 1*1.5069035)) - 605.0221"
+ },
+ {
+  "seed": 3,
+  "complexity": 17,
+  "loss": 0.4458256,
+  "eq": "Max(alone*Max(firm, check + exp(peers - 1*1.3953149)), exp(firmpeers + own - 1*1.5069035))"
+ },
+ {
+  "seed": 3,
+  "complexity": 18,
+  "loss": 0.4451394,
+  "eq": "Max(alone*Max(firm, check + peers) + 0.76915896, 1.5069035*sqrt(firmpeers)*own + 1.5069035*firmpeers)"
+ },
+ {
+  "seed": 4,
+  "complexity": 1,
+  "loss": 0.58691615,
+  "eq": "firmpeers"
+ },
+ {
+  "seed": 4,
+  "complexity": 3,
+  "loss": 0.5014782,
+  "eq": "firm + firmpeers"
+ },
+ {
+  "seed": 4,
+  "complexity": 5,
+  "loss": 0.4960196,
+  "eq": "(firm + firmpeers)*1.2074504"
+ },
+ {
+  "seed": 4,
+  "complexity": 6,
+  "loss": 0.48192233,
+  "eq": "0.22010152*exp(firm + firmpeers)"
+ },
+ {
+  "seed": 4,
+  "complexity": 8,
+  "loss": 0.47578692,
+  "eq": "Max(check, 0.22010152*exp(firm + firmpeers))"
+ },
+ {
+  "seed": 4,
+  "complexity": 9,
+  "loss": 0.47344562,
+  "eq": "Max(sqrt(check), 0.22010152*exp(firm + firmpeers))"
+ },
+ {
+  "seed": 4,
+  "complexity": 10,
+  "loss": 0.47285983,
+  "eq": "Max(check, firm, 0.22010152*exp(firm + firmpeers))"
+ },
+ {
+  "seed": 4,
+  "complexity": 11,
+  "loss": 0.47068965,
+  "eq": "Max(sqrt(check), firm, 0.22010152*exp(firm + firmpeers))"
+ },
+ {
+  "seed": 4,
+  "complexity": 13,
+  "loss": 0.46759143,
+  "eq": "Max(firm, firmpeers, sqrt(check) + 0.169977944681766*exp(firm + firmpeers))"
+ },
+ {
+  "seed": 4,
+  "complexity": 15,
+  "loss": 0.46485445,
+  "eq": "1.2074504*Max(firm, firmpeers, sqrt(check) + 0.169977944681766*exp(firm + firmpeers))"
+ },
+ {
+  "seed": 4,
+  "complexity": 17,
+  "loss": 0.4643765,
+  "eq": "1.2074504*Max(firm, firmpeers, sqrt(check) + 0.169977944681766*exp(firm + Max(0.29896244, firmpeers)))"
+ },
+ {
+  "seed": 5,
+  "complexity": 1,
+  "loss": 0.57750726,
+  "eq": "firmpeers"
+ },
+ {
+  "seed": 5,
+  "complexity": 3,
+  "loss": 0.46288478,
+  "eq": "alone + firmpeers"
+ },
+ {
+  "seed": 5,
+  "complexity": 4,
+  "loss": 0.45928714,
+  "eq": "firmpeers + exp(firm)"
+ },
+ {
+  "seed": 5,
+  "complexity": 5,
+  "loss": 0.44104162,
+  "eq": "alone + check + firmpeers"
+ },
+ {
+  "seed": 5,
+  "complexity": 6,
+  "loss": 0.4390036,
+  "eq": "alone + sqrt(check) + firmpeers"
+ },
+ {
+  "seed": 5,
+  "complexity": 7,
+  "loss": 0.42846918,
+  "eq": "alone + firmpeers + Max(check, own)"
+ },
+ {
+  "seed": 5,
+  "complexity": 8,
+  "loss": 0.4279693,
+  "eq": "alone + firmpeers + sqrt(Max(check, own))"
+ },
+ {
+  "seed": 5,
+  "complexity": 9,
+  "loss": 0.42230585,
+  "eq": "alone + firmpeers + Max(check, firmpeers*own)"
+ },
+ {
+  "seed": 5,
+  "complexity": 11,
+  "loss": 0.4166553,
+  "eq": "alone + check + firmpeers*(firmpeers + own)*0.46828368"
+ },
+ {
+  "seed": 5,
+  "complexity": 12,
+  "loss": 0.41485956,
+  "eq": "alone + sqrt(check) + firmpeers*(0.46828368*firmpeers + 0.46828368*own)"
+ },
+ {
+  "seed": 5,
+  "complexity": 14,
+  "loss": 0.41417813,
+  "eq": "alone + 0.8151763*sqrt(check) + firmpeers*(0.46828368*firmpeers + 0.46828368*own)"
+ },
+ {
+  "seed": 5,
+  "complexity": 16,
+  "loss": 0.41333735,
+  "eq": "alone + 0.8151763*sqrt(check) + (0.42220545*firmpeers + 0.178257442009702)*(firmpeers + own)"
+ },
+ {
+  "seed": 5,
+  "complexity": 18,
+  "loss": 0.41332594,
+  "eq": "Max(0.007993653, alone + 0.8151763*sqrt(check) + (0.42220545*firmpeers + 0.178257442009702)*(firmpeers + own))"
+ }
+]

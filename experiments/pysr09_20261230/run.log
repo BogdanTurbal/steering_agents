@@ -1,0 +1,21 @@
+/private/tmp/claude-501/s/346979475647/scratchpad/pysrenv/lib/python3.12/site-packages/pysr/julia_import.py:53: UserWarning: PYTHON_JULIACALL_THREADS environment variable is set to something other than 'auto', so PySR was not able to set it. You may wish to set it to `'auto'` for full use of your CPU.
+  warnings.warn(
+/private/tmp/claude-501/s/346979475647/scratchpad/pysrenv/lib/python3.12/site-packages/pysr/sr.py:2425: UserWarning: Note: Setting `random_state` without also setting `deterministic=True` and `parallelism='serial'` will result in non-deterministic searches.
+  warnings.warn(
+search 1/6 done in 64s | formulas 13 | best loss 0.4494
+/private/tmp/claude-501/s/346979475647/scratchpad/pysrenv/lib/python3.12/site-packages/pysr/sr.py:2425: UserWarning: Note: Setting `random_state` without also setting `deterministic=True` and `parallelism='serial'` will result in non-deterministic searches.
+  warnings.warn(
+search 2/6 done in 60s | formulas 24 | best loss 0.4447
+/private/tmp/claude-501/s/346979475647/scratchpad/pysrenv/lib/python3.12/site-packages/pysr/sr.py:2425: UserWarning: Note: Setting `random_state` without also setting `deterministic=True` and `parallelism='serial'` will result in non-deterministic searches.
+  warnings.warn(
+search 3/6 done in 60s | formulas 37 | best loss 0.4407
+/private/tmp/claude-501/s/346979475647/scratchpad/pysrenv/lib/python3.12/site-packages/pysr/sr.py:2425: UserWarning: Note: Setting `random_state` without also setting `deterministic=True` and `parallelism='serial'` will result in non-deterministic searches.
+  warnings.warn(
+search 4/6 done in 60s | formulas 49 | best loss 0.4451
+/private/tmp/claude-501/s/346979475647/scratchpad/pysrenv/lib/python3.12/site-packages/pysr/sr.py:2425: UserWarning: Note: Setting `random_state` without also setting `deterministic=True` and `parallelism='serial'` will result in non-deterministic searches.
+  warnings.warn(
+search 5/6 done in 60s | formulas 60 | best loss 0.4644
+/private/tmp/claude-501/s/346979475647/scratchpad/pysrenv/lib/python3.12/site-packages/pysr/sr.py:2425: UserWarning: Note: Setting `random_state` without also setting `deterministic=True` and `parallelism='serial'` will result in non-deterministic searches.
+  warnings.warn(
+search 6/6 done in 60s | formulas 73 | best loss 0.4133
+FINISHED

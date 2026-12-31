@@ -1,0 +1,404 @@
+[
+ {
+  "seed": 0,
+  "complexity": 1,
+  "loss": 0.78031254,
+  "eq": "-0.248244370000000"
+ },
+ {
+  "seed": 0,
+  "complexity": 2,
+  "loss": 0.7511613,
+  "eq": "tanh(revotes)"
+ },
+ {
+  "seed": 0,
+  "complexity": 3,
+  "loss": 0.7294752,
+  "eq": "Max(revotes, rivalfirm)"
+ },
+ {
+  "seed": 0,
+  "complexity": 5,
+  "loss": 0.7148219,
+  "eq": "Min(votes, -firm + revotes)"
+ },
+ {
+  "seed": 0,
+  "complexity": 6,
+  "loss": 0.71174985,
+  "eq": "tanh(votes*(-firm + revotes))"
+ },
+ {
+  "seed": 0,
+  "complexity": 7,
+  "loss": 0.70864475,
+  "eq": "Min(votes, Piecewise((1.274604, firm - revotes < 0), (0, True)))"
+ },
+ {
+  "seed": 0,
+  "complexity": 8,
+  "loss": 0.7051169,
+  "eq": "sqrt(votes*(-firm + Max(0.3530137, revotes)))"
+ },
+ {
+  "seed": 0,
+  "complexity": 9,
+  "loss": 0.7042695,
+  "eq": "Min(1.7536283, votes*(-firm + Max(0.69035137, revotes)))"
+ },
+ {
+  "seed": 0,
+  "complexity": 10,
+  "loss": 0.70164955,
+  "eq": "Min(1.6382217, votes**2*(-firm + Max(0.66022426, revotes))**2)"
+ },
+ {
+  "seed": 0,
+  "complexity": 11,
+  "loss": 0.69990295,
+  "eq": "Min(1.770882, votes**2*sqrt(-firm + Max(0.28096884, revotes)))"
+ },
+ {
+  "seed": 0,
+  "complexity": 13,
+  "loss": 0.69984585,
+  "eq": "Max(Max(revotes, rivalfirm, firm*rivalvotes)/0.8202941, rivalfirm*votes)"
+ },
+ {
+  "seed": 0,
+  "complexity": 14,
+  "loss": 0.6978411,
+  "eq": "Max(revotes, rivalfirm, rivalfirm*sqrt(votes), rivalvotes*Min(revotes, votes))"
+ },
+ {
+  "seed": 0,
+  "complexity": 15,
+  "loss": 0.6902678,
+  "eq": "Max(Max(revotes, rivalfirm, rivalvotes*Min(revotes, votes))*1.2299565, rivalfirm*votes)"
+ },
+ {
+  "seed": 0,
+  "complexity": 17,
+  "loss": 0.6866991,
+  "eq": "Max(revotes, rivalfirm, rivalfirm*votes, rivalvotes*Min(revotes, votes*1.158413))*1.4535143"
+ },
+ {
+  "seed": 0,
+  "complexity": 18,
+  "loss": 0.6849275,
+  "eq": "-tanh(firm) + Max(revotes, rivalfirm, rivalfirm*votes, rivalvotes*Min(revotes, votes))/0.4347796"
+ },
+ {
+  "seed": 0,
+  "complexity": 19,
+  "loss": 0.67991096,
+  "eq": "(-Piecewise((0.5466518, firm > 0), (0, True)) + Max(revotes, rivalfirm, rivalfirm*votes, rivalvotes*Min(revotes, votes)))/0.34942788"
+ },
+ {
+  "seed": 0,
+  "complexity": 20,
+  "loss": 0.676568,
+  "eq": "(Max(revotes, rivalfirm, rivalfirm*votes, rivalvotes*Min(revotes**2, votes)) - Min(0.65299153, firm))/0.29222912"
+ },
+ {
+  "seed": 1,
+  "complexity": 1,
+  "loss": 0.78362423,
+  "eq": "0.178933350000000"
+ },
+ {
+  "seed": 1,
+  "complexity": 2,
+  "loss": 0.7708029,
+  "eq": "tanh(revotes)"
+ },
+ {
+  "seed": 1,
+  "complexity": 3,
+  "loss": 0.74511683,
+  "eq": "Max(revotes, rivalvotes)"
+ },
+ {
+  "seed": 1,
+  "complexity": 5,
+  "loss": 0.72605556,
+  "eq": "Min(votes, -firm + revotes)"
+ },
+ {
+  "seed": 1,
+  "complexity": 6,
+  "loss": 0.72349614,
+  "eq": "Min(sqrt(votes), -firm + revotes)"
+ },
+ {
+  "seed": 1,
+  "complexity": 7,
+  "loss": 0.7211561,
+  "eq": "Piecewise((1.1463851, ITE(firm - revotes < 0, votes > 0, False)), (0, True))"
+ },
+ {
+  "seed": 1,
+  "complexity": 8,
+  "loss": 0.71168405,
+  "eq": "tanh(firm/(revotes*rivalvotes - 1*2.1435902))"
+ },
+ {
+  "seed": 1,
+  "complexity": 9,
+  "loss": 0.70629036,
+  "eq": "Min(votes, 0.644548/(revotes*rivalvotes - 1*2.4735656))"
+ },
+ {
+  "seed": 1,
+  "complexity": 10,
+  "loss": 0.7029825,
+  "eq": "tanh(revotes/(Piecewise((revotes*rivalvotes, votes > 0), (0, True)) - 1*2.0326862))"
+ },
+ {
+  "seed": 1,
+  "complexity": 11,
+  "loss": 0.69824415,
+  "eq": "Piecewise((1.9766085, votes > 0), (0, True)) + 0.6979862/(revotes*rivalvotes - 1*2.5239863)"
+ },
+ {
+  "seed": 1,
+  "complexity": 12,
+  "loss": 0.69713193,
+  "eq": "exp(Min(rivalvotes, votes)) + 0.694661/(revotes*rivalvotes - 1*2.5259037)"
+ },
+ {
+  "seed": 1,
+  "complexity": 14,
+  "loss": 0.692762,
+  "eq": "Max(1.4912038, exp(Min(rivalvotes, votes)) + 0.8778793/(revotes*rivalvotes - 1*2.1537056))"
+ },
+ {
+  "seed": 1,
+  "complexity": 16,
+  "loss": 0.6895293,
+  "eq": "tanh(Min(rivalfirm, votes + Min(-0.7975293, 3.4698613/(revotes*rivalvotes - 1*2.9881501)))*5.963131)"
+ },
+ {
+  "seed": 1,
+  "complexity": 18,
+  "loss": 0.6845423,
+  "eq": "tanh((Min(-0.7656402, 3.4999814/(revotes*rivalvotes - 1*2.9616792)) + Min(votes, rivalfirm + 0.80887884))*4.160763)"
+ },
+ {
+  "seed": 1,
+  "complexity": 20,
+  "loss": 0.68310404,
+  "eq": "tanh((Min(-0.73336387, 3.4714832/(revotes*rivalvotes - 1*2.9850657)) + Min(votes, rivalfirm + 0.787278))*3.4790857)*1.1955433"
+ },
+ {
+  "seed": 2,
+  "complexity": 1,
+  "loss": 0.7630944,
+  "eq": "0.260408250000000"
+ },
+ {
+  "seed": 2,
+  "complexity": 2,
+  "loss": 0.7246571,
+  "eq": "tanh(revotes)"
+ },
+ {
+  "seed": 2,
+  "complexity": 3,
+  "loss": 0.72126824,
+  "eq": "Max(revotes, rivalfirm)"
+ },
+ {
+  "seed": 2,
+  "complexity": 4,
+  "loss": 0.71732366,
+  "eq": "Min(votes, tanh(revotes))"
+ },
+ {
+  "seed": 2,
+  "complexity": 5,
+  "loss": 0.7044694,
+  "eq": "-firm + Piecewise((revotes, votes > 0), (0, True))"
+ },
+ {
+  "seed": 2,
+  "complexity": 6,
+  "loss": 0.7025959,
+  "eq": "revotes*tanh(votes) + rivalfirm"
+ },
+ {
+  "seed": 2,
+  "complexity": 7,
+  "loss": 0.69338787,
+  "eq": "Piecewise((revotes, votes > 0), (0, True))/(firm - 1*(-0.2500921))"
+ },
+ {
+  "seed": 2,
+  "complexity": 9,
+  "loss": 0.69149554,
+  "eq": "Piecewise((Max(0.27247554, revotes/(firm - 1*(-0.21151066))), votes > 0), (0, True))"
+ },
+ {
+  "seed": 2,
+  "complexity": 10,
+  "loss": 0.6903459,
+  "eq": "Piecewise((revotes - tanh(firm), votes > 0), (0, True))/(firm - 1*(-4.6566143e-5))"
+ },
+ {
+  "seed": 2,
+  "complexity": 11,
+  "loss": 0.6878615,
+  "eq": "Max(votes*0.38072258, Piecewise((revotes, votes > 0), (0, True))/(firm - 1*(-0.11640614)))"
+ },
+ {
+  "seed": 2,
+  "complexity": 12,
+  "loss": 0.6864957,
+  "eq": "Piecewise((Max(revotes, tanh(votes) - 0.73373795)/(firm - 1*(-0.1638989)), votes > 0), (0, True))"
+ },
+ {
+  "seed": 2,
+  "complexity": 13,
+  "loss": 0.68578887,
+  "eq": "Piecewise((Max(revotes, Min(rivalvotes, votes) - 1*1.6431243), votes > 0), (0, True))/(firm - 1*(-0.21600933))"
+ },
+ {
+  "seed": 2,
+  "complexity": 14,
+  "loss": 0.6833763,
+  "eq": "Piecewise(((Max(revotes, tanh(votes)*0.50940746) - 0.38428363)/(firm - 1*(-0.07519205)), votes > 0), (0, True))"
+ },
+ {
+  "seed": 2,
+  "complexity": 16,
+  "loss": 0.6824878,
+  "eq": "Piecewise((Max(revotes, tanh(Min(rivalvotes, votes))*0.5272584) - 0.3985345, votes > 0), (0, True))/(firm - 1*(-0.06953664))"
+ },
+ {
+  "seed": 2,
+  "complexity": 17,
+  "loss": 0.6815271,
+  "eq": "Piecewise((Max(revotes, tanh(rivalvotes)*tanh(votes)*0.5704217) - 0.42732176, votes > 0), (0, True))/(firm - 1*(-0.06564783))"
+ },
+ {
+  "seed": 2,
+  "complexity": 18,
+  "loss": 0.6804963,
+  "eq": "Piecewise((Max(revotes, Min(rivalvotes - 1*1.0701689, tanh(votes))*0.573686) - 0.43210688, votes > 0), (0, True))/(firm - 1*(-0.06540695))"
+ },
+ {
+  "seed": 2,
+  "complexity": 20,
+  "loss": 0.68040496,
+  "eq": "Piecewise((-1*(-0.111847624) + (Max(revotes, Min(rivalvotes - 1*1.0594274, tanh(votes))*0.5879563) - 0.44345656)/(firm - 1*(-0.07116806)), votes > 0), (0, True))"
+ },
+ {
+  "seed": 3,
+  "complexity": 1,
+  "loss": 0.7821333,
+  "eq": "-0.929312200000000"
+ },
+ {
+  "seed": 3,
+  "complexity": 2,
+  "loss": 0.75765896,
+  "eq": "tanh(revotes)"
+ },
+ {
+  "seed": 3,
+  "complexity": 3,
+  "loss": 0.74474835,
+  "eq": "Max(2.8010712, revotes)"
+ },
+ {
+  "seed": 3,
+  "complexity": 5,
+  "loss": 0.7284499,
+  "eq": "Min(votes, -firm + revotes)"
+ },
+ {
+  "seed": 3,
+  "complexity": 6,
+  "loss": 0.72496367,
+  "eq": "Piecewise((sqrt(-firm + revotes), votes > 0), (0, True))"
+ },
+ {
+  "seed": 3,
+  "complexity": 7,
+  "loss": 0.7227688,
+  "eq": "Max(1.6775736, Piecewise((Max(revotes, rivalvotes), votes > 0), (0, True)))"
+ },
+ {
+  "seed": 3,
+  "complexity": 8,
+  "loss": 0.72001255,
+  "eq": "Piecewise((sqrt(-firm + revotes) + 0.7712547, votes > 0), (0, True))"
+ },
+ {
+  "seed": 3,
+  "complexity": 9,
+  "loss": 0.71868974,
+  "eq": "Piecewise((1.148125, firm - revotes < 0), (0, True)) + Piecewise((1.9032918, votes > 0), (0, True))"
+ },
+ {
+  "seed": 3,
+  "complexity": 10,
+  "loss": 0.71784383,
+  "eq": "tanh(rivalvotes*(0.27008355 - votes)*(firm - revotes))"
+ },
+ {
+  "seed": 3,
+  "complexity": 11,
+  "loss": 0.7093581,
+  "eq": "sqrt(rivalvotes) + Piecewise((exp(-firm*rivalvotes + revotes), votes > 0), (0, True))"
+ },
+ {
+  "seed": 3,
+  "complexity": 12,
+  "loss": 0.69768316,
+  "eq": "(firm - revotes)**2*(rivalvotes*votes - Piecewise((revotes, firm > 0), (0, True)))**2"
+ },
+ {
+  "seed": 3,
+  "complexity": 13,
+  "loss": 0.6949922,
+  "eq": "sqrt(votes)*(firm - revotes)**2*(revotes - rivalvotes*votes)**2"
+ },
+ {
+  "seed": 3,
+  "complexity": 14,
+  "loss": 0.69289213,
+  "eq": "Piecewise(((-firm + revotes)**2*(-revotes + rivalvotes*votes)**2 + 0.7804856, votes > 0), (0, True))"
+ },
+ {
+  "seed": 3,
+  "complexity": 15,
+  "loss": 0.6871286,
+  "eq": "(-firm + revotes)**2*(revotes - rivalvotes*votes)**2*(sqrt(votes) - 0.19376837)"
+ },
+ {
+  "seed": 3,
+  "complexity": 16,
+  "loss": 0.6850901,
+  "eq": "(0.52981526 - Piecewise((1.9106437, votes > 0), (0, True)))*(firm - revotes)*(-revotes + rivalvotes*votes)**2"
+ },
+ {
+  "seed": 3,
+  "complexity": 17,
+  "loss": 0.6843893,
+  "eq": "(tanh(votes) - 1*0.22882105)*2.0097923*((firm - revotes)**2*(revotes - rivalvotes*votes)**2)"
+ },
+ {
+  "seed": 3,
+  "complexity": 18,
+  "loss": 0.68316036,
+  "eq": "(firm - revotes)*(revotes - rivalvotes*votes)**2*(rivalvotes/4.452335 - Piecewise((1.7717654, votes > 0), (0, True)))"
+ },
+ {
+  "seed": 3,
+  "complexity": 19,
+  "loss": 0.682185,
+  "eq": "(firm - revotes)*(-revotes + rivalvotes*votes)**2*(0.169448572369225*rivalfirm**2 - Piecewise((1.6156726, votes > 0), (0, True)))"
+ }
+]

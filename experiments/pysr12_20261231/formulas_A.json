@@ -1,0 +1,224 @@
+[
+ {
+  "seed": 0,
+  "complexity": 1,
+  "loss": 0.45429534,
+  "eq": "firmpeers"
+ },
+ {
+  "seed": 0,
+  "complexity": 3,
+  "loss": 0.3525592,
+  "eq": "rival*(-1.3744273)"
+ },
+ {
+  "seed": 0,
+  "complexity": 4,
+  "loss": 0.34832346,
+  "eq": "rival**2*(-0.43127525)"
+ },
+ {
+  "seed": 0,
+  "complexity": 8,
+  "loss": 0.34755847,
+  "eq": "rival**2*0.27255026/(-0.5980341 - 1*0.07580147)"
+ },
+ {
+  "seed": 0,
+  "complexity": 11,
+  "loss": 0.34675902,
+  "eq": "rival*(alone*0.14594932 - rival)*0.27255026/0.6564846"
+ },
+ {
+  "seed": 0,
+  "complexity": 13,
+  "loss": 0.34558532,
+  "eq": "(own*0.14594932 + rival*(0.14594932 - rival)*0.27255026)/0.6564846"
+ },
+ {
+  "seed": 0,
+  "complexity": 15,
+  "loss": 0.34553057,
+  "eq": "Min(peers, (own*0.14594932 + rival*(0.14594932 - rival)*0.27255026)/0.6564846)"
+ },
+ {
+  "seed": 0,
+  "complexity": 16,
+  "loss": 0.34535173,
+  "eq": "Min(movers**2, (own*0.14594932 + rival*(0.14594932 - rival)*0.27255026)/0.6564846)"
+ },
+ {
+  "seed": 0,
+  "complexity": 18,
+  "loss": 0.34529695,
+  "eq": "Min(movers**2, peers, (own*0.14594932 + rival*(0.14594932 - rival)*0.27255026)/0.6564846)"
+ },
+ {
+  "seed": 1,
+  "complexity": 1,
+  "loss": 0.45378938,
+  "eq": "firmpeers"
+ },
+ {
+  "seed": 1,
+  "complexity": 3,
+  "loss": 0.33448255,
+  "eq": "rival*(-1.4589506)"
+ },
+ {
+  "seed": 1,
+  "complexity": 4,
+  "loss": 0.32516342,
+  "eq": "exp(rival)*(-0.20552386)"
+ },
+ {
+  "seed": 1,
+  "complexity": 6,
+  "loss": 0.32473108,
+  "eq": "1.0891302*exp(rival)*(-0.20552386)"
+ },
+ {
+  "seed": 1,
+  "complexity": 7,
+  "loss": 0.3242944,
+  "eq": "tanh(rival)*exp(rival)*(-0.20552386)"
+ },
+ {
+  "seed": 1,
+  "complexity": 8,
+  "loss": 0.32080275,
+  "eq": "firm + (own + exp(firmpeers))*0.3266094"
+ },
+ {
+  "seed": 1,
+  "complexity": 9,
+  "loss": 0.31837815,
+  "eq": "firm + (exp(firm) + exp(firmpeers))*0.2894632"
+ },
+ {
+  "seed": 1,
+  "complexity": 10,
+  "loss": 0.3163011,
+  "eq": "firm + (firm + own + exp(firmpeers))*0.3266094"
+ },
+ {
+  "seed": 1,
+  "complexity": 12,
+  "loss": 0.31387588,
+  "eq": "firm + (firm*firmpeers + own + exp(firmpeers))*0.2894632"
+ },
+ {
+  "seed": 1,
+  "complexity": 13,
+  "loss": 0.31335852,
+  "eq": "firm + (firm**2*firmpeers**2 + own + exp(firmpeers))*0.2894632"
+ },
+ {
+  "seed": 2,
+  "complexity": 1,
+  "loss": 0.44427213,
+  "eq": "firmpeers"
+ },
+ {
+  "seed": 2,
+  "complexity": 3,
+  "loss": 0.3420687,
+  "eq": "rival*(-1.4146174)"
+ },
+ {
+  "seed": 2,
+  "complexity": 5,
+  "loss": 0.3365682,
+  "eq": "(firm + firmpeers)*1.2622651"
+ },
+ {
+  "seed": 2,
+  "complexity": 9,
+  "loss": 0.33611742,
+  "eq": "(firm + firmpeers)*1.2622651 + Piecewise((0.0296691, firm > 0), (0, True))"
+ },
+ {
+  "seed": 2,
+  "complexity": 11,
+  "loss": 0.3358141,
+  "eq": "(firm + firmpeers)*1.2622651 + 1.7941386*Piecewise((0.0296691, firm > 0), (0, True))"
+ },
+ {
+  "seed": 2,
+  "complexity": 12,
+  "loss": 0.33546934,
+  "eq": "peers**2*Piecewise((0.0296691, firm > 0), (0, True)) + (firm + firmpeers)*1.2622651"
+ },
+ {
+  "seed": 2,
+  "complexity": 13,
+  "loss": 0.33545285,
+  "eq": "(firm + firmpeers - 1*0.73402053)*1.2622651 + Piecewise((0.0296691, firm > 0), (0, True))*2.947467"
+ },
+ {
+  "seed": 2,
+  "complexity": 15,
+  "loss": 0.33541116,
+  "eq": "(firm + firmpeers)*1.2622651*Piecewise((0.0296691, firm > 0), (0, True)) + (firm + firmpeers)*1.2622651"
+ },
+ {
+  "seed": 2,
+  "complexity": 16,
+  "loss": 0.33465892,
+  "eq": "(firm + firmpeers - 1*0.73402053)*1.2622651 + exp(peers)*1.7941386*Piecewise((0.0296691, firm > 0), (0, True))"
+ },
+ {
+  "seed": 2,
+  "complexity": 18,
+  "loss": 0.3341605,
+  "eq": "(firm + firmpeers)*1.2622651 + (movers + 1.7941386)*Piecewise((0.0296691, firm > 0), (0, True))*exp(peers) - 1*0.73402053"
+ },
+ {
+  "seed": 3,
+  "complexity": 1,
+  "loss": 0.4541437,
+  "eq": "firmpeers"
+ },
+ {
+  "seed": 3,
+  "complexity": 3,
+  "loss": 0.3467665,
+  "eq": "rival*(-1.3960826)"
+ },
+ {
+  "seed": 3,
+  "complexity": 4,
+  "loss": 0.33889216,
+  "eq": "rival**2/(-2.371477)"
+ },
+ {
+  "seed": 3,
+  "complexity": 8,
+  "loss": 0.33625388,
+  "eq": "Min(rival**2/(-2.371477), own - rival)"
+ },
+ {
+  "seed": 3,
+  "complexity": 10,
+  "loss": 0.335034,
+  "eq": "Min((rival**2 + 0.5731361)/(-2.371477), own - rival)"
+ },
+ {
+  "seed": 3,
+  "complexity": 11,
+  "loss": 0.3349392,
+  "eq": "Min(sqrt(own) - rival, -0.421678135609158*rival**2 - 0.203148459799526)"
+ },
+ {
+  "seed": 3,
+  "complexity": 13,
+  "loss": 0.33429042,
+  "eq": "Min(sqrt(own) - rival, 0.421678135609158*movers - 0.421678135609158*rival**2 - 0.241678962098304)"
+ },
+ {
+  "seed": 3,
+  "complexity": 14,
+  "loss": 0.33333895,
+  "eq": "Min((rival**2 - Min(movers, own) + 0.5731361)/(-2.371477), own - rival)"
+ }
+]

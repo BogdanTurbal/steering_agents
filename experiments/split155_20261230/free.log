@@ -1,0 +1,223 @@
+21:18:07 z-ai/glm-5.3:free paused 30s: 429 {"error": {"message": "Provider returned error", "code": 429, "metadata": {"raw": "z-ai/glm-5.3:free is te
+21:18:10 google/gemma-4-31b-it:free paused 30s: 429 {"error": {"message": "Provider returned error", "code": 429, "metadata": {"raw": "google/gemma-4-31b-it:f
+21:18:17 0/775 answers | requests 6/930 | nemotron-3-ultra-550:0 nemotron-3.5-super-v:0 nemotron-3.5-lightni:0 glm-5.3:free:0 gemma-4-31b-it:free:0
+21:18:37 3/775 answers | requests 12/930 | nemotron-3-ultra-550:3 nemotron-3.5-super-v:0 nemotron-3.5-lightni:0 glm-5.3:free:0 gemma-4-31b-it:free:0
+21:18:38 z-ai/glm-5.3:free paused 60s: 429 {"error": {"message": "Provider returned error", "code": 429, "metadata": {"raw": "z-ai/glm-5.3:free is te
+21:18:41 google/gemma-4-31b-it:free paused 60s: 429 {"error": {"message": "Provider returned error", "code": 429, "metadata": {"raw": "google/gemma-4-31b-it:f
+21:18:58 6/775 answers | requests 18/930 | nemotron-3-ultra-550:5 nemotron-3.5-super-v:0 nemotron-3.5-lightni:1 glm-5.3:free:0 gemma-4-31b-it:free:0
+21:19:18 9/775 answers | requests 24/930 | nemotron-3-ultra-550:6 nemotron-3.5-super-v:1 nemotron-3.5-lightni:2 glm-5.3:free:0 gemma-4-31b-it:free:0
+21:19:38 16/775 answers | requests 30/930 | nemotron-3-ultra-550:8 nemotron-3.5-super-v:3 nemotron-3.5-lightni:5 glm-5.3:free:0 gemma-4-31b-it:free:0
+21:19:42 google/gemma-4-31b-it:free paused 120s: 429 {"error": {"message": "Provider returned error", "code": 429, "metadata": {"raw": "google/gemma-4-31b-it:f
+21:19:53 z-ai/glm-5.3:free paused 30s: 429 {"error": {"message": "Provider returned error", "code": 429, "metadata": {"raw": "z-ai/glm-5.3:free is te
+21:19:59 21/775 answers | requests 36/930 | nemotron-3-ultra-550:9 nemotron-3.5-super-v:4 nemotron-3.5-lightni:7 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:20:19 25/775 answers | requests 42/930 | nemotron-3-ultra-550:11 nemotron-3.5-super-v:6 nemotron-3.5-lightni:7 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:20:27 z-ai/glm-5.3:free paused 60s: 429 {"error": {"message": "Provider returned error", "code": 429, "metadata": {"raw": "z-ai/glm-5.3:free is te
+21:20:40 31/775 answers | requests 48/930 | nemotron-3-ultra-550:13 nemotron-3.5-super-v:8 nemotron-3.5-lightni:9 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:21:00 34/775 answers | requests 54/930 | nemotron-3-ultra-550:14 nemotron-3.5-super-v:8 nemotron-3.5-lightni:11 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:21:21 35/775 answers | requests 60/930 | nemotron-3-ultra-550:15 nemotron-3.5-super-v:8 nemotron-3.5-lightni:11 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:21:28 z-ai/glm-5.3:free paused 120s: 429 {"error": {"message": "Provider returned error", "code": 429, "metadata": {"raw": "z-ai/glm-5.3:free is te
+21:21:41 39/775 answers | requests 66/930 | nemotron-3-ultra-550:17 nemotron-3.5-super-v:8 nemotron-3.5-lightni:13 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:21:45 google/gemma-4-31b-it:free paused 240s: 429 {"error": {"message": "Provider returned error", "code": 429, "metadata": {"raw": "google/gemma-4-31b-it:f
+21:22:02 45/775 answers | requests 72/930 | nemotron-3-ultra-550:20 nemotron-3.5-super-v:9 nemotron-3.5-lightni:15 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:22:22 55/775 answers | requests 78/930 | nemotron-3-ultra-550:23 nemotron-3.5-super-v:12 nemotron-3.5-lightni:19 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:22:42 60/775 answers | requests 84/930 | nemotron-3-ultra-550:25 nemotron-3.5-super-v:14 nemotron-3.5-lightni:20 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:23:03 61/775 answers | requests 90/930 | nemotron-3-ultra-550:25 nemotron-3.5-super-v:14 nemotron-3.5-lightni:21 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:23:23 70/775 answers | requests 96/930 | nemotron-3-ultra-550:33 nemotron-3.5-super-v:15 nemotron-3.5-lightni:21 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:23:31 z-ai/glm-5.3:free paused 240s: 429 {"error": {"message": "Provider returned error", "code": 429, "metadata": {"raw": "z-ai/glm-5.3:free is te
+21:23:44 74/775 answers | requests 102/930 | nemotron-3-ultra-550:36 nemotron-3.5-super-v:15 nemotron-3.5-lightni:22 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:24:04 78/775 answers | requests 108/930 | nemotron-3-ultra-550:40 nemotron-3.5-super-v:15 nemotron-3.5-lightni:22 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:24:25 83/775 answers | requests 114/930 | nemotron-3-ultra-550:44 nemotron-3.5-super-v:15 nemotron-3.5-lightni:23 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:24:45 89/775 answers | requests 120/930 | nemotron-3-ultra-550:47 nemotron-3.5-super-v:16 nemotron-3.5-lightni:25 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:25:06 97/775 answers | requests 126/930 | nemotron-3-ultra-550:53 nemotron-3.5-super-v:17 nemotron-3.5-lightni:26 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:25:26 101/775 answers | requests 132/930 | nemotron-3-ultra-550:54 nemotron-3.5-super-v:18 nemotron-3.5-lightni:28 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:25:46 108/775 answers | requests 138/930 | nemotron-3-ultra-550:56 nemotron-3.5-super-v:20 nemotron-3.5-lightni:31 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:25:47 google/gemma-4-31b-it:free paused 480s: 429 {"error": {"message": "Provider returned error", "code": 429, "metadata": {"raw": "google/gemma-4-31b-it:f
+21:26:07 113/775 answers | requests 144/930 | nemotron-3-ultra-550:59 nemotron-3.5-super-v:20 nemotron-3.5-lightni:33 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:26:27 119/775 answers | requests 150/930 | nemotron-3-ultra-550:65 nemotron-3.5-super-v:20 nemotron-3.5-lightni:33 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:26:48 126/775 answers | requests 156/930 | nemotron-3-ultra-550:67 nemotron-3.5-super-v:21 nemotron-3.5-lightni:37 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:27:08 133/775 answers | requests 162/930 | nemotron-3-ultra-550:71 nemotron-3.5-super-v:22 nemotron-3.5-lightni:39 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:27:29 137/775 answers | requests 168/930 | nemotron-3-ultra-550:75 nemotron-3.5-super-v:22 nemotron-3.5-lightni:39 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:27:32 z-ai/glm-5.3:free paused 480s: 429 {"error": {"message": "Provider returned error", "code": 429, "metadata": {"raw": "z-ai/glm-5.3:free is te
+21:27:49 143/775 answers | requests 174/930 | nemotron-3-ultra-550:76 nemotron-3.5-super-v:26 nemotron-3.5-lightni:40 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:28:09 148/775 answers | requests 180/930 | nemotron-3-ultra-550:79 nemotron-3.5-super-v:26 nemotron-3.5-lightni:42 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:28:30 155/775 answers | requests 186/930 | nemotron-3-ultra-550:81 nemotron-3.5-super-v:29 nemotron-3.5-lightni:44 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:28:50 160/775 answers | requests 192/930 | nemotron-3-ultra-550:83 nemotron-3.5-super-v:30 nemotron-3.5-lightni:46 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:29:11 168/775 answers | requests 198/930 | nemotron-3-ultra-550:87 nemotron-3.5-super-v:31 nemotron-3.5-lightni:49 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:29:31 172/775 answers | requests 204/930 | nemotron-3-ultra-550:89 nemotron-3.5-super-v:32 nemotron-3.5-lightni:50 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:29:52 181/775 answers | requests 210/930 | nemotron-3-ultra-550:93 nemotron-3.5-super-v:34 nemotron-3.5-lightni:53 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:30:12 187/775 answers | requests 216/930 | nemotron-3-ultra-550:95 nemotron-3.5-super-v:36 nemotron-3.5-lightni:55 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:30:32 191/775 answers | requests 222/930 | nemotron-3-ultra-550:97 nemotron-3.5-super-v:37 nemotron-3.5-lightni:56 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:30:53 197/775 answers | requests 228/930 | nemotron-3-ultra-550:100 nemotron-3.5-super-v:38 nemotron-3.5-lightni:58 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:31:13 203/775 answers | requests 234/930 | nemotron-3-ultra-550:104 nemotron-3.5-super-v:39 nemotron-3.5-lightni:59 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:31:34 208/775 answers | requests 240/930 | nemotron-3-ultra-550:108 nemotron-3.5-super-v:39 nemotron-3.5-lightni:60 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:31:54 216/775 answers | requests 246/930 | nemotron-3-ultra-550:113 nemotron-3.5-super-v:40 nemotron-3.5-lightni:62 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:32:15 223/775 answers | requests 252/930 | nemotron-3-ultra-550:116 nemotron-3.5-super-v:42 nemotron-3.5-lightni:64 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:32:35 229/775 answers | requests 258/930 | nemotron-3-ultra-550:119 nemotron-3.5-super-v:43 nemotron-3.5-lightni:66 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:32:56 234/775 answers | requests 264/930 | nemotron-3-ultra-550:121 nemotron-3.5-super-v:43 nemotron-3.5-lightni:69 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:33:16 235/775 answers | requests 270/930 | nemotron-3-ultra-550:121 nemotron-3.5-super-v:43 nemotron-3.5-lightni:70 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:33:36 243/775 answers | requests 276/930 | nemotron-3-ultra-550:126 nemotron-3.5-super-v:43 nemotron-3.5-lightni:73 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:33:47 google/gemma-4-31b-it:free paused 600s: 429 {"error": {"message": "Provider returned error", "code": 429, "metadata": {"raw": "google/gemma-4-31b-it:f
+21:33:57 251/775 answers | requests 282/930 | nemotron-3-ultra-550:131 nemotron-3.5-super-v:44 nemotron-3.5-lightni:75 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:34:17 256/775 answers | requests 288/930 | nemotron-3-ultra-550:133 nemotron-3.5-super-v:45 nemotron-3.5-lightni:77 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:34:38 261/775 answers | requests 294/930 | nemotron-3-ultra-550:138 nemotron-3.5-super-v:45 nemotron-3.5-lightni:77 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:34:58 267/775 answers | requests 300/930 | nemotron-3-ultra-550:141 nemotron-3.5-super-v:47 nemotron-3.5-lightni:78 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:35:19 273/775 answers | requests 306/930 | nemotron-3-ultra-550:143 nemotron-3.5-super-v:50 nemotron-3.5-lightni:79 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:35:36 z-ai/glm-5.3:free paused 600s: 429 {"error": {"message": "Provider returned error", "code": 429, "metadata": {"raw": "z-ai/glm-5.3:free is te
+21:35:39 278/775 answers | requests 312/930 | nemotron-3-ultra-550:146 nemotron-3.5-super-v:50 nemotron-3.5-lightni:81 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:35:59 282/775 answers | requests 318/930 | nemotron-3-ultra-550:148 nemotron-3.5-super-v:50 nemotron-3.5-lightni:83 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:36:20 290/775 answers | requests 324/930 | nemotron-3-ultra-550:152 nemotron-3.5-super-v:52 nemotron-3.5-lightni:85 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:36:40 295/775 answers | requests 329/930 | nemotron-3-ultra-550:154 nemotron-3.5-super-v:52 nemotron-3.5-lightni:88 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:37:00 298/775 answers | requests 330/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:52 nemotron-3.5-lightni:90 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:37:22 302/775 answers | requests 334/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:53 nemotron-3.5-lightni:93 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:37:43 308/775 answers | requests 340/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:56 nemotron-3.5-lightni:96 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:38:05 310/775 answers | requests 344/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:56 nemotron-3.5-lightni:98 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:38:25 313/775 answers | requests 347/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:57 nemotron-3.5-lightni:100 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:38:46 316/775 answers | requests 350/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:58 nemotron-3.5-lightni:102 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:39:08 321/775 answers | requests 356/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:59 nemotron-3.5-lightni:106 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:39:29 323/775 answers | requests 358/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:59 nemotron-3.5-lightni:108 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:39:49 329/775 answers | requests 363/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:61 nemotron-3.5-lightni:112 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:40:09 331/775 answers | requests 366/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:61 nemotron-3.5-lightni:114 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:40:31 334/775 answers | requests 369/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:62 nemotron-3.5-lightni:116 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:40:51 334/775 answers | requests 369/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:62 nemotron-3.5-lightni:116 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:41:13 338/775 answers | requests 373/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:64 nemotron-3.5-lightni:118 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:41:37 343/775 answers | requests 378/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:65 nemotron-3.5-lightni:122 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:41:57 348/775 answers | requests 383/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:67 nemotron-3.5-lightni:125 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:42:18 350/775 answers | requests 385/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:68 nemotron-3.5-lightni:126 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:42:38 354/775 answers | requests 388/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:70 nemotron-3.5-lightni:128 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:43:01 357/775 answers | requests 391/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:70 nemotron-3.5-lightni:131 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:43:22 360/775 answers | requests 395/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:70 nemotron-3.5-lightni:134 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:43:43 363/775 answers | requests 397/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:71 nemotron-3.5-lightni:136 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:43:47 google/gemma-4-31b-it:free paused 600s: 429 {"error": {"message": "Provider returned error", "code": 429, "metadata": {"raw": "google/gemma-4-31b-it:f
+21:44:05 366/775 answers | requests 400/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:73 nemotron-3.5-lightni:137 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:44:26 368/775 answers | requests 404/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:74 nemotron-3.5-lightni:138 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:44:48 372/775 answers | requests 408/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:75 nemotron-3.5-lightni:141 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:45:09 375/775 answers | requests 411/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:78 nemotron-3.5-lightni:141 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:45:32 383/775 answers | requests 416/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:81 nemotron-3.5-lightni:146 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:45:39 z-ai/glm-5.3:free paused 600s: 429 {"error": {"message": "Provider returned error", "code": 429, "metadata": {"raw": "z-ai/glm-5.3:free is te
+21:45:52 386/775 answers | requests 422/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:83 nemotron-3.5-lightni:147 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:46:13 388/775 answers | requests 423/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:83 nemotron-3.5-lightni:149 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:46:33 391/775 answers | requests 425/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:85 nemotron-3.5-lightni:150 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:46:54 394/775 answers | requests 426/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:86 nemotron-3.5-lightni:152 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:47:14 397/775 answers | requests 429/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:89 nemotron-3.5-lightni:152 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:47:35 398/775 answers | requests 430/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:90 nemotron-3.5-lightni:152 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:47:56 400/775 answers | requests 432/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:92 nemotron-3.5-lightni:152 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:48:17 403/775 answers | requests 434/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:94 nemotron-3.5-lightni:153 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:48:37 407/775 answers | requests 437/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:97 nemotron-3.5-lightni:154 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:48:58 408/775 answers | requests 438/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:98 nemotron-3.5-lightni:154 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:49:19 409/775 answers | requests 439/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:99 nemotron-3.5-lightni:154 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:49:39 409/775 answers | requests 439/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:99 nemotron-3.5-lightni:154 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:50:00 411/775 answers | requests 441/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:101 nemotron-3.5-lightni:154 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:50:20 412/775 answers | requests 442/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:102 nemotron-3.5-lightni:154 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:50:42 413/775 answers | requests 443/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:103 nemotron-3.5-lightni:154 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:51:02 414/775 answers | requests 444/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:104 nemotron-3.5-lightni:154 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:51:24 415/775 answers | requests 445/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:105 nemotron-3.5-lightni:154 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:51:44 415/775 answers | requests 445/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:105 nemotron-3.5-lightni:154 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:52:04 416/775 answers | requests 445/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:106 nemotron-3.5-lightni:154 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:52:25 416/775 answers | requests 446/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:106 nemotron-3.5-lightni:154 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:52:48 419/775 answers | requests 448/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:108 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:53:08 419/775 answers | requests 448/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:108 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:53:29 421/775 answers | requests 450/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:110 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:53:48 google/gemma-4-31b-it:free paused 600s: 429 {"error": {"message": "Provider returned error", "code": 429, "metadata": {"raw": "google/gemma-4-31b-it:f
+21:53:51 421/775 answers | requests 451/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:110 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:54:11 421/775 answers | requests 451/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:110 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:54:32 422/775 answers | requests 452/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:111 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:54:54 424/775 answers | requests 453/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:113 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:55:17 426/775 answers | requests 456/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:115 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:55:37 426/775 answers | requests 456/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:115 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:55:40 z-ai/glm-5.3:free paused 600s: 429 {"error": {"message": "Provider returned error", "code": 429, "metadata": {"raw": "z-ai/glm-5.3:free is te
+21:55:57 426/775 answers | requests 457/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:115 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:56:19 430/775 answers | requests 458/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:119 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:56:39 431/775 answers | requests 462/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:120 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:57:00 432/775 answers | requests 463/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:121 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:57:20 432/775 answers | requests 463/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:121 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:57:40 432/775 answers | requests 463/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:121 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:58:01 433/775 answers | requests 464/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:122 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:58:21 433/775 answers | requests 464/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:122 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:58:41 434/775 answers | requests 464/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:123 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:59:02 435/775 answers | requests 466/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:124 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:59:23 436/775 answers | requests 467/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:125 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+21:59:43 437/775 answers | requests 468/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:126 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+22:00:04 439/775 answers | requests 470/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:128 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+22:00:26 442/775 answers | requests 472/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:131 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+22:00:46 442/775 answers | requests 473/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:131 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+22:01:07 443/775 answers | requests 474/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:132 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+22:01:27 444/775 answers | requests 475/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:133 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+22:01:50 448/775 answers | requests 478/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:137 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+22:02:11 448/775 answers | requests 479/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:137 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+22:02:31 448/775 answers | requests 480/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:137 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+22:02:52 449/775 answers | requests 481/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:138 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+22:03:13 451/775 answers | requests 483/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:140 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+22:03:33 451/775 answers | requests 483/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:140 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+22:03:48 google/gemma-4-31b-it:free paused 600s: 429 {"error": {"message": "Provider returned error", "code": 429, "metadata": {"raw": "google/gemma-4-31b-it:f
+22:03:54 452/775 answers | requests 485/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:141 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+22:04:14 453/775 answers | requests 485/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:142 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+22:04:35 454/775 answers | requests 487/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:143 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+22:04:57 457/775 answers | requests 490/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:146 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+22:05:17 459/775 answers | requests 491/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:148 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+22:05:37 459/775 answers | requests 491/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:148 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+22:05:41 z-ai/glm-5.3:free paused 600s: 429 {"error": {"message": "Provider returned error", "code": 429, "metadata": {"raw": "z-ai/glm-5.3:free is te
+22:05:58 459/775 answers | requests 492/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:148 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+22:06:18 461/775 answers | requests 492/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:150 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+22:06:38 461/775 answers | requests 492/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:150 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+22:06:58 461/775 answers | requests 492/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:150 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+22:07:18 461/775 answers | requests 492/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:150 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+22:07:38 461/775 answers | requests 492/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:150 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+22:07:58 462/775 answers | requests 492/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:151 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+22:08:18 462/775 answers | requests 492/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:151 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+22:08:38 463/775 answers | requests 492/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:152 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+22:08:58 463/775 answers | requests 492/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:152 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+22:09:18 463/775 answers | requests 492/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:152 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+22:09:39 463/775 answers | requests 492/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:152 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+22:09:59 463/775 answers | requests 492/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:152 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+22:10:19 464/775 answers | requests 492/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:153 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+22:10:39 464/775 answers | requests 492/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:153 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+22:10:59 464/775 answers | requests 492/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:153 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+22:11:19 464/775 answers | requests 492/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:153 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+22:11:39 465/775 answers | requests 492/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:154 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+22:11:59 466/775 answers | requests 492/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:155 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+22:12:19 466/775 answers | requests 492/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:155 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+22:12:39 466/775 answers | requests 492/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:155 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+22:12:59 466/775 answers | requests 492/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:155 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+22:13:19 466/775 answers | requests 492/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:155 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+22:13:39 466/775 answers | requests 492/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:155 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+22:13:49 google/gemma-4-31b-it:free paused 600s: 429 {"error": {"message": "Provider returned error", "code": 429, "metadata": {"raw": "google/gemma-4-31b-it:f
+22:14:00 466/775 answers | requests 493/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:155 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+22:14:20 466/775 answers | requests 493/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:155 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+22:14:40 466/775 answers | requests 493/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:155 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+22:15:00 466/775 answers | requests 493/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:155 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+22:15:20 466/775 answers | requests 493/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:155 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+22:15:40 466/775 answers | requests 493/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:155 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+22:15:42 z-ai/glm-5.3:free paused 600s: 429 {"error": {"message": "Provider returned error", "code": 429, "metadata": {"raw": "z-ai/glm-5.3:free is te
+22:16:01 466/775 answers | requests 494/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:155 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+22:16:21 466/775 answers | requests 494/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:155 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+22:16:41 466/775 answers | requests 494/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:155 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+22:17:01 466/775 answers | requests 494/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:155 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+22:17:21 466/775 answers | requests 494/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:155 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+22:17:41 466/775 answers | requests 494/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:155 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+22:18:01 466/775 answers | requests 494/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:155 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+22:18:21 466/775 answers | requests 494/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:155 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+22:18:41 466/775 answers | requests 494/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:155 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+22:19:01 466/775 answers | requests 494/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:155 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+22:19:21 466/775 answers | requests 494/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:155 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+22:19:41 466/775 answers | requests 494/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:155 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+22:20:01 466/775 answers | requests 494/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:155 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+22:20:22 466/775 answers | requests 494/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:155 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+22:20:42 466/775 answers | requests 494/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:155 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+22:21:02 466/775 answers | requests 494/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:155 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+22:21:22 466/775 answers | requests 494/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:155 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+22:21:42 466/775 answers | requests 494/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:155 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+22:22:02 466/775 answers | requests 494/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:155 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+22:22:22 466/775 answers | requests 494/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:155 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+22:22:42 466/775 answers | requests 494/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:155 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+22:23:02 466/775 answers | requests 494/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:155 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+22:23:22 466/775 answers | requests 494/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:155 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+22:23:42 466/775 answers | requests 494/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:155 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+22:23:50 google/gemma-4-31b-it:free paused 600s: 429 {"error": {"message": "Provider returned error", "code": 429, "metadata": {"raw": "google/gemma-4-31b-it:f
+22:24:03 466/775 answers | requests 495/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:155 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+22:24:23 466/775 answers | requests 495/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:155 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+22:24:43 466/775 answers | requests 495/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:155 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+22:25:03 466/775 answers | requests 495/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:155 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+22:25:23 466/775 answers | requests 495/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:155 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+22:25:43 z-ai/glm-5.3:free paused 600s: 429 {"error": {"message": "Provider returned error", "code": 429, "metadata": {"raw": "z-ai/glm-5.3:free is te
+22:25:46 466/775 answers | requests 496/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:155 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
+22:26:06 466/775 answers | requests 496/930 | nemotron-3-ultra-550:155 nemotron-3.5-super-v:155 nemotron-3.5-lightni:155 glm-5.3:free:1 gemma-4-31b-it:free:0
