@@ -19,6 +19,6 @@ One file per experiment: question, setup, results, limits, and what it means for
 | [13](13_new_formula_structures.md) | New structures | exploratory 2026-12-31 | support + second thoughts + surprise: uncorrelated inputs, best error, accuracy equal to debate |
 | [14](14_cheap_rule_test.md) | Cheap rule: one round plus surprise, new questions | done 2026-12-31 | **Passed.** 39.3% against 38.5% for debate, at 57% of its cost after round 0 |
 | [15](15_challenge_test.md) | Challenge test | done 2026-12-31 | Agents switch more to right answers (+11.6 points [+3.0, +20.4]), but votes built on it do not beat debate |
-| [16](16_other_model_check.md) | Cheap rule on saved Qwen3.8 debates | done 2026-12-31 | Not confirmed: 34.0% against 36.8% for debate; surprise adds nothing over a one-round vote |
+| [16](16_other_model_check.md) | Cheap rule on saved Qwen3.8 debates | done 2026-12-31 | Not confirmed. Surprise adds nothing over a one-round vote, but one round is about as good as five: +0.2 points [-2.1, +2.6] |
 
 Raw replies and analysis scripts are in `experiments/`. Start with `experiments/README.md`.

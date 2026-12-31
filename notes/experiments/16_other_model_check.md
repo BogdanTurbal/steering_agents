@@ -22,3 +22,22 @@
 - What does carry over: one round gives most of debate's gain (7.1 of 8.8 points).
 - Six of the eight runs use agents with changed weights or prompts. In one run a judge gave the panel's official answer; we used the agents' final vote.
 - A first scoring dropped one run by mistake (its judge was counted as a fifth agent). Including it, as planned, made the rule look slightly worse.
+
+## Second check, plan (written before scoring)
+Bohdan's branch `healthcare-followup-20261230` has per-round votes for 200 other questions, two debates each. Same frozen rule and same two pass marks.
+- **Main:** every plain Vanilla Debate with unchanged agents and one first answer each, pooled, bootstrap over questions.
+- **Also:** all other runs there with the same debate protocol.
+
+## Second check, results (`check200.py`)
+| Qwen3.8, disagreements only | First vote | One round, then vote | Cheap rule | Debate |
+|---|---|---|---|---|
+| **Plain debate, 2 runs, 362 splits, 127 questions (main)** | 28.4% | 32.3% | 31.8% | 32.0% |
+| 19 other debate runs, 4,080 splits, 200 questions | 27.1% | 34.5% | 34.9% | 35.5% |
+
+Main test, in points:
+- Rule minus first vote: +3.4 [-1.1, +7.9]. Miss. Debate itself does not clearly beat the first vote here: +3.7 [-0.7, +8.2].
+- Rule minus debate: -0.3 [-3.2, +2.5]. The lower end just misses -3.
+- Rule minus one-round vote: -0.5 [-2.6, +1.5]. Surprise adds nothing again.
+- **One-round vote minus debate: +0.2 [-2.1, +2.6].** In the 19 other runs: -1.0 [-2.0, -0.1].
+
+**Meaning:** on Qwen3.8, one round and a plain vote is about as good as five rounds. The surprise part looks specific to Qwen4, or was partly luck there. The other runs use changed openings or agents and share questions, so they are supporting evidence only.
