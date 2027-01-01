@@ -43,9 +43,11 @@ One file per experiment: question, setup, results, limits, and what it means for
 | [37](37_strong_referee.md) | DeepSeek as referee over the two panels | done 2027-01-01, $0.10 | Clearly beats the vote (+11 points); not confirmed against debate or DeepSeek alone. It repeats 10 of 12 shared "mistakes" |
 | [38](38_referee_on_684_splits.md) | The same referee on 684 new split questions | done 2027-01-01, $0.93 | **First clear win over debate: +8 points [5, 12].** But DeepSeek alone does as well, so the gain is the bigger model's own ability, not a better protocol |
 | [39](39_same_model_thinks_longer.md) | Qwen4 itself as referee, thinking longer | trial done 2027-01-01, $0.06 | No sign of a gain on 40 questions; too few to decide |
+| [40](40_answer_distributions.md) | Do easy and hard questions have different answer distributions? | done 2027-01-01, $0.14 | Yes: easy = one right bar; hard = spread, or one tall wrong bar. But the shape hardly tells right from wrong on our benchmark |
+| [41](41_tempting_wrong_options.md) | What do tempting wrong options have in common? | done 2027-01-01, free | Only weak links. The one that looked useful is a quirk of MedXpertQA: it reverses on ordinary questions |
 
 Raw replies are in `experiments/`. That folder is ignored by git on working branches; it is on the branch `experiments/qwen4-debate-20261231`.
 
 Paid experiments waiting for a decision: [PAID_IDEAS.md](PAID_IDEAS.md)
 
-Overview, notes 17-39: [SUMMARY_math_model.md](SUMMARY_math_model.md)
+Overview, notes 17-41: [SUMMARY_math_model.md](SUMMARY_math_model.md)
