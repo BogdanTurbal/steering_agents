@@ -1,0 +1,2 @@
+supply search 1/2 283s best loss 0.5913: Piecewise((log(Max(kinds*(0.871976 - 1*0.447043), n - 1*(-0.0049929726))), Max(kinds*(0.871976 - 1*0.447043), n - 1*(-0.0049929726)) > 0), (-7, True))/exp(-0.18637872)
+supply search 2/2 219s best loss 0.5651: (exp(total) + Max(-1.2507217, Piecewise((log(n - 0.37578592), n - 0.37578592 > 0), (-7, True))) - 1.2507217)*0.93272036

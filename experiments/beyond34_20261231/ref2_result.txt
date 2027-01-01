@@ -1,0 +1,26 @@
+684 questions; no answer: Counter({'solo': 46, 'ref': 15}) cost {'ref': (0.3439, 734, np.float64(0.000469)), 'solo': (0.5883, 780, np.float64(0.000754))} total 0.9322
+BOTH ANSWERED n=630: first vote 0.342 one round 0.383 debate 0.395 solo 0.481 referee 0.479
+   referee-debate +0.084 [+0.047, +0.124] n=630 | referee-solo -0.002 [-0.038, +0.035] n=630 | solo-debate +0.086 [+0.044, +0.128] n=630 | referee-vote +0.137 [+0.097, +0.177] n=630
+WORST CASE, missing = wrong n=684: first vote 0.332 one round 0.374 debate 0.385 solo 0.446 referee 0.461
+   referee-debate +0.075 [+0.039, +0.113] n=684 | referee-solo +0.015 [-0.020, +0.050] n=684 | solo-debate +0.061 [+0.022, +0.102] n=684 | referee-vote +0.128 [+0.091, +0.167] n=684
+somebody right n=424: first vote 0.509 one round 0.570 debate 0.583 solo 0.644 referee 0.712
+   referee-debate +0.130 [+0.073, +0.188] n=424 | referee-solo +0.068 [+0.021, +0.118] n=424 | solo-debate +0.061 [+0.004, +0.118] n=424 | referee-vote +0.203 [+0.147, +0.261] n=424
+   blind pick 0.472
+nobody right n=206: first vote 0.000 one round 0.000 debate 0.010 solo 0.146 referee 0.000
+   referee-debate -0.010 [-0.024, +0.000] n=206 | referee-solo -0.146 [-0.194, -0.102] n=206 | solo-debate +0.136 [+0.087, +0.184] n=206 | referee-vote +0.000 [+0.000, +0.000] n=206
+split 3-1 n=448: first vote 0.357 one round 0.386 debate 0.401 solo 0.482 referee 0.478
+   referee-debate +0.077 [+0.033, +0.122] n=448 | referee-solo -0.004 [-0.047, +0.038] n=448 | solo-debate +0.081 [+0.033, +0.128] n=448 | referee-vote +0.121 [+0.074, +0.172] n=448
+split 2-2 n=91: first vote 0.357 one round 0.423 debate 0.418 solo 0.516 referee 0.495
+   referee-debate +0.077 [-0.027, +0.176] n=91 | referee-solo -0.022 [-0.121, +0.077] n=91 | solo-debate +0.099 [-0.011, +0.214] n=91 | referee-vote +0.137 [+0.049, +0.220] n=91
+split 2-1-1 n=84: first vote 0.262 one round 0.333 debate 0.339 solo 0.452 referee 0.464
+   referee-debate +0.125 [+0.000, +0.250] n=84 | referee-solo +0.012 [-0.095, +0.107] n=84 | solo-debate +0.113 [-0.030, +0.250] n=84 | referee-vote +0.202 [+0.083, +0.321] n=84
+split 1-1-1-1 n=7: first vote 0.179 one round 0.286 debate 0.429 solo 0.286 referee 0.571
+   referee-debate +0.143 [-0.429, +0.714] n=7 | referee-solo +0.286 [+0.000, +0.571] n=7 | solo-debate -0.143 [-0.571, +0.286] n=7 | referee-vote +0.393 [+0.071, +0.643] n=7
+3-1, lone right n=130: first vote 0.000 one round 0.119 debate 0.196 solo 0.554 referee 0.692
+   referee-debate +0.496 [+0.412, +0.581] n=130 | referee-solo +0.138 [+0.054, +0.223] n=130 | solo-debate +0.358 [+0.262, +0.454] n=130 | referee-vote +0.692 [+0.615, +0.769] n=130
+3-1, majority right n=160: first vote 1.000 one round 0.984 debate 0.956 solo 0.756 referee 0.775
+   referee-debate -0.181 [-0.250, -0.113] n=160 | referee-solo +0.019 [-0.056, +0.094] n=160 | solo-debate -0.200 [-0.269, -0.131] n=160 | referee-vote -0.225 [-0.294, -0.163] n=160
+referee = solo answer n=415: first vote 0.386 one round 0.436 debate 0.448 solo 0.561 referee 0.561
+   referee-debate +0.113 [+0.069, +0.159] n=415 | referee-solo +0.000 [+0.000, +0.000] n=415 | solo-debate +0.113 [+0.067, +0.158] n=415 | referee-vote +0.175 [+0.128, +0.223] n=415
+DeepSeek twice and the finished debate all agree: 275 right by key 0.575
+exploratory: solo answer if proposed, else debate 0.471 +0.076 [+0.041, +0.111] n=630

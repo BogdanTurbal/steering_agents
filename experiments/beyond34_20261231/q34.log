@@ -1,0 +1,56 @@
+Look it up: related against unrelated textbook passages
+Counter({('medqa', True): 80, ('medqa', False): 55, ('ours', False): 40, ('ours', True): 31})
+824 single calls
+50 answers, 4s, $0.0048 of $0.15
+100 answers, 8s, $0.0109 of $0.15
+150 answers, 11s, $0.0162 of $0.15
+200 answers, 14s, $0.0219 of $0.15
+250 answers, 16s, $0.0273 of $0.15
+300 answers, 19s, $0.0328 of $0.15
+350 answers, 22s, $0.0389 of $0.15
+400 answers, 25s, $0.0456 of $0.15
+450 answers, 28s, $0.0514 of $0.15
+500 answers, 31s, $0.0569 of $0.15
+550 answers, 34s, $0.0620 of $0.15
+600 answers, 37s, $0.0673 of $0.15
+650 answers, 40s, $0.0725 of $0.15
+700 answers, 43s, $0.0778 of $0.15
+750 answers, 47s, $0.0836 of $0.15
+800 answers, 50s, $0.0901 of $0.15
+824 good answers, spent $0.0944, errors {}, 61s
+FINISHED look
+Private re-checks of all splits
+1016 single calls
+50 answers, 4s, $0.0042 of $0.15
+100 answers, 7s, $0.0081 of $0.15
+150 answers, 11s, $0.0124 of $0.15
+200 answers, 14s, $0.0168 of $0.15
+250 answers, 17s, $0.0209 of $0.15
+300 answers, 20s, $0.0248 of $0.15
+350 answers, 23s, $0.0287 of $0.15
+400 answers, 27s, $0.0332 of $0.15
+450 answers, 31s, $0.0374 of $0.15
+500 answers, 36s, $0.0437 of $0.15
+550 answers, 40s, $0.0485 of $0.15
+600 answers, 43s, $0.0535 of $0.15
+650 answers, 47s, $0.0581 of $0.15
+700 answers, 50s, $0.0623 of $0.15
+750 answers, 54s, $0.0680 of $0.15
+800 answers, 57s, $0.0724 of $0.15
+850 answers, 61s, $0.0780 of $0.15
+900 answers, 65s, $0.0825 of $0.15
+950 answers, 68s, $0.0873 of $0.15
+1000 answers, 72s, $0.0918 of $0.15
+1011 good answers, spent $0.0969, errors {}, 102s
+FINISHED recheck
+Debates that show who is firm
+55 splits with both firm and wavering agents Counter({'medqa': 40, 'ours': 15})
+50 answers, 5s, $0.0040 of $0.15
+100 answers, 9s, $0.0080 of $0.15
+150 answers, 13s, $0.0124 of $0.15
+200 answers, 17s, $0.0165 of $0.15
+250 answers, 23s, $0.0216 of $0.15
+0 single calls
+268 good answers, spent $0.0243, errors {}, 37s
+FINISHED showfirm
+EVERYTHING DONE

@@ -1,0 +1,10 @@
+Qwen4 independent own1 peers1 own2 peers2 tau sigma [1.42 1.34 1.16 1.02 0.56] | held-out error per choice 0.4189
+Qwen4 shared pull own1 peers1 own2 peers2 tau sigma [1.92 1.79 1.34 1.17 0.83 1.19] | held-out error per choice 0.3869
+  gain of shared pull +0.0321 [+0.0104, +0.0560], 169 test questions, 993 choices
+  real: first vote 0.335, round 1 0.378, end 0.390 (694 finished debates)
+  reaction x0   : with shared pull, round 1 0.397, round 5 0.424 | independent 0.394, 0.494
+  reaction x0.25: with shared pull, round 1 0.390, round 5 0.427 | independent 0.382, 0.524
+  reaction x0.5 : with shared pull, round 1 0.383, round 5 0.426 | independent 0.373, 0.507
+  reaction x0.75: with shared pull, round 1 0.375, round 5 0.419 | independent 0.366, 0.457
+  reaction x1   : with shared pull, round 1 0.367, round 5 0.407 | independent 0.362, 0.415
+  reaction x1.5 : with shared pull, round 1 0.357, round 5 0.383 | independent 0.355, 0.380

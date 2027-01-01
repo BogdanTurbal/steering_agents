@@ -1,0 +1,21 @@
+sc20 agents 1-4 equal the debate first votes: 0.80 (left out of fresh samples); fresh samples per question 32
+
+A. 362 splits, 127 questions. first vote 0.284 | round 1 0.323 | round 5 0.320 | favourite of fresh samples: any 0.298, among first answers 0.304 | first vote, ties broken by favourite 0.285
+   favourite among first answers minus round 5 -0.017 [-0.079, +0.045] | tie-break minus round 1 -0.038 [-0.079, +0.001]
+   debate ends away from the favourite in 111 splits: favourite right 0.234, debate right 0.288, difference +0.054 [-0.154, +0.252]
+
+B. agent moves in round 1: right-answer weight 0.52 [0.23, 0.86] -> 0.51 [0.21, 0.86] after adding the favourite (its weight 0.35 [0.19, 0.51]); peer weight 1.13 -> 0.90 [0.75, 1.05]
+
+C. gain round 1 minus first vote (ties counted as a fair share)
+   3-1      n=183 first 0.311 gain +0.037 [-0.003, +0.077] | round 5 gain +0.049 [+0.006, +0.095]
+   2-2      n= 72 first 0.306 gain +0.076 [-0.014, +0.164] | round 5 gain +0.069 [-0.041, +0.177]
+   2-1-1    n= 91 first 0.231 gain +0.027 [-0.038, +0.092] | round 5 gain +0.011 [-0.076, +0.091]
+   1-1-1-1  n= 16 first 0.172 gain -0.047 [-0.167, +0.089] | round 5 gain -0.109 [-0.214, +0.033]
+
+D. 72 questions split in both runs. Same final answer: same protocol, other first votes +0.597 [+0.538, +0.655] | different protocol, other first votes +0.560 [+0.506, +0.613] | different protocol, same first votes +0.596 [+0.550, +0.642]
+   same protocol minus different protocol (both with other first votes) +0.037 [+0.008, +0.068] | sharing the first votes adds +0.036 [+0.019, +0.055]
+
+E. 12 first-round prompts x 2 runs. favourite over all prompts right 0.405, plain fresh favourite 0.410, steady favourite (average log share) 0.410
+   popularity + instability: 0.42 [0.30, 0.59], -0.25 [-0.55, 0.12] | held-out right 0.400, minus popularity -0.005 [-0.030, +0.015]
+   popularity + instability + size term: 0.41 [0.23, 0.64], -0.26 [-0.51, 0.09], 0.04 [-0.41, 0.39] | held-out right 0.405, minus popularity +0.000 [-0.020, +0.020]
+   plain favourite + gain under rewording: 0.36 [0.23, 0.52], 0.28 [-0.02, 0.58] | held-out right 0.415, minus popularity +0.010 [-0.010, +0.030]

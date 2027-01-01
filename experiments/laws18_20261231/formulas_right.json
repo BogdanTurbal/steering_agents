@@ -1,0 +1,152 @@
+[
+ {
+  "seed": 0,
+  "complexity": 1,
+  "loss": 0.6873756,
+  "eq": "-0.219043910000000"
+ },
+ {
+  "seed": 0,
+  "complexity": 3,
+  "loss": 0.68325967,
+  "eq": "logtokpanel*(-0.031523045)"
+ },
+ {
+  "seed": 0,
+  "complexity": 4,
+  "loss": 0.664898,
+  "eq": "tanh(agree - 2.8322275)"
+ },
+ {
+  "seed": 0,
+  "complexity": 5,
+  "loss": 0.6612456,
+  "eq": "(2.7182817 - agree)/(-2.149181)"
+ },
+ {
+  "seed": 0,
+  "complexity": 6,
+  "loss": 0.65731984,
+  "eq": "(agree**2 - logtokpanel)/logtok"
+ },
+ {
+  "seed": 0,
+  "complexity": 7,
+  "loss": 0.654914,
+  "eq": "-agree/(logtokpanel*(-0.2715245)) - 1.2205772"
+ },
+ {
+  "seed": 0,
+  "complexity": 9,
+  "loss": 0.65280396,
+  "eq": "-2.1614966 - (agree - 1*(-3.835061))/(logtokpanel*(-0.36905396))"
+ },
+ {
+  "seed": 0,
+  "complexity": 11,
+  "loss": 0.6527085,
+  "eq": "-(-agree - 4.194804)/(-(-0.41660568)*logtokpanel - 0.41660568) - 2.2950795"
+ },
+ {
+  "seed": 0,
+  "complexity": 12,
+  "loss": 0.6521485,
+  "eq": "-2.2950795 - (agree - (-tanh(agree) - 4.194804))/(logtokpanel*(-0.41660568))"
+ },
+ {
+  "seed": 0,
+  "complexity": 14,
+  "loss": 0.65195966,
+  "eq": "-2.2950795 - (agree - tanh(agree*(-4.194804)) - 1*(-4.194804))/(logtokpanel*(-0.41660568))"
+ },
+ {
+  "seed": 0,
+  "complexity": 16,
+  "loss": 0.65190166,
+  "eq": "-2.2950795 - (agree - tanh(0.3453978 - agree/0.3453978) - 1*(-4.194804))/(logtokpanel*(-0.41660568))"
+ },
+ {
+  "seed": 0,
+  "complexity": 18,
+  "loss": 0.6518953,
+  "eq": "-2.2950795 - (agree - tanh(0.3453978 - agree/(0.3453978*0.3453978)) - 1*(-4.194804))/(logtokpanel*(-0.41660568))"
+ },
+ {
+  "seed": 1,
+  "complexity": 1,
+  "loss": 0.68307215,
+  "eq": "-0.284553740000000"
+ },
+ {
+  "seed": 1,
+  "complexity": 3,
+  "loss": 0.67845494,
+  "eq": "logtokpanel*(-0.038072556)"
+ },
+ {
+  "seed": 1,
+  "complexity": 4,
+  "loss": 0.66443217,
+  "eq": "tanh(agree - 2.9269948)"
+ },
+ {
+  "seed": 1,
+  "complexity": 5,
+  "loss": 0.6622389,
+  "eq": "-2.9819822 + 23.556387/logtokpanel"
+ },
+ {
+  "seed": 1,
+  "complexity": 6,
+  "loss": 0.6599374,
+  "eq": "(-agree**2 + logtokpanel)*(-0.09590816)"
+ },
+ {
+  "seed": 1,
+  "complexity": 7,
+  "loss": 0.65738577,
+  "eq": "agree/(logtokpanel - 1*5.0574656) - 1*0.9999356"
+ },
+ {
+  "seed": 1,
+  "complexity": 8,
+  "loss": 0.65738535,
+  "eq": "agree/(logtokpanel - 1*5.0784273) - tanh(logtokpanel)"
+ },
+ {
+  "seed": 1,
+  "complexity": 9,
+  "loss": 0.65717536,
+  "eq": "agree/(Max(logtok, logtokpanel) - 1*5.1717577) - 1*1.0"
+ },
+ {
+  "seed": 1,
+  "complexity": 10,
+  "loss": 0.6570509,
+  "eq": "agree/Max(logtokpanel - 1*5.1717577, Piecewise((log(logtokpanel), logtokpanel > 0), (-7, True))) - 1*1.0"
+ },
+ {
+  "seed": 1,
+  "complexity": 11,
+  "loss": 0.65652764,
+  "eq": "agree/(Max(logtok, logtokpanel) - 1*5.1717577) - logtokpanel/logtok"
+ },
+ {
+  "seed": 1,
+  "complexity": 13,
+  "loss": 0.65633035,
+  "eq": "Min(0.67473847, agree/(Max(logtok, logtokpanel) - 1*5.1717577) - logtokpanel/logtok)"
+ },
+ {
+  "seed": 1,
+  "complexity": 15,
+  "loss": 0.65617573,
+  "eq": "Min(agree/logtok, agree/(Max(logtok, logtokpanel) - 1*5.1717577) - logtokpanel/logtok)"
+ },
+ {
+  "seed": 1,
+  "complexity": 17,
+  "loss": 0.6559881,
+  "eq": "Min(agree/logtok, agree/(Max(logtok, logtokpanel) - 1*5.1717577) - logtokpanel/(logtok - 1*(-0.35832947)))"
+ }
+]

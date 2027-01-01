@@ -1,0 +1,170 @@
+[
+ {
+  "seed": 0,
+  "complexity": 1,
+  "loss": 0.38141683,
+  "eq": "1.92398100000000"
+ },
+ {
+  "seed": 0,
+  "complexity": 3,
+  "loss": 0.36296746,
+  "eq": "agree + 0.8745422"
+ },
+ {
+  "seed": 0,
+  "complexity": 4,
+  "loss": 0.35643533,
+  "eq": "Min(2.4107666, exp(agree))"
+ },
+ {
+  "seed": 0,
+  "complexity": 5,
+  "loss": 0.3564353,
+  "eq": "Max(1.0000286, Piecewise((2.4111388, agree > 0), (0, True)))"
+ },
+ {
+  "seed": 0,
+  "complexity": 6,
+  "loss": 0.3561502,
+  "eq": "Min(kinds/0.8384007, exp(agree))"
+ },
+ {
+  "seed": 0,
+  "complexity": 7,
+  "loss": 0.35604197,
+  "eq": "Min(Piecewise((log(logtokpanel), logtokpanel > 0), (-7, True))*1.0916519, exp(agree))"
+ },
+ {
+  "seed": 0,
+  "complexity": 9,
+  "loss": 0.3550736,
+  "eq": "Piecewise((log(logtokpanel), logtokpanel > 0), (-7, True)) + Min(0.17313172, Piecewise((log(agree + 0.28164113), agree + 0.28164113 > 0), (-7, True)))"
+ },
+ {
+  "seed": 0,
+  "complexity": 10,
+  "loss": 0.3539108,
+  "eq": "Min(Piecewise((2.4104006, agree + logtokpanel - 7.8788514 > 0), (0, True)), exp(agree))"
+ },
+ {
+  "seed": 0,
+  "complexity": 12,
+  "loss": 0.35379398,
+  "eq": "Min(2.2502985, Piecewise((exp(agree), agree + logtokpanel - 7.8788514 > 0), (0, True)))/0.9335801"
+ },
+ {
+  "seed": 0,
+  "complexity": 13,
+  "loss": 0.35344929,
+  "eq": "Piecewise((Min(Piecewise((log(logtokpanel), logtokpanel > 0), (-7, True)), exp(agree))/0.92959213, agree + logtokpanel - 7.8788514 > 0), (0, True))"
+ },
+ {
+  "seed": 0,
+  "complexity": 14,
+  "loss": 0.35275882,
+  "eq": "Min(Piecewise((logtok, agree + logtokpanel - 7.8788514 > 0), (0, True)) - 1*1.2848113, exp(Piecewise((0.8798133, agree > 0), (0, True))))"
+ },
+ {
+  "seed": 0,
+  "complexity": 16,
+  "loss": 0.35275552,
+  "eq": "Min(-agree + Piecewise((logtokpanel, agree + logtokpanel - 7.8788514 > 0), (0, True)) - 1*1.3877397, exp(Piecewise((0.87880313, agree > 0), (0, True))))"
+ },
+ {
+  "seed": 0,
+  "complexity": 17,
+  "loss": 0.35229152,
+  "eq": "Min(Piecewise((logtokpanel, Max(agree, logtokpanel - 7.8788514) > 0), (0, True)) - 1*1.2624843, Piecewise((log(logtokpanel), logtokpanel > 0), (-7, True)), exp(agree))/0.9287613"
+ },
+ {
+  "seed": 0,
+  "complexity": 18,
+  "loss": 0.35050327,
+  "eq": "Min(Piecewise((log(logtokpanel), logtokpanel > 0), (-7, True))/Min(0.9287613, Piecewise((logtokpanel, Max(agree, logtokpanel - 7.8788514) > 0), (0, True)) - exp(agree)), exp(agree))"
+ },
+ {
+  "seed": 1,
+  "complexity": 1,
+  "loss": 0.4017167,
+  "eq": "1.82952710000000"
+ },
+ {
+  "seed": 1,
+  "complexity": 3,
+  "loss": 0.38976794,
+  "eq": "agree + 0.77898824"
+ },
+ {
+  "seed": 1,
+  "complexity": 4,
+  "loss": 0.3810639,
+  "eq": "exp(Min(0.8087025, agree))"
+ },
+ {
+  "seed": 1,
+  "complexity": 5,
+  "loss": 0.38106343,
+  "eq": "Max(1.0002512, Piecewise((2.2456365, agree > 0), (0, True)))"
+ },
+ {
+  "seed": 1,
+  "complexity": 6,
+  "loss": 0.3810504,
+  "eq": "exp(Min(0.81539667, agree*0.79318154))"
+ },
+ {
+  "seed": 1,
+  "complexity": 7,
+  "loss": 0.37994382,
+  "eq": "Min(2.2456365, logtokpanel*Max(0.103393845, agree))"
+ },
+ {
+  "seed": 1,
+  "complexity": 8,
+  "loss": 0.37932462,
+  "eq": "exp(Min(0.8036082, agree - logtok + logtokpanel))"
+ },
+ {
+  "seed": 1,
+  "complexity": 10,
+  "loss": 0.3765878,
+  "eq": "exp(Min(0.8488604, agree + Min(0.45723867, -logtok + logtokpanel)))"
+ },
+ {
+  "seed": 1,
+  "complexity": 11,
+  "loss": 0.37627923,
+  "eq": "Min(2.206174, logtok*Max(0.07512607, agree - logtok + logtokpanel))"
+ },
+ {
+  "seed": 1,
+  "complexity": 12,
+  "loss": 0.37515128,
+  "eq": "Max(0.8488544, exp(Min(0.84886533, agree + Min(0.45678967, -logtok + logtokpanel))))"
+ },
+ {
+  "seed": 1,
+  "complexity": 13,
+  "loss": 0.37509483,
+  "eq": "Min(2.2120576, (logtok - 1*3.107235)*Max(0.103756376, agree - logtok + logtokpanel))"
+ },
+ {
+  "seed": 1,
+  "complexity": 15,
+  "loss": 0.37278038,
+  "eq": "Max(0.70227784, Min(2.2505448, (-2.4185843*kinds + logtok)*(agree - logtok + logtokpanel)))"
+ },
+ {
+  "seed": 1,
+  "complexity": 16,
+  "loss": 0.37113053,
+  "eq": "Min(2.2646043, (logtokpanel - (kinds - 0.38875934)**2)*Max(0.12937292, agree - logtok + logtokpanel))"
+ },
+ {
+  "seed": 1,
+  "complexity": 18,
+  "loss": 0.37093258,
+  "eq": "Min(2.2720916, (agree + logtokpanel - (kinds - 0.3680709)**2)*Max(0.1296761, agree - logtok + logtokpanel))"
+ }
+]

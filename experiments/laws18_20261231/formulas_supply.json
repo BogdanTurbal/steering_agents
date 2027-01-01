@@ -1,0 +1,104 @@
+[
+ {
+  "seed": 0,
+  "complexity": 1,
+  "loss": 0.7518138,
+  "eq": "n"
+ },
+ {
+  "seed": 0,
+  "complexity": 2,
+  "loss": 0.6970635,
+  "eq": "tanh(n)"
+ },
+ {
+  "seed": 0,
+  "complexity": 3,
+  "loss": 0.61355263,
+  "eq": "Min(2.742173, n)"
+ },
+ {
+  "seed": 0,
+  "complexity": 4,
+  "loss": 0.5969234,
+  "eq": "log(Max(0.40762866, n))"
+ },
+ {
+  "seed": 0,
+  "complexity": 6,
+  "loss": 0.59681135,
+  "eq": "Piecewise((log(Max(n, kinds*0.43134555)), Max(n, kinds*0.43134555) > 0), (-7, True))"
+ },
+ {
+  "seed": 0,
+  "complexity": 8,
+  "loss": 0.5918453,
+  "eq": "Piecewise((log(Max(n, kinds*0.43134555)), Max(n, kinds*0.43134555) > 0), (-7, True))/0.78607935"
+ },
+ {
+  "seed": 0,
+  "complexity": 9,
+  "loss": 0.59136707,
+  "eq": "Piecewise((log(Max(n, kinds*0.43134555)), Max(n, kinds*0.43134555) > 0), (-7, True))/exp(-0.18637872)"
+ },
+ {
+  "seed": 0,
+  "complexity": 10,
+  "loss": 0.5913568,
+  "eq": "Piecewise((log(Max(kinds*0.43134555, n - 1*(-0.0049929726))), Max(kinds*0.43134555, n - 1*(-0.0049929726)) > 0), (-7, True))/0.8299592"
+ },
+ {
+  "seed": 0,
+  "complexity": 13,
+  "loss": 0.5913228,
+  "eq": "Piecewise((log(Max(n, kinds*(0.871976 - 1*0.447043))), Max(n, kinds*(0.871976 - 1*0.447043)) > 0), (-7, True))/exp(-0.18637872)"
+ },
+ {
+  "seed": 0,
+  "complexity": 15,
+  "loss": 0.5913132,
+  "eq": "Piecewise((log(Max(kinds*(0.871976 - 1*0.447043), n - 1*(-0.0049929726))), Max(kinds*(0.871976 - 1*0.447043), n - 1*(-0.0049929726)) > 0), (-7, True))/exp(-0.18637872)"
+ },
+ {
+  "seed": 1,
+  "complexity": 1,
+  "loss": 0.7209345,
+  "eq": "n"
+ },
+ {
+  "seed": 1,
+  "complexity": 2,
+  "loss": 0.6736033,
+  "eq": "tanh(n)"
+ },
+ {
+  "seed": 1,
+  "complexity": 3,
+  "loss": 0.58099246,
+  "eq": "Min(3.1477332, n)"
+ },
+ {
+  "seed": 1,
+  "complexity": 4,
+  "loss": 0.56610864,
+  "eq": "log(Max(0.39935407, n))"
+ },
+ {
+  "seed": 1,
+  "complexity": 9,
+  "loss": 0.5658952,
+  "eq": "exp(total) + Max(-1.2507217, Piecewise((log(n - 0.37578592), n - 0.37578592 > 0), (-7, True)))"
+ },
+ {
+  "seed": 1,
+  "complexity": 11,
+  "loss": 0.5658142,
+  "eq": "(exp(total) + Max(-1.2507217, Piecewise((log(n - 0.37578592), n - 0.37578592 > 0), (-7, True))))*0.93272036"
+ },
+ {
+  "seed": 1,
+  "complexity": 13,
+  "loss": 0.5651308,
+  "eq": "(exp(total) + Max(-1.2507217, Piecewise((log(n - 0.37578592), n - 0.37578592 > 0), (-7, True))) - 1.2507217)*0.93272036"
+ }
+]

@@ -1,0 +1,134 @@
+[
+ {
+  "seed": 0,
+  "complexity": 1,
+  "loss": 0.82679635,
+  "eq": "-1.02707000000000"
+ },
+ {
+  "seed": 0,
+  "complexity": 2,
+  "loss": 0.7782307,
+  "eq": "tanh(votes1)"
+ },
+ {
+  "seed": 0,
+  "complexity": 3,
+  "loss": 0.77153,
+  "eq": "votes1*0.21014342"
+ },
+ {
+  "seed": 0,
+  "complexity": 4,
+  "loss": 0.76415414,
+  "eq": "exp(-rival0 + surprise)"
+ },
+ {
+  "seed": 0,
+  "complexity": 7,
+  "loss": 0.75674266,
+  "eq": "votes1/(votes0 + Max(1.001103, kept))"
+ },
+ {
+  "seed": 0,
+  "complexity": 8,
+  "loss": 0.7562329,
+  "eq": "votes1/(rival1 + Max(1.0022073, kept**2))"
+ },
+ {
+  "seed": 0,
+  "complexity": 10,
+  "loss": 0.75518787,
+  "eq": "(votes1 - 0.8187812)/(rival1 + Max(1.001103, kept**2))"
+ },
+ {
+  "seed": 0,
+  "complexity": 12,
+  "loss": 0.7551045,
+  "eq": "votes1/(-(-rival0 + surprise) + Max(1.001103, kept)**2 + 1.001103)"
+ },
+ {
+  "seed": 0,
+  "complexity": 13,
+  "loss": 0.75491524,
+  "eq": "votes1/(tanh(rival1) + Max(kept**2, 1.001103 - (-rival0 + surprise)))"
+ },
+ {
+  "seed": 0,
+  "complexity": 14,
+  "loss": 0.7537023,
+  "eq": "(votes1 - 0.9428188)/(-(-rival0 + surprise) + Max(1.001103, kept**2) + 1.001103)"
+ },
+ {
+  "seed": 0,
+  "complexity": 15,
+  "loss": 0.7530329,
+  "eq": "(votes1 - 0.9428188)/(-(-rival0 + surprise) + tanh(votes1) + Max(1.001103, kept**2))"
+ },
+ {
+  "seed": 1,
+  "complexity": 1,
+  "loss": 0.82600826,
+  "eq": "0.0155404110000000"
+ },
+ {
+  "seed": 1,
+  "complexity": 2,
+  "loss": 0.75857306,
+  "eq": "tanh(votes1)"
+ },
+ {
+  "seed": 1,
+  "complexity": 3,
+  "loss": 0.7432755,
+  "eq": "Max(rival0, votes1)"
+ },
+ {
+  "seed": 1,
+  "complexity": 4,
+  "loss": 0.7401717,
+  "eq": "exp(-rival0 + surprise)"
+ },
+ {
+  "seed": 1,
+  "complexity": 5,
+  "loss": 0.72941065,
+  "eq": "Max(kept, rival1)*(-0.65408856)"
+ },
+ {
+  "seed": 1,
+  "complexity": 7,
+  "loss": 0.7286018,
+  "eq": "Max(1.3040717, kept, rival1)*(-0.7490795)"
+ },
+ {
+  "seed": 1,
+  "complexity": 9,
+  "loss": 0.7261807,
+  "eq": "Max(kept, rival1, 2.1953864 - kept)*(-0.7490795)"
+ },
+ {
+  "seed": 1,
+  "complexity": 11,
+  "loss": 0.72436506,
+  "eq": "Max(kept, rival1, 2.1953864 - Piecewise((kept, surprise > 0), (0, True)))*(-0.7490795)"
+ },
+ {
+  "seed": 1,
+  "complexity": 13,
+  "loss": 0.72432023,
+  "eq": "Max(kept, rival1, -Piecewise((kept, surprise > 0), (0, True)) - 1*0.019283853 + 2.1953864)*(-0.7490795)"
+ },
+ {
+  "seed": 1,
+  "complexity": 15,
+  "loss": 0.72325855,
+  "eq": "Max(kept, rival1, votes1 - Piecewise((kept, surprise > 0), (0, True)) - Piecewise((kept, surprise > 0), (0, True)))*(-0.7490795)"
+ },
+ {
+  "seed": 1,
+  "complexity": 18,
+  "loss": 0.72185147,
+  "eq": "Max(kept, rival1, -Piecewise((kept, ITE(rival0 > 0, log(rival0) > 0, False)), (0, True)) - Piecewise((kept, rival0 - surprise < 0), (0, True)) + 2.1953864)*(-0.7490795)"
+ }
+]

@@ -1,0 +1,104 @@
+[
+ {
+  "seed": 0,
+  "complexity": 1,
+  "loss": 0.96990794,
+  "eq": "-1.15252710000000"
+ },
+ {
+  "seed": 0,
+  "complexity": 3,
+  "loss": 0.96724665,
+  "eq": "Piecewise((0.14417237, none > 0), (0, True))"
+ },
+ {
+  "seed": 0,
+  "complexity": 4,
+  "loss": 0.96219045,
+  "eq": "Max(none, tanh(n))"
+ },
+ {
+  "seed": 0,
+  "complexity": 6,
+  "loss": 0.95406437,
+  "eq": "n/(n - exp(n))"
+ },
+ {
+  "seed": 0,
+  "complexity": 7,
+  "loss": 0.95340663,
+  "eq": "n/(Piecewise((log(kinds), kinds > 0), (-7, True)) - exp(n))"
+ },
+ {
+  "seed": 0,
+  "complexity": 9,
+  "loss": 0.95318913,
+  "eq": "Piecewise((n/(Piecewise((log(kinds), kinds > 0), (-7, True)) - exp(n)), rival > 0), (0, True))"
+ },
+ {
+  "seed": 0,
+  "complexity": 10,
+  "loss": 0.95276105,
+  "eq": "Piecewise(((-n - n + 0.0)/exp(n), rival > 0), (0, True))"
+ },
+ {
+  "seed": 0,
+  "complexity": 13,
+  "loss": 0.95248723,
+  "eq": "Piecewise(((-n - n + n/exp(kinds))/exp(n), rival > 0), (0, True))"
+ },
+ {
+  "seed": 1,
+  "complexity": 1,
+  "loss": 0.95615137,
+  "eq": "-1.02142040000000"
+ },
+ {
+  "seed": 1,
+  "complexity": 3,
+  "loss": 0.95142806,
+  "eq": "n*0.022780428"
+ },
+ {
+  "seed": 1,
+  "complexity": 4,
+  "loss": 0.94864714,
+  "eq": "none + tanh(n)"
+ },
+ {
+  "seed": 1,
+  "complexity": 6,
+  "loss": 0.94444746,
+  "eq": "kinds*(none + tanh(n))"
+ },
+ {
+  "seed": 1,
+  "complexity": 7,
+  "loss": 0.9422144,
+  "eq": "Piecewise((none - 1*0.9285559, n - rival < 0), (0, True))"
+ },
+ {
+  "seed": 1,
+  "complexity": 8,
+  "loss": 0.9393517,
+  "eq": "exp(Piecewise((none - 1*0.9285559, n - rival < 0), (0, True)))"
+ },
+ {
+  "seed": 1,
+  "complexity": 9,
+  "loss": 0.9375976,
+  "eq": "Piecewise((Piecewise((none - 1*0.5529207, n - rival < 0), (0, True)), n > 0), (0, True))"
+ },
+ {
+  "seed": 1,
+  "complexity": 10,
+  "loss": 0.93701893,
+  "eq": "Min(kinds, exp(Piecewise((none - 1*0.9285559, n - rival < 0), (0, True))))"
+ },
+ {
+  "seed": 1,
+  "complexity": 13,
+  "loss": 0.9362871,
+  "eq": "Min(none + tanh(n), exp(Piecewise((none - 1*0.9285559, n - rival < 0), (0, True))))"
+ }
+]

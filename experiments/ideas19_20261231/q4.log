@@ -1,0 +1,9 @@
+labels keys ['Text-70#t0|2|rev:labels|a1', 'Text-405#t0|2|rev:labels|a1']
+1236 moves 155 questions
+  arguments cut own weight only      weights [2.03, 1.2, 0.56, -0.65] held-out error 0.4568
+  arguments shrink everything        weights [1.84, 1.27, 0.59, -0.14] held-out error 0.4637
+  own cut differs for right holders  weights [2.11, 1.2, 0.67, -0.64, -0.27, 0.0] held-out error 0.4568
+  arguments x right holder +0.00 [-0.49, +0.48] | common shrink -0.14 [-0.31, +0.01]
+  shrink error minus own-only error +0.0069 [+0.0010, +0.0127] (above 0 = own-only is better)
+  holders of a wrong answer keep it: votes only 0.684, with arguments 0.576 (n=413)
+  holders of a right answer keep it: votes only 0.782, with arguments 0.714 (n=206)

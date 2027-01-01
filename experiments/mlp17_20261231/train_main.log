@@ -1,0 +1,20 @@
+splits 694 right answer proposed 452 
+fold weights [-0.03  0.09  0.17  0.16] linear wd 1.0 mlp wd 0.2
+fold weights [-0.05  0.09  0.2   0.05] linear wd 1.0 mlp wd 0.2
+fold weights [-0.04  0.1   0.19 -0.08] linear wd 1.0 mlp wd 0.2
+fold weights [-0.05  0.09  0.21  0.07] linear wd 1.0 mlp wd 0.2
+fold weights [-0.04  0.09  0.18 -0.08] linear wd 1.0 mlp wd 0.2
+fold weights [-0.04  0.08  0.2  -0.15] linear wd 1.0 mlp wd 0.2
+fold weights [-0.04  0.1   0.19  0.1 ] linear wd 1.0 mlp wd 0.2
+fold weights [-0.05  0.08  0.19 -0.04] linear wd 1.0 mlp wd 0.2
+fold weights [-0.05  0.08  0.2   0.08] linear wd 1.0 mlp wd 0.2
+fold weights [-0.1   0.08  0.27  0.05] linear wd 1.0 mlp wd 0.2
+votes           right 0.398 | minus votes-only +0.000 [+0.000, +0.000] | minus debate +0.010 [-0.006, +0.027] | 03 0.406 05 0.400 11 0.392 14 0.393
+linear          right 0.389 | minus votes-only -0.009 [-0.020, +0.002] | minus debate +0.001 [-0.017, +0.020] | 03 0.394 05 0.385 11 0.395 14 0.385
+mlp             right 0.398 | minus votes-only +0.000 [+0.000, +0.000] | minus debate +0.010 [-0.006, +0.027] | 03 0.406 05 0.400 11 0.392 14 0.393
+pretrained      right 0.399 | minus votes-only +0.001 [-0.004, +0.007] | minus debate +0.012 [-0.004, +0.029] | 03 0.413 05 0.400 11 0.389 14 0.396
+first vote      right 0.335 | minus votes-only -0.062 [-0.088, -0.038] | minus debate -0.052 [-0.075, -0.031] | 03 0.350 05 0.349 11 0.321 14 0.321
+one-round vote  right 0.378 | minus votes-only -0.019 [-0.036, -0.003] | minus debate -0.009 [-0.024, +0.005] | 03 0.410 05 0.364 11 0.386 14 0.360
+frozen rule     right 0.398 | minus votes-only +0.000 [+0.000, +0.000] | minus debate +0.010 [-0.006, +0.027] | 03 0.406 05 0.400 11 0.392 14 0.393
+debate          right 0.388 | minus votes-only -0.010 [-0.027, +0.006] | minus debate +0.000 [+0.000, +0.000] | 03 0.413 05 0.379 11 0.377 14 0.385
+same question, right agent gets more trust than wrong one: 0.525 of 1445 pairs

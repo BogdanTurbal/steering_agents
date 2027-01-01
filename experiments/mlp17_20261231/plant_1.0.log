@@ -1,0 +1,4 @@
+planted 1.0 sd: clue alone ranks right above wrong in 0.770 of pairs | penalties [(0.05, 0.01), (0.05, 0.01), (0.2, 0.01), (0.05, 0.01), (0.05, 0.05), (0.05, 0.01), (0.2, 0.05), (0.2, 0.05), (0.05, 0.01), (0.05, 0.01)]
+  votes   right 0.398 | minus votes +0.000 [+0.000, +0.000]
+  linear  right 0.488 | minus votes +0.091 [+0.058, +0.124]
+  mlp     right 0.501 | minus votes +0.104 [+0.071, +0.136]

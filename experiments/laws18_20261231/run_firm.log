@@ -1,0 +1,2 @@
+firm search 1/2 248s best loss 0.3505: Min(Piecewise((log(logtokpanel), logtokpanel > 0), (-7, True))/Min(0.9287613, Piecewise((logtokpanel, Max(agree, logtokpanel - 7.8788514) > 0), (0, True)) - exp(agree)), exp(agree))
+firm search 2/2 209s best loss 0.3709: Min(2.2720916, (agree + logtokpanel - (kinds - 0.3680709)**2)*Max(0.1296761, agree - logtok + logtokpanel))

@@ -1,0 +1,2 @@
+readout search 1/2 233s best loss 0.7530: (votes1 - 0.9428188)/(-(-rival0 + surprise) + tanh(votes1) + Max(1.001103, kept**2))
+readout search 2/2 207s best loss 0.7219: Max(kept, rival1, -Piecewise((kept, ITE(rival0 > 0, log(rival0) > 0, False)), (0, True)) - Piecewise((kept, rival0 - surprise < 0), (0, True)) + 2.1953864)*(-0.7490795)

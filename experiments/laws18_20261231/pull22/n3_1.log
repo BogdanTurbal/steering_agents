@@ -1,0 +1,4 @@
+Qwen3.8: 454 debates, 182 questions, 3152 answers
+REAL momentum +0.75 [+0.59, +0.81] | first votes -0.77 [-0.90, -0.64] | agree [0.36 0.76 0.89 0.95 0.97 0.98] | change [0.44 0.17 0.07 0.03 0.02]
+direct pull (current)             error 0.4923 | better than current +0.0000 [+0.0000, +0.0000] | momentum +0.68 first votes -0.77 | agree [0.36 0.75 0.88 0.95 0.97 0.99] change [0.45 0.18 0.08 0.04 0.02] | k1=1.47 c1=1.49 k2=0.90 c2=0.95 tau=0.86 s_direct=1.39
+direct, redrawn with memory       error 0.4942 | better than current -0.0019 [-0.0039, +0.0004] | momentum +0.65 first votes -0.67 | agree [0.36 0.73 0.89 0.95 0.98 0.99] change [0.45 0.19 0.08 0.03 0.02] | k1=1.45 c1=1.47 k2=0.93 c2=0.99 tau=0.83 s_direct=1.37 rho=2.75 (memory 0.94)

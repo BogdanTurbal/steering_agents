@@ -1,0 +1,16 @@
+
+Qwen4, 694 splits, later rounds
+  momentum               real +0.48 [+0.30, +0.67] | hidden-field model +0.91 | independent model +0.12
+  first-round votes      real -0.51 [-0.67, -0.35] | hidden-field model -0.92 | independent model -0.15
+  inertia of an agent    real -0.24 [-0.44, -0.09] | hidden-field model -0.39 | independent model -0.08
+  anchor to own first    real -0.07 [-0.23, +0.07] | hidden-field model -0.35 | independent model -0.02
+  agree                  real [0.42, 0.86, 0.94, 0.98, 0.99, 0.99] | field [0.42, 0.82, 0.92, 0.97, 0.98, 0.99] | independent [0.42, 0.77, 0.88, 0.94, 0.97, 0.98]
+  change                 real [0.34, 0.09, 0.04, 0.02, 0.01] | field [0.35, 0.12, 0.05, 0.02, 0.01] | independent [0.35, 0.14, 0.08, 0.04, 0.02]
+
+Qwen3.8, 454 splits, later rounds
+  momentum               real +0.41 [+0.30, +0.54] | hidden-field model +0.70 | independent model +0.05
+  first-round votes      real -0.30 [-0.48, -0.12] | hidden-field model -0.80 | independent model -0.07
+  inertia of an agent    real -0.17 [-0.42, -0.02] | hidden-field model -0.34 | independent model -0.04
+  anchor to own first    real -0.08 [-0.25, +0.04] | hidden-field model -0.31 | independent model +0.00
+  agree                  real [0.36, 0.77, 0.9, 0.95, 0.96, 0.97] | field [0.36, 0.75, 0.89, 0.95, 0.98, 0.99] | independent [0.36, 0.65, 0.78, 0.86, 0.92, 0.95]
+  change                 real [0.44, 0.17, 0.07, 0.04, 0.03] | field [0.44, 0.18, 0.08, 0.04, 0.02] | independent [0.42, 0.26, 0.16, 0.1, 0.06]

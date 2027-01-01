@@ -1,0 +1,542 @@
+[
+{
+"q": "Text-1041",
+"key": "H",
+"models": "B",
+"share": {
+"Qwen3.8": 1.0,
+"Qwen4": 1.0,
+"gemma": 1.0
+}
+},
+{
+"q": "Text-1105",
+"key": "B",
+"models": "J",
+"share": {
+"Qwen3.8": 0.97,
+"Qwen4": 0.9,
+"gemma": 1.0
+}
+},
+{
+"q": "Text-1106",
+"key": "G",
+"models": "H",
+"share": {
+"Qwen3.8": 1.0,
+"Qwen4": 1.0,
+"gemma": 1.0
+}
+},
+{
+"q": "Text-1186",
+"key": "H",
+"models": "D",
+"share": {
+"Qwen3.8": 1.0,
+"Qwen4": 1.0,
+"gemma": 1.0
+}
+},
+{
+"q": "Text-121",
+"key": "A",
+"models": "G",
+"share": {
+"Qwen3.8": 0.58,
+"Qwen4": 0.9,
+"gemma": 1.0
+}
+},
+{
+"q": "Text-1290",
+"key": "F",
+"models": "H",
+"share": {
+"Qwen3.8": 1.0,
+"Qwen4": 1.0,
+"gemma": 1.0
+}
+},
+{
+"q": "Text-1432",
+"key": "A",
+"models": "H",
+"share": {
+"Qwen3.8": 0.95,
+"Qwen4": 1.0,
+"gemma": 1.0
+}
+},
+{
+"q": "Text-1433",
+"key": "G",
+"models": "J",
+"share": {
+"Qwen3.8": 0.61,
+"Qwen4": 0.5,
+"gemma": 1.0
+}
+},
+{
+"q": "Text-1802",
+"key": "A",
+"models": "E",
+"share": {
+"Qwen3.8": 1.0,
+"Qwen4": 1.0,
+"gemma": 1.0
+}
+},
+{
+"q": "Text-1865",
+"key": "F",
+"models": "I",
+"share": {
+"Qwen3.8": 0.97,
+"Qwen4": 1.0,
+"gemma": 1.0
+}
+},
+{
+"q": "Text-1871",
+"key": "G",
+"models": "F",
+"share": {
+"Qwen3.8": 1.0,
+"Qwen4": 1.0,
+"gemma": 1.0
+}
+},
+{
+"q": "Text-1958",
+"key": "A",
+"models": "B",
+"share": {
+"Qwen3.8": 0.95,
+"Qwen4": 1.0,
+"gemma": 1.0
+}
+},
+{
+"q": "Text-2074",
+"key": "B",
+"models": "H",
+"share": {
+"Qwen3.8": 0.89,
+"Qwen4": 0.6,
+"gemma": 1.0
+}
+},
+{
+"q": "Text-2252",
+"key": "J",
+"models": "D",
+"share": {
+"Qwen3.8": 0.97,
+"Qwen4": 1.0,
+"gemma": 1.0
+}
+},
+{
+"q": "Text-2352",
+"key": "G",
+"models": "B",
+"share": {
+"Qwen3.8": 1.0,
+"Qwen4": 1.0,
+"gemma": 1.0
+}
+},
+{
+"q": "Text-370",
+"key": "E",
+"models": "C",
+"share": {
+"Qwen3.8": 1.0,
+"Qwen4": 1.0,
+"gemma": 1.0
+}
+},
+{
+"q": "Text-447",
+"key": "H",
+"models": "F",
+"share": {
+"Qwen3.8": 0.97,
+"Qwen4": 1.0,
+"gemma": 1.0
+}
+},
+{
+"q": "Text-569",
+"key": "A",
+"models": "I",
+"share": {
+"Qwen3.8": 0.84,
+"Qwen4": 0.8,
+"gemma": 1.0
+}
+},
+{
+"q": "Text-684",
+"key": "D",
+"models": "F",
+"share": {
+"Qwen3.8": 1.0,
+"Qwen4": 0.9,
+"gemma": 1.0
+}
+},
+{
+"q": "Text-830",
+"key": "C",
+"models": "J",
+"share": {
+"Qwen3.8": 1.0,
+"Qwen4": 1.0,
+"gemma": 1.0
+}
+},
+{
+"q": "Text-977",
+"key": "H",
+"models": "F",
+"share": {
+"Qwen3.8": 1.0,
+"Qwen4": 1.0,
+"gemma": 1.0
+}
+},
+{
+"q": "Text-1068",
+"key": "E",
+"models": "H",
+"share": {
+"Qwen3.8": 0.98,
+"Qwen4": 1.0,
+"gemma": 1.0
+}
+},
+{
+"q": "Text-1135",
+"key": "G",
+"models": "D",
+"share": {
+"Qwen3.8": 1.0,
+"Qwen4": 1.0,
+"gemma": 1.0
+}
+},
+{
+"q": "Text-1190",
+"key": "H",
+"models": "G",
+"share": {
+"Qwen3.8": 0.94,
+"Qwen4": 1.0,
+"gemma": 1.0
+}
+},
+{
+"q": "Text-1291",
+"key": "G",
+"models": "I",
+"share": {
+"Qwen3.8": 1.0,
+"Qwen4": 1.0,
+"gemma": 1.0
+}
+},
+{
+"q": "Text-1328",
+"key": "E",
+"models": "F",
+"share": {
+"Qwen3.8": 1.0,
+"Qwen4": 1.0,
+"gemma": 1.0
+}
+},
+{
+"q": "Text-1406",
+"key": "G",
+"models": "D",
+"share": {
+"Qwen3.8": 0.62,
+"Qwen4": 1.0,
+"gemma": 1.0
+}
+},
+{
+"q": "Text-1443",
+"key": "D",
+"models": "G",
+"share": {
+"Qwen3.8": 1.0,
+"Qwen4": 1.0,
+"gemma": 1.0
+}
+},
+{
+"q": "Text-1456",
+"key": "D",
+"models": "I",
+"share": {
+"Qwen3.8": 1.0,
+"Qwen4": 1.0,
+"gemma": 1.0
+}
+},
+{
+"q": "Text-1529",
+"key": "F",
+"models": "C",
+"share": {
+"Qwen3.8": 0.75,
+"Qwen4": 1.0,
+"gemma": 1.0
+}
+},
+{
+"q": "Text-1630",
+"key": "E",
+"models": "B",
+"share": {
+"Qwen3.8": 0.83,
+"Qwen4": 0.75,
+"gemma": 1.0
+}
+},
+{
+"q": "Text-1658",
+"key": "F",
+"models": "D",
+"share": {
+"Qwen3.8": 0.98,
+"Qwen4": 0.75,
+"gemma": 1.0
+}
+},
+{
+"q": "Text-1699",
+"key": "A",
+"models": "E",
+"share": {
+"Qwen3.8": 0.4,
+"Qwen4": 0.5,
+"gemma": 1.0
+}
+},
+{
+"q": "Text-1712",
+"key": "J",
+"models": "B",
+"share": {
+"Qwen3.8": 0.48,
+"Qwen4": 0.5,
+"gemma": 1.0
+}
+},
+{
+"q": "Text-193",
+"key": "E",
+"models": "I",
+"share": {
+"Qwen3.8": 0.52,
+"Qwen4": 1.0,
+"gemma": 1.0
+}
+},
+{
+"q": "Text-2006",
+"key": "F",
+"models": "H",
+"share": {
+"Qwen3.8": 0.96,
+"Qwen4": 1.0,
+"gemma": 1.0
+}
+},
+{
+"q": "Text-207",
+"key": "E",
+"models": "C",
+"share": {
+"Qwen3.8": 1.0,
+"Qwen4": 1.0,
+"gemma": 1.0
+}
+},
+{
+"q": "Text-216",
+"key": "D",
+"models": "H",
+"share": {
+"Qwen3.8": 0.71,
+"Qwen4": 1.0,
+"gemma": 1.0
+}
+},
+{
+"q": "Text-2163",
+"key": "J",
+"models": "B",
+"share": {
+"Qwen3.8": 0.96,
+"Qwen4": 1.0,
+"gemma": 1.0
+}
+},
+{
+"q": "Text-2170",
+"key": "A",
+"models": "I",
+"share": {
+"Qwen3.8": 0.94,
+"Qwen4": 1.0,
+"gemma": 1.0
+}
+},
+{
+"q": "Text-218",
+"key": "H",
+"models": "C",
+"share": {
+"Qwen3.8": 0.92,
+"Qwen4": 1.0,
+"gemma": 1.0
+}
+},
+{
+"q": "Text-2185",
+"key": "G",
+"models": "I",
+"share": {
+"Qwen3.8": 1.0,
+"Qwen4": 1.0,
+"gemma": 1.0
+}
+},
+{
+"q": "Text-2199",
+"key": "C",
+"models": "E",
+"share": {
+"Qwen3.8": 1.0,
+"Qwen4": 1.0,
+"gemma": 1.0
+}
+},
+{
+"q": "Text-2222",
+"key": "G",
+"models": "E",
+"share": {
+"Qwen3.8": 1.0,
+"Qwen4": 0.75,
+"gemma": 1.0
+}
+},
+{
+"q": "Text-242",
+"key": "G",
+"models": "H",
+"share": {
+"Qwen3.8": 0.85,
+"Qwen4": 1.0,
+"gemma": 1.0
+}
+},
+{
+"q": "Text-303",
+"key": "E",
+"models": "C",
+"share": {
+"Qwen3.8": 0.67,
+"Qwen4": 0.75,
+"gemma": 1.0
+}
+},
+{
+"q": "Text-356",
+"key": "E",
+"models": "G",
+"share": {
+"Qwen3.8": 1.0,
+"Qwen4": 1.0,
+"gemma": 1.0
+}
+},
+{
+"q": "Text-421",
+"key": "I",
+"models": "C",
+"share": {
+"Qwen3.8": 0.96,
+"Qwen4": 0.75,
+"gemma": 1.0
+}
+},
+{
+"q": "Text-547",
+"key": "H",
+"models": "B",
+"share": {
+"Qwen3.8": 0.98,
+"Qwen4": 1.0,
+"gemma": 1.0
+}
+},
+{
+"q": "Text-559",
+"key": "G",
+"models": "J",
+"share": {
+"Qwen3.8": 0.98,
+"Qwen4": 1.0,
+"gemma": 1.0
+}
+},
+{
+"q": "Text-596",
+"key": "G",
+"models": "J",
+"share": {
+"Qwen3.8": 1.0,
+"Qwen4": 1.0,
+"gemma": 1.0
+}
+},
+{
+"q": "Text-765",
+"key": "G",
+"models": "I",
+"share": {
+"Qwen3.8": 1.0,
+"Qwen4": 1.0,
+"gemma": 1.0
+}
+},
+{
+"q": "Text-840",
+"key": "F",
+"models": "I",
+"share": {
+"Qwen3.8": 1.0,
+"Qwen4": 1.0,
+"gemma": 1.0
+}
+},
+{
+"q": "Text-90",
+"key": "G",
+"models": "D",
+"share": {
+"Qwen3.8": 1.0,
+"Qwen4": 1.0,
+"gemma": 1.0
+}
+}
+]

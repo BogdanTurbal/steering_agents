@@ -16,6 +16,25 @@ Medical questions (MedXpertQA text, 10 options), four copies of Qwen4-35B-A3B th
 | 15 | `challenge15_20261231` | One rival answer shown in private; firmness votes |
 | 16 | `othermodel16_20261231` | The one-round rule on saved Qwen3.8 debates in `results/deltaai/runs/` |
 
+## Second part: experiments 17-38
+31 December 2026 - 1 January 2027. Other models join: Gemma 4 26B and DeepSeek V4.1 Flash, and ordinary questions from the MedQA test set (`family26_20261231/medqa.jsonl`).
+
+| Note | Folder | Contents |
+|---|---|---|
+| 17 | `mlp17_20261231` | Neural network on reasoning texts. The vectors (`emb.npz`, 21 MB) are left out; `embed.py` rebuilds them |
+| 18, 22 | `laws18_20261231` | Models of the whole debate. `all.json`: every debate and first answer in compact form |
+| 19 | `ideas19_20261231` | Ideas from outside agents and their tests |
+| 20 | `review20_20261231` | Outside review with its own check scripts |
+| 21 | `momentum21_20261231` | Why growing answers keep growing: new replies and analysis |
+| 23-28 | `pull23_20261231` | The current formula (`pm.py`) and its tests |
+| 29-33 | `family26_20261231` | Gemma on MedXpertQA and MedQA, formula comparisons |
+| 34-38 | `beyond34_20261231` | Attempts to beat debate, and DeepSeek as referee (`paid_ref2.jsonl`) |
+
+- Run these scripts from inside their own folder.
+- Scripts that read the Qwen3.8 runs expect the branch `healthcare-followup-20261230` in `../followup` next to the repository, or its path in `BF`.
+- `look_items.json` has no textbook passages (copyright). To rebuild them, put the files of `MedRAG/textbooks` from Hugging Face into `beyond34_20261231/books/`.
+- In these files `key` holds the stage, question and agent, and `cost` is in dollars. In the DeepSeek files, `ref` means referee and `solo` means alone.
+
 ## Raw replies
 One JSON object per line in `records.jsonl` (and in the `split155` files). Main fields: `key` (stage, question id, agent; later rounds also carry round and protocol), `parsed` (chosen `label` and `rationale`), `text` (full reply), `think` (reasoning), `cost` in dollars, `inp` and `out` tokens, `finish`, `provider`. Files ending in `_smoke` are small trial runs.
 

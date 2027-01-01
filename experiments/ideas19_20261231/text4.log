@@ -1,0 +1,5 @@
+{'id': 'Text-0', 'input': "{'question': 'Which patient scenario represents the most appropriate indication for eccent", 'gold': 'E', 'meta': "{'medical_task': 'Basic Science', 'question_type': 'Reasoning', 'body_system': 'Skeletal',"}
+714 splits, right answer present 466 ; options mentioned by someone who did not pick them: 0.85
+   votes +0.04 [-0.06, +0.17] | mentioned by others -0.31 [-0.50, -0.11] | hedged share +0.06 [-0.08, +0.20] || right 0.350 vs first vote 0.332, change +0.019 [-0.009, +0.046]
+   votes +0.12 [+0.01, +0.23] | constraints cited +0.12 [-0.17, +0.34] | ordinary words cited -0.20 [-0.50, +0.09] | length +0.29 [+0.05, +0.57] || right 0.342 vs first vote 0.332, change +0.010 [-0.015, +0.035]
+   votes +0.05 [-0.07, +0.17] | mentioned by others -0.29 [-0.52, -0.08] | hedged share +0.07 [-0.09, +0.21] | constraints cited +0.13 [-0.13, +0.42] | ordinary words cited -0.23 [-0.52, +0.06] | length +0.16 [-0.09, +0.43] || right 0.343 vs first vote 0.332, change +0.012 [-0.017, +0.041]

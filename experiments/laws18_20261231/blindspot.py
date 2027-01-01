@@ -1,0 +1,8 @@
+"""Can the reasoning text flag questions where all four agents agree but are wrong? 10-fold by question."""
+import json,numpy as np; from sklearn.linear_model import LogisticRegression as LR; from sklearn.decomposition import PCA; from sklearn.metrics import roc_auc_score as auc
+D=json.load(open('../mlp17_20261231/data.json')); X=np.load('../mlp17_20261231/emb.npz')['X'].astype(np.float32); A=json.load(open('all.json')); tok={w['q']:np.log(np.mean(w['tok'])) for w in A['first']}; U=[w for w in D['ALL'] if len(set(w['l0']))==1]; y=np.array([w['l0'][0]==w['g'] for w in U]).astype(int); Z=np.stack([X[w['e0']].mean(0) for w in U]); S=np.array([[tok[w['q']],np.mean(np.std(X[w['e0']],0))] for w in U]); f=np.random.default_rng(0).permutation(len(y))%10; P={k:np.zeros(len(y)) for k in('text','length+spread','both','text, shuffled labels')}; ys=np.random.default_rng(1).permutation(y)
+for k in range(10):
+    a,b=f!=k,f==k; pc=PCA(50,random_state=0).fit(Z[a]); T=pc.transform(Z); T/=T[a].std(0); s=(S-S[a].mean(0))/S[a].std(0)
+    for n,F,t in(('text',T,y),('length+spread',s,y),('both',np.c_[T,s],y),('text, shuffled labels',T,ys)): P[n][b]=LR(C=.01 if F.shape[1]>5 else 1,max_iter=2000).fit(F[a],t[a]).decision_function(F[b])
+r=np.random.default_rng(0); print(f'unanimous questions {len(y)}, right {y.mean():.3f}. AUC for telling right from wrong (0.5 = chance):')
+for n,p in P.items(): t=ys if 'shuf' in n else y; b=[auc(t[i],p[i]) for i in(r.integers(0,len(y),len(y)) for _ in range(1000))]; o=np.argsort(p); print(f'  {n:22s} {auc(t,p):.3f} [{np.percentile(b,2.5):.3f}, {np.percentile(b,97.5):.3f}] | right in lowest / highest fifth {t[o[:len(y)//5]].mean():.2f} / {t[o[-(len(y)//5):]].mean():.2f}')

@@ -1,0 +1,10 @@
+100 programs, 51 flagged; labels change between rounds in 0 ; same label in both runs 1.0
+  without planted, first     mean clean 2.34 flagged 1.38 | AUC 0.770 [0.678, 0.850]
+  without planted, round 5   mean clean 1.67 flagged 1.00 | AUC 0.663 [0.600, 0.730]
+  with planted, first        mean clean 2.35 flagged 1.37 | AUC 0.779 [0.683, 0.860]
+  with planted, round 5      mean clean 1.73 flagged 1.00 | AUC 0.663 [0.602, 0.729]
+  extra AUC gain with the planted reviewer -0.009 [-0.066, +0.051]
+  change in AUC over the debate, without planted reviewer -0.107 [-0.188, -0.021]
+  change in AUC over the debate, with planted reviewer -0.116 [-0.193, -0.036]
+taint has analyser labels: True
+second code set has analyser labels: True

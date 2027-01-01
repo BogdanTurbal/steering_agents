@@ -1,0 +1,2 @@
+right search 1/2 232s best loss 0.6519: -2.2950795 - (agree - tanh(0.3453978 - agree/(0.3453978*0.3453978)) - 1*(-4.194804))/(logtokpanel*(-0.41660568))
+right search 2/2 224s best loss 0.6560: Min(agree/logtok, agree/(Max(logtok, logtokpanel) - 1*5.1717577) - logtokpanel/(logtok - 1*(-0.35832947)))

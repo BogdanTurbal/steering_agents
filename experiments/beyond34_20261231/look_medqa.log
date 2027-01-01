@@ -1,0 +1,12 @@
+125847 passages, 205525 words, index 5s
+
+MedQA (Gemma panels): 297 questions, 1s
+  [any passage, sum] search alone picks right 0.323 [0.273, 0.377] n=297 (chance 0.25)
+     all 4 wrong: right answer beats the chosen one 0.389 [0.194, 0.583] n=18
+     all 4 right: right answer beats one other option 0.572 [0.528, 0.615] n=235; search top pick is another option 0.67
+  [top 200 for the question] search alone picks right 0.306 [0.256, 0.357] n=297 (chance 0.25)
+     all 4 wrong: right answer beats the chosen one 0.417 [0.250, 0.583] n=18
+     all 4 right: right answer beats one other option 0.563 [0.523, 0.604] n=235; search top pick is another option 0.70
+  [any passage, product] search alone picks right 0.330 [0.276, 0.384] n=297 (chance 0.25)
+     all 4 wrong: right answer beats the chosen one 0.389 [0.167, 0.611] n=18
+     all 4 right: right answer beats one other option 0.609 [0.562, 0.655] n=235; search top pick is another option 0.65

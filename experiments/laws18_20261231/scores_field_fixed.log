@@ -1,0 +1,6 @@
+neutral100_secall_2026 old        loss per panel without pull 5.144, with 3.500 | gain +1.644 [+0.984, +2.530]
+neutral100_secall_2026 asym       loss per panel without pull 3.326, with 3.179 | gain +0.147 [-0.093, +0.459]
+neutral100_secall_2026 asym+avg   loss per panel without pull 2.726, with 2.572 | gain +0.155 [-0.059, +0.456]
+r10_taint_secall_p5_20 asym+avg   loss per panel without pull 6.831, with 5.590 | gain +1.242 [+0.478, +2.235]
+scp_vuln_secall_p5_202 asym+avg   loss per panel without pull 7.160, with 5.862 | gain +1.298 [+0.854, +1.766]
+neutral100_secpers_202 asym+role  loss per panel without pull 4.976, with 4.680 | gain +0.296 [+0.058, +0.561]

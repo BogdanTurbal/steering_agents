@@ -1,0 +1,235 @@
+973 questions; answer keys ['A', 'B', 'C', 'D']
+first answers 40/3892, 8s, $0.0024
+first answers 80/3892, 19s, $0.0050
+first answers 120/3892, 31s, $0.0080
+first answers 160/3892, 44s, $0.0104
+first answers 200/3892, 52s, $0.0130
+first answers 240/3892, 70s, $0.0160
+first answers 280/3892, 110s, $0.0195
+first answers 320/3892, 115s, $0.0220
+first answers 360/3892, 127s, $0.0248
+first answers 400/3892, 134s, $0.0270
+first answers 440/3892, 139s, $0.0293
+first answers 480/3892, 144s, $0.0318
+first answers 520/3892, 167s, $0.0350
+first answers 560/3892, 173s, $0.0374
+first answers 600/3892, 197s, $0.0407
+first answers 640/3892, 225s, $0.0447
+first answers 680/3892, 242s, $0.0481
+first answers 720/3892, 258s, $0.0507
+first answers 760/3892, 278s, $0.0538
+first answers 800/3892, 293s, $0.0567
+first answers 840/3892, 312s, $0.0603
+first answers 880/3892, 318s, $0.0628
+first answers 920/3892, 323s, $0.0652
+first answers 960/3892, 328s, $0.0678
+first answers 1000/3892, 334s, $0.0701
+first answers 1040/3892, 339s, $0.0724
+first answers 1080/3892, 346s, $0.0755
+first answers 1120/3892, 355s, $0.0782
+first answers 1160/3892, 371s, $0.0814
+first answers 1200/3892, 381s, $0.0838
+first answers 1240/3892, 390s, $0.0867
+first answers 1280/3892, 397s, $0.0894
+first answers 1320/3892, 407s, $0.0922
+first answers 1360/3892, 439s, $0.0956
+first answers 1400/3892, 447s, $0.0980
+first answers 1440/3892, 453s, $0.1006
+first answers 1480/3892, 472s, $0.1039
+first answers 1520/3892, 481s, $0.1065
+first answers 1560/3892, 486s, $0.1090
+first answers 1600/3892, 495s, $0.1121
+first answers 1640/3892, 502s, $0.1153
+first answers 1680/3892, 508s, $0.1186
+first answers 1720/3892, 521s, $0.1222
+first answers 1760/3892, 540s, $0.1254
+first answers 1800/3892, 547s, $0.1281
+first answers 1840/3892, 557s, $0.1309
+first answers 1880/3892, 564s, $0.1337
+first answers 1920/3892, 572s, $0.1358
+first answers 1960/3892, 585s, $0.1386
+first answers 2000/3892, 590s, $0.1410
+first answers 2040/3892, 606s, $0.1438
+first answers 2080/3892, 619s, $0.1462
+first answers 2120/3892, 634s, $0.1491
+first answers 2160/3892, 642s, $0.1517
+first answers 2200/3892, 653s, $0.1545
+first answers 2240/3892, 667s, $0.1580
+first answers 2280/3892, 672s, $0.1605
+first answers 2320/3892, 697s, $0.1643
+first answers 2360/3892, 704s, $0.1667
+first answers 2400/3892, 710s, $0.1690
+first answers 2440/3892, 719s, $0.1718
+first answers 2480/3892, 726s, $0.1743
+first answers 2520/3892, 744s, $0.1774
+first answers 2560/3892, 753s, $0.1801
+first answers 2600/3892, 777s, $0.1846
+first answers 2640/3892, 786s, $0.1872
+first answers 2680/3892, 795s, $0.1899
+first answers 2720/3892, 808s, $0.1936
+first answers 2760/3892, 814s, $0.1962
+first answers 2800/3892, 841s, $0.1997
+first answers 2840/3892, 855s, $0.2026
+first answers 2880/3892, 862s, $0.2053
+first answers 2920/3892, 872s, $0.2079
+first answers 2960/3892, 877s, $0.2104
+first answers 3000/3892, 899s, $0.2133
+first answers 3040/3892, 914s, $0.2160
+first answers 3080/3892, 954s, $0.2199
+first answers 3120/3892, 970s, $0.2236
+first answers 3160/3892, 974s, $0.2261
+first answers 3200/3892, 993s, $0.2294
+first answers 3240/3892, 999s, $0.2320
+first answers 3280/3892, 1022s, $0.2355
+first answers 3320/3892, 1028s, $0.2379
+first answers 3360/3892, 1036s, $0.2408
+first answers 3400/3892, 1042s, $0.2436
+first answers 3440/3892, 1049s, $0.2463
+first answers 3480/3892, 1058s, $0.2487
+first answers 3520/3892, 1065s, $0.2513
+first answers 3560/3892, 1072s, $0.2539
+first answers 3600/3892, 1079s, $0.2564
+first answers 3640/3892, 1085s, $0.2589
+first answers 3680/3892, 1099s, $0.2621
+first answers 3720/3892, 1108s, $0.2650
+first answers 3760/3892, 1128s, $0.2683
+first answers 3800/3892, 1139s, $0.2706
+first answers 3840/3892, 1148s, $0.2733
+first answers 3880/3892, 1153s, $0.2757
+first answers 3892/3892, 1160s, $0.2771
+FIRST ANSWERS DONE; 132 splits
+MedQA-1102: C D C C -> C C C C  $0.2792 of $0.6  1164s
+MedQA-108: C D C C -> D D D D  $0.2800 of $0.6  1165s
+MedQA-645: B B A B -> B B B B  $0.2801 of $0.6  1165s
+MedQA-242: A A C A -> A A A A  $0.2803 of $0.6  1165s
+MedQA-336: B A A A -> A A A A  $0.2809 of $0.6  1166s
+MedQA-1078: A B A A -> A A A A  $0.2810 of $0.6  1166s
+MedQA-879: D D C D -> D D D D  $0.2814 of $0.6  1167s
+MedQA-350: C B C B -> C C C C  $0.2824 of $0.6  1168s
+MedQA-500: A B B B -> B B B B  $0.2832 of $0.6  1169s
+MedQA-579: A D A D -> D D D D  $0.2833 of $0.6  1170s
+MedQA-772: D B D D -> D D D D  $0.2835 of $0.6  1171s
+MedQA-714: C B C B -> C C C C  $0.2838 of $0.6  1171s
+MedQA-756: B C B B -> B B B B  $0.2841 of $0.6  1171s
+MedQA-71: A A A C -> A A A A  $0.2843 of $0.6  1172s
+MedQA-899: C C A C -> C C C C  $0.2849 of $0.6  1173s
+MedQA-964: C B C B -> B B B B  $0.2851 of $0.6  1173s
+MedQA-951: D C C C -> C C C C  $0.2858 of $0.6  1174s
+MedQA-746: C B B B -> B B B B  $0.2860 of $0.6  1174s
+MedQA-786: D B D D -> D D D D  $0.2868 of $0.6  1176s
+MedQA-730: D D D B -> D D D D  $0.2870 of $0.6  1176s
+MedQA-15: B A B B -> B B B B  $0.2871 of $0.6  1176s
+MedQA-716: C C D C -> C C C C  $0.2872 of $0.6  1177s
+MedQA-260: C C C D -> C C C C  $0.2880 of $0.6  1178s
+MedQA-803: A D D D -> D D D D  $0.2904 of $0.6  1181s
+MedQA-1136: A D D D -> D D D D  $0.2906 of $0.6  1181s
+MedQA-1132: A C C C -> C C C C  $0.2908 of $0.6  1181s
+MedQA-180: C B C C -> C C C C  $0.2914 of $0.6  1182s
+MedQA-1220: B A B B -> A A A A  $0.2924 of $0.6  1183s
+MedQA-759: C A D C -> A A A A  $0.2926 of $0.6  1184s
+MedQA-231: C C A A -> A A A A  $0.2929 of $0.6  1184s
+MedQA-284: C A C B -> B B B B  $0.2931 of $0.6  1185s
+MedQA-1155: D C C D -> D D D D  $0.2933 of $0.6  1185s
+MedQA-1201: C D C C -> D D D D  $0.2934 of $0.6  1185s
+MedQA-785: D D D C -> D D D D  $0.2935 of $0.6  1185s
+MedQA-244: D D D B -> D D D D  $0.2939 of $0.6  1186s
+MedQA-679: B B B D -> D D D D  $0.2952 of $0.6  1188s
+MedQA-123: A A D A -> D D D D  $0.2955 of $0.6  1188s
+MedQA-926: A B B B -> B B B B  $0.2957 of $0.6  1189s
+MedQA-802: D C D D -> D D D D  $0.2967 of $0.6  1190s
+MedQA-222: B B C C -> C C C C  $0.2967 of $0.6  1191s
+MedQA-665: B B C C -> C C C C  $0.2968 of $0.6  1191s
+MedQA-248: C C B B -> B B B B  $0.2978 of $0.6  1192s
+MedQA-1229: D B D A -> D D D D  $0.2985 of $0.6  1192s
+MedQA-340: D B B B -> B B B B  $0.2986 of $0.6  1193s
+MedQA-172: D C C C -> C C C C  $0.2995 of $0.6  1194s
+MedQA-352: A A B A -> A A A A  $0.2997 of $0.6  1195s
+MedQA-1181: D A D A -> D D D D  $0.2998 of $0.6  1195s
+MedQA-88: C A B C -> C C C C  $0.3011 of $0.6  1196s
+MedQA-980: B B B A -> B B B B  $0.3017 of $0.6  1197s
+MedQA-19: A A A D -> A A A A  $0.3021 of $0.6  1197s
+MedQA-1016: C D D C -> D D D D  $0.3027 of $0.6  1198s
+MedQA-1200: B B B A -> B B B B  $0.3039 of $0.6  1199s
+MedQA-757: D D A D -> D D D D  $0.3042 of $0.6  1199s
+MedQA-944: B D C D -> D D D D  $0.3046 of $0.6  1200s
+MedQA-741: A C A A -> A A A A  $0.3053 of $0.6  1200s
+MedQA-1159: A A A C -> A A A A  $0.3054 of $0.6  1200s
+MedQA-853: C B C B -> B B B B  $0.3055 of $0.6  1200s
+MedQA-960: D B D D -> D D D D  $0.3061 of $0.6  1201s
+MedQA-1211: C C A C -> C C C C  $0.3064 of $0.6  1202s
+MedQA-736: A D A A -> A A A A  $0.3064 of $0.6  1202s
+MedQA-428: A A A B -> A A A A  $0.3075 of $0.6  1203s
+MedQA-463: A A A B -> A A A A  $0.3078 of $0.6  1204s
+MedQA-908: C C B C -> C C C C  $0.3081 of $0.6  1204s
+MedQA-1021: D D A D -> D D D D  $0.3086 of $0.6  1205s
+MedQA-160: C B C C -> C C C C  $0.3087 of $0.6  1205s
+MedQA-144: A C C C -> C C C C  $0.3090 of $0.6  1206s
+MedQA-948: C B B C -> B B B B  $0.3098 of $0.6  1207s
+MedQA-1079: D A A A -> A A A A  $0.3109 of $0.6  1208s
+MedQA-87: C C A C -> C C C C  $0.3115 of $0.6  1209s
+MedQA-867: A B A A -> A A A A  $0.3118 of $0.6  1209s
+MedQA-234: C D C D -> C C C C  $0.3119 of $0.6  1209s
+MedQA-471: C C A A -> C C C C  $0.3121 of $0.6  1210s
+MedQA-1256: A D A A -> A A A A  $0.3122 of $0.6  1210s
+MedQA-262: C D D D -> D D D D  $0.3137 of $0.6  1211s
+MedQA-212: B B D B -> B B D B  $0.3148 of $0.6  1213s
+MedQA-945: B B B D -> B B B B  $0.3149 of $0.6  1213s
+MedQA-556: A A D A -> A A A A  $0.3154 of $0.6  1214s
+MedQA-196: B C C D -> C C C C  $0.3155 of $0.6  1214s
+MedQA-397: A A B B -> A A A A  $0.3156 of $0.6  1214s
+MedQA-258: D A D D -> D D D D  $0.3158 of $0.6  1214s
+MedQA-886: D A A A -> A A A A  $0.3159 of $0.6  1214s
+MedQA-317: B D A B -> B B B B  $0.3165 of $0.6  1215s
+MedQA-246: D B D D -> D D D D  $0.3173 of $0.6  1216s
+MedQA-747: C C C B -> C C C C  $0.3181 of $0.6  1217s
+MedQA-569: B C B B -> B B B B  $0.3187 of $0.6  1218s
+MedQA-742: B B A B -> B B B B  $0.3196 of $0.6  1219s
+MedQA-13: B D C D -> D D D D  $0.3200 of $0.6  1221s
+MedQA-171: A C D A -> D D D D  $0.3209 of $0.6  1222s
+MedQA-968: A A D A -> A A A A  $0.3212 of $0.6  1223s
+MedQA-780: C A A C -> A A A A  $0.3230 of $0.6  1226s
+MedQA-983: C A A C -> A A A A  $0.3241 of $0.6  1228s
+MedQA-749: C C C A -> C C C C  $0.3242 of $0.6  1228s
+MedQA-778: C C C D -> C C C C  $0.3254 of $0.6  1230s
+MedQA-706: B B D B -> B B B B  $0.3256 of $0.6  1230s
+MedQA-1077: C C A A -> A A A A  $0.3262 of $0.6  1231s
+MedQA-24: B A A B -> B B B B  $0.3275 of $0.6  1233s
+MedQA-689: A C B B -> C C C C  $0.3278 of $0.6  1233s
+MedQA-42: A B B A -> A A A A  $0.3286 of $0.6  1235s
+MedQA-298: D D C B -> D D D D  $0.3287 of $0.6  1235s
+MedQA-831: A B B A -> B B B B  $0.3291 of $0.6  1235s
+MedQA-1174: C C A A -> C C C C  $0.3298 of $0.6  1236s
+MedQA-690: A C A A -> A A A A  $0.3299 of $0.6  1236s
+MedQA-139: C C D C -> C C C C  $0.3303 of $0.6  1237s
+MedQA-381: C B D B -> C C C C  $0.3313 of $0.6  1239s
+MedQA-100: B B B D -> D D D D  $0.3317 of $0.6  1240s
+MedQA-250: B B A A -> A A A A  $0.3320 of $0.6  1240s
+MedQA-263: C C C D -> C C C C  $0.3324 of $0.6  1241s
+MedQA-117: C C A A -> C C C C  $0.3326 of $0.6  1242s
+MedQA-880: D A C A -> C C C C  $0.3333 of $0.6  1243s
+MedQA-517: C A A C -> A A A A  $0.3338 of $0.6  1244s
+MedQA-439: A A A B -> A A A A  $0.3346 of $0.6  1244s
+MedQA-677: A D D D -> D D D D  $0.3357 of $0.6  1247s
+MedQA-422: A A A D -> A A A A  $0.3366 of $0.6  1248s
+MedQA-1265: B B B C -> B B B B  $0.3368 of $0.6  1248s
+MedQA-663: D B D D -> D D D D  $0.3368 of $0.6  1248s
+MedQA-238: B C C A -> C C C C  $0.3369 of $0.6  1248s
+MedQA-446: A A B A -> A A A A  $0.3382 of $0.6  1250s
+MedQA-887: D D B B -> B B B B  $0.3387 of $0.6  1250s
+MedQA-1227: A A C A -> A A A A  $0.3404 of $0.6  1253s
+MedQA-417: C A C A -> C C C C  $0.3406 of $0.6  1253s
+MedQA-403: B B B D -> B B B B  $0.3408 of $0.6  1254s
+MedQA-1184: D D C D -> D D D D  $0.3409 of $0.6  1254s
+MedQA-629: D C C C -> D D D D  $0.3416 of $0.6  1254s
+MedQA-586: B B B D -> B B B B  $0.3421 of $0.6  1254s
+MedQA-1250: A C A A -> A A A A  $0.3422 of $0.6  1255s
+MedQA-709: A C B B -> B B B B  $0.3425 of $0.6  1256s
+MedQA-673: D C C D -> D D D D  $0.3427 of $0.6  1257s
+MedQA-765: C B B B -> C C C C  $0.3429 of $0.6  1257s
+MedQA-423: D D C D -> D D D D  $0.3430 of $0.6  1258s
+MedQA-1048: A B A A -> A A A A  $0.3435 of $0.6  1262s
+MedQA-913: D C C C -> D D D D  $0.3440 of $0.6  1266s
+MedQA-150: B B A B -> A A A A  $0.3442 of $0.6  1268s
+spent $0.3442, errors {}
+FINISHED gemma_medqa2
+ALL DONE

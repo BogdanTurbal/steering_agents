@@ -1,0 +1,2 @@
+move search 1/2 236s best loss 0.5304: -rival + Max(-0.59955204, first*(mine0 - (held + rival)**2))
+move search 2/2 216s best loss 0.5276: -rival + Min(2.3705084 - Piecewise((first, turn > 0), (0, True)), Piecewise((Min(mine0, gain + mine0), held > 0), (0, True)))

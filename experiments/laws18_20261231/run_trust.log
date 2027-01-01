@@ -1,0 +1,2 @@
+trust search 1/2 232s best loss 0.9525: Piecewise(((-n - n + n/exp(kinds))/exp(n), rival > 0), (0, True))
+trust search 2/2 218s best loss 0.9363: Min(none + tanh(n), exp(Piecewise((none - 1*0.9285559, n - rival < 0), (0, True))))

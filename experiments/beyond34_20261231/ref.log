@@ -1,0 +1,10 @@
+94 questions Counter({'solo': 94, 'ref': 68}) deepseek/deepseek-v4.1-flash-1214
+20/162 answers, 3s, $0.0072 of $0.15
+40/162 answers, 14s, $0.0116 of $0.15
+60/162 answers, 23s, $0.0189 of $0.15
+80/162 answers, 42s, $0.0387 of $0.15
+100/162 answers, 52s, $0.0508 of $0.15
+120/162 answers, 65s, $0.0599 of $0.15
+140/162 answers, 79s, $0.0751 of $0.15
+151 good answers of 162, total spent $0.0880, errors {}, 111s
+FINISHED referee

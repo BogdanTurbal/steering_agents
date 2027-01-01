@@ -1,0 +1,24 @@
+684 questions Counter({'solo': 684, 'ref': 684}) deepseek/deepseek-v4.1-flash-1214
+100/1368 answers, 15s, $0.0258 of $1.0
+200/1368 answers, 34s, $0.0732 of $1.0
+300/1368 answers, 51s, $0.1266 of $1.0
+400/1368 answers, 68s, $0.1827 of $1.0
+500/1368 answers, 87s, $0.2378 of $1.0
+600/1368 answers, 105s, $0.3004 of $1.0
+600/1368 answers, 105s, $0.3012 of $1.0
+600/1368 answers, 105s, $0.3041 of $1.0
+700/1368 answers, 126s, $0.3752 of $1.0
+800/1368 answers, 146s, $0.4383 of $1.0
+900/1368 answers, 166s, $0.5053 of $1.0
+1000/1368 answers, 182s, $0.5625 of $1.0
+1100/1368 answers, 202s, $0.6280 of $1.0
+1200/1368 answers, 226s, $0.7009 of $1.0
+1239 good answers of 1368, total spent $0.7572, errors {}, 281s
+FINISHED referee
+684 questions Counter({'solo': 684, 'ref': 684}) deepseek/deepseek-v4.1-flash-1214
+1300/1368 answers, 115s, $0.9108 of $1.0
+1300/1368 answers, 115s, $0.9119 of $1.0
+1300/1368 answers, 117s, $0.9134 of $1.0
+1307 good answers of 1368, total spent $0.9322, errors {}, 162s
+FINISHED referee
+ALLDONE
