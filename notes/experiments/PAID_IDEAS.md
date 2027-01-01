@@ -46,3 +46,11 @@ Idea 10 has been run ($0.932): the referee beats debate, but so does DeepSeek al
 |---|---|---|---|---|
 | 12 | **Referee who may also pick an unproposed option**, same 684 questions | Can a panel add anything to a strong model? | about $0.50 | **First** |
 | 13 | DeepSeek alone, then 4 x DeepSeek with debate, on about 200 questions | Does debate help a strong model? | to be priced | After 12 |
+
+
+## State after note 39
+Idea 12 is dropped: any gain with DeepSeek in the loop mostly measures DeepSeek. Comparisons should keep the model the same.
+
+| # | Experiment | What it settles | Price | Priority |
+|---|---|---|---|---|
+| 14 | **Qwen4, high effort, alone and as referee**, all 684 questions | Is DeepSeek better because it thinks longer or because it knows more? Does a list of proposed answers help without outside knowledge? | about $0.68 | **First**, but the trial shows no promising sign |

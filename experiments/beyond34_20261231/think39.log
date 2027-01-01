@@ -1,0 +1,11 @@
+40 questions Counter({'ref-high': 40, 'solo-high': 40, 'ref-low': 40, 'solo-low': 40}) qwen/qwen4-35b-a3b
+20/160 answers, 10s, $0.0026 of $0.15
+40/160 answers, 16s, $0.0070 of $0.15
+60/160 answers, 20s, $0.0106 of $0.15
+80/160 answers, 26s, $0.0146 of $0.15
+100/160 answers, 31s, $0.0193 of $0.15
+120/160 answers, 37s, $0.0235 of $0.15
+140/160 answers, 50s, $0.0310 of $0.15
+160/160 answers, 147s, $0.0571 of $0.15
+160 good answers of 160, total spent $0.0571, errors {}, 147s
+FINISHED referee

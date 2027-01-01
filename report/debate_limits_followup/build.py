@@ -11,14 +11,18 @@ def tb(h,rows,c='n'): return f'<table class="{c}"><tr>'+''.join(f'<th>{x}</th>' 
 def ex(t,q,did,res,mean): return f'<h3>{t}</h3><p class="k"><b>Question.</b> {q}</p><p><b>What we did.</b> {did}</p><div><p class="k"><b>Result.</b></p>{res}</div><p class="m"><b>What it means.</b> {mean}</p>'
 bars=lambda R:'<div class="b">'+''.join(f'<div><span>{n}</span><i style="width:{v*6}pt"></i>{v:.1f}%</div>' for n,v in R)+'</div>'
 
-strong=ex('Can a stronger model choose better than the debate?','When small agents disagree, is the right answer really hard to recognise, or are the agents too weak to see it?',
+strong=ex('Can a bigger model find answers that the debate misses?','When small agents disagree, is the right answer really hard to recognise, or are the agents too weak to see it?',
 'We took 684 questions where four Qwen4 agents disagreed and a debate was already saved. DeepSeek answered each question twice. <b>As referee</b>, it saw only the different answers the four agents had proposed, in random order, without votes or arguments. <b>Alone</b>, it saw all ten options and nothing from the agents. We wrote down the two questions to answer before the run.',
 bars([('First vote of 4 agents',34.2),('Debate',39.5),('Agents + DeepSeek referee',47.9),('DeepSeek alone',48.1)])+'<p class="s">630 questions where DeepSeek gave both answers. In the other 54, at least one answer is missing because it ran out of space.</p>'+
 tb(['Difference, points','630 questions','All 684, missing answers count as wrong'],[('<b>Referee minus debate</b>','<b>+8.4 (+4.7 to +12.4)</b>','<b>+7.5 (+3.9 to +11.3)</b>'),('DeepSeek alone minus debate','+8.6 (+4.4 to +12.8)','+6.1 (+2.2 to +10.2)'),('<b>Referee minus DeepSeek alone</b>','<b>−0.2 (−3.8 to +3.5)</b>','<b>+1.5 (−2.0 to +5.0)</b>')]),
-'This is the first method that clearly beats debate. But the four small agents add nothing overall: DeepSeek alone is as good, and cheaper: about 0.08 cents per question, against about 0.14 for four first answers and the referee, and about 0.29 for four first answers and a debate. An earlier small test on 94 other questions pointed the same way.')
+'The gain comes from the bigger model. It brings its own knowledge and thinks longer, so this is not a better debate. The four small agents add nothing overall: DeepSeek alone is as good, and cheaper: about 0.08 cents per question, against about 0.14 for four first answers and the referee, and about 0.29 for four first answers and a debate. An earlier small test on 94 other questions pointed the same way.')
 strong+=ex('When do the small agents help DeepSeek?','The referee and DeepSeek alone score the same. Do they win on the same questions?','We split the same 630 questions into groups. We did this after seeing the main result.',
 tb(['Group','Questions','Debate','DeepSeek alone','Referee'],[('At least one agent had the right answer','424','58.3%','64.4%','<b>71.2%</b>'),('No agent had it','206','1.0%','<b>14.6%</b>','0%'),('Three against one, the lone agent is right','130','19.6%','55.4%','<b>69.2%</b>'),('Three against one, the majority is right','160','<b>95.6%</b>','75.6%','77.5%')]),
-'A short list helps when the right answer is on it (+6.8 points, +2.1 to +11.8) and hurts when it is not. The two cancel out. The referee saves many lone right agents, but it also rejects right majorities more often than a debate does. A referee who may also pick an answer nobody proposed could keep both advantages. We have not tested this.')
+'A short list helps when the right answer is on it (+6.8 points, +2.1 to +11.8) and hurts when it is not. The two cancel out. The referee saves many lone right agents, but it also rejects right majorities more often than a debate does.')
+strong+=ex('Is it knowledge or just longer thinking?','DeepSeek also thinks longer than our small agents. Can Qwen4 do the same if we let it think longer?',
+'This was a small trial on 40 of the 684 questions. Qwen4 answered alone and as referee, with the same two prompts as DeepSeek, once with low and once with high thinking effort. High effort gave two to three times longer answers.',
+tb(['40 questions','Low effort','High effort'],[('Qwen4 alone','32.5%','40.0%'),('Qwen4 as referee','35.0%','35.0%'),('Debate on the same questions, for comparison','46.3%','')]),
+'We see no sign that longer thinking lets Qwen4 beat debate. But 40 questions are too few to decide. On these 40, DeepSeek was also below debate (42.5% alone, 37.5% as referee), so the sample favours debate by chance.')
 strong+=ex('Are some official answers wrong?','Sometimes every model agrees and the official answer says they are all wrong. Who is mistaken?',
 'We looked at 94 questions answered by four Gemma and four Qwen4 agents. All eight agreed on 26 of them. DeepSeek then answered alone, without seeing their answer.',
 '<ul><li>When all eight agents agreed, they were right on only 14 of 26 questions (54%).</li><li>On the other 12, DeepSeek gave the same “wrong” answer on 10. With ten options, blind guessing would match about once.</li><li>In the larger test, both DeepSeek answers and the finished debate agreed on 275 questions. By the official key they were right on only 57.5%.</li></ul>',
@@ -71,8 +75,8 @@ ways=tb(['Idea','What happened','Verdict'],[
 html=f'''<!doctype html><html lang="en"><meta charset="utf-8"><title>What limits AI agents that debate medical questions?</title><style>{css}</style>
 <h1>What limits AI agents that debate medical questions?</h1><p class="sub">Findings of the second part of the project · 31 December 2026 and 1 January 2027</p>
 <div class="tl"><h2>Short version</h2><ul>
-<li><b>A stronger model beats debate.</b> When four small agents disagree, letting DeepSeek choose between their answers is right 48% of the time. Debate is right 40% of the time.</li>
-<li><b>But the small agents add nothing overall.</b> DeepSeek alone is also right 48% of the time, and it is cheaper.</li>
+<li><b>No protocol that uses only the small models clearly beats debate.</b> We tried several new ones.</li>
+<li><b>A bigger model does better, but it does not need the small agents.</b> On questions where four small agents disagree, debate is right 40% of the time. DeepSeek choosing between their answers is right 48% of the time, and DeepSeek alone also 48%. This is the bigger model’s own ability, not a better way to work together.</li>
 <li><b>We have a better formula for how agents move.</b> It adds a hidden preference that all agents share. It works on other models and set-ups without new fitting.</li>
 <li><b>This shared preference explains the limit.</b> Repeating a debate or changing its rules mostly repeats the same mistakes. 42 debates together were no better than one.</li>
 <li><b>Debate helps when agents disagree.</b> On ordinary medical questions this is rare, so the total gain is only about 1 point.</li>
@@ -82,28 +86,28 @@ html=f'''<!doctype html><html lang="en"><meta charset="utf-8"><title>What limits
 <p><b>Background.</b> In the first part of the project we tested many ways to reach a final answer after four agents give their first answers. None clearly beat a plain debate. This part asks why, and what could.</p>
 <p><b>How a debate works.</b> Four copies of one model answer a question alone. If they all agree, that is the final answer. If not, each agent sees the answers and short arguments of the others and answers again, for at most five rounds. The most common answer wins. The <b>first vote</b> is the most common answer before any debate.</p>
 <p class="k"><b>Questions.</b></p><ul><li><b>Hard questions:</b> MedXpertQA, text only, 10 options. Used in all tests unless we say otherwise.</li><li><b>Ordinary questions:</b> the MedQA test set, 1,273 medical exam questions, 4 options.</li></ul>
-<p class="k"><b>Models.</b></p>{tb(['Model','Role'],[('<a href="https://openrouter.ai/qwen/qwen4-35b-a3b">Qwen4-35B-A3B</a>','Small agent in most debates'),('Qwen3.8-27B','Small agent in the saved debates from the Princeton cluster runs'),('<a href="https://openrouter.ai/google/gemma-4-26b-a4b-it">Gemma 4 26B</a>','Small agent from another company'),('<a href="https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214">DeepSeek V4.1 Flash 1214</a>','Stronger model, used as referee and alone. It reasons for much longer than the small agents')],'')}
+<p class="k"><b>Models.</b></p>{tb(['Model','Role'],[('<a href="https://openrouter.ai/qwen/qwen4-35b-a3b">Qwen4-35B-A3B</a>','Small agent in most debates'),('Qwen3.8-27B','Small agent in the saved debates from the Princeton cluster runs'),('<a href="https://openrouter.ai/google/gemma-4-26b-a4b-it">Gemma 4 26B</a>','Small agent from another company'),('<a href="https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214">DeepSeek V4.1 Flash 1214</a>','Bigger model, used as referee and alone. It also thinks longer than the small agents')],'')}
 <p><b>How to read the numbers.</b> A range in brackets, such as (+4.7 to +12.4), is a 95% confidence interval. If it includes zero, the difference may be only luck. “Points” means percentage points. A right answer in a two-way tie counts as half. Accuracy looks low when we show only questions where agents disagree, because these are the hard ones.</p>
-<p><b>Cost.</b> All new paid runs cost $2.09 together. Most of the work used saved answers.</p>
+<p><b>Cost.</b> All new paid runs cost $2.15 together. Most of the work used saved answers.</p>
 
-<h2>1. A stronger model</h2>{strong}
-<h2>2. How agents move in a debate</h2>{math}
-<h2>3. Where the limit is</h2>{wall}
-<h2>4. Ways to beat debate that did not work</h2><p class="k">All of these used only small models.</p>{ways}
+<h2>1. How agents move in a debate</h2>{math}
+<h2>2. Where the limit is</h2>{wall}
+<h2>3. Ways to beat debate that did not work</h2><p class="k">All of these used only small models.</p>{ways}
+<h2>4. What a bigger model tells us</h2>{strong}
 
 <h2>What we got wrong on the way</h2>
 <ul><li><b>“Debate gains 19 points on ordinary questions.”</b> This came from 43 debates. With 174 it is about 10, and about 7 on the new ones alone.</li>
 <li><b>“The hidden pull never changes.”</b> About 30% of it is new each round. An early simulation that seemed to fit perfectly had an error.</li>
-<li><b>“Nothing can beat debate.”</b> This holds for more output from one small model on hard questions. It does not hold for a stronger model.</li></ul>
+<li><b>“Nothing more can be found on these questions.”</b> More output from one small model did not help. But a bigger model does find more right answers, so the official answers are not the whole problem.</li></ul>
 
 <h2>What we think is going on</h2>
 <ol><li>Copies of one model share preferences for certain answers, right or wrong. Votes and arguments spread them.</li>
 <li>Debate gains a little because right lone agents hold out more often than wrong ones.</li>
 <li>More talk between the same agents brings no new knowledge. So the limit is mostly what the model knows and can recognise.</li>
-<li>A stronger model moves this limit. A panel is useful only if it adds something the stronger model does not have.</li></ol>
+<li>A bigger model moves this limit by itself. We have no case where agents working together clearly add something that one good model lacks.</li></ol>
 
 <h2>What to do next</h2>
-<ol><li><b>Let the referee also pick an answer nobody proposed.</b> Same 684 questions, about $0.50. If it beats DeepSeek alone, a cheap panel is useful. If not, we should stop building panels of weak agents around a strong model.</li>
+<ol><li><b>Compare methods only with the same model.</b> Otherwise we measure the model and not the teamwork. The direct next test is Qwen4 with high thinking effort, alone and as referee, on all 684 questions, for about $0.70. If the referee wins, the agents’ answers add something real. If both lose to debate, DeepSeek’s advantage is probably knowledge.</li>
 <li><b>Ask a clinician to check the 10 questions</b> where three model families agree against the official answer.</li>
 <li><b>Test debate between copies of a strong model.</b> All our debates used small ones.</li>
 <li><b>Report results on ordinary questions too.</b> MedXpertQA alone makes agreement look much less reliable than it is.</li></ol>
@@ -111,7 +115,7 @@ html=f'''<!doctype html><html lang="en"><meta charset="utf-8"><title>What limits
 <h2>Limits</h2>
 <ul><li>The main result uses one strong model, one benchmark and only questions where the small agents disagreed.</li>
 <li>DeepSeek may have seen these public questions in training. We did not check this. The same is true for Gemma and MedQA.</li>
-<li>“Stronger” mixes two things: a different model and much longer reasoning.</li>
+<li>DeepSeek differs from the small agents in two ways: it is another model and it thinks longer. We have not separated the two. Our trial with longer thinking is too small.</li>
 <li>61 of 1,368 DeepSeek answers are missing, because the model ran out of space twice. They are harder questions than average, so we show both ways of counting.</li>
 <li>We tried many ideas on the same saved questions. Results with a plan written before the run are the most reliable: the DeepSeek test on 684 questions, the test with growing answers, and the tests of showing firmness, looking things up and trusting a lone agent.</li></ul></html>'''
 open(H+'/report.html','w').write(html)

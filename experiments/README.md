@@ -16,7 +16,7 @@ Medical questions (MedXpertQA text, 10 options), four copies of Qwen4-35B-A3B th
 | 15 | `challenge15_20261231` | One rival answer shown in private; firmness votes |
 | 16 | `othermodel16_20261231` | The one-round rule on saved Qwen3.8 debates in `results/deltaai/runs/` |
 
-## Second part: experiments 17-38
+## Second part: experiments 17-39
 31 December 2026 - 1 January 2027. Other models join: Gemma 4 26B and DeepSeek V4.1 Flash, and ordinary questions from the MedQA test set (`family26_20261231/medqa.jsonl`).
 
 | Note | Folder | Contents |
@@ -28,7 +28,7 @@ Medical questions (MedXpertQA text, 10 options), four copies of Qwen4-35B-A3B th
 | 21 | `momentum21_20261231` | Why growing answers keep growing: new replies and analysis |
 | 23-28 | `pull23_20261231` | The current formula (`pm.py`) and its tests |
 | 29-33 | `family26_20261231` | Gemma on MedXpertQA and MedQA, formula comparisons |
-| 34-38 | `beyond34_20261231` | Attempts to beat debate, and DeepSeek as referee (`paid_ref2.jsonl`) |
+| 34-39 | `beyond34_20261231` | Attempts to beat debate, DeepSeek as referee (`paid_ref2.jsonl`), Qwen4 thinking longer (`paid_think39.jsonl`) |
 
 - Run these scripts from inside their own folder.
 - Scripts that read the Qwen3.8 runs expect the branch `healthcare-followup-20261230` in `../followup` next to the repository, or its path in `BF`.
